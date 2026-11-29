@@ -1073,3 +1073,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Service evidence navigation (PR #111)
 - Files: app/ecommerce-management/page.tsx, app/shopify-cro/page.tsx, app/shopify-app-development/page.tsx, app/components/ServicePage.tsx, app/theme-engineering/EngineeringLab.tsx, CHANGELOG.md.
 - Added relevant published evidence links, descriptive link text, related-service navigation excluding self, and theme showcase return link. Existing enquiry routes and evidence retained. Source review performed; rendered link and regression validation pending.
+
+## 2026-11-29 - Project enquiry guidance (PR #111)
+- Files: app/components/LeadComposer.tsx, app/components/ServicePage.tsx, CHANGELOG.md.
+- Added optional scope, public URL, timeline and budget prompts; isolated local project/hiring drafts; accessible guidance and character count; clarified email handoff and added service-to-composer link. Fixed DOM mailto fallback and consent markers retained; no database, network submission or new analytics. Source review performed; browser and privacy regression validation pending.
