@@ -1053,3 +1053,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Reference execution trace (PR #110)
 - Files: ReferenceExplorer.tsx, theme-engineering.css, route README, design system guide, CHANGELOG.md.
 - Added seven-stage optional GSAP trace with manual navigation, stop, reduced-motion shortcut and actual source line anchors. No Liquid execution or palette changes. Exact-head validation pending.
+
+## 2026-11-29 - Reference explorer regression QA (PR #110)
+- Files: tests/theme-engineering/browser-qa.mjs, route README, CHANGELOG.md.
+- Run 46220065209 build passed; browser failed on ambiguous .te-lab selector. Check both palettes and add exact source, keyboard, highlight, replay and stop assertions. Theme Check run 46220065129 passed. New CI pending; no production merge.
