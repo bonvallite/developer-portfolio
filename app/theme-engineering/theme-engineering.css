@@ -27,3 +27,6 @@
 
 /* Reference source uses existing JRV controls and bounded code panels; no new palette tokens. */
 #reference-source .te-tabs button{min-height:44px;max-width:100%;overflow-wrap:anywhere}#reference-source pre{max-height:440px;overflow:auto}
+
+/* Reference trace: numbered source lines and a text-labelled active stage use canonical teal. */
+.te-reference-line{display:block;overflow-wrap:anywhere}.te-reference-number{display:inline-block;min-width:3ch;margin-right:12px;color:var(--jrv-muted);user-select:none}.te-reference-highlight{background:var(--jrv-surface);border-inline-start:3px solid var(--jrv-teal);color:var(--jrv-teal-light)}
