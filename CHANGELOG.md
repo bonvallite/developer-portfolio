@@ -1065,3 +1065,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Shopify development service expansion (PR #111)
 - Files: app/shopify-developer/page.tsx, CHANGELOG.md.
 - Expanded merchant-editable architecture, product and collection engineering, premium theme upgrades and documented handover. Reused shared service layout and existing evidence and enquiry links; no tracking or palette changes. Source review performed; CI and visual QA pending.
+
+## 2026-11-29 - Homepage client journey (PR #111)
+- Files: app/page.tsx, CHANGELOG.md.
+- Primary hero CTA points to existing enquiry composer; secondary retains work exploration and resume remains in navigation. Added source-backed theme feature using existing lab layout, preserving four flagship projects, eleven storefront references, existing labs, motion and consent. Updated service summary and inline comments. Source review performed; CI and responsive QA pending.
