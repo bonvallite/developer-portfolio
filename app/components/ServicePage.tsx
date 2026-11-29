@@ -19,6 +19,10 @@ export type ServiceContent = {
   heading: string;
   lead: string;
   audience: string;
+  // Optional editorial sections are server-rendered; omitted routes keep their existing layout.
+  challenges?: { title: string; description: string }[];
+  deliverables?: { title: string; description: string }[];
+  questions?: { question: string; answer: string }[];
   areas: { title: string; description: string }[];
   process: { title: string; description: string }[];
   evidence: { title: string; description: string; href: string }[];
@@ -68,10 +72,19 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
           <div className="jrv-svc-art-body"><span className="overline">A CONNECTED APPROACH</span><h2>Clarity.<br/><em>Then action.</em></h2><div className="jrv-svc-art-steps"><div><b>01</b><strong>Understand</strong><small>Problem & scope</small></div><div><b>02</b><strong>Engineer</strong><small>Design & systems</small></div><div><b>03</b><strong>Verify</strong><small>Quality & evidence</small></div></div></div><div className="jrv-svc-art-footer">RESPONSIVE / RELIABLE / DOCUMENTED <CheckCircle2 size={16} aria-hidden="true"/></div>
         </div>
       </section>
+      {content.challenges?.length ? <section className="container section service-section" aria-labelledby="service-challenges">
+        <span className="overline">MERCHANT CHALLENGES</span><h2 id="service-challenges">Problems I solve</h2>
+        <div className="service-card-grid">{content.challenges.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+      </section> : null}
       <section className="container section service-section" aria-labelledby="service-scope">
         <span className="overline">CAPABILITIES</span><h2 id="service-scope">What this work covers</h2>
         <div className="service-card-grid">{content.areas.map(area => <article key={area.title}><h3>{area.title}</h3><p>{area.description}</p></article>)}</div>
       </section>
+      {content.deliverables?.length ? <section className="container section service-section" aria-labelledby="service-deliverables">
+        <span className="overline">PROJECT DELIVERABLES</span><h2 id="service-deliverables">What you can receive</h2>
+        <p>Deliverables are agreed during scoping, based on your store, requirements and access.</p>
+        <div className="service-card-grid">{content.deliverables.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+      </section> : null}
       <section className="service-stripe">
         <div className="container section service-section" aria-labelledby="service-approach">
           <span className="overline">DELIVERY APPROACH</span><h2 id="service-approach">From requirements to verified changes</h2>
@@ -83,6 +96,12 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
         <p className="service-disclaimer"><ShieldCheck size={18} aria-hidden="true"/> Public examples describe documented work or independent demonstrations. They do not expose confidential client configurations or promise specific commercial results.</p>
         <div className="service-card-grid">{content.evidence.map(item => <article key={item.href}><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href}>Explore {item.title} <ArrowUpRight size={16} aria-hidden="true" /></Link></article>)}</div>
       </section>
+      {/* Native disclosure controls work without client JavaScript or analytics.
+          Questions are visible editorial content, not a promise of FAQ rich results. */}
+      {content.questions?.length ? <section className="container section service-section" aria-labelledby="service-questions">
+        <span className="overline">PROJECT QUESTIONS</span><h2 id="service-questions">Frequently asked questions</h2>
+        <div className="jrv-svc-faq">{content.questions.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+      </section> : null}
       <nav className="container section service-section" aria-label="Explore other Shopify services">
         <span className="overline">EXPLORE SERVICES</span>
         <h2>Related Shopify expertise</h2>
