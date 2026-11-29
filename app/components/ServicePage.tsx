@@ -6,12 +6,12 @@ import './cinematic-service.css';
 // All four indexed service pages keep their SEO canonical and data model.
 // Shared server-rendered service layout. Each route supplies distinct, evidence-led
 // copy and links to existing case studies. Do not add personal-name SEO or unverified
-// outcomes. Contact CTA returns to the homepage's existing contact choices.
+// outcomes. Contact CTAs open fixed email drafts; project evidence links use existing routes.
 // Keep the privacy notice accessible from service pages, not just the homepage.
 // Project and hiring enquiries use separate fixed mailto templates. Only
 // consent-gated, allowlisted intent/source markers enter the click counter;
 // no visitor-entered text, role descriptions or mailto URLs enter analytics.
-// Cross-link the four existing service routes. Minimal WebPage JSON-LD repeats only
+// Cross-link the other three service routes; omit the current route. Minimal WebPage JSON-LD repeats only
 // visible route content and the explicit canonical path; never include identity claims.
 export type ServiceContent = {
   path: string;
@@ -76,16 +76,18 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
       <section id="examples" className="container section service-section" aria-labelledby="service-evidence">
         <span className="overline">PROJECT EVIDENCE</span><h2 id="service-evidence">Related case studies and demonstrations</h2>
         <p className="service-disclaimer"><ShieldCheck size={18} aria-hidden="true"/> Public examples describe documented work or independent demonstrations. They do not expose confidential client configurations or promise specific commercial results.</p>
-        <div className="service-card-grid">{content.evidence.map(item => <article key={item.href}><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href}>Explore project <ArrowUpRight size={16} /></Link></article>)}</div>
+        <div className="service-card-grid">{content.evidence.map(item => <article key={item.href}><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href}>Explore {item.title} <ArrowUpRight size={16} aria-hidden="true" /></Link></article>)}</div>
       </section>
       <nav className="container section service-section" aria-label="Explore other Shopify services">
         <span className="overline">EXPLORE SERVICES</span>
         <h2>Related Shopify expertise</h2>
         <div className="service-card-grid">
-          <Link href="/shopify-developer">Shopify development <ArrowUpRight size={16} /></Link>
-          <Link href="/ecommerce-management">Ecommerce management <ArrowUpRight size={16} /></Link>
-          <Link href="/shopify-cro">Conversion rate optimisation <ArrowUpRight size={16} /></Link>
-          <Link href="/shopify-app-development">Custom apps and integrations <ArrowUpRight size={16} /></Link>
+          {[
+            ['/shopify-developer','Shopify development'],
+            ['/ecommerce-management','Ecommerce management'],
+            ['/shopify-cro','Conversion rate optimisation'],
+            ['/shopify-app-development','Custom apps and integrations'],
+          ].filter(([href])=>href!==content.path).map(([href,label])=><Link key={href} href={href}>{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>)}
         </div>
       </nav>
       {/* Keep merchant enquiries and recruitment distinct at the decision point.
