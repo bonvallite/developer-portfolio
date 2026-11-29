@@ -18,7 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/cartoncloud-integration', '/conversion-audit',
     '/shipping-integration', '/shopify-flow', '/b2b-demo', '/eve-curls',
     '/editorial-homepage-demo', '/chilled-delivery-demo', '/engineering-standards',
-    '/css-lab', '/python-automation', '/data-extraction-automation', '/privacy',
+    // Public storefront case study is self-canonical and explicitly indexable.
+    '/projects/storefront-engineering', '/css-lab', '/python-automation', '/data-extraction-automation', '/privacy',
     // Published engineering showcases are included in production only.
     ...(!isVercelPreview ? ['/theme-engineering'] : []),
     ...(!isVercelPreview ? ['/projects/commerce-integration-engineering'] : []),
