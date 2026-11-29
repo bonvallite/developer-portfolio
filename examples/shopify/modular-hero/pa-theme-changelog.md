@@ -19,3 +19,10 @@
 - Replaced manual stored visibility with merchant date settings and derived Liquid selection; retained static group IDs and presets.
 - Added canonical date round-trip guard and inclusive/exclusive boundaries; documented render-date and cache dependencies.
 - Validation: schema serialised as JSON; Shopify Theme Check and runtime date boundary tests pending.
+
+## 2026-11-29 — Resource-aware slides
+- Theme ID: not assigned (educational reference).
+- Files: blocks/_hero-slide.liquid, README.md, pa-theme-changelog.md.
+- Added explicit source selection, product/collection selectors, closest context fallbacks, optional heading metafield and campaign metaobject selector. Manual settings override resource defaults.
+- Documented required definitions, dynamic source compatibility and missing-resource behaviour inline and in README.
+- Validation: serialised JSON schema; Theme Check, context propagation and development-store validation pending.
