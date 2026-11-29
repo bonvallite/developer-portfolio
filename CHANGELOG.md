@@ -1049,3 +1049,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Actual Shopify reference explorer candidate (PR #110)
 - Files: app/theme-engineering/ReferenceExplorer.tsx, page.tsx, EngineeringLab.tsx, theme-engineering.css, route README, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
 - Build-time allowlisted original source files replace no existing simulations; navigation and existing JRV styling retained. Initial reference Theme Check run 46219468771 passed; current build/browser validation pending. No production merge.
+
+## 2026-11-29 - Reference execution trace (PR #110)
+- Files: ReferenceExplorer.tsx, theme-engineering.css, route README, design system guide, CHANGELOG.md.
+- Added seven-stage optional GSAP trace with manual navigation, stop, reduced-motion shortcut and actual source line anchors. No Liquid execution or palette changes. Exact-head validation pending.
