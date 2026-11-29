@@ -1057,3 +1057,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Reference explorer regression QA (PR #110)
 - Files: tests/theme-engineering/browser-qa.mjs, route README, CHANGELOG.md.
 - Run 46220065209 build passed; browser failed on ambiguous .te-lab selector. Check both palettes and add exact source, keyboard, highlight, replay and stop assertions. Theme Check run 46220065129 passed. New CI pending; no production merge.
+
+## 2026-11-29 - Theme engineering discoverability candidate
+- Files: app/sitemap.ts, app/theme-engineering/page.tsx, app/shopify-developer/page.tsx, CHANGELOG.md.
+- Include published theme engineering in production sitemap, align preview noindex and route-specific social metadata, and link from Shopify developer evidence. Preserve existing links and visual design. Source review performed; build, rendered metadata and sitemap validation pending. No production merge.
