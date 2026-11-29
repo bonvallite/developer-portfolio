@@ -1085,3 +1085,6 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Acquisition regression QA (PR #111)
 - Files: app/theme-engineering/page.tsx, tests/theme-engineering/browser-qa.mjs, CHANGELOG.md.
 - Portfolio checks run 46229050435 failed because the existing source guard expects whitespace after canonical colon. Aligned metadata formatting without weakening guard. Added rendered service canonical/schema/navigation, homepage feature, responsive overflow and isolated enquiry draft checks. New CI pending; no production merge.
+
+## 2026-11-29 - Acquisition QA follow-up (PR #111)
+- Run 46231314369 passed expanded browser QA; run 46231314311 passed SEO and publication safety but 258/259 unit tests passed. Updated tests/cinematic-home.test.mjs to assert intentional project-first CTA targets and preserved résumé navigation/hiring access rather than retired hero label. No production code changed. Rerun pending.
