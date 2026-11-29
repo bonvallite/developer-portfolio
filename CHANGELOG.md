@@ -1112,3 +1112,9 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - Added merchant integration challenges, scoped architecture/application/security/handover deliverables and five operational FAQs. Covers idempotency, retries, monitoring, data contracts, permissions and third-party availability without claiming guaranteed real-time processing or public App Store publication.
 - Reuses optional server-rendered ServicePage sections, native FAQ styling and existing technical evidence; canonical, contact, consent and related-service routes unchanged. Inline documentation updated. No Shopify production system changed.
 - Validation: reviewed source and committed new content; exact-head CI, preview and responsive browser checks pending.
+
+## 2026-11-29 — Ecommerce management service expansion
+- Branch: feat/service-deliverables. File: app/ecommerce-management/page.tsx.
+- Added four merchant challenges, four scoped deliverables and five FAQs covering catalogue quality, seasonal campaigns, analytics reconciliation, Shopify B2B, subscriptions and operational handover.
+- Clarified that plan/app entitlements, data quality and external conditions constrain outcomes; no guaranteed revenue uplift. Existing metadata, technical evidence, merchant/hiring contact paths and privacy behaviour preserved. Inline documentation updated.
+- Validation: reviewed existing source and committed changes; exact-head CI, preview, responsive and accessibility QA pending. No Shopify theme or portfolio production deployment.
