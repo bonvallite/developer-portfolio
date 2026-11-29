@@ -1069,3 +1069,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Homepage client journey (PR #111)
 - Files: app/page.tsx, CHANGELOG.md.
 - Primary hero CTA points to existing enquiry composer; secondary retains work exploration and resume remains in navigation. Added source-backed theme feature using existing lab layout, preserving four flagship projects, eleven storefront references, existing labs, motion and consent. Updated service summary and inline comments. Source review performed; CI and responsive QA pending.
+
+## 2026-11-29 - Service evidence navigation (PR #111)
+- Files: app/ecommerce-management/page.tsx, app/shopify-cro/page.tsx, app/shopify-app-development/page.tsx, app/components/ServicePage.tsx, app/theme-engineering/EngineeringLab.tsx, CHANGELOG.md.
+- Added relevant published evidence links, descriptive link text, related-service navigation excluding self, and theme showcase return link. Existing enquiry routes and evidence retained. Source review performed; rendered link and regression validation pending.
