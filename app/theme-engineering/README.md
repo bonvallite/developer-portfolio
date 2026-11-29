@@ -4,6 +4,9 @@ Route: `/theme-engineering`. This portfolio demonstration uses fictional catalog
 
 ## Architecture
 
+- Service-led hero and anchor navigation inherit the canonical JRV palette.
+- HeroSimulator: independent nested slides, static group examples, template instances, source inspection and UTC campaign selection. Local simulation only.
+
 - EngineeringLab: editable section settings and illustrative JSON.
 - CodeExplorer: Liquid, schema, blocks, template configuration and replayable data flow.
 - VisualEngineering: original wireframes, SVG product studies and independent section instances.
