@@ -1128,3 +1128,10 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 — PR #114 targeted service regression tests
 - Added tests/service-expansion.test.mjs to assert four challenges, four deliverables and five FAQs per service page, shared section labels, native disclosure semantics, canonical metadata, contact intent markers and focus styles.
 - Validation: GitHub Actions run 46255888369 succeeded, including Node tests, TypeScript, production build, rendered SEO and existing browser QA; Vercel preview dpl_D2zaC5Vi3TTR94zxq5KVuU3t4Awy READY for c2d2e1f. Targeted live FAQ keyboard/visual QA not yet performed. No production changes.
+
+## 2026-11-29 — PR #114 production release and live browser validation
+- Scope: portfolio service routes `/shopify-developer`, `/shopify-app-development`, `/ecommerce-management`, `/shopify-cro`. Documentation-only follow-up; no Shopify theme or storefront edits.
+- Release: PR #114 merged to `main` as `e49c637f20e2931cd459595ef4569477ea49cadb`; Vercel production deployment `dpl_8ptQdp8SntZhBavkuDfQN898UsDe` READY, with `www.jrvallite.com` and `jrvallite.com` assigned and no alias errors.
+- Browser validation: Playwright Chromium on the production domain, 4 routes x 3 viewports (1440x900, 390x844, 320x700), 12/12 HTTP 200; five FAQs per page, Enter open/close and Space open, focus outline, expected service section headings and canonical URLs, no document-width horizontal overflow or uncaught page errors in these checks.
+- Additional mobile checks: 4/4 routes have project/hiring mailto contact links to the expected address, a privacy link, one H1, non-empty links, and FAQ summary hit areas at least 56 px high.
+- Limitations: browser checks were automated sampling, not a manual visual-design comparison, exhaustive assistive-technology audit, or external-link fulfilment test. Prior source-level and CI checks were passed before merge. Full evidence and scope: `docs/releases/pr-114-production-qa-2026-11-29.md`.
