@@ -26,3 +26,9 @@
 - Added explicit source selection, product/collection selectors, closest context fallbacks, optional heading metafield and campaign metaobject selector. Manual settings override resource defaults.
 - Documented required definitions, dynamic source compatibility and missing-resource behaviour inline and in README.
 - Validation: serialised JSON schema; Theme Check, context propagation and development-store validation pending.
+
+## 2026-11-29 — Static validation harness
+- Theme ID: not assigned (educational reference).
+- Files: .theme-check.yml, layout/theme.liquid, config/settings_schema.json, templates/index.json, templates/collection.json, templates/page.campaign.json, README.md, pa-theme-changelog.md, repository .github/workflows/shopify-reference-qa.yml.
+- Added minimal lint fixtures, independent template settings and credential-free Shopify CLI Theme Check workflow. Layout comment identifies harness scope; JSON dependencies documented here and in README.
+- Validation: templates generated using JSON serialisation; CI execution and Shopify runtime validation pending. CLI version floats until compatible version is verified.
