@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Independent hero block groups
+
+- **Files:** HeroSimulator.tsx, CHANGELOG.md.
+- **Why:** independent regular/campaign slides, stable local IDs, selection, add/remove/reorder and matching nested JSON. Keep one to eight slides per group in this educational model; fixed groups are not deletable.
+- **Validation:** source review; build and browser QA pending. No production merge.
+
+
 ## 2026-11-29 - Nested hero simulator candidate
 
 - **Files:** HeroSimulator.tsx, EngineeringLab.tsx, CHANGELOG.md.
