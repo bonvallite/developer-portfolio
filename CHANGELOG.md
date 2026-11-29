@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Merchant-managed theme architecture narrative
+
+- **Files:** app/theme-engineering/EngineeringLab.tsx, CHANGELOG.md.
+- **Why:** explain reusable hero sections, nested blocks, JSON settings and developer versus merchant responsibilities with fictional filenames. Preserve existing interactive labs and shared palette.
+- **Validation:** source review only; exact-head build and browser QA pending. No production merge or Shopify changes.
+
+
 ## 2026-11-29 - Theme Engineering palette alignment candidate
 
 - **Files:** app/theme-engineering/theme-engineering.css, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
