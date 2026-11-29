@@ -17,6 +17,27 @@ const content: ServiceContent = {
   "heading": "Custom Shopify Apps and API Integrations",
   "lead": "Connect Shopify to external systems using custom application logic, authenticated APIs, webhooks, and serverless infrastructure designed around reliable ecommerce operations.",
   "audience": "For Shopify merchants and engineering teams needing a custom integration or automation, rather than an off-the-shelf app.",
+  // Integration scope and platform access are assessed per project. Examples describe
+  // engineering patterns, not a published App Store listing or guaranteed uptime.
+  challenges: [
+    { title: "Orders require manual re-entry", description: "Map order events and data contracts between Shopify and fulfilment or operational systems, reducing repetitive handling where an integration is suitable." },
+    { title: "Tracking and delivery dates are inconsistent", description: "Define an authoritative source for estimates, tracking events and customer-facing status, with explicit fallbacks for missing or delayed data." },
+    { title: "Webhook retries create duplicate actions", description: "Design verified webhook processing, idempotency keys, deduplication and retry-safe state transitions." },
+    { title: "Integration failures are hard to diagnose", description: "Document event flows, error classification, structured logging, operational alerts and safe manual recovery procedures." }
+  ],
+  deliverables: [
+    { title: "Integration architecture and data contract", description: "A scoped event-flow diagram, field mappings, permissions, failure scenarios and ownership of each system." },
+    { title: "Custom application or serverless endpoints", description: "Agreed authenticated Shopify API operations, webhook handlers and third-party integration logic." },
+    { title: "Resilience and security controls", description: "Appropriate signature verification, least-privilege access, duplicate-event handling, bounded retries and credential management." },
+    { title: "Operational handover and release evidence", description: "Documented configuration, monitoring and recovery guidance, test cases and an approved deployment or rollback plan." }
+  ],
+  questions: [
+    { question: "Do I need a public Shopify App Store app?", answer: "Not necessarily. A custom app or private integration may fit a single merchant's requirements, subject to Shopify's current platform rules, permissions and the store's needs." },
+    { question: "Can Shopify connect to my warehouse or delivery provider?", answer: "Often, if the other system provides suitable APIs, webhooks or supported integration methods. Feasibility depends on data access, event timing and operational rules." },
+    { question: "What happens if the same webhook arrives twice?", answer: "Webhook consumers should be designed for repeated delivery, using verification, idempotency and state checks where appropriate. Exact safeguards depend on the operation." },
+    { question: "Can you guarantee real-time synchronisation?", answer: "No. Delivery and processing depend on Shopify, third-party systems and network availability. The design should define acceptable delays, retries, reconciliation and failure visibility." },
+    { question: "How are credentials and customer data handled?", answer: "Use scoped permissions, protected secrets and minimal data retention. Security, privacy, test data and access requirements are agreed before implementation." }
+  ],
   "areas": [
     {
       "title": "Shopify APIs and authentication",

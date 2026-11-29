@@ -78,3 +78,12 @@
 /* A mobile closing-card tail keeps the small fixed privacy pill on blank
    padding rather than covering the final disclosure when scrolled into view. */
 @media(max-width:800px){.jrv-svc .service-bottom-cta{padding-bottom:94px}}
+
+/* Native service FAQ disclosures: canonical JRV tokens, no animation or client JS. */
+.jrv-svc-faq{display:grid;gap:12px}
+.jrv-svc-faq details{background:var(--jrv-surface);border:1px solid var(--jrv-border);border-radius:10px;padding:0 20px;min-width:0}
+.jrv-svc-faq summary{min-height:44px;padding:16px 0;cursor:pointer;color:var(--jrv-fg);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.jrv-svc-faq summary::marker{color:var(--jrv-teal)}
+.jrv-svc-faq summary:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+.jrv-svc-faq details[open]{border-color:var(--jrv-teal)}
+.jrv-svc-faq p{color:var(--jrv-muted);line-height:1.75;margin:0 0 20px;overflow-wrap:anywhere}
