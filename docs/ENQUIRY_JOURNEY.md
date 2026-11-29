@@ -33,15 +33,15 @@ Contact choices are links, remain keyboard-operable and have visible focus outli
 - **Vercel:** Exact-head preview `dpl_FVu6qw5M86JCfTPshev6roeKcDTR` READY. Production deployment `dpl_6HpFimqrgbTKW8tJi6oavZ1cnGWf` confirmed READY with `www.jrvallite.com` and `jrvallite.com` assigned to the reviewed v1.14 code; GitHub post-merge source validation `45103204365` succeeded.
 - **Boundaries:** Browser checks do not certify legal compliance, screen-reader performance across all devices or third-party vendor settings. No real messages or Shopify/customer data changes were made.
 
+## 29 November 2026: Direct contact candidate
+
+The homepage section 07 / YOUR NEXT MOVE places four equally prominent contact cards immediately above the existing email composer. It offers owner-confirmed WhatsApp (`https://api.whatsapp.com/send?phone=639075480000`), FaceTime (`facetime:+639075480000`) and iMessage/SMS (`sms:+639075480000`) alongside a direct email link. The four-column desktop grid switches to two columns at 820px; the email composer remains available below. These fixed destinations do not transmit the local brief or reuse email analytics markers. External app availability depends on device and registration; email remains a fallback. No message is sent automatically. Previous candidate CI run 46242377241 passed; validation of the revised layout, exact-head build and native app handoff remains pending.
+
+The owner reported Chrome `ERR_CERT_AUTHORITY_INVALID` on `wa.me`. The direct WhatsApp HTTPS endpoint avoids the initial short-domain connection; it does not bypass certificate validation or guarantee connectivity on the affected device. The visible number and email provide alternate contact routes. Native handoff and affected-device retest pending.
+
 ## Historical v1.13 enquiry release verification
 
 - **PR and commit:** PR #102 merged on 23 November 2026 as `ba78cd8ae6688e06411d965428deef490899ba84`; reviewed source `b8fdc07277d84f6ca70d6703ab4f7172d5f2bf07`.
 - **GitHub CI:** [Run 45096347418](https://github.com/bonvallite/developer-portfolio/actions/runs/45096347418) passed source safety, unit/Python, TypeScript, Next.js build, rendered SEO, all previously published browser suites, and dedicated 1366px/390px hiring and merchant paths. The subsequent merge commit passed source validation in run 45097176393; its browser job is intentionally PR-only.
 - **Vercel:** Exact-head preview `dpl_2T9NHfJC7CW4Bff2W5jgDog6kJt5` READY, production `dpl_8biWWYLeNYHi4n7txq9KmuVdF47X` READY with `www.jrvallite.com` and `jrvallite.com` aliases.
 - **Limitations:** Vercel readiness and local browser testing do not prove external email delivery, successful receipt of an enquiry, accessibility in every assistive technology, or new organic search indexing. The previously observed pre-consent mobile privacy overlay is separately documented for UX review. No production Shopify themes, Workers, customer records, GTM or GA4 were changed by this release.
-
-## 29 November 2026: Direct contact candidate
-
-The homepage section 07 / YOUR NEXT MOVE places four equally prominent contact cards immediately above the existing email composer. It offers owner-confirmed WhatsApp (`https://api.whatsapp.com/send?phone=639075480000`), FaceTime (`facetime:+639075480000`) and iMessage/SMS (`sms:+639075480000`) alongside a direct email link. The four-column desktop grid switches to two columns at 820px; the email composer remains available below. These fixed destinations do not transmit the local brief or reuse email analytics markers. External app availability depends on device and registration; email remains a fallback. No message is sent automatically. Previous candidate CI run 46242377241 passed; validation of the revised layout, exact-head build and native app handoff remains pending.
-
-The owner reported Chrome `ERR_CERT_AUTHORITY_INVALID` on `wa.me`. The direct WhatsApp HTTPS endpoint avoids the initial short-domain connection; it does not bypass certificate validation or guarantee connectivity on the affected device. The visible number and email provide alternate contact routes. Native handoff and affected-device retest pending.
