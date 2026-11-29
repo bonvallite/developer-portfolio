@@ -314,10 +314,12 @@ export default function Home() {
       <section className="jrv2-contact-section" id="contact" aria-labelledby="jrv2-contact-title"><div className="jrv2-wrap">
         <div className="jrv2-contact-heading"><span className="jrv2-overline">07 / YOUR NEXT MOVE</span><h2 id="jrv2-contact-title">Let's make your next<br/><em>move matter.</em></h2><p>From targeted Shopify improvements to bigger commerce systems, start with a practical conversation.</p></div>
         {/* 29 Nov 2026: equal-priority public contact cards before the email composer.
-            Fixed destinations work without JavaScript; no visitor brief or new tracking is passed. */}
+            Fixed destinations work without JavaScript; no visitor brief or new tracking is passed.
+            Use the direct WhatsApp HTTPS endpoint to avoid the reported wa.me certificate error;
+            this does not bypass TLS validation or guarantee third-party connectivity. */}
         <div className="jrv2-direct-contact" role="group" aria-label="Direct contact options" aria-describedby="jrv2-contact-note">
           {[
-            { label: 'WhatsApp', detail: 'Start a conversation', href: 'https://wa.me/639075480000', Icon: MessageCircle },
+            { label: 'WhatsApp', detail: 'Start a conversation', href: 'https://api.whatsapp.com/send?phone=639075480000', Icon: MessageCircle },
             { label: 'FaceTime', detail: 'Connect over video', href: 'facetime:+639075480000', Icon: Video },
             { label: 'iMessage / SMS', detail: 'Send a direct message', href: 'sms:+639075480000', Icon: MessageSquare },
             { label: 'Email', detail: 'Send an enquiry', href: 'mailto:hello@jrvallite.com', Icon: Mail },
@@ -326,7 +328,7 @@ export default function Home() {
             <strong>{label}</strong><span>{detail}</span>
           </a>)}
         </div>
-        <p className="jrv2-direct-note" id="jrv2-contact-note"><strong>+63 907 548 0000</strong> · <strong>hello@jrvallite.com</strong><br/>Choose your preferred app. FaceTime requires a compatible Apple device; Messages may use SMS.</p>
+        <p className="jrv2-direct-note" id="jrv2-contact-note"><strong>+63 907 548 0000</strong> · <strong>hello@jrvallite.com</strong><br/>Choose your preferred app. If WhatsApp cannot open, use the number above or email. FaceTime requires a compatible Apple device; Messages may use SMS.</p>
         <LeadComposer />
       </div></section>
     </div>
