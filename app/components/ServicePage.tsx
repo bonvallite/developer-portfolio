@@ -11,8 +11,8 @@ import './cinematic-service.css';
 // Project and hiring enquiries use separate fixed mailto templates. Only
 // consent-gated, allowlisted intent/source markers enter the click counter;
 // no visitor-entered text, role descriptions or mailto URLs enter analytics.
-// Cross-link the other three service routes; omit the current route. Minimal WebPage JSON-LD repeats only
-// visible route content and the explicit canonical path; never include identity claims.
+// Cross-link the other three service routes; omit the current route. WebPage and Service JSON-LD repeat visible route content and canonical paths;
+// no invented provider identity, ratings, prices or commercial outcomes.
 export type ServiceContent = {
   path: string;
   label: string;
@@ -26,12 +26,17 @@ export type ServiceContent = {
 
 export default function ServicePage({ content }: { content: ServiceContent }) {
   // Serialize JSON as inert script data, escaping HTML-significant characters.
+  const canonical = `https://www.jrvallite.com${content.path}`;
   const webPageSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: content.heading,
     description: content.lead,
-    url: `https://www.jrvallite.com${content.path}`,
+    '@id': canonical + '#webpage',
+    url: canonical,
+    isPartOf: {'@id':'https://www.jrvallite.com/#website'},
+    mainEntity: {'@type':'Service','@id':canonical+'#service',name:content.heading,description:content.lead,url:canonical,serviceType:content.areas.map(area=>area.title)},
+    relatedLink: content.evidence.map(item=>new URL(item.href,canonical).href),
   }).replace(/</g, '\\u003c');
   const enquiry = 'mailto:hello@jrvallite.com?subject=' +
     encodeURIComponent('Shopify project enquiry | JRV') + '&body=' +
