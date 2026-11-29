@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-hero",
+      "settings": {
+        "campaign_enabled": false
+      },
+      "blocks": {
+        "regular": {
+          "type": "_hero-group",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "slide_1": {
+              "type": "_hero-slide",
+              "settings": {
+                "source": "manual",
+                "heading": "Discover the collection"
+              }
+            }
+          },
+          "block_order": [
+            "slide_1"
+          ]
+        },
+        "campaign": {
+          "type": "_hero-group",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "slide_1": {
+              "type": "_hero-slide",
+              "settings": {
+                "source": "manual",
+                "heading": "Seasonal collection"
+              }
+            }
+          },
+          "block_order": [
+            "slide_1"
+          ]
+        }
+      }
+    }
+  },
+  "order": [
+    "hero"
+  ]
+}
