@@ -10,10 +10,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const layers = [
- ['Liquid','Renders HTML and business logic','sections/collection-showcase.liquid'],
  ['Schema','Defines merchant-editable controls','section and block schemas'],
- ['Blocks','Reusable cards with independent settings','blocks/_collection-card.liquid'],
  ['JSON','Persists instances, values and ordering','templates/index.json'],
+ ['Liquid','Renders HTML and business logic','sections/collection-showcase.liquid'],
+ ['Blocks','Reusable cards with independent settings','blocks/_collection-card.liquid'],
  ['CSS + JS','Responsive layout and interactions','assets/collection-showcase.*'],
 ];
 const steps = ['Audit requirements and existing theme','Create a development theme and rollback point','Build Liquid sections and nested blocks','Expose schema settings and presets','Integrate templates and responsive assets','Test accessibility, performance and editor behaviour','Document, approve and release'];
@@ -29,7 +29,7 @@ export default function EngineeringLab(){
  // Scoped animations are reverted on unmount. Reduced-motion visitors retain all content.
  useGSAP(()=>{
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  gsap.from('[data-intro]',{y:24,opacity:0,stagger:.12,duration:.65,ease:'power2.out'});
+  gsap.from('[data-intro]',{y:16,stagger:.12,duration:.65,ease:'power2.out'});
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el=>gsap.from(el,{y:22,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
   gsap.from('[data-wire]',{scaleX:0,transformOrigin:'left',duration:1,stagger:.12,scrollTrigger:{trigger:'[data-architecture]',start:'top 85%',once:true}});
  },{scope:root});
@@ -39,7 +39,7 @@ export default function EngineeringLab(){
  },{scope:root,dependencies:[columns,cards,dark],revertOnUpdate:true});
  const config={type:'collection-showcase',settings:{heading,columns,gap,colour_scheme:dark?'dark':'light'},blocks:Object.fromEntries(cards.map((title,i)=>['card_'+i,{type:'_collection-card',settings:{title}}])),block_order:cards.map((_,i)=>'card_'+i)};
  return <div ref={root} className="te-lab">
- <header><a href="/">← Portfolio</a><p data-intro className="te-kicker">JRV / SHOPIFY THEME ENGINEERING</p><h1 data-intro>Custom storefronts.<br/>Built to be edited.</h1><p data-intro>From design to reusable Liquid components, merchant-controlled settings and advanced storefront features.</p><a data-intro href="#editor">Try the theme editor ↓</a></header>
+ <header className="te-hero"><a href="/">← Portfolio</a><p data-intro className="te-kicker">JRV / SHOPIFY THEME ENGINEERING</p><h1 data-intro>Custom Shopify storefronts.<br/>Built to evolve.</h1><p data-intro>I build reusable Shopify sections, custom templates and nested blocks so your marketing team can manage content independently while your storefront remains maintainable.</p><div data-intro className="te-hero-actions"><a className="te-primary" href="#hero-simulator">Explore the hero simulator</a><a href="/#contact">Discuss your Shopify project</a></div><div className="te-proof" data-intro>{["Reusable architecture","Merchant-controlled content","Documented releases"].map(v=><span key={v}>{v}</span>)}</div></header><nav className="te-nav" aria-label="Engineering showcase sections">{[['Architecture','#merchant-architecture'],['Hero simulator','#hero-simulator'],['Code explorer','#code-explorer'],['Reusable design','#visual-engineering'],['Advanced features','#feature-lab']].map(([label,url])=><a key={url} href={url}>{label}</a>)}</nav>
  <section data-architecture><h2>How I build Shopify</h2><p>Schema defines the controls. JSON saves their values. Liquid renders them.</p><div className="te-grid">{layers.map(([name,desc,file],i)=><button key={name} aria-pressed={active===i} onClick={()=>setActive(i)} data-reveal><strong>{name}</strong><span>{desc}</span><small>{file}</small><i data-wire/></button>)}</div><p aria-live="polite"><strong>{layers[active][0]}:</strong> {layers[active][1]}</p></section>
  <section><h2>From requirement to release</h2><ol>{steps.map(step=><li data-reveal key={step}>{step}</li>)}</ol></section>
  <section id="editor"><h2>Try a reusable section</h2><p>Illustrative theme editor, using fictional content and local state. No Shopify connection.</p><div className="te-editor"><aside><label>Heading<input value={heading} onChange={e=>setHeading(e.target.value)}/></label><label>Columns<select value={columns} onChange={e=>setColumns(Number(e.target.value))}>{[2,3,4].map(n=><option key={n}>{n}</option>)}</select></label><label>Gap: {gap}px<input type="range" min="4" max="32" value={gap} onChange={e=>setGap(Number(e.target.value))}/></label><label><input type="checkbox" checked={dark} onChange={e=>setDark(e.target.checked)}/> Dark colour scheme</label>{cards.map((card,i)=><label key={i}>Block {i+1}<input value={card} onChange={e=>setCards(old=>old.map((v,j)=>i===j?e.target.value:v))}/><button disabled={i===0} onClick={()=>setCards(old=>{const next=[...old];[next[i-1],next[i]]=[next[i],next[i-1]];return next;})}>Move up</button><button onClick={()=>setCards(old=>old.filter((_,j)=>j!==i))}>Remove</button></label>)}<button disabled={cards.length>=8} onClick={()=>setCards(old=>[...old,'New collection'])}>Add block</button></aside><div className={'te-preview '+(dark?'te-dark':'')}><h3>{heading}</h3><div className="te-cards" style={{gridTemplateColumns:'repeat('+columns+',minmax(0,1fr))',gap}}>{cards.map((card,i)=><article data-card key={i}><div className="te-art" aria-hidden="true"/><strong>{card}</strong><span>Collection preview</span></article>)}</div></div></div><h3>Saved configuration (illustrative)</h3><pre>{JSON.stringify(config,null,2)}</pre></section>
@@ -51,5 +51,5 @@ export default function EngineeringLab(){
  <FeatureLab/>
  <section><h2>Build once. Reuse across templates.</h2><div className="te-grid">{['Homepage','Landing page','Collection page','Campaign page'].map(page=><article data-reveal key={page}><strong>{page}</strong><p>Shared section code, independent instance settings.</p></article>)}</div></section>
  <section><h2>Advanced feature engineering</h2><div className="te-grid">{['Scheduled campaign switching','Dynamic product and collection tabs','Responsive media and accessible carousels','Custom delivery and commerce integrations'].map(feature=><article data-reveal key={feature}>{feature}</article>)}</div><p>New features require implementation and validation, not just schema changes.</p></section>
- <section><h2>Have a Shopify project in mind?</h2><a href="/#contact">Discuss your project →</a></section></div>;
+ <section className="te-closing"><h2>Have a Shopify project in mind?</h2><p>Custom sections, campaign-ready templates, theme extensions and storefront integrations designed around your team’s workflow.</p><a className="te-primary" href="/#contact">Discuss your project</a></section></div>;
 }
