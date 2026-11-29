@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Theme Engineering palette alignment candidate
+
+- **Files:** app/theme-engineering/theme-engineering.css, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
+- **Why:** replace independent green/gold interface with existing Obsidian/Electric Teal/Ember tokens; preserve fictional product artwork and intentional light previews. Improve focus, selected tabs and touch targets. No homepage or global token changes.
+- **Validation:** source mapping reviewed against v1.15; CI and visual preview pending. No production merge.
+
+
 ## 2026-11-27 - Mobile first-paint stability candidate (PR #107 draft)
 
 - **Files:** ConsentManager.tsx, consent-manager.css, root layout comment, consent-first-paint and performance browser tests, CI, README and design/logistics guides.
