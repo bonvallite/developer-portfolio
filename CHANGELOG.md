@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Hero template reuse and campaign scheduling
+
+- **Files:** HeroSimulator.tsx, CHANGELOG.md.
+- **Why:** independent homepage, collection and landing instances; per-template date settings and separate customer preview with evergreen fallback. UTC date-only simulation; start inclusive/end exclusive. Illustrative Liquid schedule source requires Shopify timezone, caching and syntax validation.
+- **Validation:** source review only; exact-head build and browser QA pending. No production merge.
+
+
 ## 2026-11-29 - Hero source inspector candidate
 
 - **Files:** HeroSimulator.tsx, CHANGELOG.md.
