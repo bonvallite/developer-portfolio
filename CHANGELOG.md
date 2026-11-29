@@ -1106,3 +1106,9 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - Branch: feat/service-deliverables. Files: app/components/ServicePage.tsx, app/components/cinematic-service.css, app/shopify-developer/page.tsx, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
 - Add optional merchant challenges, scoped deliverables and native FAQ sections; populate Shopify development with merchant editing, Figma implementation, premium theme upgrades and documented release guidance. Reuse existing cards and canonical JRV tokens; preserve metadata, evidence, contact and consent behaviour. No Shopify theme or production changes.
 - Validation: source and design guide reviewed; build, browser and accessibility QA pending.
+
+## 2026-11-29 — Custom Shopify app and API service expansion
+- Branch: feat/service-deliverables. File: app/shopify-app-development/page.tsx.
+- Added merchant integration challenges, scoped architecture/application/security/handover deliverables and five operational FAQs. Covers idempotency, retries, monitoring, data contracts, permissions and third-party availability without claiming guaranteed real-time processing or public App Store publication.
+- Reuses optional server-rendered ServicePage sections, native FAQ styling and existing technical evidence; canonical, contact, consent and related-service routes unchanged. Inline documentation updated. No Shopify production system changed.
+- Validation: reviewed source and committed new content; exact-head CI, preview and responsive browser checks pending.
