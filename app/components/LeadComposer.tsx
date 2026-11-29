@@ -16,7 +16,7 @@ const choices = {
   project: {
     label: 'I have a Shopify project',
     subject: 'Shopify project enquiry | JRV',
-    questions: 'Store or business:\nChallenge:\nScope and intended outcome:\nTimeline:\n',
+    questions: 'Store or business (optional public URL):\nProject type:\nCurrent challenge:\nScope and intended outcome:\nTimeline and budget range (optional):\n',
   },
   role: {
     label: 'I am hiring',
@@ -27,7 +27,10 @@ const choices = {
 
 export default function LeadComposer() {
   const [intent, setIntent] = useState<keyof typeof choices>('project');
-  const [brief, setBrief] = useState('');
+  // Separate local drafts prevent project details leaking into a hiring email.
+  const [briefs, setBriefs] = useState({project:'',role:''});
+  const brief = briefs[intent];
+  const setBrief = (value:string) => setBriefs(previous=>({...previous,[intent]:value}));
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'unavailable'>('idle');
   useEffect(() => {
     // Only the exact public hiring marker changes the local choice. Never
@@ -61,8 +64,8 @@ export default function LeadComposer() {
     <div className="jrv2-lead-intro">
       <span className="jrv2-overline">YOUR NEXT STEP / DIRECT CONTACT</span>
       <h3 id="jrv2-lead-heading">{intent === 'role' ? 'Tell me about the role.' : 'Start with the challenge.'}</h3>
-      <p>Choose the kind of conversation and open a pre-filled email. No account, tracking form or unnecessary steps.</p>
-      <div className="jrv2-lead-promise"><ShieldCheck size={19} aria-hidden="true" /> Your message stays on your device until you choose to send it.</div>
+      <p>Choose the kind of conversation and open a pre-filled email. No account or server-side submission. Optional details stay in local component memory until email handoff.</p>
+      <div className="jrv2-lead-promise"><ShieldCheck size={19} aria-hidden="true" /> The website does not submit your brief. Your email app handles the draft and sending.</div>
     </div>
     <div className="jrv2-lead-form">
       <fieldset className="jrv2-lead-choices"><legend>What brings you here?</legend>
@@ -71,11 +74,13 @@ export default function LeadComposer() {
             aria-pressed={intent === value} onClick={() => setIntent(value)}>{choices[value].label}</button>
         )}
       </fieldset>
+      <p id="jrv2-brief-guide">{intent === 'role' ? 'Include the role, responsibilities and employment arrangement.' : 'Useful details: public store URL, theme or integration needs, current problem, desired outcome, timeline and optional budget range.'}</p>
       <label htmlFor="jrv2-project-brief">{intent === 'role' ? 'Optional: role details' : 'Optional: a short project description'}</label>
       <textarea id="jrv2-project-brief" value={brief} onChange={event => setBrief(event.target.value)}
-        rows={3} maxLength={600} placeholder={intent === 'role'
+        aria-describedby="jrv2-brief-guide jrv2-brief-count" rows={3} maxLength={600} placeholder={intent === 'role'
           ? 'Role, responsibilities and employment arrangement. Do not include personal or confidential information.'
           : 'Tell me what you need help with. Do not include passwords, customer information or confidential data.'} />
+      <p id="jrv2-brief-count">{brief.length} / 600 characters</p>
       <div className="jrv2-lead-actions">
         <a className="jrv2-cta jrv2-cta-primary" href={safeMailto} onClick={openDraft} data-jrv-track="email" data-jrv-intent={intent === 'role' ? 'hiring' : 'project'} data-jrv-source="homepage_form"><Mail size={18} aria-hidden="true" /> Open email draft <ArrowUpRight size={18} aria-hidden="true" /></a>
         <button type="button" className="jrv2-copy" onClick={copyEmail}><Copy size={16} aria-hidden="true" /> Copy email</button>
