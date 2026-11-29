@@ -1091,3 +1091,8 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 
 ## 2026-11-29 - Rendered SEO regression follow-up (PR #111)
 - Run 46231606755 passed unit tests, Python, TypeScript and production build; rendered SEO failed on retired service title. Updated tests/seo-rendered-metadata.mjs to assert new title and theme showcase metadata/sitemap while retaining snippet, canonical and privacy guards. Preview 67895bf READY; rerun pending. No production code changed.
+
+## 2026-11-29 - GSAP homepage CTA regression correction (PR #111)
+- **Files:** tests/gsap-hero-browser-qa.mjs, CHANGELOG.md.
+- **Why:** Portfolio checks run 46231787928 passed source/build/rendered SEO checks but failed browser QA at the obsolete one-contact-link assertion; Theme engineering browser QA run 46231788017 passed. The project-first hero intentionally has two contact links. Assert each scoped accessible name, destination and visibility, both contact links, the hiring link and unique in-page targets at both motion presets. Keep all existing GSAP transform cleanup, visibility, overflow and browser exception checks. No production application code or design changes.
+- **Validation:** verified previous job conclusions and source markup against c5a138c; new exact-head CI and browser validation pending. No merge or production deployment authorised.
