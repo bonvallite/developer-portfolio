@@ -1077,3 +1077,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Project enquiry guidance (PR #111)
 - Files: app/components/LeadComposer.tsx, app/components/ServicePage.tsx, CHANGELOG.md.
 - Added optional scope, public URL, timeline and budget prompts; isolated local project/hiring drafts; accessible guidance and character count; clarified email handoff and added service-to-composer link. Fixed DOM mailto fallback and consent markers retained; no database, network submission or new analytics. Source review performed; browser and privacy regression validation pending.
+
+## 2026-11-29 - Semantic service discoverability (PR #111)
+- Files: app/components/ServicePage.tsx, app/page.tsx, app/theme-engineering/page.tsx, CHANGELOG.md.
+- Added stable WebSite/WebPage/Service identifiers, visible capability descriptions, related evidence URLs and showcase-to-service relationship. No fabricated provider identity, reviews, prices or ranking claims. Existing robots policy retained; no crawler-specific permissions changed. Source review performed; rendered JSON-LD and crawl validation pending.
