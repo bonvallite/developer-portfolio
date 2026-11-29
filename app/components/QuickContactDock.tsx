@@ -9,6 +9,8 @@ import { ArrowUpRight } from 'lucide-react';
 // four service pages, privacy and résumé routes already have purpose-built CTAs.
 // The dock stays hidden until the visitor scrolls beyond the first screen so it
 // never obscures hero copy or primary actions, especially on small devices.
+// Hide it while the in-flow privacy footer is in view so preferences remain
+// accessible without a competing contact overlay.
 // No visitor inputs, server submissions or lead storage. The mailto link
 // declares only fixed, consent-gated click-intent metadata (not a sent lead).
 const handledRoutes = new Set([
@@ -21,13 +23,24 @@ export default function QuickContactDock() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const footer = document.getElementById('jrv-privacy-footer');
     const update = () => {
-      const next = window.scrollY > Math.max(560, window.innerHeight * 0.7);
+      const bounds = footer?.getBoundingClientRect();
+      const footerVisible = bounds && bounds.height > 0 && bounds.top < window.innerHeight && bounds.bottom > 0;
+      const next = window.scrollY > Math.max(560, window.innerHeight * 0.7) && !footerVisible;
       setVisible(previous => previous === next ? previous : next);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    // The footer can expand without a scroll when preferences are opened.
+    const observer = footer && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    if (footer) observer?.observe(footer);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      observer?.disconnect();
+    };
   }, [pathname]);
 
   if (!visible || handledRoutes.has(pathname) || pathname.startsWith('/resume')) return null;

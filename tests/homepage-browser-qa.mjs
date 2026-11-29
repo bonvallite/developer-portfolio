@@ -128,15 +128,16 @@ try {
     await page.getByRole('button', { name: 'Reject optional' }).click();
     await consent.waitFor({ state: 'hidden' });
     assert.deepEqual(trackingRequests, [], size.name + ': tracking requested after rejection');
-    // Prevent a regression to the old 9px phone label and small hit target.
-    // The mobile settings pill hides while its full consent panel is visible;
-    // use the stable DOM element to inspect aria-expanded in either state.
+    // The quiet footer control retains a readable target but never floats
+    // over hero copy or contacts. Scroll to it deliberately for geometry.
     const settings = page.locator('.jrv-consent-settings');
     assert.equal(await settings.getAttribute('aria-label'), 'Change analytics privacy choices');
+    await settings.scrollIntoViewIfNeeded();
     const settingsMetrics = await settings.evaluate(el => {
       const rect = el.getBoundingClientRect();
       return { width: rect.width, height: rect.height,
         font: Number.parseFloat(window.getComputedStyle(el).fontSize),
+        position: getComputedStyle(el).position,
         visible: rect.left >= 0 && rect.top >= 0 &&
           rect.right <= window.innerWidth && rect.bottom <= window.innerHeight };
     });
@@ -144,6 +145,7 @@ try {
       size.name + ': settings must provide a minimum 44px target');
     assert.ok(settingsMetrics.font >= 12 && settingsMetrics.visible,
       size.name + ': settings label must remain legible and on-screen');
+    assert.equal(settingsMetrics.position, 'static');
     assert.equal(await settings.getAttribute('aria-expanded'), 'false');
     await settings.focus();
     await page.keyboard.press('Enter');
@@ -153,6 +155,8 @@ try {
     await consent.waitFor({ state: 'hidden' });
     assert.equal(await settings.getAttribute('aria-expanded'), 'false');
     assert.deepEqual(trackingRequests, [], size.name + ': re-rejection never requests analytics');
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 
     // Interactive project studio is real local UI, not four decorative cards.
     // Verify every mode, keyboard selection, and a deterministic fictional

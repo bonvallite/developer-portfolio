@@ -1,4 +1,4 @@
-// First-visit consent overlay, focus and contact access at mobile/tablet/desktop.
+// Non-floating first-visit consent, saved choices, focus and footer access at all widths.
 // Requests to optional vendors are intercepted so this synthetic test cannot
 // transmit analytics, messages, visitor-entered text or any lead to a provider.
 import assert from 'node:assert/strict';
@@ -43,12 +43,11 @@ try {
       size.name + ': first visit is unresolved');
     assert.deepEqual(optionalRequests, [], size.name + ': no optional vendor requests on initial page load');
     const settingsNode = page.locator('.jrv-consent-settings');
-    assert.equal(await settingsNode.isVisible(), size.width > 800,
-      size.name + ': redundant mobile pill hidden while the notice is open');
+    await settingsNode.waitFor({ state: 'attached' });
+    assert.equal(await settingsNode.evaluate(el => getComputedStyle(el).position), 'static');
+    assert.equal(await settingsNode.evaluate(el => el.closest('#jrv-privacy-footer') !== null), true);
 
-    // The mobile panel must be a normal-flow sibling BEFORE the main content,
-    // not fixed on top of hiring or project CTAs. Desktop retains the original
-    // wide floating treatment, where space allows.
+    // The initial panel is a normal-flow sibling before main at every width.
     const metrics = await page.evaluate(() => {
       const panel = document.querySelector('#jrv-consent-panel');
       const main = document.querySelector('main');
@@ -71,15 +70,11 @@ try {
     for (const button of metrics.buttons) {
       assert.ok(button.height >= 44 && button.width >= 44, size.name + ': readable consent button targets');
     }
-    if (size.width <= 800) {
-      assert.equal(metrics.position, 'relative', size.name + ': mobile consent is in normal flow');
-      assert.ok(metrics.panelTop >= 0 && metrics.panelBottom <= metrics.mainTop + 2,
-        size.name + ': notice must finish before main content begins');
-      assert.ok(metrics.left >= 0 && metrics.right <= metrics.viewportWidth + 1,
-        size.name + ': privacy notice fits within the device width');
-    } else {
-      assert.equal(metrics.position, 'fixed', size.name + ': desktop retains the fixed notice');
-    }
+    assert.equal(metrics.position, 'relative', size.name + ': privacy notice is in normal flow');
+    assert.ok(metrics.panelTop >= 0 && metrics.panelBottom <= metrics.mainTop + 2,
+      size.name + ': notice must finish before main content begins');
+    assert.ok(metrics.left >= 0 && metrics.right <= metrics.viewportWidth + 1,
+      size.name + ': privacy notice fits within the device width');
     assert.ok(metrics.scrollWidth <= size.width + 2,
       size.name + ': no horizontal overflow on first visit');
     await page.screenshot({
@@ -88,8 +83,8 @@ try {
     });
 
     // Escape dismisses the initial panel but NEVER records acceptance or
-    // rejection. The small persistent control reopens it via keyboard, and
-    // focus moves to the heading. Choosing Reject returns focus to settings.
+    // rejection. The footer control reopens it via keyboard; focus moves
+    // to the footer heading and choosing Reject returns focus to settings.
     await region.getByRole('button', { name: 'Reject optional' }).focus();
     await page.keyboard.press('Escape');
     await region.waitFor({ state: 'hidden' });
@@ -104,6 +99,8 @@ try {
     await region.waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.activeElement?.id === 'jrv-consent-title');
     assert.equal(await settings.getAttribute('aria-expanded'), 'true');
+    assert.equal(await region.evaluate(el => el.closest('#jrv-privacy-footer') !== null), true,
+      size.name + ': preferences reopen only in the footer');
     await region.getByRole('button', { name: 'Reject optional' }).click();
     await region.waitFor({ state: 'hidden' });
     assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), 'rejected',
@@ -111,8 +108,8 @@ try {
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Change analytics privacy choices');
     assert.deepEqual(optionalRequests, [], size.name + ': no optional analytics requested after rejection');
 
-    // A fixed small privacy-settings pill must not block a focused hiring CTA
-    // in the contact section. The contact remains usable at narrow widths.
+    // The footer link must not block any hiring CTA; the contact remains
+    // usable and preferences do not reappear on navigation.
     const hiring = page.locator('.service-bottom-cta .jrv-svc-contact-routes a[data-jrv-intent="hiring"]');
     await hiring.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
     const spatial = await page.evaluate(() => {
@@ -139,16 +136,26 @@ try {
     assert.ok((await page.getByRole('link', { name: /Open email draft/ }).getAttribute('href'))?.includes('mailto:'),
       size.name + ': hiring draft remains usable');
     assert.deepEqual(optionalRequests, [], size.name + ': no optional trackers across the hiring route');
-    // The long-case-study project dock must stay clear of the privacy button.
+    // The long-case-study project dock remains available while reading but
+    // hides when the footer is reached, so no contact overlay blocks settings.
     await page.goto(base + '/cartoncloud-integration', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => window.scrollTo(0, 1400));
     await page.locator('.jrv-quick-dock').waitFor({ state: 'visible' });
-    const dockSpace = await page.evaluate(() => {
-      const a = document.querySelector('.jrv-quick-dock').getBoundingClientRect();
-      const b = document.querySelector('.jrv-consent-settings').getBoundingClientRect();
-      return { overlap: a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top };
-    });
-    assert.equal(dockSpace.overlap, false, size.name + ': case-study dock clears privacy settings');
+    await page.locator('.jrv-consent-settings').scrollIntoViewIfNeeded();
+    await page.locator('.jrv-quick-dock').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#jrv-consent-panel').count(), 0);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#jrv-consent-panel').waitFor({ state: 'detached' });
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), 'rejected');
+    assert.deepEqual(optionalRequests, [], size.name + ': rejection survives reload');
+    await page.getByRole('button', { name: 'Change analytics privacy choices' }).click();
+    await page.getByRole('button', { name: 'Allow analytics' }).click();
+    await page.locator('#jrv-consent-panel').waitFor({ state: 'detached' });
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), 'accepted');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#jrv-consent-panel').waitFor({ state: 'detached' });
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), 'accepted');
+    assert.equal(await page.locator('.jrv-consent-settings').evaluate(el => getComputedStyle(el).position), 'static');
     assert.deepEqual(errors, [], size.name + ': no browser exceptions');
     console.log(size.name + ': first-visit privacy, keyboard, consent and contact QA passed');
     await context.close();

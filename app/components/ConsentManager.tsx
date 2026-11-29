@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Analytics } from '@vercel/analytics/next';
 import './consent-manager.css';
 import { reportPortfolioClick } from './portfolio-intent-events';
@@ -10,13 +11,11 @@ import { reportPortfolioClick } from './portfolio-intent-events';
 // contact forms, customer records or session recordings by itself.
 // Explicit portfolio link markers can produce fixed, non-PII click-intent
 // events through GTM only after consent. No clicks are confirmed enquiries.
-// Privacy settings remain available when the mobile notice is closed; while
-// the notice itself is expanded the redundant fixed button is hidden to avoid
-// covering page text. The notice already contains both consent actions.
-// Mobile shows the initial panel before page content in normal document flow
-// rather than overlaying contact actions. Only explicit user reopening moves
-// keyboard focus to the panel heading. Escape may dismiss an unresolved panel
-// without accepting analytics; settings remains available to reopen it.
+// The first-visit notice is compact and in normal document flow at every size.
+// After either decision the notice disappears. A non-floating footer control
+// allows deliberate preference changes in the same footer, never over content.
+// Escape dismisses without choosing; only a deliberate reopen moves focus to
+// the footer panel and restores it to the footer control on closing.
 // Initial notice markup is rendered before hydration to reserve its actual
 // mobile height. A fixed, local-only script hides this initial notice before
 // paint if a stored decision exists. The script controls visibility only;
@@ -65,6 +64,8 @@ function enableExternalAnalytics() {
 export default function ConsentManager() {
   const [choice, setChoice] = useState<Choice>('loading');
   const [open, setOpen] = useState(true);
+  const [manual, setManual] = useState(false);
+  const [footerTarget, setFooterTarget] = useState<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const settingsRef = useRef<HTMLButtonElement>(null);
   const focusOnReopen = useRef(false);
@@ -90,6 +91,7 @@ export default function ConsentManager() {
     const stored: Choice = previous === 'accepted' ? 'accepted' : previous === 'rejected' ? 'rejected' : 'unresolved';
     setChoice(stored);
     setOpen(stored === 'unresolved');
+    setFooterTarget(document.getElementById('jrv-privacy-footer'));
   }, []);
 
   useEffect(() => {
@@ -97,28 +99,34 @@ export default function ConsentManager() {
   }, [choice]);
 
   useEffect(() => {
-    // A first-visit banner does not steal focus. When the settings control
-    // explicitly reopens it, announce the labelled section by focusing its
-    // heading. Return focus to settings after closing or choosing a preference.
-    if (open && focusOnReopen.current) {
+    // Never jump a first-visit reader to the footer. Only an intentional
+    // footer interaction moves focus into the panel or restores it on close.
+    if (open && manual && focusOnReopen.current) {
       focusOnReopen.current = false;
       headingRef.current?.focus();
     } else if (!open && restoreFocusOnClose.current) {
       restoreFocusOnClose.current = false;
       settingsRef.current?.focus();
     }
-  }, [open]);
+  }, [open, manual]);
 
   function togglePreferences() {
-    if (open) restoreFocusOnClose.current = true;
-    else focusOnReopen.current = true;
-    setOpen(value => !value);
+    if (open && manual) {
+      restoreFocusOnClose.current = true;
+      setOpen(false);
+    } else {
+      // If the first-visit panel is still open, move it to the footer only
+      // when the visitor explicitly asks for settings there.
+      focusOnReopen.current = true;
+      setManual(true);
+      setOpen(true);
+    }
   }
 
   function dismissWithoutConsent() {
     // Escape changes only panel visibility, never the consent decision.
     // A visitor who has not opted in must remain untracked.
-    restoreFocusOnClose.current = true;
+    restoreFocusOnClose.current = manual;
     setOpen(false);
   }
 
@@ -130,17 +138,12 @@ export default function ConsentManager() {
       window.location.reload();
       return;
     }
-    restoreFocusOnClose.current = true;
+    restoreFocusOnClose.current = manual;
     setChoice(value);
     setOpen(false);
   }
 
-  return <div className="jrv-consent-bootstrap" suppressHydrationWarning>
-    {/* The parser executes this constant before the initial panel and main
-        content. Only this wrapper's pre-hydration attribute may differ. */}
-    <script dangerouslySetInnerHTML={{ __html: initialVisibilityScript }} />
-    {choice === 'accepted' && <Analytics />}
-    {open && <section id="jrv-consent-panel" className="jrv-consent" data-consent-loading={choice === "loading" ? "true" : undefined} aria-labelledby="jrv-consent-title" aria-describedby="jrv-consent-description" onKeyDown={event => {
+  const panel = open && <section id="jrv-consent-panel" className="jrv-consent" data-consent-loading={choice === "loading" ? "true" : undefined} aria-labelledby="jrv-consent-title" aria-describedby="jrv-consent-description" onKeyDown={event => {
       if (event.key === 'Escape') {
         event.stopPropagation();
         dismissWithoutConsent();
@@ -151,7 +154,19 @@ export default function ConsentManager() {
         <button type="button" disabled={choice === "loading"} onClick={() => choose('rejected')}>Reject optional</button>
         <button type="button" className="jrv-consent-accept" disabled={choice === "loading"} onClick={() => choose('accepted')}>Allow analytics</button>
       </div>
-    </section>}
-    <button ref={settingsRef} type="button" className="jrv-consent-settings" disabled={choice === "loading"} onClick={togglePreferences} aria-label="Change analytics privacy choices" aria-controls="jrv-consent-panel" aria-expanded={open}>Privacy choices</button>
+    </section>;
+
+  return <div className="jrv-consent-bootstrap" suppressHydrationWarning>
+    {/* Reserve the initial notice height before hydration; the constant local
+        visibility check hides it before paint for either saved choice. */}
+    <script dangerouslySetInnerHTML={{ __html: initialVisibilityScript }} />
+    {choice === 'accepted' && <Analytics />}
+    {!manual && panel}
+    {/* A portal keeps one consent authority and puts settings after page
+        content. Deliberate reopening renders the same panel in this footer. */}
+    {footerTarget && createPortal(<>
+      {manual && panel}
+      <button ref={settingsRef} type="button" className="jrv-consent-settings" disabled={choice === "loading"} onClick={togglePreferences} aria-label="Change analytics privacy choices" aria-controls="jrv-consent-panel" aria-expanded={open && manual}>Privacy choices</button>
+    </>, footerTarget)}
   </div>;
 }
