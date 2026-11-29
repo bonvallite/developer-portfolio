@@ -71,6 +71,7 @@ for (const check of checks) {
   assert.ok(xml.includes('<loc>https://www.jrvallite.com' + check.path + '</loc>'),
     check.label + ': missing XML sitemap entry');
 }
+assert.ok(xml.includes('<loc>https://www.jrvallite.com/theme-engineering</loc>'), 'Published theme showcase must enter production sitemap');
 assert.equal(xml.includes('<loc>https://www.jrvallite.com/resume</loc>'), false,
   'Resume is noindex and must stay out of the sitemap');
 
@@ -159,7 +160,9 @@ const auditedSnippets = [
   ['/python-automation', 'Python Automation for Ecommerce & Data Workflows', ['Python', 'CSV', 'ecommerce']],
   ['/shipping-integration', 'Shopify Cold-Chain Shipping & Subscriptions', ['Shopify', 'Recharge', 'Zapiet']],
   ['/shopify-flow', 'Shopify Flow: Rewards & Operations Automation', ['Shopify', 'loyalty', 'automation']],
-  ['/shopify-developer', 'Shopify Developer | Liquid, Themes & B2B', ['Shopify', 'Liquid', 'B2B']],
+  // 29 Nov: intentional service title revision; retain all snippet and canonical guards.
+  ['/shopify-developer', 'Shopify Developer | Custom Themes, Liquid & B2B', ['Shopify', 'Liquid', 'B2B']],
+  ['/theme-engineering', 'Custom Shopify Theme Development & Engineering', ['Shopify', 'Liquid', 'templates']],
 ];
 const seenRenderedTitles = new Set();
 const seenRenderedDescriptions = new Set();

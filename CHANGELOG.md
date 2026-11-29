@@ -1057,3 +1057,42 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Reference explorer regression QA (PR #110)
 - Files: tests/theme-engineering/browser-qa.mjs, route README, CHANGELOG.md.
 - Run 46220065209 build passed; browser failed on ambiguous .te-lab selector. Check both palettes and add exact source, keyboard, highlight, replay and stop assertions. Theme Check run 46220065129 passed. New CI pending; no production merge.
+
+## 2026-11-29 - Theme engineering discoverability candidate
+- Files: app/sitemap.ts, app/theme-engineering/page.tsx, app/shopify-developer/page.tsx, CHANGELOG.md.
+- Include published theme engineering in production sitemap, align preview noindex and route-specific social metadata, and link from Shopify developer evidence. Preserve existing links and visual design. Source review performed; build, rendered metadata and sitemap validation pending. No production merge.
+
+## 2026-11-29 - Shopify development service expansion (PR #111)
+- Files: app/shopify-developer/page.tsx, CHANGELOG.md.
+- Expanded merchant-editable architecture, product and collection engineering, premium theme upgrades and documented handover. Reused shared service layout and existing evidence and enquiry links; no tracking or palette changes. Source review performed; CI and visual QA pending.
+
+## 2026-11-29 - Homepage client journey (PR #111)
+- Files: app/page.tsx, CHANGELOG.md.
+- Primary hero CTA points to existing enquiry composer; secondary retains work exploration and resume remains in navigation. Added source-backed theme feature using existing lab layout, preserving four flagship projects, eleven storefront references, existing labs, motion and consent. Updated service summary and inline comments. Source review performed; CI and responsive QA pending.
+
+## 2026-11-29 - Service evidence navigation (PR #111)
+- Files: app/ecommerce-management/page.tsx, app/shopify-cro/page.tsx, app/shopify-app-development/page.tsx, app/components/ServicePage.tsx, app/theme-engineering/EngineeringLab.tsx, CHANGELOG.md.
+- Added relevant published evidence links, descriptive link text, related-service navigation excluding self, and theme showcase return link. Existing enquiry routes and evidence retained. Source review performed; rendered link and regression validation pending.
+
+## 2026-11-29 - Project enquiry guidance (PR #111)
+- Files: app/components/LeadComposer.tsx, app/components/ServicePage.tsx, CHANGELOG.md.
+- Added optional scope, public URL, timeline and budget prompts; isolated local project/hiring drafts; accessible guidance and character count; clarified email handoff and added service-to-composer link. Fixed DOM mailto fallback and consent markers retained; no database, network submission or new analytics. Source review performed; browser and privacy regression validation pending.
+
+## 2026-11-29 - Semantic service discoverability (PR #111)
+- Files: app/components/ServicePage.tsx, app/page.tsx, app/theme-engineering/page.tsx, CHANGELOG.md.
+- Added stable WebSite/WebPage/Service identifiers, visible capability descriptions, related evidence URLs and showcase-to-service relationship. No fabricated provider identity, reviews, prices or ranking claims. Existing robots policy retained; no crawler-specific permissions changed. Source review performed; rendered JSON-LD and crawl validation pending.
+
+## 2026-11-29 - Acquisition regression QA (PR #111)
+- Files: app/theme-engineering/page.tsx, tests/theme-engineering/browser-qa.mjs, CHANGELOG.md.
+- Portfolio checks run 46229050435 failed because the existing source guard expects whitespace after canonical colon. Aligned metadata formatting without weakening guard. Added rendered service canonical/schema/navigation, homepage feature, responsive overflow and isolated enquiry draft checks. New CI pending; no production merge.
+
+## 2026-11-29 - Acquisition QA follow-up (PR #111)
+- Run 46231314369 passed expanded browser QA; run 46231314311 passed SEO and publication safety but 258/259 unit tests passed. Updated tests/cinematic-home.test.mjs to assert intentional project-first CTA targets and preserved résumé navigation/hiring access rather than retired hero label. No production code changed. Rerun pending.
+
+## 2026-11-29 - Rendered SEO regression follow-up (PR #111)
+- Run 46231606755 passed unit tests, Python, TypeScript and production build; rendered SEO failed on retired service title. Updated tests/seo-rendered-metadata.mjs to assert new title and theme showcase metadata/sitemap while retaining snippet, canonical and privacy guards. Preview 67895bf READY; rerun pending. No production code changed.
+
+## 2026-11-29 - GSAP homepage CTA regression correction (PR #111)
+- **Files:** tests/gsap-hero-browser-qa.mjs, CHANGELOG.md.
+- **Why:** Portfolio checks run 46231787928 passed source/build/rendered SEO checks but failed browser QA at the obsolete one-contact-link assertion; Theme engineering browser QA run 46231788017 passed. The project-first hero intentionally has two contact links. Assert each scoped accessible name, destination and visibility, both contact links, the hiring link and unique in-page targets at both motion presets. Keep all existing GSAP transform cleanup, visibility, overflow and browser exception checks. No production application code or design changes.
+- **Validation:** verified previous job conclusions and source markup against c5a138c; new exact-head CI and browser validation pending. No merge or production deployment authorised.

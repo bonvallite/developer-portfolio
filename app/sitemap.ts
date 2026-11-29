@@ -19,7 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/shipping-integration', '/shopify-flow', '/b2b-demo', '/eve-curls',
     '/editorial-homepage-demo', '/chilled-delivery-demo', '/engineering-standards',
     '/css-lab', '/python-automation', '/data-extraction-automation', '/privacy',
-    // One production-ready route. Do not leak this draft onto preview sitemaps.
+    // Published engineering showcases are included in production only.
+    ...(!isVercelPreview ? ['/theme-engineering'] : []),
     ...(!isVercelPreview ? ['/projects/commerce-integration-engineering'] : []),
   ];
   return paths.map((path) => ({

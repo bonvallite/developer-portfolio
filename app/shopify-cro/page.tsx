@@ -49,7 +49,9 @@ const content: ServiceContent = {
       "description": "Implement or specify changes, check events and UX, and assess results without overstating causality."
     }
   ],
+  // Add relevant published technical evidence without replacing existing examples.
   "evidence": [
+    {"title":"Analytics engineering lab","description":"Explore a fictional funnel dashboard and documented data validation patterns.","href":"/analytics-lab"},
     {
       "title": "Conversion audit case study",
       "description": "A documented Shopify journey analysis with GA4, Shopify Analytics, and behavioural insights.",

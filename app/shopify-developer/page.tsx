@@ -6,24 +6,28 @@ import ServicePage, { type ServiceContent } from '../components/ServicePage';
 // 21 Nov crawl: the concise service description is mirrored in Open Graph
 // so search and sharing snippets agree; the canonical and keywords stay put.
 export const metadata: Metadata = {
-  title: "Shopify Developer | Liquid, Themes & B2B",
-  description: "Shopify development for Liquid themes, custom storefront sections, product pages, B2B workflows and technical troubleshooting. Explore the projects.",
+  title: "Shopify Developer | Custom Themes, Liquid & B2B",
+  description: "Custom Shopify development for reusable Liquid sections, editable templates, product pages, B2B commerce and ongoing theme maintenance.",
   alternates: { canonical: '/shopify-developer' },
-  openGraph: { title: "Shopify Developer | Liquid, Themes & B2B", description: "Shopify development for Liquid themes, custom storefront sections, product pages, B2B workflows and technical troubleshooting. Explore the projects.", url: 'https://www.jrvallite.com/shopify-developer' },
+  openGraph: { title: "Shopify Developer | Custom Themes, Liquid & B2B", description: "Custom Shopify development for reusable Liquid sections, editable templates, product pages, B2B commerce and ongoing theme maintenance.", url: 'https://www.jrvallite.com/shopify-developer' },
 };
 
 const content: ServiceContent = {
   // Keep this path aligned with this route's canonical metadata.
   path: '/shopify-developer',
   "label": "SHOPIFY DEVELOPER / THEME ENGINEERING",
-  "heading": "Shopify Developer for custom storefronts and B2B commerce",
-  "lead": "Build and maintain Shopify storefronts with Liquid, Online Store 2.0 theme architecture, responsive customer journeys, and disciplined change management.",
+  "heading": "Custom Shopify development built for your business",
+  "lead": "Build, customise and maintain Shopify storefronts with reusable Liquid sections, merchant-editable templates and responsive shopping experiences. Give your marketing team control over routine content changes while keeping complex functionality maintainable.",
   "audience": "For ecommerce teams looking to hire a Shopify developer or commission improvements to an existing Shopify store.",
+  // Scope describes offered capabilities, not guaranteed results or Shopify plan entitlements.
   "areas": [
     {
       "title": "Shopify theme development",
       "description": "Custom sections, blocks, templates, product detail pages, and mobile-first layouts built around maintainable Liquid, HTML, CSS, and JavaScript."
     },
+    {title:"Merchant-editable sections and blocks",description:"Expose content, media, layout and campaign settings through section schemas and nested blocks. JSON templates retain independent settings so teams can update supported content without editing Liquid."},
+    {title:"Custom product and collection experiences",description:"Build reusable product details, merchandising grids, landing pages and dynamic content using metafields, metaobjects and resource-aware templates."},
+    {title:"Premium theme customisation and upgrades",description:"Extend an existing theme while reviewing vendor dependencies, app compatibility and upgrade risks. Preserve supported theme-editor controls where practical."},
     {
       "title": "Product data and B2B",
       "description": "Metafields, product attributes, wholesale purchasing concepts, and Shopify B2B catalogue experiences."
@@ -44,14 +48,17 @@ const content: ServiceContent = {
     },
     {
       "title": "Implement",
-      "description": "Develop focused changes with readable comments, version control, and compatibility checks."
+      "description": "Build reusable components in a development theme or branch, expose agreed merchant settings, and document dependencies and compatibility constraints."
     },
     {
       "title": "Verify",
-      "description": "Test critical pages, responsive states, and relevant journeys; document limitations and follow-up work."
-    }
+      "description": "Test critical pages, responsive states, theme-editor controls and relevant journeys before an approved release; document limitations and follow-up work."
+    },
+    {title:"Handover and maintain",description:"Provide a settings guide, affected-file changelog, inline documentation and release or rollback instructions appropriate to the project. Agree ongoing support separately."}
   ],
+  // Link to the published source-backed showcase alongside existing evidence.
   "evidence": [
+    {title:"Custom Shopify theme engineering",description:"Explore reusable Liquid sections, nested blocks, merchant-managed JSON templates and the actual reference source.",href:"/theme-engineering"},
     {
       "title": "Custom homepage architecture",
       "description": "A modular Shopify homepage case study with responsive sections and theme-editor considerations.",

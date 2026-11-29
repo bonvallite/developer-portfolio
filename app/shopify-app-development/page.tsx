@@ -49,7 +49,9 @@ const content: ServiceContent = {
       "description": "Check authentication, duplicate events, retries, unexpected responses, and deployment behaviour."
     }
   ],
+  // Add relevant published technical evidence without replacing existing examples.
   "evidence": [
+    {"title":"Commerce integration engineering lab","description":"Explore original demonstrations of event-driven architecture and operational integration patterns.","href":"/projects/commerce-integration-engineering"},
     {
       "title": "Shopify–CartonCloud integration",
       "description": "Case study documenting a custom delivery application, serverless Worker, and fulfilment tracking integration.",

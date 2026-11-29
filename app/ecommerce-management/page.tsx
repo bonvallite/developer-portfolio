@@ -49,7 +49,9 @@ const content: ServiceContent = {
       "description": "Coordinate execution, verify changes, and report the results with clear caveats."
     }
   ],
+  // Add relevant published technical evidence without replacing existing examples.
   "evidence": [
+    {"title":"Merchant-managed theme architecture","description":"Explore how editable campaign settings and reusable templates support routine merchandising updates.","href":"/theme-engineering"},
     {
       "title": "Professional experience",
       "description": "Examples of ecommerce operations, technical project ownership, and Shopify maintenance.",

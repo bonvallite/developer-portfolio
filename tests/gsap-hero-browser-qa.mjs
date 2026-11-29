@@ -27,8 +27,26 @@ try {
     await heading.waitFor({ state: 'visible' });
     assert.equal(await heading.count(), 1, 'one visible H1');
     assert.match(await heading.innerText(), /I build Shopify stores/);
-    assert.equal(await hero.locator('a[href="#contact"]').count(), 1, 'project contact link retained');
+    // 29 Nov: the project-first CTA and ecommerce audience shortcut both
+    // intentionally target the same contact section. Check each accessible
+    // link in its own group rather than treating the second as a duplicate.
+    const actions = hero.locator('.jrv2-hero-actions');
+    const paths = hero.getByRole('navigation', { name: 'Choose how to work together' });
+    for (const { group, name, href } of [
+      { group: actions, name: 'Discuss a Shopify project', href: '#contact' },
+      { group: actions, name: 'Explore my work', href: '#work' },
+      { group: paths, name: /Discuss a Shopify challenge/, href: '#contact' },
+      { group: paths, name: /Review Shopify experience/, href: '/experience' },
+    ]) {
+      const link = group.getByRole('link', { name, exact: typeof name === 'string' });
+      assert.equal(await link.count(), 1, preset.name + ': unique hero action ' + name);
+      assert.equal(await link.getAttribute('href'), href, preset.name + ': correct destination ' + name);
+      assert.ok(await link.isVisible(), preset.name + ': visible hero action ' + name);
+    }
+    assert.equal(await hero.locator('a[href="#contact"]').count(), 2, 'both project contact paths retained');
     assert.equal(await hero.locator('a[href="/experience"]').count(), 1, 'hiring link retained');
+    assert.equal(await page.locator('#contact').count(), 1, 'unique contact destination');
+    assert.equal(await page.locator('#work').count(), 1, 'unique project destination');
 
     // Allow React hydration and the 650ms staggered transform to settle.
     // No opacity/display hiding is allowed for static, reduced-motion users.

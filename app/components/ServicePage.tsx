@@ -6,13 +6,13 @@ import './cinematic-service.css';
 // All four indexed service pages keep their SEO canonical and data model.
 // Shared server-rendered service layout. Each route supplies distinct, evidence-led
 // copy and links to existing case studies. Do not add personal-name SEO or unverified
-// outcomes. Contact CTA returns to the homepage's existing contact choices.
+// outcomes. Contact CTAs open fixed email drafts; project evidence links use existing routes.
 // Keep the privacy notice accessible from service pages, not just the homepage.
 // Project and hiring enquiries use separate fixed mailto templates. Only
 // consent-gated, allowlisted intent/source markers enter the click counter;
 // no visitor-entered text, role descriptions or mailto URLs enter analytics.
-// Cross-link the four existing service routes. Minimal WebPage JSON-LD repeats only
-// visible route content and the explicit canonical path; never include identity claims.
+// Cross-link the other three service routes; omit the current route. WebPage and Service JSON-LD repeat visible route content and canonical paths;
+// no invented provider identity, ratings, prices or commercial outcomes.
 export type ServiceContent = {
   path: string;
   label: string;
@@ -26,16 +26,21 @@ export type ServiceContent = {
 
 export default function ServicePage({ content }: { content: ServiceContent }) {
   // Serialize JSON as inert script data, escaping HTML-significant characters.
+  const canonical = `https://www.jrvallite.com${content.path}`;
   const webPageSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: content.heading,
     description: content.lead,
-    url: `https://www.jrvallite.com${content.path}`,
+    '@id': canonical + '#webpage',
+    url: canonical,
+    isPartOf: {'@id':'https://www.jrvallite.com/#website'},
+    mainEntity: {'@type':'Service','@id':canonical+'#service',name:content.heading,description:content.lead,url:canonical,serviceType:content.areas.map(area=>area.title)},
+    relatedLink: content.evidence.map(item=>new URL(item.href,canonical).href),
   }).replace(/</g, '\\u003c');
   const enquiry = 'mailto:hello@jrvallite.com?subject=' +
     encodeURIComponent('Shopify project enquiry | JRV') + '&body=' +
-    encodeURIComponent('I viewed ' + content.heading + '.\n\nBusiness or company:\nChallenge:\nDesired outcome:\nTimeline:\n');
+    encodeURIComponent('I viewed ' + content.heading + '.\n\nBusiness or company (optional public URL):\nProject type:\nChallenge:\nScope and desired outcome:\nTimeline and budget range (optional):\n');
   // Static prompt only: unlike the homepage composer, neither mailto contains
   // visitor-entered information. The same message is used across service routes.
   const hiringEnquiry = 'mailto:hello@jrvallite.com?subject=' +
@@ -76,16 +81,18 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
       <section id="examples" className="container section service-section" aria-labelledby="service-evidence">
         <span className="overline">PROJECT EVIDENCE</span><h2 id="service-evidence">Related case studies and demonstrations</h2>
         <p className="service-disclaimer"><ShieldCheck size={18} aria-hidden="true"/> Public examples describe documented work or independent demonstrations. They do not expose confidential client configurations or promise specific commercial results.</p>
-        <div className="service-card-grid">{content.evidence.map(item => <article key={item.href}><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href}>Explore project <ArrowUpRight size={16} /></Link></article>)}</div>
+        <div className="service-card-grid">{content.evidence.map(item => <article key={item.href}><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href}>Explore {item.title} <ArrowUpRight size={16} aria-hidden="true" /></Link></article>)}</div>
       </section>
       <nav className="container section service-section" aria-label="Explore other Shopify services">
         <span className="overline">EXPLORE SERVICES</span>
         <h2>Related Shopify expertise</h2>
         <div className="service-card-grid">
-          <Link href="/shopify-developer">Shopify development <ArrowUpRight size={16} /></Link>
-          <Link href="/ecommerce-management">Ecommerce management <ArrowUpRight size={16} /></Link>
-          <Link href="/shopify-cro">Conversion rate optimisation <ArrowUpRight size={16} /></Link>
-          <Link href="/shopify-app-development">Custom apps and integrations <ArrowUpRight size={16} /></Link>
+          {[
+            ['/shopify-developer','Shopify development'],
+            ['/ecommerce-management','Ecommerce management'],
+            ['/shopify-cro','Conversion rate optimisation'],
+            ['/shopify-app-development','Custom apps and integrations'],
+          ].filter(([href])=>href!==content.path).map(([href,label])=><Link key={href} href={href}>{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>)}
         </div>
       </nav>
       {/* Keep merchant enquiries and recruitment distinct at the decision point.
@@ -93,13 +100,14 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
       <section className="container service-bottom-cta" aria-labelledby="jrv-svc-next-title">
         <span className="overline">YOUR NEXT STEP</span>
         <h2 id="jrv-svc-next-title">Choose the right conversation.</h2>
-        <p>Whether you need a Shopify improvement or are building an ecommerce team, start with the requirement. Both options open a draft in your own email app.</p>
+        <p>Whether you need a Shopify improvement or are building an ecommerce team, start with the requirement. Both options open a draft in your own email app. You can also prepare a brief on the portfolio.</p>
         <div className="jrv-svc-contact-routes">
           <article>
             <span className="overline">01 / MERCHANTS &amp; STORES</span>
             <h3>Have a project to solve?</h3>
             <p>Tell me about the storefront, integration, or conversion problem and what success would look like.</p>
-            <a href={enquiry} className="button primary" data-jrv-track="email" data-jrv-intent="project" data-jrv-source="service_page">Send a project enquiry <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={enquiry} className="button primary" data-jrv-track="email" data-jrv-intent="project" data-jrv-source="service_page">Open project email draft <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <Link href="/#contact" className="jrv-svc-evidence-link">Prepare a project brief <ArrowRight size={16} aria-hidden="true" /></Link>
           </article>
           <article>
             <span className="overline">02 / HIRING TEAMS</span>
