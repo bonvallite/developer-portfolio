@@ -1061,3 +1061,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Theme engineering discoverability candidate
 - Files: app/sitemap.ts, app/theme-engineering/page.tsx, app/shopify-developer/page.tsx, CHANGELOG.md.
 - Include published theme engineering in production sitemap, align preview noindex and route-specific social metadata, and link from Shopify developer evidence. Preserve existing links and visual design. Source review performed; build, rendered metadata and sitemap validation pending. No production merge.
+
+## 2026-11-29 - Shopify development service expansion (PR #111)
+- Files: app/shopify-developer/page.tsx, CHANGELOG.md.
+- Expanded merchant-editable architecture, product and collection engineering, premium theme upgrades and documented handover. Reused shared service layout and existing evidence and enquiry links; no tracking or palette changes. Source review performed; CI and visual QA pending.
