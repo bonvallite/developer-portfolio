@@ -34,9 +34,9 @@ test('optional GTM, Clarity and Vercel Analytics are only activated with explici
   assert.equal((manager.match(/zekmhvjftc/g) ?? []).length, 1);
 });
 
-// Settings must remain accessible after rejection, not just in the initial modal.
+// Settings must remain accessible after rejection, in the non-floating footer.
 test('privacy settings expose expansion state and readable mobile geometry', () => {
-  assert.match(manager, /aria-expanded=\{open\}/);
+  assert.match(manager, /aria-expanded=\{open && manual\}/);
   assert.match(consentCss, /\.jrv-consent-settings\{[^}]*min-height:44px/);
   assert.match(consentCss, /\.jrv-consent-settings\{[^}]*font-size:12px/);
   assert.match(consentCss, /prefers-reduced-motion:reduce/);

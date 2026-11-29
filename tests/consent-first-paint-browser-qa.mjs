@@ -1,17 +1,19 @@
 
 /** Local synthetic regression: block external JS bundles to observe initial
  * server markup and the synchronous visibility bootstrap before hydration.
- * Compare normal first and returning visits, and never opt in or send data. */
+ * Compare normal first/returning visits and both saved choices before hydration;
+ * the accepted sample blocks JS bundles, so it cannot transmit analytics. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const url='http://127.0.0.1:3100/projects/commerce-integration-engineering';
 const consentKey='jrv-optional-analytics-consent-v1';
 try{
- for(const width of [320,390,768]){
-  for(const returning of [false,true]){
+ for(const width of [320,390,768,1366]){
+  for(const stored of [null,'rejected','accepted']){
+   const returning=stored!==null;
    const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
-   if(returning)await ctx.addInitScript(key=>localStorage.setItem(key,'rejected'),consentKey);
+   if(stored)await ctx.addInitScript(({key,stored})=>localStorage.setItem(key,stored),{key:consentKey,stored});
    await ctx.route(/\/_next\/static\/.*\.js(?:\?.*)?$/,r=>r.abort());
    const page=await ctx.newPage();
    await page.goto(url,{waitUntil:'load'});

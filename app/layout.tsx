@@ -27,10 +27,9 @@ export const metadata: Metadata = {
 // Microsoft Clarity and Vercel Analytics only after explicit opt-in. No
 // third-party preconnect is made from this layout for hidden thumbnails.
 // Neither this component nor its manager verifies upstream vendor retention.
-// Put the consent manager before main content: the mobile (<800px) choice
-// panel is part of normal flow, instead of covering contact and hiring CTAs.
-// Desktop still renders a fixed compact panel. Mobile settings are reachable
-// whenever the notice is closed; while expanded, the redundant pill hides.
+// The first-visit choice panel is in normal flow before main content at all
+// widths. The footer host after children holds the quiet settings control
+// and any intentionally reopened preferences, never a floating overlay.
 // The manager now includes pre-hydration notice markup and a local-only
 // visibility check for stored preferences; analytics still requires explicit
 // opt-in. No new cookie, external script or tracking behaviour is introduced.
@@ -40,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <ConsentManager />
         {children}
+        <div id="jrv-privacy-footer" className="jrv-privacy-footer" />
         <QuickContactDock />
       </body>
     </html>
