@@ -1,3 +1,9 @@
+## 2026-11-29 - Direct contact channels
+
+- Files: app/components/LeadComposer.tsx, docs/ENQUIRY_JOURNEY.md, CHANGELOG.md.
+- Add owner-confirmed WhatsApp, FaceTime and iMessage/SMS links using existing CTA styles; preserve email composer and privacy boundaries.
+- Validation: source changes only; CI, responsive preview and native app handoff pending. No production merge.
+
 ## 2026-11-29 - Hero select accessibility and QA fix
 
 - Files: app/theme-engineering/HeroSimulator.tsx, CHANGELOG.md.
