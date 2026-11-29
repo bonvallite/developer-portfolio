@@ -1,6 +1,7 @@
 // Run against a local production build with Playwright installed.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 const browser=await chromium.launch({headless:true});
 try {
  for(const width of [390,768,1440]){
@@ -50,8 +51,28 @@ try {
   assert.ok((await hero.locator('[data-scheduled-hero] small').textContent()).includes('Evergreen'));
   await hero.getByRole('button',{name:'Replay hero rendering'}).click();
   assert.equal(await hero.locator('.te-current strong').textContent(),'Storefront');
-  const palette=await page.locator('.te-lab').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
-  assert.deepEqual(palette,{bg:'rgb(11, 20, 25)',fg:'rgb(234, 244, 243)'});
+  // Both lab containers must inherit the canonical palette.
+  const palettes=await page.locator('.te-lab').evaluateAll(els=>els.map(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color})));
+  assert.equal(palettes.length,2);
+  for(const palette of palettes)assert.deepEqual(palette,{bg:'rgb(11, 20, 25)',fg:'rgb(234, 244, 243)'});
+  const ref=page.locator('#reference-source');
+  const files=ref.locator('.te-tabs button');
+  assert.equal(await files.count(),8);
+  for(const button of await files.all()){
+   const path=await button.textContent();
+   await button.click();
+   const actual=await ref.locator('.te-reference-line').evaluateAll(els=>els.map(el=>el.lastChild?.textContent??'').join('\n'));
+   const expected=readFileSync('examples/shopify/modular-hero/'+path,'utf8').split('\n').map(line=>line||' ').join('\n');
+   assert.equal(actual,expected,path);
+  }
+  for(const button of await ref.locator('[data-reference-stage]').all()){
+   await button.focus();
+   await button.press('Enter');
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   assert.equal(await ref.locator('[data-reference-highlight]').count(),1);
+  }
+  await ref.getByRole('button',{name:'Replay reference execution'}).click();
+  assert.equal(await ref.locator('.te-current strong').textContent(),'Storefront');
   assert.deepEqual(errors,[]);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
   await page.close();
@@ -63,6 +84,14 @@ try {
  await motion.getByRole('button',{name:'Replay component distribution'}).click();
  await motion.getByRole('button',{name:'Replay hero rendering'}).click();
  await motion.locator('#hero-simulator .te-current').filter({hasText:'Storefront'}).waitFor();
+ const reference=motion.locator('#reference-source');
+ await reference.getByRole('button',{name:'Replay reference execution'}).click();
+ await reference.locator('.te-current').filter({hasText:'Storefront'}).waitFor({timeout:20000});
+ await reference.getByRole('button',{name:'Replay reference execution'}).click();
+ await reference.getByRole('button',{name:'Stop replay'}).click();
+ const stopped=await reference.locator('.te-current strong').textContent();
+ await motion.waitForTimeout(1600);
+ assert.equal(await reference.locator('.te-current strong').textContent(),stopped);
  await motion.close();
  console.log('Theme engineering browser checks passed');
 } finally {await browser.close();}
