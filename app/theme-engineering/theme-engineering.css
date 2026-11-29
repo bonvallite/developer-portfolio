@@ -14,3 +14,13 @@
 .te-lab pre{border:1px solid var(--jrv-border)}
 .te-lab button{min-height:44px}
 .te-lab input[type=date]{background:var(--jrv-bg);color:var(--jrv-fg);border:1px solid var(--jrv-border);padding:8px}
+
+/* Service-led hero and in-page navigation use shared brand tokens; no global overrides. */
+.te-lab .te-hero{padding-block:clamp(48px,9vw,112px);background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--jrv-teal) 12%,transparent),transparent 65%)}
+.te-hero-actions,.te-proof,.te-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.te-lab a.te-primary{display:inline-flex;align-items:center;min-height:44px;padding:12px 20px;background:var(--jrv-ember);color:var(--jrv-bg);border-radius:8px;font-weight:700;text-decoration:none}
+.te-lab a.te-primary:hover{background:var(--jrv-ember-light);color:var(--jrv-bg)}
+.te-proof{margin-top:28px;color:var(--jrv-muted)}.te-proof span{border:1px solid var(--jrv-border);padding:8px 12px;border-radius:8px}
+.te-nav{max-width:1120px;margin:auto;padding:16px 0;border-bottom:1px solid var(--jrv-border)}.te-nav a{padding:10px 4px;font-size:14px}
+.te-lab section[id]{scroll-margin-top:24px}.te-lab .te-closing{padding:48px 24px;background:var(--jrv-surface);border-radius:12px;margin-top:32px}
+#hero-simulator pre{max-height:480px;overflow:auto}#hero-simulator .te-editor>*{min-width:0}#hero-simulator .te-preview{min-height:180px;overflow-wrap:anywhere}
