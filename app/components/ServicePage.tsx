@@ -35,7 +35,7 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
   }).replace(/</g, '\\u003c');
   const enquiry = 'mailto:hello@jrvallite.com?subject=' +
     encodeURIComponent('Shopify project enquiry | JRV') + '&body=' +
-    encodeURIComponent('I viewed ' + content.heading + '.\n\nBusiness or company:\nChallenge:\nDesired outcome:\nTimeline:\n');
+    encodeURIComponent('I viewed ' + content.heading + '.\n\nBusiness or company (optional public URL):\nProject type:\nChallenge:\nScope and desired outcome:\nTimeline and budget range (optional):\n');
   // Static prompt only: unlike the homepage composer, neither mailto contains
   // visitor-entered information. The same message is used across service routes.
   const hiringEnquiry = 'mailto:hello@jrvallite.com?subject=' +
@@ -95,13 +95,14 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
       <section className="container service-bottom-cta" aria-labelledby="jrv-svc-next-title">
         <span className="overline">YOUR NEXT STEP</span>
         <h2 id="jrv-svc-next-title">Choose the right conversation.</h2>
-        <p>Whether you need a Shopify improvement or are building an ecommerce team, start with the requirement. Both options open a draft in your own email app.</p>
+        <p>Whether you need a Shopify improvement or are building an ecommerce team, start with the requirement. Both options open a draft in your own email app. You can also prepare a brief on the portfolio.</p>
         <div className="jrv-svc-contact-routes">
           <article>
             <span className="overline">01 / MERCHANTS &amp; STORES</span>
             <h3>Have a project to solve?</h3>
             <p>Tell me about the storefront, integration, or conversion problem and what success would look like.</p>
-            <a href={enquiry} className="button primary" data-jrv-track="email" data-jrv-intent="project" data-jrv-source="service_page">Send a project enquiry <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={enquiry} className="button primary" data-jrv-track="email" data-jrv-intent="project" data-jrv-source="service_page">Open project email draft <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <Link href="/#contact" className="jrv-svc-evidence-link">Prepare a project brief <ArrowRight size={16} aria-hidden="true" /></Link>
           </article>
           <article>
             <span className="overline">02 / HIRING TEAMS</span>
