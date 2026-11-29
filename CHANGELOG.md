@@ -1088,3 +1088,6 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 
 ## 2026-11-29 - Acquisition QA follow-up (PR #111)
 - Run 46231314369 passed expanded browser QA; run 46231314311 passed SEO and publication safety but 258/259 unit tests passed. Updated tests/cinematic-home.test.mjs to assert intentional project-first CTA targets and preserved résumé navigation/hiring access rather than retired hero label. No production code changed. Rerun pending.
+
+## 2026-11-29 - Rendered SEO regression follow-up (PR #111)
+- Run 46231606755 passed unit tests, Python, TypeScript and production build; rendered SEO failed on retired service title. Updated tests/seo-rendered-metadata.mjs to assert new title and theme showcase metadata/sitemap while retaining snippet, canonical and privacy guards. Preview 67895bf READY; rerun pending. No production code changed.
