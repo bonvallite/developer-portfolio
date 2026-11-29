@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Expanded Theme Engineering regression checks
+
+- **Files:** tests/theme-engineering/browser-qa.mjs, CHANGELOG.md.
+- **Why:** cover stable slide IDs, reordering/removal, template isolation, inclusive/exclusive campaign boundaries, invalid dates, reduced-motion replay, animated final stage and computed JRV background/foreground at three viewport widths.
+- **Validation:** tests authored; exact-head CI results pending. No production merge.
+
+
 ## 2026-11-29 - Service-led Theme Engineering presentation
 
 - **Files:** EngineeringLab.tsx, theme-engineering.css, route README, CHANGELOG.md.
