@@ -75,6 +75,29 @@ try {
   assert.equal(await ref.locator('.te-current strong').textContent(),'Storefront');
   assert.deepEqual(errors,[]);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
+  // Portfolio acquisition regression: rendered canonicals, service entities and isolated drafts.
+  const base=process.env.BASE_URL||'http://localhost:3000';
+  for(const route of ['/shopify-developer','/ecommerce-management','/shopify-cro','/shopify-app-development']){
+   assert.equal((await page.goto(base+route)).status(),200);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.jrvallite.com'+route);
+   const schemas=await page.locator('script[type="application/ld+json"]').allTextContents();
+   assert.ok(schemas.map(JSON.parse).some(s=>s.mainEntity?.['@type']==='Service'));
+   assert.equal(await page.locator('nav[aria-label="Explore other Shopify services"] a').count(),3);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow '+width);
+  }
+  await page.goto(base+'/');
+  await page.locator('#theme-engineering-feature a[href="/theme-engineering"]').waitFor();
+  const lead=page.locator('.jrv2-lead');
+  const brief=lead.locator('textarea');
+  await brief.fill('Synthetic project QA');
+  await lead.getByRole('button',{name:'I am hiring'}).click();
+  assert.equal(await brief.inputValue(),'');
+  await brief.fill('Synthetic role QA');
+  await lead.getByRole('button',{name:'I have a Shopify project'}).click();
+  assert.equal(await brief.inputValue(),'Synthetic project QA');
+  assert.ok(!(await lead.getByRole('link',{name:'Open email draft'}).getAttribute('href')).includes('Synthetic'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Homepage overflow '+width);
+  assert.deepEqual(errors,[]);
   await page.close();
  }
  const motion=await browser.newPage({reducedMotion:'no-preference'});
