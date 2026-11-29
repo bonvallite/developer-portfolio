@@ -12,3 +12,10 @@
 - Added fixed group selection, nested slide presets, merchant media and CTA settings, and inline dependency comments.
 - Manual campaign selection retained until scheduling phase. Default Shopify block wrappers used.
 - Validation: source generated with serialised JSON schemas; Theme Check and development-store execution pending.
+
+## 2026-11-29 — Runtime campaign scheduling
+- Theme ID: not assigned (educational reference).
+- Files: sections/custom-hero.liquid, README.md, pa-theme-changelog.md.
+- Replaced manual stored visibility with merchant date settings and derived Liquid selection; retained static group IDs and presets.
+- Added canonical date round-trip guard and inclusive/exclusive boundaries; documented render-date and cache dependencies.
+- Validation: schema serialised as JSON; Shopify Theme Check and runtime date boundary tests pending.
