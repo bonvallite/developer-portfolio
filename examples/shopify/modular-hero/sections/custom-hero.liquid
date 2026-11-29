@@ -1,0 +1,85 @@
+{% comment %}
+  Fixed group IDs match static presets. Campaign visibility is derived at render time.
+  Date-only windows use Shopify's Liquid render date, not the visitor's browser.
+  Round-trip formatting rejects non-canonical dates; platform timezone and cache behaviour require store testing.
+{% endcomment %}
+{% liquid
+  assign show_campaign = false
+  assign start_date = section.settings.starts_at | strip
+  assign end_date = section.settings.ends_at | strip
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign canonical_start = start_date | date: '%Y-%m-%d'
+  assign canonical_end = end_date | date: '%Y-%m-%d'
+  if section.settings.campaign_enabled and start_date != blank and end_date != blank
+    if canonical_start == start_date and canonical_end == end_date and start_date < end_date
+      if today >= start_date and today < end_date
+        assign show_campaign = true
+      endif
+    endif
+  endif
+%}
+<section class="custom-hero">
+  {% if show_campaign %}
+    {% content_for 'block', type: '_hero-group', id: 'campaign' %}
+  {% else %}
+    {% content_for 'block', type: '_hero-group', id: 'regular' %}
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Custom hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "campaign_enabled",
+      "label": "Enable scheduled campaign",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Start date (YYYY-MM-DD)",
+      "info": "Inclusive; uses the Liquid render date."
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "End date (YYYY-MM-DD)",
+      "info": "Exclusive; must be after the start date."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom hero",
+      "blocks": [
+        {
+          "type": "_hero-group",
+          "id": "regular",
+          "static": true,
+          "blocks": [
+            {
+              "type": "_hero-slide",
+              "settings": {
+                "heading": "Discover the collection"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_hero-group",
+          "id": "campaign",
+          "static": true,
+          "blocks": [
+            {
+              "type": "_hero-slide",
+              "settings": {
+                "heading": "Seasonal collection"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

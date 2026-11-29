@@ -1,0 +1,2 @@
+# Use Shopify's recommended checks for this educational fragment.
+extends: theme-check:recommended

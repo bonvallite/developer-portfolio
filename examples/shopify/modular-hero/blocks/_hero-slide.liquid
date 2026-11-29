@@ -1,0 +1,126 @@
+{% comment %}
+  Explicit source selection prevents accidental mixing of product and collection data.
+  Manual or dynamically connected heading, image and link settings override resource defaults.
+  Product/collection sources fall back to closest resource context when no explicit resource is selected.
+  Optional custom.hero_heading metafield is single-line text. hero_campaign requires heading (text),
+  image (image file reference) and link (URL) fields, with storefront access enabled.
+  Video takes precedence over resolved image; Shopify supplies the default editor block wrapper.
+{% endcomment %}
+{% liquid
+  assign fallback_heading = ''
+  assign fallback_image = nil
+  assign fallback_link = ''
+  case block.settings.source
+    when 'product'
+      assign resource = block.settings.featured_product | default: closest.product
+      assign fallback_heading = resource.metafields.custom.hero_heading.value | default: resource.title
+      assign fallback_image = resource.featured_image
+      assign fallback_link = resource.url
+    when 'collection'
+      assign resource = block.settings.featured_collection | default: closest.collection
+      assign fallback_heading = resource.metafields.custom.hero_heading.value | default: resource.title
+      assign fallback_image = resource.image
+      assign fallback_link = resource.url
+    when 'campaign'
+      assign campaign = block.settings.campaign_content
+      assign fallback_heading = campaign.heading.value
+      assign fallback_image = campaign.image.value
+      assign fallback_link = campaign.link.value
+  endcase
+  assign heading = block.settings.heading | default: fallback_heading
+  assign image = block.settings.image | default: fallback_image
+  assign link = block.settings.button_link | default: fallback_link
+%}
+<article class="custom-hero__slide">
+  {% if block.settings.video != blank %}
+    {{ block.settings.video | video_tag: controls: true }}
+  {% elsif image != blank %}
+    {{ image | image_url: width: 2000 | image_tag: widths: '480, 768, 1200, 2000', sizes: '100vw' }}
+  {% endif %}
+  {% if heading != blank %}
+    <h2>{{ heading | escape }}</h2>
+  {% endif %}
+  {% if link != blank and block.settings.button_label != blank %}
+    <a href="{{ link | escape }}">{{ block.settings.button_label | escape }}</a>
+  {% endif %}
+</article>
+{% schema %}
+{
+  "name": "Hero slide",
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Content source",
+      "options": [
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "product",
+          "label": "Product"
+        },
+        {
+          "value": "collection",
+          "label": "Collection"
+        },
+        {
+          "value": "campaign",
+          "label": "Campaign metaobject"
+        }
+      ],
+      "default": "manual"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Product"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Collection"
+    },
+    {
+      "type": "metaobject",
+      "id": "campaign_content",
+      "label": "Campaign content",
+      "metaobject_type": "hero_campaign"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero slide",
+      "settings": {
+        "heading": "Discover the collection"
+      }
+    }
+  ]
+}
+{% endschema %}

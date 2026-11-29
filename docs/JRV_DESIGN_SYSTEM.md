@@ -142,3 +142,8 @@ Phase 10 candidate: all-viewport chapter index, compact wrapping header and dire
 ## 29 November 2026 — Theme Engineering palette alignment candidate
 
 `app/theme-engineering/theme-engineering.css` inherits the existing ten global tokens for portfolio chrome, technical states, actions and focus. Light fictional storefront previews use approved cool paper and dark teal; product illustrations remain independent artwork. No canonical token changes. Exact-head CI and visual approval pending.
+
+### 29 November 2026 — Reference explorer candidate
+Uses existing te-lab and te-tabs styles, canonical tokens, bounded source panel and 44px file controls. No palette changes. Exact-head browser validation pending.
+
+Reference trace candidate: numbered source lines, teal active highlights, manual stage controls and optional scoped GSAP replay. Existing tokens retained; browser QA pending.

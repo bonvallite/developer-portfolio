@@ -1045,3 +1045,15 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - **Saved-source and production verification:** Re-fetched `app/icon.svg`, `app/layout.tsx`, `README.md` and `CHANGELOG.md` from GitHub and confirmed all changes and inline documentation persisted. Vercel reported the favicon-source commit `8af75e066dcca35c5584dea25674aa71359d5d00` as production `READY`. Vercel's authenticated fetch returned HTTP 200 for both the live homepage and `/icon.svg`. The homepage emitted a `rel="icon"` link to `/icon.svg?35f78a7650c66e23`, and the icon response contained the expected gold-and-charcoal SVG source with transparent corner PNG data. This validates deployment and routing, not visual browser-tab rendering.
 - **Pending visual QA:** Inspect the favicon in actual Chrome/Edge tabs and bookmarks at 16 × 16 and 32 × 32 on light/dark browser UI, including cache-refresh behaviour. The 64 × 64 original and recoloured artwork were visually compared; physical/browser favicon tests were not performed.
 - **Release and recovery:** GitHub `main` triggers production deployment automatically. Previous cyan/navy icon may be restored from its pre-change Git commit; new colour change is limited to the favicon and its documentation.
+
+## 2026-11-29 - Actual Shopify reference explorer candidate (PR #110)
+- Files: app/theme-engineering/ReferenceExplorer.tsx, page.tsx, EngineeringLab.tsx, theme-engineering.css, route README, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
+- Build-time allowlisted original source files replace no existing simulations; navigation and existing JRV styling retained. Initial reference Theme Check run 46219468771 passed; current build/browser validation pending. No production merge.
+
+## 2026-11-29 - Reference execution trace (PR #110)
+- Files: ReferenceExplorer.tsx, theme-engineering.css, route README, design system guide, CHANGELOG.md.
+- Added seven-stage optional GSAP trace with manual navigation, stop, reduced-motion shortcut and actual source line anchors. No Liquid execution or palette changes. Exact-head validation pending.
+
+## 2026-11-29 - Reference explorer regression QA (PR #110)
+- Files: tests/theme-engineering/browser-qa.mjs, route README, CHANGELOG.md.
+- Run 46220065209 build passed; browser failed on ambiguous .te-lab selector. Check both palettes and add exact source, keyboard, highlight, replay and stop assertions. Theme Check run 46220065129 passed. New CI pending; no production merge.

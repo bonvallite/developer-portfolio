@@ -1,0 +1,25 @@
+{% comment %} Dynamic slide order is managed by the merchant. Shopify supplies the default block wrapper. {% endcomment %}
+{% content_for 'blocks' %}
+{% schema %}
+{
+  "name": "Hero group",
+  "blocks": [
+    {
+      "type": "_hero-slide"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero group",
+      "blocks": [
+        {
+          "type": "_hero-slide",
+          "settings": {
+            "heading": "Discover the collection"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

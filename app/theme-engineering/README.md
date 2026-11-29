@@ -22,3 +22,10 @@ On 29 November 2026, commit `1baa98e` passed portfolio validation, existing brow
 ## Limitations
 
 Examples are educational, not drop-in Shopify implementations. Campaign dates are simulated; production requires timezone, cache and invalid-input validation. The browser suite does not establish full accessibility compliance or validate every animation frame. Existing portfolio projects are retained.
+
+## Actual reference explorer
+The static route reads an explicit allowlist of original Liquid, JSON and documentation files at build time and passes text to ReferenceExplorer. No runtime filesystem requests or Liquid execution. Initial reference commit cd6d99f passed Theme Check run 46219468771; current candidate build and browser validation pending. Existing simulations remain illustrative.
+
+ReferenceExplorer adds seven manually selectable stages, scoped GSAP replay, stop control, reduced-motion final-stage shortcut and source anchors resolved from actual file text. The trace explains execution rather than evaluating Liquid. Exact-head browser checks pending.
+
+Regression run 46220065209 compiled successfully but failed the single-container palette locator after the reference explorer added a second lab. Updated QA checks both containers, exact source text for eight files, keyboard stage selection, highlights, reduced motion, full replay and stop. New CI pending.
