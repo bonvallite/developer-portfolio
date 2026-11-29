@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Nested hero simulator candidate
+
+- **Files:** HeroSimulator.tsx, EngineeringLab.tsx, CHANGELOG.md.
+- **Why:** illustrate merchant settings, nested JSON groups, slide schema and Liquid media rendering with scoped GSAP replay and existing JRV styles. Fictional media and shared sample settings; not executable Shopify code.
+- **Validation:** exact-head build and browser checks pending; no production merge.
+
+
 ## 2026-11-29 - Merchant-managed theme architecture narrative
 
 - **Files:** app/theme-engineering/EngineeringLab.tsx, CHANGELOG.md.
