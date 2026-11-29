@@ -24,3 +24,6 @@
 .te-nav{max-width:1120px;margin:auto;padding:16px 0;border-bottom:1px solid var(--jrv-border)}.te-nav a{padding:10px 4px;font-size:14px}
 .te-lab section[id]{scroll-margin-top:24px}.te-lab .te-closing{padding:48px 24px;background:var(--jrv-surface);border-radius:12px;margin-top:32px}
 #hero-simulator pre{max-height:480px;overflow:auto}#hero-simulator .te-editor>*{min-width:0}#hero-simulator .te-preview{min-height:180px;overflow-wrap:anywhere}
+
+/* Reference source uses existing JRV controls and bounded code panels; no new palette tokens. */
+#reference-source .te-tabs button{min-height:44px;max-width:100%;overflow-wrap:anywhere}#reference-source pre{max-height:440px;overflow:auto}
