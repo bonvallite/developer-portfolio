@@ -1,0 +1,54 @@
+{% comment %} Fixed group IDs match the static presets. Manual selection is intentional until scheduling is implemented. {% endcomment %}
+<section class="custom-hero">
+  {% if section.settings.show_campaign %}
+    {% content_for 'block', type: '_hero-group', id: 'campaign' %}
+  {% else %}
+    {% content_for 'block', type: '_hero-group', id: 'regular' %}
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Custom hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_campaign",
+      "label": "Show campaign",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom hero",
+      "blocks": [
+        {
+          "type": "_hero-group",
+          "id": "regular",
+          "static": true,
+          "blocks": [
+            {
+              "type": "_hero-slide",
+              "settings": {
+                "heading": "Discover the collection"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_hero-group",
+          "id": "campaign",
+          "static": true,
+          "blocks": [
+            {
+              "type": "_hero-slide",
+              "settings": {
+                "heading": "Seasonal collection"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
