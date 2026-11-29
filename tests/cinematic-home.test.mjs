@@ -27,7 +27,11 @@ test('cinematic homepage includes one service-led hero and clear navigation targ
   }
   assert.match(home, /Start a conversation/);
   assert.match(home, /Explore my work/);
-  assert.match(home, /View résumé options/);
+  // 29 Nov: project-first hero; résumé access remains in navigation and hiring section.
+  assert.match(home, /className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project/);
+  assert.match(home, /className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work/);
+  assert.match(home, /<Link href="\/resume">Résumé<\/Link>/);
+  assert.match(home, /<Link href="\/resume">Explore résumé designs/);
   assert.match(home, /<LeadComposer\s*\/>/);
   assert.match(home, /<HomeJourney\s*\/>/);
 });
