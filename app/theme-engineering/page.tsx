@@ -4,7 +4,15 @@ import {join} from 'node:path';
 import ReferenceExplorer from './ReferenceExplorer';
 import EngineeringLab from './EngineeringLab';
 import './theme-engineering.css';
-export const metadata: Metadata = {title:'Custom Shopify Theme Engineering',description:'Explore reusable Liquid sections, schema settings, nested blocks and a GSAP-powered theme editor demonstration.',alternates:{canonical:'/theme-engineering'}};
+// Route-specific search and social metadata; preview indexing follows sitemap policy.
+const description = 'Custom Shopify theme development with reusable Liquid sections, nested blocks, merchant-managed templates and interactive engineering demonstrations.';
+export const metadata: Metadata = {
+ title:'Custom Shopify Theme Development & Engineering',
+ description,
+ alternates:{canonical:'/theme-engineering'},
+ robots:{index:process.env.VERCEL_ENV !== 'preview',follow:true},
+ openGraph:{title:'Custom Shopify Theme Development & Engineering | JRV',description,url:'https://www.jrvallite.com/theme-engineering'}
+};
 // Explicit allowlist: only original public reference files are bundled at build time.
 export const dynamic = 'force-static';
 export default function Page(){
