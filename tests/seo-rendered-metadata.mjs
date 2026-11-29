@@ -152,6 +152,8 @@ assert.ok(b2bHtml.includes('href="/b2b-modernisation"'),
 // than source literals so the root Next.js branding suffix is counted.
 // Noindex résumé pages intentionally stay out of search and the sitemap.
 const auditedSnippets = [
+  // 29 Nov: public storefront case study uses the root brand suffix exactly once.
+  ['/projects/storefront-engineering', 'Custom Shopify Storefront Engineering', ['Shopify', 'Liquid', 'navigation']],
   ['/', 'Shopify Developer, Ecommerce Management & CRO', ['Shopify', 'CRO', 'B2B']],
   ['/b2b-modernisation', 'Shopify B2B Modernisation | Markets & Catalogues', ['Shopify', 'B2B', 'Catalogues']],
   ['/cartoncloud-integration', 'Shopify CartonCloud Integration & Delivery App', ['Shopify', 'CartonCloud', 'fulfilment']],
@@ -257,6 +259,10 @@ for (const method of ['HEAD', 'GET']) {
 const chooser = await fetch(base + '/resume');
 assert.equal(chooser.status, 200, 'ATS/Classic résumé chooser must remain accessible');
 const chooserHtml = await chooser.text();
+assert.equal((chooserHtml.split('<title>')[1]?.split('</title>')[0] || '').replaceAll('&amp;', '&'), 'ATS-Friendly & Classic Résumé Downloads | JRV', 'Résumé chooser uses one brand suffix');
+const chooserRobots = attr(findTag(chooserHtml, 'meta', 'name', 'robots') || '', 'content');
+for (const directive of ['noindex', 'nofollow', 'noarchive']) assert.ok(chooserRobots.includes(directive), 'Résumé privacy directive retained: ' + directive);
+assert.ok(xml.includes('<loc>https://www.jrvallite.com/projects/storefront-engineering</loc>'), 'Indexable storefront case study must appear in sitemap');
 for (const route of ['/resume/ats/pdf', '/resume/classic/pdf']) {
   assert.ok(chooserHtml.includes('href="' + route + '"'),
     'Approved résumé choice missing: ' + route);
