@@ -1,3 +1,9 @@
+## 2026-11-29 - WhatsApp contact endpoint compatibility
+
+- Files: app/page.tsx, docs/ENQUIRY_JOURNEY.md, CHANGELOG.md.
+- Replace wa.me with the direct api.whatsapp.com/send?phone= endpoint following an owner-reported certificate trust error. Retain HTTPS certificate validation, visible phone number and email fallback; other contact cards and composer unchanged.
+- Validation: direct endpoint page confirmed reachable from external web retrieval without a recipient; exact-head CI, preview and affected-device retest pending. No production merge.
+
 ## 2026-11-29 - Section 07 direct contact card refinement
 
 - Files: app/page.tsx, app/components/LeadComposer.tsx, app/cinematic-home.css, docs/ENQUIRY_JOURNEY.md, CHANGELOG.md.
