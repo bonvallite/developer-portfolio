@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { number: '01', title: 'Shopify development', summary: 'Liquid, Online Store 2.0, responsive storefronts, collection and product-page experience, and maintainable theme systems.', href: '/shopify-developer', link: 'Explore development', icon: Code2 },
+  { number: '01', title: 'Shopify development', summary: 'Reusable Liquid sections, merchant-editable templates, responsive product and collection pages, and maintainable theme systems.', href: '/shopify-developer', link: 'Explore development', icon: Code2 },
   { number: '02', title: 'Ecommerce management', summary: 'Product operations, B2B catalogues, merchandising, promotions, reporting and the daily details that keep a store moving.', href: '/ecommerce-management', link: 'Explore management', icon: ShoppingBag },
   { number: '03', title: 'Conversion optimisation', summary: 'Customer-journey diagnostics, analytics quality, discoverability, technical SEO and evidence-led prioritisation.', href: '/shopify-cro', link: 'Explore CRO', icon: ChartNoAxesCombined },
   { number: '04', title: 'Custom apps & integrations', summary: 'APIs, webhooks, serverless processing, Shopify Flow and operational systems designed for reliable handover.', href: '/shopify-app-development', link: 'Explore integrations', icon: Network },
@@ -148,8 +148,8 @@ export default function Home() {
             <div className="jrv2-eyebrow"><span className="jrv2-pulse" aria-hidden="true" /> 9 YEARS OF SHOPIFY & ECOMMERCE EXPERIENCE</div>
             <h1 id="jrv2-title">I build Shopify stores.<br/><span>And the systems behind them.</span></h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, from conversion-focused storefronts to the systems that keep orders moving.</p>
-            <p className="jrv2-hero-support">Liquid and JavaScript. B2B buying. Python analytics. Custom apps, APIs and Cloudflare Workers. Explore working demonstrations and documented engineering decisions.</p>
-            <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#work">Explore my work <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="/resume">View résumé options <ArrowRight size={17} aria-hidden="true"/></a></div>
+            <p className="jrv2-hero-support">Custom Liquid sections and merchant-editable templates, B2B buying, Python analytics, custom apps, APIs and Cloudflare Workers. Explore working demonstrations and documented engineering decisions.</p>
+            <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
             {/* Choose a visitor goal immediately, without competing lead forms.
                 Project enquiries use the existing consent-safe homepage contact;
                 hiring teams can inspect public experience and case evidence. */}
@@ -213,6 +213,27 @@ export default function Home() {
             <div className="jrv2-lab-preview-top"><span>COMMERCE EXPERIENCE LAB</span><span>01 / 04</span></div>
             <div className="jrv2-lab-preview-hero"><span>EDITORIAL EXPERIENCE</span><strong>Discover. Understand. Shop.</strong><p>From visual storytelling to confident product decisions.</p></div>
             <div className="jrv2-lab-preview-grid"><div><Code2 size={21} aria-hidden="true"/><strong>Behind the code</strong><small>Liquid · CSS · JS</small></div><div><Workflow size={21} aria-hidden="true"/><strong>Interactive workflow</strong><small>Architecture · Journey</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 29 Nov: additive source-backed theme showcase. Reuse the established
+          lab layout; keep existing projects, gallery, motion and consent unchanged.
+          The original reference and local simulations are not a live merchant theme. */}
+      <section className="jrv2-section jrv2-lab-feature" id="theme-engineering-feature" aria-labelledby="jrv2-theme-feature-title">
+        <div className="jrv2-wrap jrv2-lab-layout">
+          <div className="jrv2-lab-copy">
+            <span className="jrv2-overline">FEATURED / CUSTOM SHOPIFY DEVELOPMENT</span>
+            <h2 id="jrv2-theme-feature-title">Build once. <em>Give merchants control.</em></h2>
+            <p>Custom sections, reusable blocks and independent JSON templates let marketing teams update supported content without editing theme code. Complex functionality stays in documented Liquid, CSS and JavaScript.</p>
+            <div className="jrv2-lab-tags" aria-label="Theme engineering technologies"><span>Liquid</span><span>Schema</span><span>JSON templates</span><span>GSAP</span></div>
+            <Link className="jrv2-lab-cta" href="/theme-engineering">Explore the theme editor and source code <ArrowUpRight size={18} aria-hidden="true"/></Link>
+            <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
+          </div>
+          <div className="jrv2-lab-preview" aria-label="Illustrative merchant content to storefront architecture">
+            <div className="jrv2-lab-preview-top"><span>MODULAR THEME ARCHITECTURE</span><span>01 / 04</span></div>
+            <div className="jrv2-lab-preview-hero"><span>MERCHANT SETTINGS</span><strong>Schema → JSON → Liquid</strong><p>Independent template settings feed reusable sections and nested blocks.</p></div>
+            <div className="jrv2-lab-preview-grid"><div><Layers3 size={21} aria-hidden="true"/><strong>Reusable blocks</strong><small>Content · Media · CTA</small></div><div><Code2 size={21} aria-hidden="true"/><strong>Documented code</strong><small>Source · Tests · Handover</small></div></div>
           </div>
         </div>
       </section>
