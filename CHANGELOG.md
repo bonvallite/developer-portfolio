@@ -1101,3 +1101,8 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - Files: app/resume/layout.tsx, app/projects/storefront-engineering/layout.tsx, app/sitemap.ts, tests/seo-rendered-metadata.mjs, CHANGELOG.md.
 - Remove duplicate JRV title suffixes by inheriting root template; include explicitly indexable storefront case study in sitemap. Preserve résumé noindex/nofollow/noarchive and canonical policy. Add rendered title, sitemap and privacy regression assertions.
 - Validation: source inspection against production release PR #111; CI and preview validation pending. No production deployment.
+
+## 2026-11-29 — Shared service deliverables and Shopify development candidate
+- Branch: feat/service-deliverables. Files: app/components/ServicePage.tsx, app/components/cinematic-service.css, app/shopify-developer/page.tsx, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
+- Add optional merchant challenges, scoped deliverables and native FAQ sections; populate Shopify development with merchant editing, Figma implementation, premium theme upgrades and documented release guidance. Reuse existing cards and canonical JRV tokens; preserve metadata, evidence, contact and consent behaviour. No Shopify theme or production changes.
+- Validation: source and design guide reviewed; build, browser and accessibility QA pending.
