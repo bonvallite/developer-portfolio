@@ -1,0 +1,41 @@
+name: Theme engineering browser QA
+on:
+  pull_request:
+    paths:
+      - 'app/theme-engineering/**'
+      - 'tests/theme-engineering/**'
+      - '.github/workflows/theme-engineering-qa.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/layout.tsx'
+      - 'app/globals.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Launch production server and run browser tests
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/theme-engineering-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/theme-engineering >/dev/null; then
+              BASE_URL=http://127.0.0.1:3000 node tests/theme-engineering/browser-qa.mjs
+              exit $?
+            fi
+            sleep 2
+          done
+          cat /tmp/theme-engineering-server.log
+          exit 1
