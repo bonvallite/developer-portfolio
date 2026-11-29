@@ -11,21 +11,21 @@ const layout = read('app/layout.tsx');
 const styles = read('app/components/consent-manager.css');
 const notice = read('app/privacy/page.tsx');
 
-test('mobile privacy notice appears before main and is no longer a fixed overlay', () => {
+test('privacy notice and footer settings never form a viewport overlay', () => {
   assert.match(layout, /<ConsentManager\s*\/>\s*\{children\}/);
-  assert.match(styles, /@media\(max-width:800px\)\{body\{padding-bottom:/);
-  assert.match(styles, /\.jrv-consent\{position:relative;z-index:2;flex-direction:column/);
-  assert.match(styles, /max-width:720px;margin:12px auto 0/);
+  assert.match(layout, /\{children\}\s*<div id="jrv-privacy-footer"/);
+  assert.match(styles, /\.jrv-consent\{position:relative/);
+  assert.match(styles, /\.jrv-consent-settings\{position:static/);
   assert.match(styles, /safe-area-inset-bottom/);
   assert.match(styles, /@media\(max-width:350px\)\{\.jrv-consent-actions\{flex-direction:column\}/);
   assert.match(styles, /min-height:48px/);
-  assert.match(styles, /\.jrv-consent-settings\[aria-expanded="true"\]\{display:none\}/);
-  assert.match(styles, /\.jrv-consent-settings\{position:fixed/);
-  const serviceCss = read('app/components/cinematic-service.css');
-  const globalCss = read('app/globals.css');
-  assert.match(serviceCss, /\.jrv-svc \.service-bottom-cta\{padding-bottom:94px\}/);
-  assert.match(globalCss, /bottom:calc\(70px \+ env\(safe-area-inset-bottom\)\)/);
-  assert.doesNotMatch(styles, /@media\(max-width:800px\)\{\.jrv-consent\{[^}]*position:fixed/);
+  assert.doesNotMatch(styles, /position:\s*(fixed|sticky)/);
+  assert.doesNotMatch(styles, /body\{padding-bottom:/);
+  assert.match(manager, /createPortal/);
+  assert.match(manager, /!manual && panel/);
+  assert.match(manager, /manual && panel/);
+  assert.match(manager, /setFooterTarget\(document\.getElementById\('jrv-privacy-footer'\)\)/);
+  assert.match(read('app/components/QuickContactDock.tsx'), /&& !footerVisible/);
 });
 
 test('panel has accessible heading and restores focus only after intentional reopening', () => {
@@ -35,7 +35,7 @@ test('panel has accessible heading and restores focus only after intentional reo
   assert.match(manager, /headingRef\.current\?\.focus\(\)/);
   assert.match(manager, /settingsRef\.current\?\.focus\(\)/);
   assert.match(manager, /aria-controls="jrv-consent-panel"/);
-  assert.match(manager, /aria-expanded=\{open\}/);
+  assert.match(manager, /aria-expanded=\{open && manual\}/);
   assert.match(manager, /if \(event\.key === 'Escape'\)/);
   assert.match(manager, /dismissWithoutConsent\(\)/);
 });

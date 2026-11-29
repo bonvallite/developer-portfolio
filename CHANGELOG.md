@@ -1,3 +1,12 @@
+## 2026-11-29 - Non-floating privacy choices candidate
+
+- **Target:** JRV developer portfolio, review branch `fix/privacy-notice-footer-20261129`, based on main `1c874fdbbe1109dc3e3419ce9fba90543915f252`. No Shopify theme or production change.
+- **Files:** `app/components/ConsentManager.tsx`, `app/components/consent-manager.css`, `app/layout.tsx`, `app/privacy/page.tsx`, `app/components/QuickContactDock.tsx`, `app/globals.css`, `app/components/cinematic-service.css`, `tests/privacy-choice-layout.test.mjs`, `tests/mobile-privacy-accessibility-browser-qa.mjs`, `tests/homepage-browser-qa.mjs`, `tests/site-analytics.test.mjs`, `tests/consent-first-paint-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `docs/ENQUIRY_JOURNEY.md`, `README.md`, `CHANGELOG.md`.
+- **Change and reason:** Remove the persistent floating privacy pill and desktop overlay; keep a compact in-flow initial notice with existing pre-paint suppression. After either saved choice, only a discreet ordinary end-of-page settings control remains. Manual reopening stays in the footer, and the contact dock hides when that footer is visible. Remove obsolete privacy-specific mobile spacing. Preserve explicit analytics opt-in, storage key, withdrawal reload, Escape dismissal without consent, JRV tokens and contact options.
+- **Documentation:** Updated implementation comments, public privacy wording, maintained design rules/history, README and enquiry journey; preserve prior release records.
+- **Validation:** Reviewed current source and existing regression contracts, updated source and browser tests for normal flow, footer-only reopening, keyboard focus, both saved decisions, reloads, first-paint suppression, and contact access. Exact-head CI, preview and visual verification pending; no claim of legal compliance or external vendor audit.
+- **Release/recovery:** Unmerged review branch; main remains at the verified base until separate approval.
+
 ## 2026-11-29 - Hero select accessibility and QA fix
 
 - Files: app/theme-engineering/HeroSimulator.tsx, CHANGELOG.md.

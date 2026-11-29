@@ -281,3 +281,7 @@ Both `/resume/classic` and `/resume/ats` use a legible single-column printable l
 ## Classic résumé refinement (20 November 2026)
 
 The Classic-only visual refresh introduces an ivory, teal and soft-gold document identity for `/resume/classic`. It covers the web preview, PDF masthead and Word typography without altering the ATS version, shared résumé facts, export paths, or `noindex` controls. Before shipping, review the actual page breaks and downloadable file renders in addition to automated checks.
+
+## 29 November 2026: non-floating privacy choices (candidate)
+
+The compact notice appears in normal flow only on an unresolved first visit. Either saved decision hides the panel, including before hydration on return. A quiet end-of-page Privacy choices control opens preferences in the footer instead of over the content; withdrawal still reloads the document. The case-study contact dock gives way at the footer. This candidate supersedes the older floating pill; no new trackers, dependencies or palette changes. Exact-head CI, preview and release approval pending.
