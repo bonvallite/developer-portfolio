@@ -1124,3 +1124,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - Added four conversion challenges, four scoped audit/specification/measurement deliverables and five FAQs covering GA4 and Shopify differences, checkout entitlement constraints, testing suitability and mobile UX.
 - Clarified hypothesis versus observed outcomes and avoided uplift guarantees. Existing metadata, four evidence links, merchant/hiring contact and privacy paths retained. Inline documentation updated.
 - Validation: source review and committed content; exact-head build, browser, accessibility and preview validation pending. No production deployment.
+
+## 2026-11-29 — PR #114 targeted service regression tests
+- Added tests/service-expansion.test.mjs to assert four challenges, four deliverables and five FAQs per service page, shared section labels, native disclosure semantics, canonical metadata, contact intent markers and focus styles.
+- Validation: GitHub Actions run 46255888369 succeeded, including Node tests, TypeScript, production build, rendered SEO and existing browser QA; Vercel preview dpl_D2zaC5Vi3TTR94zxq5KVuU3t4Awy READY for c2d2e1f. Targeted live FAQ keyboard/visual QA not yet performed. No production changes.
