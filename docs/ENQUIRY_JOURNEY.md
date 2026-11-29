@@ -39,3 +39,7 @@ Contact choices are links, remain keyboard-operable and have visible focus outli
 - **GitHub CI:** [Run 45096347418](https://github.com/bonvallite/developer-portfolio/actions/runs/45096347418) passed source safety, unit/Python, TypeScript, Next.js build, rendered SEO, all previously published browser suites, and dedicated 1366px/390px hiring and merchant paths. The subsequent merge commit passed source validation in run 45097176393; its browser job is intentionally PR-only.
 - **Vercel:** Exact-head preview `dpl_2T9NHfJC7CW4Bff2W5jgDog6kJt5` READY, production `dpl_8biWWYLeNYHi4n7txq9KmuVdF47X` READY with `www.jrvallite.com` and `jrvallite.com` aliases.
 - **Limitations:** Vercel readiness and local browser testing do not prove external email delivery, successful receipt of an enquiry, accessibility in every assistive technology, or new organic search indexing. The previously observed pre-consent mobile privacy overlay is separately documented for UX review. No production Shopify themes, Workers, customer records, GTM or GA4 were changed by this release.
+
+## 29 November 2026: Direct contact candidate
+
+The homepage composer offers owner-confirmed WhatsApp (`https://wa.me/639075480000`), FaceTime (`facetime:+639075480000`) and iMessage/SMS (`sms:+639075480000`) alongside the existing email workflow. These fixed destinations do not transmit the local brief or reuse email analytics markers. External app availability depends on device and registration; email remains a fallback. No message is sent automatically. Browser and device validation pending.
