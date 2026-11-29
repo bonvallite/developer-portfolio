@@ -148,5 +148,5 @@ Uses existing te-lab and te-tabs styles, canonical tokens, bounded source panel 
 
 Reference trace candidate: numbered source lines, teal active highlights, manual stage controls and optional scoped GSAP replay. Existing tokens retained; browser QA pending.
 
-### 29 November 2026 — Service deliverables candidate
-Optional merchant challenges and deliverables reuse existing responsive service cards. Native FAQ disclosures use canonical JRV surface, border, foreground, muted, teal and focus tokens with 44px minimum summary height. No animation, new tracking or palette changes. Browser QA pending.
+### 29 November 2026 — Service deliverables, released and browser-validated
+Optional merchant challenges and deliverables reuse existing responsive service cards. Native FAQ disclosures use canonical JRV surface, border, foreground, muted, teal and focus tokens with 44px minimum summary height. No animation, new tracking or palette changes. Live production QA for four routes at 1440 px, 390 px, and 320 px confirmed Enter/Space activation, visible focus outline, page fit, and FAQ hit areas (minimum observed 56 px); this is not an exhaustive assistive-technology or visual regression audit. See `docs/releases/pr-114-production-qa-2026-11-29.md`.
