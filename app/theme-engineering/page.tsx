@@ -18,5 +18,7 @@ export const dynamic = 'force-static';
 export default function Page(){
  const paths=["sections/custom-hero.liquid","blocks/_hero-group.liquid","blocks/_hero-slide.liquid","templates/index.json","templates/collection.json","templates/page.campaign.json","README.md","pa-theme-changelog.md"];
  const sources=Object.fromEntries(paths.map(path=>[path,readFileSync(join(process.cwd(),'examples/shopify/modular-hero',path),'utf8')]));
- return <main><EngineeringLab/><div className="te-lab"><ReferenceExplorer sources={sources}/></div></main>;
+ // Describe the visible educational showcase, not a live Shopify app or merchant deployment.
+ const schema=JSON.stringify({'@context':'https://schema.org','@type':'WebPage','@id':'https://www.jrvallite.com/theme-engineering#webpage',url:'https://www.jrvallite.com/theme-engineering',name:'Custom Shopify storefronts. Built to evolve.',description,isPartOf:{'@id':'https://www.jrvallite.com/#website'},about:{'@id':'https://www.jrvallite.com/shopify-developer#service'}}).replace(/</g,'\\u003c');
+ return <main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:schema}}/><EngineeringLab/><div className="te-lab"><ReferenceExplorer sources={sources}/></div></main>;
 }
