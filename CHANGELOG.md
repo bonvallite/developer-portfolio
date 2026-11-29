@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Service-led Theme Engineering presentation
+
+- **Files:** EngineeringLab.tsx, theme-engineering.css, route README, CHANGELOG.md.
+- **Why:** prioritise client outcomes, hero simulator access, section navigation and shared JRV action styling. Keep hero text visible during entrance motion and bound source inspector height.
+- **Validation:** source review only; exact-head CI and visual review pending. No production merge.
+
+
 ## 2026-11-29 - Hero template reuse and campaign scheduling
 
 - **Files:** HeroSimulator.tsx, CHANGELOG.md.
