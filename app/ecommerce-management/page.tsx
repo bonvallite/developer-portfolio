@@ -17,6 +17,27 @@ const content: ServiceContent = {
   "heading": "Ecommerce Management for Shopify operations and growth",
   "lead": "Hands-on ecommerce operations with the technical depth to diagnose storefront problems, maintain product information, review performance, and coordinate improvements.",
   "audience": "For retailers and hiring teams seeking an ecommerce manager who can connect commercial priorities with Shopify execution.",
+  // Operational deliverables are scoped with the merchant; reporting findings are
+  // evidence-led and do not imply guaranteed revenue or conversion improvements.
+  challenges: [
+    { title: "Catalogue quality is inconsistent", description: "Audit product information, images, collection structure, metafields and merchandising rules to identify gaps and establish repeatable standards." },
+    { title: "Campaign launches depend on manual coordination", description: "Plan promotional content, discount eligibility, landing pages and operational dependencies with clear owners and release checks." },
+    { title: "Sales and marketing reports disagree", description: "Reconcile Shopify and analytics definitions, investigate attribution and tracking discrepancies, and report limitations alongside decisions." },
+    { title: "Operational rules are difficult to maintain", description: "Review fulfilment, shipping, subscriptions, B2B purchasing and Shopify Flow dependencies before changing customer-facing behaviour." }
+  ],
+  deliverables: [
+    { title: "Catalogue and merchandising audit", description: "Prioritised findings covering product data, collection presentation, content consistency and maintainable update procedures." },
+    { title: "Campaign implementation plan", description: "A documented calendar, storefront requirements, discount checks, stakeholder approvals and rollback considerations." },
+    { title: "Ecommerce performance reporting", description: "Defined metrics, source comparisons, funnel observations and a prioritised action register with measurement caveats." },
+    { title: "Operational runbooks and handover", description: "Workflow documentation, ownership and escalation notes, QA evidence and ongoing maintenance recommendations." }
+  ],
+  questions: [
+    { question: "Can you manage both Shopify content and technical improvements?", answer: "Yes. The engagement can combine catalogue and campaign operations with scoped theme, workflow or integration work, subject to access and priorities." },
+    { question: "Do you manage promotions and seasonal launches?", answer: "I can plan and implement agreed campaign pages, merchandising and discount rules, with checks for eligibility, dates, delivery constraints and approval." },
+    { question: "Can you fix differences between Shopify and GA4 reports?", answer: "I can investigate tracking setup, event definitions, attribution and reporting windows. Some differences are inherent to the platforms and may not be fully removable." },
+    { question: "Can you support Shopify B2B and subscriptions?", answer: "I can review catalogue access, pricing, order rules and subscription interactions within the capabilities of the store plan and installed apps." },
+    { question: "Will ecommerce management guarantee sales growth?", answer: "No. Improvements are prioritised using available evidence, but results depend on traffic, offer, pricing, operations and external conditions." }
+  ],
   "areas": [
     {
       "title": "Catalogue and merchandising",

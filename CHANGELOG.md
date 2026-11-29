@@ -1101,3 +1101,30 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - Files: app/resume/layout.tsx, app/projects/storefront-engineering/layout.tsx, app/sitemap.ts, tests/seo-rendered-metadata.mjs, CHANGELOG.md.
 - Remove duplicate JRV title suffixes by inheriting root template; include explicitly indexable storefront case study in sitemap. Preserve résumé noindex/nofollow/noarchive and canonical policy. Add rendered title, sitemap and privacy regression assertions.
 - Validation: source inspection against production release PR #111; CI and preview validation pending. No production deployment.
+
+## 2026-11-29 — Shared service deliverables and Shopify development candidate
+- Branch: feat/service-deliverables. Files: app/components/ServicePage.tsx, app/components/cinematic-service.css, app/shopify-developer/page.tsx, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
+- Add optional merchant challenges, scoped deliverables and native FAQ sections; populate Shopify development with merchant editing, Figma implementation, premium theme upgrades and documented release guidance. Reuse existing cards and canonical JRV tokens; preserve metadata, evidence, contact and consent behaviour. No Shopify theme or production changes.
+- Validation: source and design guide reviewed; build, browser and accessibility QA pending.
+
+## 2026-11-29 — Custom Shopify app and API service expansion
+- Branch: feat/service-deliverables. File: app/shopify-app-development/page.tsx.
+- Added merchant integration challenges, scoped architecture/application/security/handover deliverables and five operational FAQs. Covers idempotency, retries, monitoring, data contracts, permissions and third-party availability without claiming guaranteed real-time processing or public App Store publication.
+- Reuses optional server-rendered ServicePage sections, native FAQ styling and existing technical evidence; canonical, contact, consent and related-service routes unchanged. Inline documentation updated. No Shopify production system changed.
+- Validation: reviewed source and committed new content; exact-head CI, preview and responsive browser checks pending.
+
+## 2026-11-29 — Ecommerce management service expansion
+- Branch: feat/service-deliverables. File: app/ecommerce-management/page.tsx.
+- Added four merchant challenges, four scoped deliverables and five FAQs covering catalogue quality, seasonal campaigns, analytics reconciliation, Shopify B2B, subscriptions and operational handover.
+- Clarified that plan/app entitlements, data quality and external conditions constrain outcomes; no guaranteed revenue uplift. Existing metadata, technical evidence, merchant/hiring contact paths and privacy behaviour preserved. Inline documentation updated.
+- Validation: reviewed existing source and committed changes; exact-head CI, preview, responsive and accessibility QA pending. No Shopify theme or portfolio production deployment.
+
+## 2026-11-29 — Shopify conversion optimisation service expansion
+- Branch: feat/service-deliverables. File: app/shopify-cro/page.tsx.
+- Added four conversion challenges, four scoped audit/specification/measurement deliverables and five FAQs covering GA4 and Shopify differences, checkout entitlement constraints, testing suitability and mobile UX.
+- Clarified hypothesis versus observed outcomes and avoided uplift guarantees. Existing metadata, four evidence links, merchant/hiring contact and privacy paths retained. Inline documentation updated.
+- Validation: source review and committed content; exact-head build, browser, accessibility and preview validation pending. No production deployment.
+
+## 2026-11-29 — PR #114 targeted service regression tests
+- Added tests/service-expansion.test.mjs to assert four challenges, four deliverables and five FAQs per service page, shared section labels, native disclosure semantics, canonical metadata, contact intent markers and focus styles.
+- Validation: GitHub Actions run 46255888369 succeeded, including Node tests, TypeScript, production build, rendered SEO and existing browser QA; Vercel preview dpl_D2zaC5Vi3TTR94zxq5KVuU3t4Awy READY for c2d2e1f. Targeted live FAQ keyboard/visual QA not yet performed. No production changes.
