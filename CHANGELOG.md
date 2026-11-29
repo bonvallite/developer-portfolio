@@ -1,3 +1,8 @@
+## 2026-11-29 - Hero select accessibility and QA fix
+
+- Files: app/theme-engineering/HeroSimulator.tsx, CHANGELOG.md.
+- Browser run 46209084115 timed out on exact Template label; explicit accessible names for hero selects avoid option text affecting name matching. Build and portfolio checks passed on 449803c. New CI verification pending.
+
 # Portfolio changelog
 
 ## 2026-11-29 - Expanded Theme Engineering regression checks
