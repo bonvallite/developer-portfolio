@@ -1,5 +1,12 @@
 # Portfolio changelog
 
+## 2026-11-29 - Hero source inspector candidate
+
+- **Files:** HeroSimulator.tsx, CHANGELOG.md.
+- **Why:** illustrate static group IDs, section/group/slide schemas, nested JSON and GSAP-driven source tab selection with relevant line highlights. No live Shopify execution.
+- **Validation:** source review only; exact-head build, browser QA and Shopify syntax validation pending. No production merge.
+
+
 ## 2026-11-29 - Independent hero block groups
 
 - **Files:** HeroSimulator.tsx, CHANGELOG.md.
