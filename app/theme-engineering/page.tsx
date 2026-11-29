@@ -9,7 +9,7 @@ const description = 'Custom Shopify theme development with reusable Liquid secti
 export const metadata: Metadata = {
  title:'Custom Shopify Theme Development & Engineering',
  description,
- alternates:{canonical:'/theme-engineering'},
+ alternates: { canonical: '/theme-engineering' },
  robots:{index:process.env.VERCEL_ENV !== 'preview',follow:true},
  openGraph:{title:'Custom Shopify Theme Development & Engineering | JRV',description,url:'https://www.jrvallite.com/theme-engineering'}
 };
