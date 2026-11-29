@@ -1,3 +1,9 @@
+## 2026-11-29 - Section 07 direct contact card refinement
+
+- Files: app/page.tsx, app/components/LeadComposer.tsx, app/cinematic-home.css, docs/ENQUIRY_JOURNEY.md, CHANGELOG.md.
+- Move WhatsApp, FaceTime and iMessage/SMS above the email composer and add equal-priority direct email card. Use existing Ember & Teal tokens, four-column desktop and two-column narrow-screen layouts; retain fixed public destinations and the original email workflow.
+- Validation: source review; revised exact-head CI, responsive visual and native handoff checks pending. No production merge.
+
 ## 2026-11-29 - Direct contact channels
 
 - Files: app/components/LeadComposer.tsx, docs/ENQUIRY_JOURNEY.md, CHANGELOG.md.
