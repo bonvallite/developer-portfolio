@@ -25,3 +25,5 @@ Examples are educational, not drop-in Shopify implementations. Campaign dates ar
 
 ## Actual reference explorer
 The static route reads an explicit allowlist of original Liquid, JSON and documentation files at build time and passes text to ReferenceExplorer. No runtime filesystem requests or Liquid execution. Initial reference commit cd6d99f passed Theme Check run 46219468771; current candidate build and browser validation pending. Existing simulations remain illustrative.
+
+ReferenceExplorer adds seven manually selectable stages, scoped GSAP replay, stop control, reduced-motion final-stage shortcut and source anchors resolved from actual file text. The trace explains execution rather than evaluating Liquid. Exact-head browser checks pending.
