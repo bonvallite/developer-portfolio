@@ -1,0 +1,22 @@
+name: Shopify reference Theme Check
+on:
+  push:
+    paths:
+      - 'examples/shopify/modular-hero/**'
+      - '.github/workflows/shopify-reference-qa.yml'
+  pull_request:
+    paths:
+      - 'examples/shopify/modular-hero/**'
+      - '.github/workflows/shopify-reference-qa.yml'
+permissions:
+  contents: read
+jobs:
+  theme-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Static validation only; no store credentials or deployment.
+      - run: npx --yes @shopify/cli@latest theme check --path examples/shopify/modular-hero
