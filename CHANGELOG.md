@@ -1,4 +1,65 @@
+## 2026-11-29 - Hero select accessibility and QA fix
+
+- Files: app/theme-engineering/HeroSimulator.tsx, CHANGELOG.md.
+- Browser run 46209084115 timed out on exact Template label; explicit accessible names for hero selects avoid option text affecting name matching. Build and portfolio checks passed on 449803c. New CI verification pending.
+
 # Portfolio changelog
+
+## 2026-11-29 - Expanded Theme Engineering regression checks
+
+- **Files:** tests/theme-engineering/browser-qa.mjs, CHANGELOG.md.
+- **Why:** cover stable slide IDs, reordering/removal, template isolation, inclusive/exclusive campaign boundaries, invalid dates, reduced-motion replay, animated final stage and computed JRV background/foreground at three viewport widths.
+- **Validation:** tests authored; exact-head CI results pending. No production merge.
+
+
+## 2026-11-29 - Service-led Theme Engineering presentation
+
+- **Files:** EngineeringLab.tsx, theme-engineering.css, route README, CHANGELOG.md.
+- **Why:** prioritise client outcomes, hero simulator access, section navigation and shared JRV action styling. Keep hero text visible during entrance motion and bound source inspector height.
+- **Validation:** source review only; exact-head CI and visual review pending. No production merge.
+
+
+## 2026-11-29 - Hero template reuse and campaign scheduling
+
+- **Files:** HeroSimulator.tsx, CHANGELOG.md.
+- **Why:** independent homepage, collection and landing instances; per-template date settings and separate customer preview with evergreen fallback. UTC date-only simulation; start inclusive/end exclusive. Illustrative Liquid schedule source requires Shopify timezone, caching and syntax validation.
+- **Validation:** source review only; exact-head build and browser QA pending. No production merge.
+
+
+## 2026-11-29 - Hero source inspector candidate
+
+- **Files:** HeroSimulator.tsx, CHANGELOG.md.
+- **Why:** illustrate static group IDs, section/group/slide schemas, nested JSON and GSAP-driven source tab selection with relevant line highlights. No live Shopify execution.
+- **Validation:** source review only; exact-head build, browser QA and Shopify syntax validation pending. No production merge.
+
+
+## 2026-11-29 - Independent hero block groups
+
+- **Files:** HeroSimulator.tsx, CHANGELOG.md.
+- **Why:** independent regular/campaign slides, stable local IDs, selection, add/remove/reorder and matching nested JSON. Keep one to eight slides per group in this educational model; fixed groups are not deletable.
+- **Validation:** source review; build and browser QA pending. No production merge.
+
+
+## 2026-11-29 - Nested hero simulator candidate
+
+- **Files:** HeroSimulator.tsx, EngineeringLab.tsx, CHANGELOG.md.
+- **Why:** illustrate merchant settings, nested JSON groups, slide schema and Liquid media rendering with scoped GSAP replay and existing JRV styles. Fictional media and shared sample settings; not executable Shopify code.
+- **Validation:** exact-head build and browser checks pending; no production merge.
+
+
+## 2026-11-29 - Merchant-managed theme architecture narrative
+
+- **Files:** app/theme-engineering/EngineeringLab.tsx, CHANGELOG.md.
+- **Why:** explain reusable hero sections, nested blocks, JSON settings and developer versus merchant responsibilities with fictional filenames. Preserve existing interactive labs and shared palette.
+- **Validation:** source review only; exact-head build and browser QA pending. No production merge or Shopify changes.
+
+
+## 2026-11-29 - Theme Engineering palette alignment candidate
+
+- **Files:** app/theme-engineering/theme-engineering.css, docs/JRV_DESIGN_SYSTEM.md, CHANGELOG.md.
+- **Why:** replace independent green/gold interface with existing Obsidian/Electric Teal/Ember tokens; preserve fictional product artwork and intentional light previews. Improve focus, selected tabs and touch targets. No homepage or global token changes.
+- **Validation:** source mapping reviewed against v1.15; CI and visual preview pending. No production merge.
+
 
 ## 2026-11-27 - Mobile first-paint stability candidate (PR #107 draft)
 

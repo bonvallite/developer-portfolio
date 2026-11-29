@@ -23,6 +23,35 @@ try {
   assert.equal(await feature.locator('[data-feature-product]').count(),2);
   await feature.locator('input[type=date]').fill('2026-12-09');
   assert.ok((await feature.locator('[data-campaign-preview]').textContent()).includes('Evergreen'));
+  // Hero editor: stable identity, independent template settings and date boundaries.
+  const hero=page.locator('#hero-simulator');
+  const readJSON=async()=>{await hero.getByRole('button',{name:'JSON',exact:true}).click();return JSON.parse((await hero.locator('pre code span').allTextContents()).map(line=>line.replace(/^\d+  /,'')).join('\n'));};
+  await hero.getByLabel('Hero heading',{exact:true}).fill('Homepage QA');
+  await hero.getByRole('button',{name:'Add slide',exact:true}).click();
+  const id=await hero.getByLabel('Selected slide').inputValue();
+  await hero.getByLabel('Hero heading',{exact:true}).fill('Independent QA slide');
+  await hero.getByRole('button',{name:'Move slide up'}).click();
+  let json=await readJSON();
+  assert.equal(json.sections.hero.blocks.regular.block_order[1],id);
+  assert.equal(json.sections.hero.blocks.regular.blocks[id].settings.heading,'Independent QA slide');
+  await hero.getByRole('button',{name:'Remove slide'}).click();
+  json=await readJSON();
+  assert.ok(!json.sections.hero.blocks.regular.blocks[id]);
+  await hero.getByLabel('Template',{exact:true}).selectOption('collection');
+  assert.equal(await hero.getByLabel('Hero heading',{exact:true}).inputValue(),'Explore essentials');
+  await hero.getByLabel('Template',{exact:true}).selectOption('index');
+  assert.equal(await hero.getByLabel('Hero heading',{exact:true}).inputValue(),'Homepage QA');
+  await hero.getByLabel('Enable scheduled campaign').check();
+  for(const [date,expected] of [['2026-11-30','Evergreen'],['2026-12-01','Campaign'],['2026-12-08','Campaign'],['2026-12-09','Evergreen']]){
+   await hero.getByLabel('Simulated UTC date').fill(date);
+   assert.ok((await hero.locator('[data-scheduled-hero] small').textContent()).includes(expected));
+  }
+  await hero.getByLabel('End date',{exact:true}).fill('2026-11-30');
+  assert.ok((await hero.locator('[data-scheduled-hero] small').textContent()).includes('Evergreen'));
+  await hero.getByRole('button',{name:'Replay hero rendering'}).click();
+  assert.equal(await hero.locator('.te-current strong').textContent(),'Storefront');
+  const palette=await page.locator('.te-lab').evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color}));
+  assert.deepEqual(palette,{bg:'rgb(11, 20, 25)',fg:'rgb(234, 244, 243)'});
   assert.deepEqual(errors,[]);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
   await page.close();
@@ -32,6 +61,8 @@ try {
  await motion.getByRole('button',{name:'Replay data flow'}).click();
  await motion.locator('#code-explorer').getByText('Storefront',{exact:true}).last().waitFor();
  await motion.getByRole('button',{name:'Replay component distribution'}).click();
+ await motion.getByRole('button',{name:'Replay hero rendering'}).click();
+ await motion.locator('#hero-simulator .te-current').filter({hasText:'Storefront'}).waitFor();
  await motion.close();
  console.log('Theme engineering browser checks passed');
 } finally {await browser.close();}
