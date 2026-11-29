@@ -145,3 +145,5 @@ Phase 10 candidate: all-viewport chapter index, compact wrapping header and dire
 
 ### 29 November 2026 — Reference explorer candidate
 Uses existing te-lab and te-tabs styles, canonical tokens, bounded source panel and 44px file controls. No palette changes. Exact-head browser validation pending.
+
+Reference trace candidate: numbered source lines, teal active highlights, manual stage controls and optional scoped GSAP replay. Existing tokens retained; browser QA pending.
