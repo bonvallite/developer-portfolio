@@ -10,5 +10,5 @@ export const dynamic = 'force-static';
 export default function Page(){
  const paths=["sections/custom-hero.liquid","blocks/_hero-group.liquid","blocks/_hero-slide.liquid","templates/index.json","templates/collection.json","templates/page.campaign.json","README.md","pa-theme-changelog.md"];
  const sources=Object.fromEntries(paths.map(path=>[path,readFileSync(join(process.cwd(),'examples/shopify/modular-hero',path),'utf8')]));
- return <main><EngineeringLab/><div className="te-shell"><ReferenceExplorer sources={sources}/></div></main>;
+ return <main><EngineeringLab/><div className="te-lab"><ReferenceExplorer sources={sources}/></div></main>;
 }
