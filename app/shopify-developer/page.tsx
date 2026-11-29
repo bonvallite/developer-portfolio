@@ -51,7 +51,9 @@ const content: ServiceContent = {
       "description": "Test critical pages, responsive states, and relevant journeys; document limitations and follow-up work."
     }
   ],
+  // Link to the published source-backed showcase alongside existing evidence.
   "evidence": [
+    {title:"Custom Shopify theme engineering",description:"Explore reusable Liquid sections, nested blocks, merchant-managed JSON templates and the actual reference source.",href:"/theme-engineering"},
     {
       "title": "Custom homepage architecture",
       "description": "A modular Shopify homepage case study with responsive sections and theme-editor considerations.",
