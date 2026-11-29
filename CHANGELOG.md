@@ -1118,3 +1118,9 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - Added four merchant challenges, four scoped deliverables and five FAQs covering catalogue quality, seasonal campaigns, analytics reconciliation, Shopify B2B, subscriptions and operational handover.
 - Clarified that plan/app entitlements, data quality and external conditions constrain outcomes; no guaranteed revenue uplift. Existing metadata, technical evidence, merchant/hiring contact paths and privacy behaviour preserved. Inline documentation updated.
 - Validation: reviewed existing source and committed changes; exact-head CI, preview, responsive and accessibility QA pending. No Shopify theme or portfolio production deployment.
+
+## 2026-11-29 — Shopify conversion optimisation service expansion
+- Branch: feat/service-deliverables. File: app/shopify-cro/page.tsx.
+- Added four conversion challenges, four scoped audit/specification/measurement deliverables and five FAQs covering GA4 and Shopify differences, checkout entitlement constraints, testing suitability and mobile UX.
+- Clarified hypothesis versus observed outcomes and avoided uplift guarantees. Existing metadata, four evidence links, merchant/hiring contact and privacy paths retained. Inline documentation updated.
+- Validation: source review and committed content; exact-head build, browser, accessibility and preview validation pending. No production deployment.
