@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import CodeExplorer from './CodeExplorer';
+import VisualEngineering from './VisualEngineering';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -41,6 +42,7 @@ export default function EngineeringLab(){
  <section><h2>From requirement to release</h2><ol>{steps.map(step=><li data-reveal key={step}>{step}</li>)}</ol></section>
  <section id="editor"><h2>Try a reusable section</h2><p>Illustrative theme editor, using fictional content and local state. No Shopify connection.</p><div className="te-editor"><aside><label>Heading<input value={heading} onChange={e=>setHeading(e.target.value)}/></label><label>Columns<select value={columns} onChange={e=>setColumns(Number(e.target.value))}>{[2,3,4].map(n=><option key={n}>{n}</option>)}</select></label><label>Gap: {gap}px<input type="range" min="4" max="32" value={gap} onChange={e=>setGap(Number(e.target.value))}/></label><label><input type="checkbox" checked={dark} onChange={e=>setDark(e.target.checked)}/> Dark colour scheme</label>{cards.map((card,i)=><label key={i}>Block {i+1}<input value={card} onChange={e=>setCards(old=>old.map((v,j)=>i===j?e.target.value:v))}/><button disabled={i===0} onClick={()=>setCards(old=>{const next=[...old];[next[i-1],next[i]]=[next[i],next[i-1]];return next;})}>Move up</button><button onClick={()=>setCards(old=>old.filter((_,j)=>j!==i))}>Remove</button></label>)}<button disabled={cards.length>=8} onClick={()=>setCards(old=>[...old,'New collection'])}>Add block</button></aside><div className={'te-preview '+(dark?'te-dark':'')}><h3>{heading}</h3><div className="te-cards" style={{gridTemplateColumns:'repeat('+columns+',minmax(0,1fr))',gap}}>{cards.map((card,i)=><article data-card key={i}><div className="te-art" aria-hidden="true"/><strong>{card}</strong><span>Collection preview</span></article>)}</div></div></div><h3>Saved configuration (illustrative)</h3><pre>{JSON.stringify(config,null,2)}</pre></section>
  <CodeExplorer/>
+ <VisualEngineering/>
  <section><h2>Build once. Reuse across templates.</h2><div className="te-grid">{['Homepage','Landing page','Collection page','Campaign page'].map(page=><article data-reveal key={page}><strong>{page}</strong><p>Shared section code, independent instance settings.</p></article>)}</div></section>
  <section><h2>Advanced feature engineering</h2><div className="te-grid">{['Scheduled campaign switching','Dynamic product and collection tabs','Responsive media and accessible carousels','Custom delivery and commerce integrations'].map(feature=><article data-reveal key={feature}>{feature}</article>)}</div><p>New features require implementation and validation, not just schema changes.</p></section>
  <section><h2>Have a Shopify project in mind?</h2><a href="/#contact">Discuss your project →</a></section></div>;
