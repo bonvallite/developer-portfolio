@@ -1081,3 +1081,7 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 ## 2026-11-29 - Semantic service discoverability (PR #111)
 - Files: app/components/ServicePage.tsx, app/page.tsx, app/theme-engineering/page.tsx, CHANGELOG.md.
 - Added stable WebSite/WebPage/Service identifiers, visible capability descriptions, related evidence URLs and showcase-to-service relationship. No fabricated provider identity, reviews, prices or ranking claims. Existing robots policy retained; no crawler-specific permissions changed. Source review performed; rendered JSON-LD and crawl validation pending.
+
+## 2026-11-29 - Acquisition regression QA (PR #111)
+- Files: app/theme-engineering/page.tsx, tests/theme-engineering/browser-qa.mjs, CHANGELOG.md.
+- Portfolio checks run 46229050435 failed because the existing source guard expects whitespace after canonical colon. Aligned metadata formatting without weakening guard. Added rendered service canonical/schema/navigation, homepage feature, responsive overflow and isolated enquiry draft checks. New CI pending; no production merge.
