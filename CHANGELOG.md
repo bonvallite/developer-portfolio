@@ -1096,3 +1096,8 @@ Entries record changes from 22 October 2026 onwards. Earlier repository history 
 - **Files:** tests/gsap-hero-browser-qa.mjs, CHANGELOG.md.
 - **Why:** Portfolio checks run 46231787928 passed source/build/rendered SEO checks but failed browser QA at the obsolete one-contact-link assertion; Theme engineering browser QA run 46231788017 passed. The project-first hero intentionally has two contact links. Assert each scoped accessible name, destination and visibility, both contact links, the hiring link and unique in-page targets at both motion presets. Keep all existing GSAP transform cleanup, visibility, overflow and browser exception checks. No production application code or design changes.
 - **Validation:** verified previous job conclusions and source markup against c5a138c; new exact-head CI and browser validation pending. No merge or production deployment authorised.
+
+## 2026-11-29 - Metadata and sitemap consistency
+- Files: app/resume/layout.tsx, app/projects/storefront-engineering/layout.tsx, app/sitemap.ts, tests/seo-rendered-metadata.mjs, CHANGELOG.md.
+- Remove duplicate JRV title suffixes by inheriting root template; include explicitly indexable storefront case study in sitemap. Preserve résumé noindex/nofollow/noarchive and canonical policy. Add rendered title, sitemap and privacy regression assertions.
+- Validation: source inspection against production release PR #111; CI and preview validation pending. No production deployment.
