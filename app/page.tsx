@@ -107,6 +107,7 @@ const tenets = [
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': 'https://www.jrvallite.com/#website',
   name: 'JRV | Shopify Commerce Engineering',
   url: 'https://www.jrvallite.com/',
   description: 'Shopify development, ecommerce management, conversion optimisation and custom commerce integrations.',
