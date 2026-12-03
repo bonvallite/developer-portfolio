@@ -28,6 +28,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 **Supporting route-specific shades:** The cinematic homepage also uses approved hover Ember `#FFAB79`. The light editorial demo uses cool paper `#EDF6F4` and dark teal `#102B35`. These are scoped supporting values, not alternative primary brand colours. Reuse `var(--jrv-*)` where possible.
 
+**3 December 2026 foundation candidate:** The homepage inherits canonical root tokens rather than redeclaring them. Its paper alias references `--jrv-fg`; the existing homepage border shade `#31505A` is scoped as `--jrv-home-border` and does not override the shared `--jrv-border` inherited by nested components. Homepage keyboard focus uses `--jrv-focus`. No root token values changed. See [Modern Web Guidance CSS architecture](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/css/css.md). Browser verification pending.
+
 ## Styling rules
 
 1. **Backgrounds and typography:** Use Obsidian, deep teal panels and readable light text on dark pages. Avoid arbitrary gold/bronze as JRV brand accents.
@@ -76,6 +78,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+3 December 2026 — Foundation candidate: remove duplicated homepage canonical tokens, isolate the existing homepage border shade and unify homepage focus colours. `app/cinematic-home.css`, `tests/portfolio-palette.test.mjs`. Source review performed; exact-head CI and browser comparison pending. No production release.
 
 | Date | Version | Decision and affected areas | PR / verification / release |
 | --- | --- | --- | --- |
