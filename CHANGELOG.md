@@ -1,3 +1,10 @@
+## 2026-12-03 — Homepage landmark and keyboard navigation candidate
+
+- Target: portfolio draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/page.tsx`, `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: move main landmark inside the page wrapper, exclude repeated header/footer, make the first meaningful hero label a native skip destination without adding a tab stop, preserve focus indication and sticky-header clearance; remove inherited clipping only for this main. Existing global overflow elsewhere is intentionally unchanged pending route-level QA.
+- Validation: previous candidate `7734394` passed both jobs in Actions run 47064526634; its preview was READY. New browser assertions authored, source review performed, new exact-head CI and manual visual/forced-colours QA pending. No production release.
+
 ## 2026-12-03 — Modern Web foundation candidate
 
 - Target: JRV portfolio, `fix/modern-web-foundation-20261203`, base `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` (main includes merged PR #117; older candidate records are historical).
