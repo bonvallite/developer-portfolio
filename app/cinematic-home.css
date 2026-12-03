@@ -21,6 +21,14 @@
 .jrv2-overline,.jrv2-eyebrow{color:var(--jrv-teal);font-size:11px;font-weight:750;letter-spacing:2.2px;line-height:1.6}
 .jrv2-skip{position:absolute!important;left:20px;top:-100px;z-index:10000;padding:12px 16px;background:#d3f4ed;color:#101f28}
 .jrv2-skip:focus{top:12px}
+/* The native main landmark must not inherit the legacy global main clipping.
+   Keep the sticky header clear of the skip destination at all viewport sizes. */
+.jrv2-page #main-content{overflow:visible}
+.jrv2-page #jrv2-intro{scroll-margin-block-start:120px}
+.jrv2-page #jrv2-intro:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+@media(forced-colors:active){
+  .jrv2-page #jrv2-intro:focus-visible,.jrv2-page .jrv2-skip:focus-visible{outline:3px solid Highlight;outline-offset:4px}
+}
 .jrv2-topline{height:31px;border-bottom:1px solid #ffffff12;background:#0b0d11}
 .jrv2-topline .jrv2-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#848b97;font-size:9px;letter-spacing:2px;font-weight:650}
 .jrv2-header{height:89px;position:sticky;top:0;z-index:70;background:#0c0e13ee;border-bottom:1px solid #ffffff20;backdrop-filter:blur(16px)}
