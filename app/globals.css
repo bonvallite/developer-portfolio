@@ -359,14 +359,13 @@
 .rotation-archive .rotation-cover-link,.rotation-archive .rotation-page-actions>a:last-child{color:#101f28}
 .rotation-archive .rotation-cover-link:hover,.rotation-archive .rotation-page-actions>a:last-child:hover{color:#101f28}
 @media(max-width:440px){.rotation-page-actions{gap:5px}.rotation-page-actions a{font-size:8px;padding:7px 5px}.rotation-heading h2{font-size:clamp(27px,7.5vw,36px)}}
-/* Stable image frames and lightweight loading placeholders. A warm gold shimmer
-   appears only while mShots is pending. It avoids blank panels or layout shift,
-   but cannot reduce the remote service's initial screenshot-generation time. */
-.storefront-screen:not(.is-ready):not(:has(.storefront-shot-unavailable)),.rotation-image:not(.is-ready):not(:has(.rotation-image-fallback)){background:linear-gradient(110deg,#2c2924 15%,#23555c 45%,#2c2924 75%);background-size:200% 100%;animation:pa-preview-skeleton 1.8s ease-in-out infinite}
+/* Same-origin screenshot placeholders keep existing frame dimensions.
+   A static brand gradient avoids continuous background-position painting
+   while lazy images await loading. Missing-image links remain visible. */
+.storefront-screen:not(.is-ready):not(:has(.storefront-shot-unavailable)),.rotation-image:not(.is-ready):not(:has(.rotation-image-fallback)){background:linear-gradient(110deg,var(--jrv-bg),var(--jrv-surface),var(--jrv-bg))}
 .storefront-screen img,.rotation-image img{transition:opacity .25s ease,transform .25s ease}
 .storefront-screen:not(.is-ready) img,.rotation-image:not(.is-ready) img{opacity:0}
 .storefront-screen.is-ready img,.rotation-image.is-ready img{opacity:1}
-@keyframes pa-preview-skeleton{from{background-position:100% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){.storefront-screen,.rotation-image{animation:none!important}.storefront-screen img,.rotation-image img{transition:none!important}}
 
 /* Owner-requested mailbox login shortcut, deliberately separate from the
@@ -378,8 +377,8 @@
 .webmail-shortcut a:focus-visible{outline:2px solid #38c7bc;outline-offset:3px}
 
 
-/* 20 November conversion route: unobtrusive enquiry dock on service and case
-   study pages. Hidden on homepage, privacy and résumé by QuickContactDock.
+/* 20 November conversion route: unobtrusive enquiry dock on long case studies.
+   Hidden on homepage, four services, privacy and résumé by QuickContactDock.
    No dependency on analytics, cookies, third-party forms or JavaScript events. */
 .jrv-quick-dock{position:fixed;z-index:80;bottom:24px;right:24px;display:flex;align-items:center;gap:18px;max-width:620px;background:#181b20ed;border:1px solid #36a6a0;border-radius:10px;color:#d3f4ed;box-shadow:0 18px 50px #0007;padding:15px 18px;backdrop-filter:blur(12px)}
 .jrv-quick-dock>div{display:flex;flex-direction:column;gap:3px}
