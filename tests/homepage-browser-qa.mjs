@@ -103,24 +103,24 @@ try {
     await page.keyboard.press('ArrowRight');
     assert.equal(await choices.first().getAttribute('aria-pressed'), 'true',
       size.name + ': descendant arrow keys do not switch gallery');
-    await showcase.getByRole('button', { name: 'Show Eve Curls' }).click();
+    await showcase.getByRole('button', { name: /^Show (?:\d{2} )?Eve Curls$/ }).click();
     assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(), 'Eve Curls');
     assert.equal(await showcase.locator('.storefront-device').count(), 2,
       size.name + ': one desktop/mobile device pair per selected storefront');
-    await showcase.getByRole('button', { name: 'Show Peter Augustus' }).click();
+    await showcase.getByRole('button', { name: /^Show (?:\d{2} )?Peter Augustus$/ }).click();
     assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(), 'Peter Augustus');
     const siteTarget = await liveSites.first().boundingBox();
     assert.ok(siteTarget && siteTarget.height >= 44,
       size.name + ': published website CTA provides an accessible touch target');
     assert.ok((await liveSites.first().getAttribute('href'))?.startsWith('https://www.peteraugustus.com.au/'));
-    await showcase.getByRole('button', { name: 'Show Axlrodd' }).click();
+    await showcase.getByRole('button', { name: /^Show (?:\d{2} )?Axlrodd$/ }).click();
     assert.equal(await showcase.locator('.storefront-device.desktop .storefront-shot-unavailable').count(), 1,
       size.name + ': excluded desktop capture shows an honest fallback');
     assert.equal(await showcase.locator('.storefront-device.mobile img').count(), 1,
       size.name + ': mobile preview remains a local WebP');
     assert.equal(await showcase.locator('.storefront-device.desktop .storefront-shot-unavailable a').getAttribute('href'),
       'https://axlrodd.com/', size.name + ': fallback links to the original site');
-    await showcase.getByRole('button', { name: 'Show Peter Augustus' }).click();
+    await showcase.getByRole('button', { name: /^Show (?:\d{2} )?Peter Augustus$/ }).click();
     assert.deepEqual(screenshotServiceRequests, [], size.name + ': no third-party screenshot requests');
 
     assert.equal(await page.locator('.jrv2-service').count(), 4, 'Four linked services');

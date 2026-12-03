@@ -102,7 +102,7 @@ try {
       assert.equal(await choices.last().getAttribute('aria-pressed'),'true');
       await page.keyboard.press('Home');
       assert.equal(await choices.first().getAttribute('aria-pressed'),'true');
-      await showcase.getByRole('button',{name:'Show Eve Curls'}).click();
+      await showcase.getByRole('button',{name:/^Show (?:\d{2} )?Eve Curls$/}).click();
       assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(),'Eve Curls');
       const skip=page.getByRole('link',{name:'Skip to main content'});
       await skip.focus(); await page.keyboard.press('Enter');

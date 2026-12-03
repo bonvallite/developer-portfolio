@@ -1,3 +1,9 @@
+## 2026-12-03 — Correct remaining homepage accessible names
+
+- Draft PR #124; files `app/experience/StorefrontShowcase.tsx`, `app/page.tsx`, `tests/homepage-browser-qa.mjs`, `tests/live-production-audit.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `docs/PRODUCTION_AUDIT.md`, `CHANGELOG.md`.
+- Evidence: run 47080096554 passed all three live browser jobs; candidate axe gate failed only on homepage label-in-name (17/13/13 affected nodes). Inspected candidate JSON artefact 15706227454; numbered gallery controls and external site links remained flagged despite aria-hidden numbers. Include visible numbers in accessible names, retain existing action/context and decorative icon exclusions. Adjust browser locators to accept old and new labels during production transition. No visual or palette change, no relaxation of axe severity gate.
+- Candidate verified zero axe violations on five non-homepage routes at all three widths; two interaction sequences passed. Fresh exact-head regression and candidate gate pending. Production unchanged.
+
 ## 2026-12-03 — Cross-browser workflow YAML correction
 
 - Draft PR #124, `.github/workflows/production-browser-audit.yml` and `CHANGELOG.md`: GitHub recorded workflow parsing failure in run 47079882637 before jobs started. Use a YAML block scalar for the quoted Playwright executable command, preserving the fixed tool path and selected engine. Re-read workflow and verify new run; production remains on the audit-only release. No application change.
