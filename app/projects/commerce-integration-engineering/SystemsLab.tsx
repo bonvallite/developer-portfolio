@@ -240,7 +240,7 @@ export function EventLab() {
       </div>
       <div className="cie-payload">
         <div><span>EXAMPLE EVENT / JSON</span><span>NO LIVE REQUESTS</span></div>
-        <pre><code>{JSON.stringify(safePayload,null,2)}</code></pre>
+        <pre tabIndex={0} role="region" aria-label="Example event JSON"><code>{JSON.stringify(safePayload,null,2)}</code></pre>
       </div>
       {blocked?<p className="cie-note">Verification rejected. No downstream Shopify changes are simulated.</p>:<p className="cie-note">The Worker writes through app-authorised Shopify APIs. Notification delivery, idempotency and runtime success are not proven by this demonstration.</p>}
     </div>

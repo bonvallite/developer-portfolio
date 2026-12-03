@@ -58,9 +58,10 @@ export default function StorefrontShowcase({ stores }: { stores: ReadonlyArray<S
         {stores.map(([label], index) =>
           <span key={label} className={index === active ? 'selected' : ''}/>)}
       </div>
+      {/* Let native button text supply the name, including its visible index. The labelled group explains the action. */}
       <div className="cinematic-showcase-index" role="group" aria-label="Choose a storefront">
         {stores.map(([label], index) =>
-          <button key={label} type="button" className={index === active ? 'active' : ''} aria-label={`Show ${label}`} aria-pressed={index === active} onClick={() => navigate(index)}><span className="cinematic-index-number">{String(index + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={14} aria-hidden="true"/></button>)}
+          <button key={label} type="button" className={index === active ? 'active' : ''} aria-pressed={index === active} onClick={() => navigate(index)}><span className="cinematic-index-number">{String(index + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={14} aria-hidden="true"/></button>)}
       </div>
       <p className="cinematic-showcase-hint">Use the arrows or choose a store. While the gallery is focused, Left/Right and Home/End also work. Locally hosted captures were taken 19 November 2026 and may show dated promotions or overlays. Missing images offer direct live-site links without remote screenshot requests.</p>
     </section>

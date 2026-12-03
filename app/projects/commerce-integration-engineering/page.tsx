@@ -58,7 +58,7 @@ export default function CommerceIntegrationEngineering() {
       <a className="cie-skip" href="#cie-content">Skip to case study</a>
       <div className="cie-background-grain" aria-hidden="true" />
       <header className="cie-header cie-shell">
-        <Link href="/" className="cie-brand" aria-label="JRV home">
+        <Link href="/" className="cie-brand" aria-label="{JRV} Commerce Systems Engineering, portfolio home">
           <span className="cie-brand-mark">{'{JRV}'}</span>
           <span className="cie-brand-caption">COMMERCE SYSTEMS ENGINEERING</span>
         </Link>

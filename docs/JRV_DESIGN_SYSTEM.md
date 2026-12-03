@@ -176,3 +176,11 @@ Reference trace candidate: numbered source lines, teal active highlights, manual
 
 ### 29 November 2026 — Service deliverables, released and browser-validated
 Optional merchant challenges and deliverables reuse existing responsive service cards. Native FAQ disclosures use canonical JRV surface, border, foreground, muted, teal and focus tokens with 44px minimum summary height. No animation, new tracking or palette changes. Live production QA for four routes at 1440 px, 390 px, and 320 px confirmed Enter/Space activation, visible focus outline, page fit, and FAQ hit areas (minimum observed 56 px); this is not an exhaustive assistive-technology or visual regression audit. See `docs/releases/pr-114-production-qa-2026-11-29.md`.
+
+### 3 December 2026 — Production axe remediation candidate
+
+Production browser audit run 47078623888 identified serious label-in-name, contrast, prohibited ARIA and keyboard scroll-region findings. Candidate changes preserve canonical root tokens, use the muted token for dark code line numbers, and darken small labels inside the intentional light B2B and notification previews. Visible names lead or appear in accessible names; decorative sequence numbers and launch symbols are excluded from the accessible name. Independently scrollable tables, payloads and code examples receive named regions and visible keyboard focus. Exact candidate browser/axe validation and publication remain pending. No change to consent, analytics or brand assets.
+
+**3 December 2026 candidate validation correction:** axe candidate run 47080096554 verified the B2B, analytics and engineering-route changes, but the homepage gallery and site index still failed label-in-name. The displayed sequence numbers must be included in the accessible names, not merely marked aria-hidden. Keep the visible number and name contiguous for voice control. The decorative arrow icons remain hidden. No palette changes.
+
+**3 December 2026 native naming correction:** Run 47080955170 still detected the label-in-name rule on numbered homepage controls. Use native button and link names derived directly from their rendered text instead of rebuilding the name with `aria-label`. The group provides context and external links carry a separate new-tab description. No visual change. Candidate retest required.
