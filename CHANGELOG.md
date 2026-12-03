@@ -1,3 +1,10 @@
+## 2026-12-03 — Rendering and contact dock performance candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/components/QuickContactDock.tsx`, `app/globals.css`, `tests/portfolio-palette.test.mjs`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: avoid dock listeners on excluded routes, coalesce scroll/resize/footer notifications into one pending animation frame, skip geometry reads below the reveal threshold and cancel pending work on cleanup. Replace infinite preview shimmer with a static brand gradient; retain local lazy images, stable frames and fallback links. Correct stale remote-screenshot documentation.
+- Validation: inspected prior CI and source, consulted Chrome CSS and web.dev rendering guidance, added source and browser assertions. Fresh exact-head CI, contact dock behaviour verification, preview and measured Web Vitals comparison pending. Production unchanged; no tracking or dependency changes.
+
 ## 2026-12-03 — Shared inner-page consistency candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
