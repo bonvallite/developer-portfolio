@@ -1,22 +1,24 @@
-"""Check project agent configuration, not live orchestration or permissions."""
+"""Check ten project roles and coordination configuration, not live orchestration."""
 from pathlib import Path
 import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 ROLES = {
-    "project_architect", "frontend_developer", "shopify_developer",
-    "backend_developer", "qa_engineer", "performance_engineer",
-    "security_auditor", "documentation_engineer",
+    "nextjs_react_engineer", "ui_ux_design_engineer", "gsap_animation_engineer",
+    "performance_engineer", "accessibility_engineer", "technical_seo_engineer",
+    "security_engineer", "qa_testing_engineer", "vercel_devops_engineer",
+    "documentation_engineer",
 }
-REVIEWERS = {"project_architect", "performance_engineer", "security_auditor"}
+REVIEWERS = {"performance_engineer", "accessibility_engineer", "security_engineer"}
 
 
 class AgentConfigurationTests(unittest.TestCase):
     def test_concurrency_and_role_schema(self):
         config = tomllib.loads((ROOT / ".codex/config.toml").read_text(encoding="utf-8"))
+        self.assertEqual(set(config), {"agents"})
         self.assertIs(config["agents"]["enabled"], True)
-        self.assertEqual(config["agents"]["max_concurrent_threads_per_session"], 8)
+        self.assertEqual(config["agents"]["max_concurrent_threads_per_session"], 4)
         definitions = list((ROOT / ".codex/agents").glob("*.toml"))
         self.assertEqual({path.stem for path in definitions}, ROLES)
         for path in definitions:
@@ -25,19 +27,22 @@ class AgentConfigurationTests(unittest.TestCase):
                 self.assertEqual(role["name"], path.stem)
                 self.assertTrue(role["description"].strip())
                 self.assertTrue(role["developer_instructions"].strip())
-                self.assertNotIn("mcp_servers", role)
-                self.assertNotIn("approval_policy", role)
+                allowed = {"name", "description", "developer_instructions"}
                 if path.stem in REVIEWERS:
-                    self.assertEqual(role.get("sandbox_mode"), "read-only")
-                else:
-                    self.assertNotIn("sandbox_mode", role)
+                    allowed.add("sandbox_mode")
+                    self.assertEqual(role["sandbox_mode"], "read-only")
+                self.assertEqual(set(role), allowed)
+                self.assertIn("Do not spawn more agents", role["developer_instructions"])
+                self.assertIn("no independent merges", role["developer_instructions"])
 
     def test_documentation_and_scope(self):
         guide = (ROOT / "docs/AI_ENGINEERING_TEAM.md").read_text(encoding="utf-8")
         instructions = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("docs/AI_ENGINEERING_TEAM.md", instructions)
+        self.assertIn("Lead Engineering Agent", instructions)
+        self.assertIn("cap four", instructions)
         for name in ROLES:
             self.assertIn(name, guide)
-        shopify = tomllib.loads((ROOT / ".codex/agents/shopify_developer.toml").read_text(encoding="utf-8"))
-        for phrase in ("pa-theme-changelog", "exact theme ID", "inline documentation", "unpublished"):
-            self.assertIn(phrase, shopify["developer_instructions"])
+        for phrase in ("pa-theme-changelog", "theme ID", "inline documentation", "unpublished"):
+            self.assertIn(phrase, instructions)
+            self.assertIn(phrase, guide)
