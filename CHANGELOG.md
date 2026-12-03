@@ -1,3 +1,11 @@
+## 2026-12-03 — Modern web release assessment (not published)
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`. Tested source: `d9f7dd98ce53dbcc45dc5f09a824d10abaf7345c`.
+- Evidence: [Portfolio checks 47072641633](https://github.com/bonvallite/developer-portfolio/actions/runs/47072641633) and [Theme engineering browser QA 47072641514](https://github.com/bonvallite/developer-portfolio/actions/runs/47072641514) completed successfully, including source safety, unit/Python tests, TypeScript, build, rendered SEO, homepage, diagram, consent and colour-system browser checks. Exact-source Vercel preview `dpl_3RhxGyPBPEh4JxiEMJ7otsdz2Uag` READY.
+- Local synthetic navigation evidence: twelve samples across six routes at 1366x768 and 390x844 had observed LCP 144–244 ms, observed CLS 0, no horizontal overflow, runtime errors or unconsented tracking requests. Homepage desktop/mobile observed LCP 244/192 ms. These are local samples, not Lighthouse scores, field INP or evidence of a before/after improvement.
+- Release preparation: latest observed READY production deployment `dpl_BSbenWULeP4pZriqHsYGUXtaCDEe` at `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` is the baseline to verify for rollback; confirm active domain assignment and rollback eligibility before release. No production assignment, merge or rollback performed.
+- Outstanding: manual screenshot assessment, deployed HTTP headers, Lighthouse comparison and explicit owner release approval. CSP deferred for compatibility review; no claim of full WCAG conformance. This documentation-only commit requires fresh exact-head CI and preview verification before merge. After approval, verify merged SHA, production deployment, both domains, key routes, indexing/security headers and consent-off behaviour; document actual post-deployment results. If a regression occurs, verify rollback target and restore the approved baseline with owner authorisation.
+
 ## 2026-12-03 — Preview indexing and dock regression candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
