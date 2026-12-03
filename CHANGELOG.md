@@ -1,3 +1,11 @@
+## 2026-12-03 — Preview indexing and dock regression candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `next.config.ts`, `tests/cinematic-home.test.mjs`, `tests/privacy-choice-layout.test.mjs`, `CHANGELOG.md`.
+- Fix: CI run 47071413515 reported two stale source assertions following the dock optimisation. Commits 94f2817 and 5fc86c4 retain threshold, footer exclusion and frame lifecycle assertions without reverting the optimisation.
+- Change: add an application-level preview-only X-Robots-Tag noindex, nofollow rule as defence in depth alongside Vercel's automatic preview noindex. Leave production, local builds, existing route-specific indexing rules, canonical URLs, sitemap and robots.txt unchanged. Noindex does not replace deployment authentication. Existing security headers and explicit analytics consent remain unchanged; CSP is deferred pending nonce/vendor compatibility review.
+- Validation: reviewed source and Google Search Central/Vercel response-header guidance; added source assertions. Fresh CI, actual preview response headers and manual browser validation pending. Production unchanged.
+
 ## 2026-12-03 — Rendering and contact dock performance candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
