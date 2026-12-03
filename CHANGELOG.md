@@ -1,3 +1,10 @@
+## 2026-12-03 — Shared service focus candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/components/cinematic-service.css`, `tests/hiring-enquiry-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: consolidate service link and FAQ keyboard focus rules under the existing canonical Ember token; use system Highlight in forced colours. Preserve route content, consent, contact actions and the ten root tokens. No blanket global overflow or light-paper changes.
+- Validation: previous candidate `ad4f378` passed source/build validation and homepage browser QA in run 47065809108; remaining browser tests were still running at inspection. New desktop/mobile focus and emulated forced-colours assertions authored; new exact-head CI and manual high-contrast review pending. Production unchanged.
+
 ## 2026-12-03 — Homepage landmark and keyboard navigation candidate
 
 - Target: portfolio draft PR #122, `fix/modern-web-foundation-20261203`.
