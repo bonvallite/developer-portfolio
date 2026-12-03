@@ -1,3 +1,12 @@
+## 2026-12-03 - Modern Web Guidance Phase 01 partial baseline (documentation only)
+
+- **Target:** JRV portfolio, verified production PR #117 / main `7ad47dc7e5442763f30361fb2bad6b2fae68d12e`. Prior recovery candidate recorded in the baseline.
+- **Files:** `docs/MODERN_WEB_GUIDANCE_AUDIT.md`, `docs/PERFORMANCE_BASELINE.md`, `CHANGELOG.md`.
+- **Change and reason:** Record verified production build JavaScript sizes, historical PR browser navigation samples, source findings, priorities and a repeatable before/after measurement protocol. Separate historical synthetic results from current production field performance.
+- **Documentation:** No runtime source or inline comments changed; existing design-system and consent behaviour preserved.
+- **Validation:** Vercel deployment/build and rollback metadata checked; GitHub Actions 46267894538 and 46267350836 inspected, including 12 historical local samples. Fresh live-page and PageSpeed retrieval unavailable; Vercel metric query returned HTTP 400. No new Lighthouse, field CWV, visual or cross-browser certification claimed.
+- **Release:** Documentation-only draft review; no merge, promotion or production modification. Fresh performance measurements and exact-head draft checks pending.
+
 ## 2026-11-29 - Non-floating privacy choices candidate
 
 - **Target:** JRV developer portfolio, review branch `fix/privacy-notice-footer-20261129`, based on main `1c874fdbbe1109dc3e3419ce9fba90543915f252`. No Shopify theme or production change.
