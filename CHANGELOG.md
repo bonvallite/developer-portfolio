@@ -1,3 +1,10 @@
+## 2026-12-03 — Shared inner-page consistency candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/globals.css`, `app/components/cinematic-service.css`, `tests/hiring-enquiry-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: shared Flow/Experience header typography and spacing become fluid, back links reuse canonical teal and Ember focus with forced-colours fallback, demo and service navigation have 44px minimum targets, and Experience CTAs wrap. Preserve dedicated project diagram layouts, résumé reading surfaces, contact destinations, and consent.
+- Validation: prior candidate `d39f1a1` passed validate in run 47070566145 and theme engineering browser run 47070566148; remaining browser QA was still in progress at inspection. Added Experience target, focus and containment assertions. Exact-head CI, preview and manual comparison pending. Production unchanged.
+
 ## 2026-12-03 — Responsive component and gallery regression candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
