@@ -5,12 +5,12 @@
    23 November: project/hiring decisions remain distinct in the hero and
    responsive closing cards; fixed mailto prompts require no new form. */
 .jrv-svc{background:var(--jrv-bg);color:var(--jrv-fg);min-height:100vh}
-.jrv-svc .container{max-width:1480px;width:min(100% - 72px,1480px);padding-left:0;padding-right:0}
+.jrv-svc .container{max-width:1480px;width:min(100% - 72px,1480px);padding-inline:0}
 .jrv-svc .overline{color:#38c7bc;letter-spacing:2px;font-size:10px;font-weight:800}
 .jrv-svc .service-header{min-height:85px;gap:24px;position:relative;z-index:2;display:flex;justify-content:space-between}
 .jrv-svc-wordmark{font-size:24px;color:#8ce3da;font-weight:900;letter-spacing:-1.8px}
-.jrv-svc .service-back{margin-right:auto}
-.jrv-svc .service-header .button{min-height:43px;padding-inline:14px;border-color:#36a6a0;border-radius:0;font-size:12px}
+.jrv-svc .service-back{margin-inline-end:auto;min-block-size:44px}
+.jrv-svc .service-header .button{min-height:44px;padding-inline:14px;border-color:#36a6a0;border-radius:0;font-size:12px}
 .jrv-svc .service-header .button:hover{background:#17313b}
 .jrv-svc .service-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,4vw,75px);align-items:center;position:relative;isolation:isolate;padding-top:clamp(72px,7vw,120px);padding-bottom:clamp(75px,7vw,115px);min-height:665px;background:none}
 .jrv-svc .jrv-svc-hero-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.4;background-image:linear-gradient(#36a6a00f 1px,transparent 1px),linear-gradient(90deg,#36a6a00f 1px,transparent 1px);background-size:57px 57px}
@@ -89,3 +89,5 @@
 .jrv-svc-faq summary::marker{color:var(--jrv-teal)}
 .jrv-svc-faq details[open]{border-color:var(--jrv-teal)}
 .jrv-svc-faq p{color:var(--jrv-muted);line-height:1.75;margin:0 0 20px;overflow-wrap:anywhere}
+
+/* Keep service navigation aligned with shared inner-page touch targets. */
