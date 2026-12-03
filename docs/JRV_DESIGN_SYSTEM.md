@@ -79,6 +79,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+3 December 2026 — Performance candidate: static brand-gradient preview placeholders replace repeating background-position shimmer; retain frame dimensions, local lazy images, fade and error fallback. The contact dock registers listeners only on eligible routes and coalesces geometry reads into a pending frame, preserving its threshold and privacy-footer exclusion. No field performance improvement claimed; exact-head validation pending.
+
 3 December 2026 — Inner-page consistency candidate: shared Flow/Experience headers use fluid title and back-link spacing, canonical teal navigation and Ember focus; shared demo back links and service headers use 44px minimum targets. Experience actions wrap without changing destinations. Preserve bespoke project diagram layouts and light résumé exceptions. Exact-head QA pending.
 
 3 December 2026 — Responsive component candidate: retain native mobile disclosure with a 44px trigger and links, viewport-bounded scrollable menu with dynamic viewport fallback, shrinkable case and contact grids, wrap-safe contact actions and narrow-screen email. Add 320px homepage browser coverage. Gallery focus regression contract follows the remaining controls after decorative progress conversion; no root token changes.
