@@ -120,6 +120,12 @@ try {
         size.name + ': first-screen audience link must be touch accessible');
     }
     assert.equal(await page.locator('.jrv2-console').count(), 1, 'Visual commerce engine');
+    // Decorative accents and the interactive console must remain stationary
+    // after load; the separate finite GSAP hero entrance is intentionally kept.
+    for (const selector of ['.jrv2-pulse', '.jrv2-console']) {
+      assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).animationName),
+        'none', size.name + ': no continuous decorative animation on ' + selector);
+    }
 
     const consent = page.locator('.jrv-consent');
     await consent.waitFor({ state: 'visible' });
