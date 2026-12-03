@@ -41,6 +41,25 @@ try {
       assert.equal(await project.getAttribute('data-jrv-intent'), 'project');
       assert.equal(await hiring.getAttribute('data-jrv-intent'), 'hiring');
       assert.equal(await hiring.getAttribute('data-jrv-source'), 'service_page');
+      // Keyboard focus uses the shared Ember ring on ordinary dark surfaces.
+      // Forced colours must retain an outline, not rely on a box shadow.
+      await page.keyboard.press('Tab');
+      await project.focus();
+      const ring = await project.evaluate(el => {
+        const style = getComputedStyle(el);
+        return { colour: style.outlineColor, width: style.outlineWidth, style: style.outlineStyle };
+      });
+      assert.deepEqual(ring, { colour: 'rgb(242, 140, 82)', width: '3px', style: 'solid' }, service + ': canonical focus ring');
+      const faq = page.locator('.jrv-svc-faq summary').first();
+      if (await faq.count()) {
+        await faq.focus();
+        assert.equal(await faq.evaluate(el => getComputedStyle(el).outlineColor), ring.colour);
+      }
+      await page.emulateMedia({ forcedColors: 'active' });
+      await project.focus();
+      assert.equal(await project.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+      assert.equal(await project.evaluate(el => getComputedStyle(el).outlineWidth), '3px');
+      await page.emulateMedia({ forcedColors: 'none' });
       const projectHref = await project.getAttribute('href');
       const hiringHref = await hiring.getAttribute('href');
       assert.match(projectHref || '', /^mailto:hello@jrvallite\.com\?subject=/);
