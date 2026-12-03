@@ -158,6 +158,20 @@ try {
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 
+    // Native skip navigation bypasses the repeated header, retains the
+    // seniority label before the H1, and does not add a sequential tab stop.
+    assert.equal(await page.locator('main').count(), 1, size.name + ': single main landmark');
+    assert.equal(await page.locator('main header.jrv2-header, main footer.jrv2-footer').count(), 0);
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await skip.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.id === 'jrv2-intro');
+    assert.equal(await page.locator('#jrv2-intro').getAttribute('tabindex'), '-1');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => document.querySelector('main')?.contains(document.activeElement)),
+      size.name + ': subsequent Tab remains inside main content');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+
     // Interactive project studio is real local UI, not four decorative cards.
     // Verify every mode, keyboard selection, and a deterministic fictional
     // result without contacting Shopify, warehouse systems, or analytics.
