@@ -84,3 +84,7 @@ This standard applies across Liquid, CSS, JavaScript, TypeScript, React, Python,
 The portfolio explains the practice with independently authored examples. Keep production theme IDs, private changelogs, workflow exports, customer records, credentials and employer-owned source in their appropriate private systems. The public example on `/engineering-standards` uses fictional paths and a fictional theme label.
 
 See [contribution guidance](CONTRIBUTING.md), the [pull-request template](.github/pull_request_template.md) and [portfolio change history](CHANGELOG.md).
+
+## Multi-agent development and review
+
+Follow [the AI engineering team protocol](docs/AI_ENGINEERING_TEAM.md). The main agent owns scope, exact target, file assignments, evidence synthesis, final documentation verification, and draft review. Use specialist delegation only in a runtime that supports it. Read-only reviewers remain independent of implementation; conflicting writes must be sequenced or assigned to separate worktrees. No specialist may approve or perform a production release. Preserve the existing private Shopify documentation rules and public publication policy. A TOML definition, role label or prepared test does not establish successful execution. Report actual agent runs and checks separately from planned work.

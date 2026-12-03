@@ -1,3 +1,12 @@
+## 2026-12-03 - Eight-specialist AI engineering team candidate
+
+- **Target:** public JRV portfolio, configuration-only draft based on main `7ad47dc7e5442763f30361fb2bad6b2fae68d12e`; no website, Shopify or integration runtime changes.
+- **Files:** `.codex/config.toml`, `.codex/agents/project_architect.toml`, `.codex/agents/frontend_developer.toml`, `.codex/agents/shopify_developer.toml`, `.codex/agents/backend_developer.toml`, `.codex/agents/qa_engineer.toml`, `.codex/agents/performance_engineer.toml`, `.codex/agents/security_auditor.toml`, `.codex/agents/documentation_engineer.toml`, `AGENTS.md`, `ENGINEERING_STANDARDS.md`, `docs/AI_ENGINEERING_TEAM.md`, `tests/python/test_agent_configuration.py`, `CHANGELOG.md`.
+- **Change and reason:** Define eight project-scoped Codex agents for architecture, frontend, Shopify, backend, QA, performance, security and documentation. Root coordination lives in AGENTS.md; enable up to eight concurrent child threads, preserve inherited environment and existing approvals, use read-only architecture/performance/security review, coordinate file ownership and document actual run evidence. Avoid unnecessary fan-out and recursive delegation.
+- **Documentation:** Added role-specific instructions, main-agent protocol and engineering standards; preserve private Shopify changelog and public-source boundaries. No API host, MCP connector, production credential, model override or website dependency added.
+- **Validation:** Confirmed target and absence of pre-existing project Codex configuration; consulted current OpenAI custom-agent documentation. Added a Python TOML/role-schema regression test to existing discovery. Exact-head CI and runtime agent-discovery/delegation smoke test pending. Definitions do not demonstrate agent execution.
+- **Release/recovery:** Separate draft only, no merge or production deployment; previous runtime and existing Phase 01/02 candidates unchanged.
+
 ## 2026-11-29 - Non-floating privacy choices candidate
 
 - **Target:** JRV developer portfolio, review branch `fix/privacy-notice-footer-20261129`, based on main `1c874fdbbe1109dc3e3419ce9fba90543915f252`. No Shopify theme or production change.

@@ -1,0 +1,7 @@
+# Project-scoped development configuration only; not a website runtime dependency.
+# Permit the eight specialist threads in a compatible, trusted Codex session.
+# The root selects relevant roles; eight is a ceiling, not a mandatory fan-out.
+# Inherit the user's model, approval and environment settings.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8

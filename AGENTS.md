@@ -12,4 +12,12 @@ For every portfolio UI, visual, CSS, diagram, component styling, favicon, or bra
 
 Other work follows [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Peter Augustus Shopify theme changes instead follow the private `pa-theme-changelog`, exact theme ID, source documentation, and private GitHub backup process.
 
+## Main AI Agent and specialist team
+
+Use the [AI engineering team protocol](docs/AI_ENGINEERING_TEAM.md) for multi-step development and audits. The primary agent is the coordinator; eight project-scoped specialists live in `.codex/agents/`. When the runtime supports delegation, use all relevant independent specialists for substantial tasks, with a ceiling of eight concurrent child threads and no recursive delegation. Small tasks should stay with the main agent. Do not imply agents have run if the runtime lacks spawning.
+
+Before delegation, confirm target/ref, read the relevant governance files, define acceptance criteria, assign disjoint file ownership, and keep write tasks separate from read-only investigations. Collect evidence, resolve conflicts centrally, have QA and security/performance reviewers independently inspect the candidate as applicable, and verify documentation. Only the primary agent assembles the draft change and requests release approval; no specialist merges or deploys. The existing production approval and public/private boundaries remain authoritative.
+
+For all applicable frontend work, consult current [GoogleChrome Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) and verify browser support, accessible fallbacks, and measured effects; do not claim the official CLI scanner ran unless it actually did.
+
 Use Australian English.
