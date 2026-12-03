@@ -80,6 +80,11 @@ try {
     const liveSites = page.locator('#websites .jrv2-websites-links a');
     assert.equal(await liveSites.count(), 11, size.name + ': eleven published homepage links');
     assert.equal(await showcase.count(), 1, size.name + ': restored desktop/mobile preview gallery');
+    for (const frame of await showcase.locator('.storefront-screen').all()) {
+      assert.equal(await frame.evaluate(el => getComputedStyle(el).animationName), 'none',
+        size.name + ': no repeating image placeholder animation');
+    }
+    assert.equal(await page.locator('.jrv-quick-dock').count(), 0, 'Homepage has no secondary contact dock');
     const choices = showcase.locator('.cinematic-showcase-index button');
     assert.equal(await choices.count(), 11, size.name + ': all approved sites selectable');
     // One named selection control per store, with no duplicate progress tab stops.
