@@ -81,6 +81,22 @@ try {
     assert.equal(await showcase.count(), 1, size.name + ': restored desktop/mobile preview gallery');
     const choices = showcase.locator('.cinematic-showcase-index button');
     assert.equal(await choices.count(), 11, size.name + ': all approved sites selectable');
+    // One named selection control per store, with no duplicate progress tab stops.
+    assert.equal(await showcase.locator('.cinematic-showcase-progress button').count(), 0);
+    assert.equal(await showcase.locator('.cinematic-showcase-progress span').count(), 11);
+    for (const control of await showcase.locator('.cinematic-showcase-navigation button, .cinematic-showcase-index button').all()) {
+      const height = await control.evaluate(el => el.offsetHeight);
+      assert.ok(height >= 44, size.name + ': gallery control target');
+    }
+    await showcase.focus();
+    await page.keyboard.press('End');
+    assert.equal(await choices.last().getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('Home');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true');
+    await choices.first().focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true',
+      size.name + ': descendant arrow keys do not switch gallery');
     await showcase.getByRole('button', { name: 'Show Eve Curls' }).click();
     assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(), 'Eve Curls');
     assert.equal(await showcase.locator('.storefront-device').count(), 2,
