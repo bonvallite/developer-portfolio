@@ -1,3 +1,10 @@
+## 2026-12-03 — Shared CSS architecture candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/globals.css`, `tests/portfolio-palette.test.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: selected dark-surface focus rules reuse the canonical Ember token and system Highlight in forced colours. Shared container gutters use logical inline padding without changing values or breakpoints. Keep light preview and archive contrast rules and existing route clipping; avoid blanket layout changes.
+- Validation: prior candidate `52b4056` passed both jobs in Actions run 47068413515. Reviewed source and upstream CSS guidance; added source regression assertions. New exact-head CI, preview and visual comparison pending. Production unchanged.
+
 ## 2026-12-03 — Decorative motion optimisation candidate
 
 - Target: portfolio draft PR #122, `fix/modern-web-foundation-20261203`.
