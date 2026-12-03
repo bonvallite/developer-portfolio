@@ -2,23 +2,30 @@
 // or analytics delivery. Browser request interception records attempted tracking
 // before blocking it; consent acceptance is tested only with stubbed providers.
 // Unlike Lighthouse, this job checks rendered states and interaction contracts.
+// The production target is fixed; candidate mode accepts only a loopback build.
+// Candidate mode blocks release on serious/critical axe findings; production
+// records serious findings for triage without mislabelling them as compliance.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 const require = createRequire(join(process.env.AUDIT_TOOLS, 'package.json'));
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+const engine = process.env.AUDIT_ENGINE || 'chromium';
+assert.ok(['chromium','firefox','webkit'].includes(engine),'Supported browser engine');
 const axe = require('axe-core');
-const origin = 'https://www.jrvallite.com';
+const canonicalOrigin = 'https://www.jrvallite.com';
+const candidate = process.env.AUDIT_LOCAL_CANDIDATE === '1';
+const origin = candidate ? 'http://127.0.0.1:3100' : canonicalOrigin;
 const routes = ['/', '/cartoncloud-integration', '/analytics-lab',
   '/b2b-modernisation', '/projects/spend-and-save',
   '/projects/commerce-integration-engineering'];
 const sizes = [{width:1366,height:768}, {width:390,height:844}, {width:320,height:568}];
 const report = { timestamp: new Date().toISOString(), target: origin,
-  browser: null, samples: [], interactions: [], http: [], failures: [] };
+  engine, candidate, browser: null, samples: [], interactions: [], http: [], failures: [] };
 const output = 'artifacts/live-browser-audit';
 await mkdir(output, {recursive:true});
-const browser = await chromium.launch({channel:'chrome',headless:true});
+const browser = await playwright[engine].launch(engine === 'chromium' ? {channel:'chrome',headless:true} : {headless:true});
 report.browser = browser.version();
 const check = async (label, fn) => {
   try { await fn(); console.log('PASS ' + label); }
@@ -57,7 +64,7 @@ try {
       await page.addScriptTag({content:axe.source});
       const result = await page.evaluate(async () => {
         const a = await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
-        return { violations:a.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>n.target)})), incomplete:a.incomplete.map(v=>({id:v.id,nodes:v.nodes.length})), passes:a.passes.length };
+        return { violations:a.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})), incomplete:a.incomplete.map(v=>({id:v.id,nodes:v.nodes.length})), passes:a.passes.length };
       });
       const state = await page.evaluate(() => ({
         h1:document.querySelectorAll('h1').length, main:document.querySelectorAll('main').length,
@@ -69,10 +76,10 @@ try {
       console.log('AUDIT_SAMPLE '+JSON.stringify({path,width:viewport.width,h1:state.h1,main:state.main,overflow:state.overflow,axe:result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),tracking:requests.length,errors:errors.length}));
       assert.equal(state.h1,1,'Single H1');
       assert.equal(state.overflow,false,'Horizontal overflow');
-      assert.equal(state.canonical?.replace(/\/$/,''),(origin+path).replace(/\/$/,''),'Canonical');
+      assert.equal(state.canonical?.replace(/\/$/,''),(canonicalOrigin+path).replace(/\/$/,''),'Canonical');
       assert.equal(requests.length,0,'Optional tracking before consent');
       assert.equal(errors.length,0,'Runtime exceptions');
-      assert.equal(result.violations.filter(v=>v.impact==='critical').length,0,'Critical axe violations');
+      assert.equal(result.violations.filter(v=>v.impact==='critical'||(candidate&&v.impact==='serious')).length,0,candidate?'Serious/critical axe violations in candidate':'Critical axe violations');
     });
     await context.close();
   }
@@ -121,7 +128,7 @@ try {
     });
     await context.close();
   }
-  for (const path of [...routes,'/robots.txt','/sitemap.xml','/experience','/privacy']) {
+  for (const path of candidate ? [] : [...routes,'/robots.txt','/sitemap.xml','/experience','/privacy']) {
     await check('HTTP '+path,async()=>{
       const r=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(30000)});
       const headers=Object.fromEntries(r.headers);
@@ -143,5 +150,5 @@ try {
 console.log('AUDIT_RESULT '+JSON.stringify({samples:report.samples.length,interactions:report.interactions.length,http:report.http.length,failures:report.failures,axeViolations:report.samples.reduce((n,s)=>n+s.axe.violations.length,0)}));
 assert.equal(report.samples.length,18,'Complete rendered coverage');
 assert.equal(report.interactions.length,2,'Complete interaction coverage');
-assert.equal(report.http.length,10,'Complete HTTP coverage');
+assert.equal(report.http.length,candidate?0:10,'Complete HTTP coverage');
 assert.equal(report.failures.length,0,'Audit failures; inspect retained report');

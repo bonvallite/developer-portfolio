@@ -1,3 +1,8 @@
+## 2026-12-03 — Permanent audit activation and expanded validation candidate
+
+- Owner authorised options A–F. Audit-only PR #123 merged as `839bf53a78387546eba91ca24f2743a36a1a2d43` after Lighthouse, live-browser and existing portfolio regression workflows passed. Weekly schedules and manual dispatch are now on main. No application source changes in PR #123. Production deployment initially queued, readiness to be checked separately.
+- Target: draft PR #124, `fix/production-accessibility-audit-20261203`. Files: `.github/workflows/production-browser-audit.yml`, `tests/live-production-audit.mjs`, `docs/PRODUCTION_AUDIT.md`, `CHANGELOG.md`. Extend browser matrix to Chromium, Firefox and WebKit, retain engine-labelled artefacts, add a PR-only loopback candidate gate requiring no serious/critical axe violations, with production-only HTTP checks omitted. Existing consent interception and fixed origin preserved. Report axe failure summaries for triage. Reviewed official Playwright browser install and Chrome accessibility guidance; actual matrix and candidate run pending.
+
 ## 2026-12-03 — Production accessibility remediation candidate
 
 - Target: `fix/production-accessibility-audit-20261203`, based on audit PR #123 candidate; production unchanged pending validation.
