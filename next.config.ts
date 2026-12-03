@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          // Defence in depth alongside Vercel's automatic preview noindex.
+          // Never attach a site-wide noindex to a production or local build.
+          // Noindex is an indexing directive, not deployment access control.
+          ...(process.env.VERCEL_ENV === 'preview'
+            ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+            : []),
         ],
       },
       // Public résumé downloads remain accessible to hiring teams, but are not
