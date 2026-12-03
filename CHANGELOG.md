@@ -1,3 +1,10 @@
+## 2026-12-03 — Decorative motion optimisation candidate
+
+- Target: portfolio draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: remove infinite pulse and console float keyframes; retain static shadow, desktop perspective and existing responsive transform reset. Preserve finite GSAP hero entrance, reduced-motion handling, interactive controls and consent. No new dependencies or palette changes.
+- Validation: prior candidate `34faa58` passed both jobs in Actions run 47066434163. Source review and new browser assertions authored for all existing viewport sizes. New exact-head CI, preview, manual visual review and measured performance impact pending. Dedicated upstream motion guide path returned 404 during inspection; CSS and accessibility guidance retrieved. Production unchanged.
+
 ## 2026-12-03 — Shared service focus candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
