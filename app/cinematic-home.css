@@ -51,11 +51,12 @@
 .jrv2-hero:before{content:"";position:absolute;inset:-20% -16% auto auto;width:900px;height:760px;background:radial-gradient(circle,#36a6a01e,transparent 63%);pointer-events:none;z-index:-1}
 .jrv2-hero-grid{position:absolute;inset:0;background-image:linear-gradient(#38c7bc09 1px,transparent 1px),linear-gradient(90deg,#38c7bc09 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,#000 48%,#000 100%);pointer-events:none;z-index:-1}
 .jrv2-hero-inner{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(40px,5vw,95px);align-items:center;padding-top:clamp(84px,7vw,124px);padding-bottom:78px;min-height:710px}
-.jrv2-hero-copy{position:relative;z-index:2}
+.jrv2-hero-copy{position:relative;z-index:2;min-width:0}
 .jrv2-eyebrow{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:1.45px}
 /* Decorative status accent stays static; avoid continuous shadow repaint. */
 .jrv2-pulse{flex:0 0 7px;height:7px;background:#f28c52;border-radius:50%;box-shadow:0 0 0 6px #38c7bc15}
-.jrv2-hero h1{font-size:clamp(64px,7.1vw,128px);letter-spacing:-.079em;line-height:.92;font-weight:710;margin:34px 0 32px;max-width:770px}
+/* One responsive headline scale; keep the desktop three-line editorial composition. */
+.jrv2-hero h1{font-size:clamp(43px,5.6vw,91px);letter-spacing:-.055em;line-height:1.02;font-weight:710;margin-block:clamp(20px,2.5vw,34px) clamp(22px,2.4vw,32px);max-width:770px}
 .jrv2-hero h1 span,.jrv2-page h2 em,.jrv2-contact-heading h2 em{font-style:normal;color:#f28c52}
 .jrv2-hero-lead{font-size:clamp(20px,1.9vw,27px);line-height:1.55;color:#e1dfdc;max-width:665px;margin:0 0 16px;letter-spacing:-.5px;font-weight:440}
 .jrv2-hero-support{font-size:14px;line-height:1.8;color:#a1a6b1;max-width:560px;margin:0 0 32px}
@@ -66,7 +67,7 @@
 .jrv2-cta-primary:hover{background:#ffb58b}
 .jrv2-cta-ghost{border:1px solid #36a6a0;color:#d3f4ed;background:#ffffff03}
 .jrv2-cta-ghost:hover{border-color:#8ce3da;background:#ffffff0a}
-/* Goal-led shortcuts sit under the two evidence/resume actions. Their
+/* Goal-led shortcuts sit under the primary project and secondary work actions. Their
  * targets are already maintained public routes; no new form or click tracker. */
 .jrv2-hero-paths{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -87,8 +88,8 @@
   color:var(--jrv-teal);font-size:9px;font-weight:790;
   letter-spacing:1px;line-height:1.4;
 }
-.jrv2-hero-path-text strong{font-size:12px;line-height:1.4;color:var(--jrv-paper)}
-.jrv2-hero-path-text span{color:#b6cdd0;font-size:10px;line-height:1.45}
+.jrv2-hero-path-text strong{font-size:13px;line-height:1.4;color:var(--jrv-paper)}
+.jrv2-hero-path-text span{color:#b6cdd0;font-size:11px;line-height:1.5}
 .jrv2-hero-showcase{min-width:0;position:relative;perspective:1200px}
 /* Keep the console perspective static so interactive controls do not drift. */
 .jrv2-console{position:relative;z-index:2;border:1px solid #2c767680;background:linear-gradient(146deg,#25231f 0%,#171b23 44%,#0f131a 100%);border-radius:17px;box-shadow:0 38px 110px #0009,0 0 90px #36a6a015;overflow:hidden;transform:rotateY(-3deg) rotateX(1deg)}
@@ -122,7 +123,7 @@
 .jrv2-capability-strip .jrv2-wrap{min-height:98px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .jrv2-capability-strip span{font-size:10px;letter-spacing:1.4px;color:#adaeb7;font-weight:650}
 .jrv2-capability-strip i{height:4px;width:4px;background:#36a6a0;border-radius:50%}
-.jrv2-section{padding:118px 0;scroll-margin-top:96px}
+.jrv2-section{padding-block:clamp(72px,8vw,118px);scroll-margin-top:96px}
 .jrv2-section-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:42px}
 .jrv2-section-head h2,.jrv2-audience-header h2,.jrv2-about h2{font-size:clamp(42px,5.5vw,85px);letter-spacing:-.063em;line-height:1.05;font-weight:680;max-width:790px;margin:15px 0 0}
 .jrv2-section-head>p{color:#9da2ac;max-width:390px;font-size:15px;line-height:1.85;margin:0 0 5px}
@@ -268,13 +269,13 @@
 .jrv2-footer-links a:hover{color:#8ce3da}
 .jrv2-footer-bottom{border-top:1px solid #ffffff1c;padding:26px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#848c98;font-size:10px;letter-spacing:1px}
 .jrv2-footer-bottom a{color:#38c7bc}
-@media(min-width:1850px){.jrv2-wrap{width:min(100% - 120px,1620px)}.jrv2-hero h1{font-size:140px}.jrv2-hero-inner{min-height:820px}}
+@media(min-width:1850px){.jrv2-wrap{width:min(100% - 120px,1620px)}.jrv2-hero-inner{min-height:820px}}
 @media(max-width:1260px){
 .jrv2-wrap{width:min(100% - 60px,1500px)}
 .jrv2-wordmark small{display:none}
 .jrv2-main-nav{gap:17px}
 .jrv2-hero-inner{gap:32px}
-.jrv2-hero h1{font-size:clamp(60px,7vw,98px)}
+
 .jrv2-console h2{font-size:clamp(37px,4vw,55px)}
 .jrv2-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .jrv2-service{min-height:275px}
@@ -287,7 +288,7 @@
 .jrv2-hero-inner{grid-template-columns:1fr;min-height:unset;padding-top:92px;padding-bottom:56px}
 .jrv2-hero-copy{max-width:720px}
 .jrv2-hero-showcase{max-width:740px;width:100%;margin:10px auto 0}
-.jrv2-hero h1{font-size:clamp(67px,9vw,105px)}
+.jrv2-hero h1{font-size:clamp(43px,7.5vw,72px)}
 .jrv2-console{transform:none}
 .jrv2-section-head{align-items:start;flex-direction:column;gap:17px}
 .jrv2-section-head>p{max-width:680px}
@@ -300,10 +301,10 @@
 .jrv2-wrap{width:min(100% - 36px,1500px)}
 .jrv2-topline{height:29px}
 .jrv2-topline .jrv2-wrap span:last-child{display:none}
-.jrv2-hero-inner{padding-top:75px}
-.jrv2-hero h1{font-size:clamp(56px,13vw,88px);letter-spacing:-.075em}
+.jrv2-hero-inner{padding-block-start:clamp(40px,8vw,58px);gap:28px}
+.jrv2-hero h1{font-size:clamp(38px,8.5vw,59px);letter-spacing:-.045em}
 .jrv2-hero-lead{font-size:18px}
-.jrv2-hero-support{font-size:13px}
+.jrv2-hero-support{font-size:14px;line-height:1.65;margin-block-end:24px}
 .jrv2-hero-actions{align-items:stretch}
 .jrv2-hero-actions .jrv2-cta{flex:1}
 .jrv2-hero-paths{gap:10px;margin-top:23px}
@@ -313,7 +314,7 @@
 .jrv2-console-nodes span{font-size:7px}.jrv2-console-nodes b{font-size:7px}
 .jrv2-capability-strip .jrv2-wrap{justify-content:flex-start;padding:21px 0;gap:12px 16px;min-height:0}
 .jrv2-capability-strip span{font-size:9px}
-.jrv2-section{padding:78px 0}
+.jrv2-section{padding-block:clamp(56px,10vw,78px)}
 .jrv2-section-head h2,.jrv2-audience-header h2,.jrv2-about h2{font-size:clamp(41px,9vw,63px)}
 .jrv2-case-grid,.jrv2-audience-grid,.jrv2-about-layout{grid-template-columns:1fr}
 .jrv2-journey-display{grid-template-columns:1fr}
@@ -330,12 +331,12 @@
 .jrv2-footer-links{width:100%;gap:24px}
 }
 @media(max-width:490px){
-.jrv2-hero h1{font-size:clamp(51px,12.4vw,65px)}
+
 .jrv2-eyebrow{font-size:9px;letter-spacing:.9px}
 .jrv2-hero-actions .jrv2-cta{flex-basis:100%;width:100%;justify-content:space-between}
 .jrv2-hero-paths{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:21px}
 .jrv2-hero-path{min-height:75px;padding:12px 14px}
-.jrv2-hero-path-text strong{font-size:12px}
+
 .jrv2-console h2{font-size:39px}
 .jrv2-console-nodes{grid-template-columns:1fr 12px 1fr 12px 1fr;gap:3px}
 .jrv2-console-nodes b{display:none}
@@ -373,7 +374,7 @@
 /* Ember & Teal iteration: visible first-screen seniority, readable editorial scale,
    restrained warm CTA and cool engineering highlights. Motion remains optional. */
 .jrv2-hero{background:radial-gradient(ellipse at 85% 18%,#f28c521d,transparent 55%),radial-gradient(ellipse at 20% 70%,#38c7bc16,transparent 58%),#0b1419}
-.jrv2-hero h1{font-size:clamp(43px,5.6vw,91px);letter-spacing:-.055em;line-height:1.02}
+
 .jrv2-cta-primary{background:#f28c52;color:#0b1419;border-color:#f28c52}
 .jrv2-cta-primary:hover{background:#ffab79}
 .jrv2-cta-ghost{border-color:#38c7bc;color:#eaf4f3}
