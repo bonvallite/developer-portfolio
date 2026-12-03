@@ -1,3 +1,7 @@
+## 2026-12-03 — Cross-browser workflow YAML correction
+
+- Draft PR #124, `.github/workflows/production-browser-audit.yml` and `CHANGELOG.md`: GitHub recorded workflow parsing failure in run 47079882637 before jobs started. Use a YAML block scalar for the quoted Playwright executable command, preserving the fixed tool path and selected engine. Re-read workflow and verify new run; production remains on the audit-only release. No application change.
+
 ## 2026-12-03 — Permanent audit activation and expanded validation candidate
 
 - Owner authorised options A–F. Audit-only PR #123 merged as `839bf53a78387546eba91ca24f2743a36a1a2d43` after Lighthouse, live-browser and existing portfolio regression workflows passed. Weekly schedules and manual dispatch are now on main. No application source changes in PR #123. Production deployment initially queued, readiness to be checked separately.

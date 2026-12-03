@@ -40,7 +40,8 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/jrv-browser" --no-audit --no-fund playwright@1.56.1 axe-core@4.14.1
       - name: Install pinned Firefox or WebKit and required libraries
         if: matrix.engine != 'chromium'
-        run: "$RUNNER_TEMP/jrv-browser/node_modules/.bin/playwright" install --with-deps "$AUDIT_ENGINE"
+        run: |
+          "$RUNNER_TEMP/jrv-browser/node_modules/.bin/playwright" install --with-deps "$AUDIT_ENGINE"
       - name: Validate script syntax and audit public production
         run: |
           node --check tests/live-production-audit.mjs
