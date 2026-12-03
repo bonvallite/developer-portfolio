@@ -1,3 +1,12 @@
+## 2026-12-03 - Modern Web Guidance Phase 02 accessibility and motion candidate
+
+- **Target:** JRV portfolio draft, based on published main `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` (PR #117). No Shopify theme or production edit.
+- **Files:** `app/page.tsx`, `app/components/MobileNavigation.tsx`, `app/cinematic-home.css`, `app/globals.css`, `app/components/commerce-workbench.css`, `app/components/featured-systems-lab.css`, `app/experience/StorefrontShowcase.tsx`, `tests/homepage-browser-qa.mjs`, `tests/modern-web-accessibility.test.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- **Change and reason:** Bound decorative animation duration; preserve reduced-motion colour feedback and GSAP, improve gallery hit areas and shortcut scope, keep native mobile disclosure with Escape and focus management, ensure focusable skip target. Preserve all approved navigation, tokens, privacy and fictional demonstrations.
+- **Documentation:** Updated affected inline comments and maintained design-system history; no palette or published version change. Guidance: [motion](https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance/guides/ui-behaviors/motion.md) and [accessibility](https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance/guides/accessibility/accessibility.md).
+- **Validation:** Source review and regression assertions prepared for native disclosure, skip target, bounded motion, scoped keyboard events, colour feedback and hit areas. Exact-head test/build, browser and visual results pending; no claim of WCAG certification or live performance gain.
+- **Release/recovery:** Draft review only; production remains at the base commit, no merge without separate owner approval.
+
 ## 2026-11-29 - Non-floating privacy choices candidate
 
 - **Target:** JRV developer portfolio, review branch `fix/privacy-notice-footer-20261129`, based on main `1c874fdbbe1109dc3e3419ce9fba90543915f252`. No Shopify theme or production change.

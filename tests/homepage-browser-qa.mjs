@@ -24,6 +24,81 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844 },
 ];
 
+// Phase 02: test actual computed hit areas and keyboard behaviour, not just CSS text.
+// Reuse the existing local build and keep analytics unconsented.
+async function verifyAccessibleGallery(page, label) {
+  const gallery = page.locator('#websites .cinematic-showcase');
+  const controls = gallery.locator('.cinematic-showcase-navigation button, .cinematic-showcase-progress button, .cinematic-showcase-index button');
+  const sizes = await controls.evaluateAll(elements => elements.map(element => {
+    const rect = element.getBoundingClientRect();
+    return [rect.width, rect.height];
+  }));
+  assert.ok(sizes.length >= 24, label + ': all gallery controls retained');
+  assert.ok(sizes.every(([width,height]) => width >= 43.9 && height >= 43.9), label + ': 44px gallery targets');
+  const current = gallery.locator('.cinematic-showcase-current');
+  await gallery.focus();
+  await page.keyboard.press('Home');
+  const first = await current.textContent();
+  await page.keyboard.press('ArrowRight');
+  const second = await current.textContent();
+  assert.notEqual(second, first, label + ': gallery itself handles arrow keys');
+  await gallery.getByRole('button', { name: 'Next storefront' }).focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await current.textContent(), second, label + ': descendant arrow must not change selection');
+  await page.keyboard.press('Home');
+  assert.equal(await current.textContent(), second, label + ': descendant Home must not change selection');
+  await page.keyboard.press('Enter');
+  assert.notEqual(await current.textContent(), second, label + ': native button activation retained');
+}
+
+async function verifyMobileDisclosure(page, label) {
+  const menu = page.locator('.jrv2-mobile-menu');
+  const summary = menu.locator('summary');
+  const target = menu.locator('nav a[href="#work"]');
+  await summary.focus();
+  const size = await summary.boundingBox();
+  assert.ok(size && size.height >= 44 && size.width >= 44, label + ': menu target');
+  await page.keyboard.press('Enter');
+  assert.equal(await menu.getAttribute('open'), '', label + ': native Enter opens menu');
+  const links = await menu.locator('nav a').evaluateAll(elements => elements.map(el => el.getBoundingClientRect().height));
+  assert.ok(links.length >= 9 && links.every(height => height >= 44), label + ': all menu links have 44px height');
+  await target.focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.getAttribute('open'), null, label + ': Escape dismisses menu');
+  assert.equal(await summary.evaluate(el => el === document.activeElement), true, label + ': Escape restores trigger focus');
+  await page.keyboard.press('Space');
+  assert.equal(await menu.getAttribute('open'), '', label + ': native Space opens menu');
+  await target.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => location.hash === '#work' && document.activeElement?.id === 'work');
+  assert.equal(await menu.getAttribute('open'), null, label + ': selection dismisses menu');
+}
+
+async function verifyMotionAndSkip(page, label) {
+  const skip = page.locator('.jrv2-skip');
+  await skip.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.id === 'main-content');
+  const result = await page.evaluate(() => {
+    const pulse = getComputedStyle(document.querySelector('.jrv2-pulse'));
+    const workbench = getComputedStyle(document.querySelector('.jrv2-workbench'));
+    const wire = document.querySelector('.jrv2-flagship-wire i');
+    const cta = getComputedStyle(document.querySelector('.jrv2-cta'));
+    return { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      pulseName: pulse.animationName, pulseCount: pulse.animationIterationCount,
+      consoleName: workbench.animationName, wireCount: wire ? getComputedStyle(wire, '::before').animationIterationCount : '1',
+      feedback: cta.transitionProperty };
+  });
+  assert.notEqual(result.pulseCount, 'infinite', label + ': bounded pulse');
+  assert.notEqual(result.wireCount, 'infinite', label + ': bounded wire');
+  assert.equal(result.consoleName, 'none', label + ': static interactive console');
+  if (result.reduced) {
+    assert.equal(result.pulseName, 'none', label + ': no reduced-motion pulse');
+    assert.match(result.feedback, /color/, label + ': colour feedback retained');
+    assert.doesNotMatch(result.feedback, /transform|all/, label + ': no spatial transition');
+  }
+}
+
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const summary = [];
@@ -262,12 +337,19 @@ try {
       'Visitor-entered brief must not appear in the mailto anchor href');
     assert.ok(emailHref?.includes('Company%3A'), 'Static role enquiry template remains available');
 
-    if (size.width < 970) {
-      const menu = page.locator('.jrv2-mobile-menu');
-      await menu.locator('summary').click();
-      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens');
-      await menu.locator('summary').click();
+    // Validate shortcuts, real hit areas, and focus after the original
+    // functional checks. Reset the gallery and preserve established screenshots.
+    await verifyAccessibleGallery(page, size.name);
+    await verifyMotionAndSkip(page, size.name);
+    if (size.width <= 970) await verifyMobileDisclosure(page, size.name);
+    if (size.name === 'mobile') {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await verifyMobileDisclosure(page, '320px');
+      await verifyAccessibleGallery(page, '320px');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 3), false, '320px: no horizontal overflow');
+      await page.setViewportSize({ width: size.width, height: size.height });
     }
+    await showcase.getByRole('button', { name: 'Show Peter Augustus' }).click();
 
     const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3);
     assert.equal(horizontalOverflow, false, size.name + ': horizontal overflow');
