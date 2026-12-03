@@ -79,6 +79,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+3 December 2026 — Inner-page consistency candidate: shared Flow/Experience headers use fluid title and back-link spacing, canonical teal navigation and Ember focus; shared demo back links and service headers use 44px minimum targets. Experience actions wrap without changing destinations. Preserve bespoke project diagram layouts and light résumé exceptions. Exact-head QA pending.
+
 3 December 2026 — Responsive component candidate: retain native mobile disclosure with a 44px trigger and links, viewport-bounded scrollable menu with dynamic viewport fallback, shrinkable case and contact grids, wrap-safe contact actions and narrow-screen email. Add 320px homepage browser coverage. Gallery focus regression contract follows the remaining controls after decorative progress conversion; no root token changes.
 
 3 December 2026 — Gallery navigation candidate: retain eleven named native selection buttons and manual previous/next controls; progress is non-interactive and hidden from assistive technology to eliminate duplicate tab stops. Gallery-root shortcuts do not intercept descendant keys. All selection/navigation controls have 44px minimum height, index focus has extra clearance, and finite arrival motion uses transform/opacity without animated blur. Preserve the local captures, fallback links and reduced motion.
