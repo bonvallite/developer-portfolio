@@ -200,6 +200,21 @@ try {
         bounds.labelLeft >= bounds.left - 1 && bounds.labelRight <= bounds.right + 1,
         size.name + ': project mode label escapes its own button');
     }
+    // Check real text geometry, not merely document overflow (hero artwork clips).
+    const heroText = await page.locator('#jrv2-title').evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const bounds = el.getBoundingClientRect();
+      return { fits: [...range.getClientRects()].every(rect =>
+        rect.left >= bounds.left - 2 && rect.right <= bounds.right + 2),
+        font: parseFloat(getComputedStyle(el).fontSize) };
+    });
+    assert.ok(heroText.fits, size.name + ': hero headline must fit its column');
+    assert.ok(heroText.font >= 38, size.name + ': readable hero heading');
+    for (const cta of await page.locator('.jrv2-hero-actions a').all()) {
+      const rect = await cta.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': hero CTA touch target');
+    }
     // The redesigned headline should not dominate the entire first screen.
     if (size.width >= 970) {
       const headlineLines = await page.locator('#jrv2-title').evaluate(heading => {
