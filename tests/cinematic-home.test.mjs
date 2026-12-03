@@ -205,3 +205,11 @@ test('all 21 imported public homepage captures match archived source checksums',
   }
   assert.ok(!filenames.has('axlrodd-desktop.webp'), 'Incomplete Axlrodd desktop capture must remain excluded');
 });
+
+// Vercel already supplies preview noindex; the application adds a scoped
+// defence-in-depth rule, never a production-wide indexing restriction.
+test('preview-wide indexing restriction is environment scoped', () => {
+  assert.ok(headers.includes("...(process.env.VERCEL_ENV === 'preview'"));
+  assert.ok(headers.includes("? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]"));
+  assert.match(headers, /source: '\/:path\*'/);
+});
