@@ -204,3 +204,9 @@ test('shared dark surfaces inherit canonical keyboard focus and logical gutters'
   assert.ok(globalCss.includes('@media(forced-colors:active)'));
   assert.ok(globalCss.includes('{outline-color:Highlight}'));
 });
+
+// Lazy image placeholders must not repaint indefinitely while offscreen.
+test('preview loading frames use a static brand background', () => {
+  assert.doesNotMatch(globalCss, /pa-preview-skeleton/);
+  assert.ok(globalCss.includes('background:linear-gradient(110deg,var(--jrv-bg),var(--jrv-surface),var(--jrv-bg))'));
+});
