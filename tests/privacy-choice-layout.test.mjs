@@ -25,7 +25,9 @@ test('privacy notice and footer settings never form a viewport overlay', () => {
   assert.match(manager, /!manual && panel/);
   assert.match(manager, /manual && panel/);
   assert.match(manager, /setFooterTarget\(document\.getElementById\('jrv-privacy-footer'\)\)/);
-  assert.match(read('app/components/QuickContactDock.tsx'), /&& !footerVisible/);
+  const dock = read('app/components/QuickContactDock.tsx');
+  assert.match(dock, /const footerVisible = bounds && bounds\.height > 0 && bounds\.top < window\.innerHeight && bounds\.bottom > 0/);
+  assert.match(dock, /setVisible\(previous => previous === !footerVisible \? previous : !footerVisible\)/);
 });
 
 test('panel has accessible heading and restores focus only after intentional reopening', () => {
