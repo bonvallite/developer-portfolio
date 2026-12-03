@@ -1,3 +1,10 @@
+## 2026-12-03 — Live production Lighthouse baseline candidate
+
+- Target: `test/live-production-audit-20261203`, public portfolio production URL; no application or Vercel setting changes.
+- Files: `.github/workflows/production-audit.yml`, `lighthouserc.cjs`, `docs/PRODUCTION_AUDIT.md`, `CHANGELOG.md`.
+- Add independent, read-only desktop/mobile Lighthouse CI baseline, three runs per six routes, advisory median targets, filesystem reports and GitHub artefacts. Pin LHCI 0.16.1 and action revisions; no deployment credentials. Keep existing local CI unchanged.
+- Validation: reviewed existing portfolio workflow, engineering standards and upstream LHCI configuration at v0.16.1. New workflow execution and actual scores pending; interaction and axe-core audits remain separate. Production unchanged; no merge authorised.
+
 ## 2026-12-03 — Modern web production publication and initial validation
 
 - Owner explicitly approved PR #122; merged validated head `30a43e71976ceb654afb8f8745070f274d6df4c5` into `main` as `11d8e5c97444892935d83a969a8c59863a94da02`. Vercel production deployment `dpl_4Aw96du8vyA7Y7VKcjcdhnehaYbG` READY; both apex and www aliases assigned to that deployment, apex redirect configured as 308 to www. Build-to-ready interval approximately 61 seconds.
