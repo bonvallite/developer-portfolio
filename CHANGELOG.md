@@ -1,3 +1,10 @@
+## 2026-12-03 — Homepage visual refinement candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: remove competing headline size overrides, retain effective desktop type scale and introduce intentional responsive tablet/mobile values, tighten mobile hero whitespace, increase supporting copy and audience label readability, and use fluid section spacing. Preserve content, CTA destinations, GSAP, gallery, project studio, palette and consent.
+- Validation: source and upstream CSS architecture review; new headline text-fit and CTA size assertions authored. Previous shared CSS candidate was still in CI when inspected. Exact-head CI, preview and manual visual comparison pending; no production release.
+
 ## 2026-12-03 — Shared CSS architecture candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
