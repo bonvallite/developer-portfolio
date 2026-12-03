@@ -79,6 +79,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+3 December 2026 — Homepage landmark candidate: separate header/footer from native main, focus the first meaningful hero label using a native fragment and negative tabindex, retain visible Ember focus and system Highlight in forced colours. Scope overflow relief to the homepage main only. Browser verification pending.
+
 3 December 2026 — Foundation candidate: remove duplicated homepage canonical tokens, isolate the existing homepage border shade and unify homepage focus colours. `app/cinematic-home.css`, `tests/portfolio-palette.test.mjs`. Source review performed; exact-head CI and browser comparison pending. No production release.
 
 | Date | Version | Decision and affected areas | PR / verification / release |
