@@ -79,6 +79,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+3 December 2026 — Responsive component candidate: retain native mobile disclosure with a 44px trigger and links, viewport-bounded scrollable menu with dynamic viewport fallback, shrinkable case and contact grids, wrap-safe contact actions and narrow-screen email. Add 320px homepage browser coverage. Gallery focus regression contract follows the remaining controls after decorative progress conversion; no root token changes.
+
 3 December 2026 — Gallery navigation candidate: retain eleven named native selection buttons and manual previous/next controls; progress is non-interactive and hidden from assistive technology to eliminate duplicate tab stops. Gallery-root shortcuts do not intercept descendant keys. All selection/navigation controls have 44px minimum height, index focus has extra clearance, and finite arrival motion uses transform/opacity without animated blur. Preserve the local captures, fallback links and reduced motion.
 
 3 December 2026 — Homepage visual refinement candidate: consolidate the hero heading cascade into an effective desktop scale and intentional tablet/mobile scales, tighten mobile hero whitespace, improve audience-card and supporting copy readability, and make section spacing fluid. Preserve headline, CTA destinations, desktop three-line target, interactive studio, canonical colours and consent. Visual approval and exact-head QA pending.
