@@ -39,7 +39,10 @@ test('shared site has one documented obsidian teal and ember palette', () => {
   assert.match(globalCss, /\.primary\{background:var\(--jrv-ember\);color:var\(--jrv-bg\)\}/);
   assert.match(serviceCss, /\.jrv-svc\{background:var\(--jrv-bg\);color:var\(--jrv-fg\)/);
   assert.match(serviceCss, /background:var\(--jrv-ember\)/);
-  assert.match(homeCss, /--jrv-teal:#38c7bc/);
+  assert.doesNotMatch(homeCss, /--jrv-(?:bg|teal|muted|border):/);
+  assert.match(homeCss, /--jrv-paper:var\(--jrv-fg\)/);
+  assert.match(homeCss, /--jrv-home-border:#31505a/);
+  assert.match(homeCss, /outline:3px solid var\(--jrv-focus\)/);
   assert.doesNotMatch(homeCss, /--jrv-gold:/);
 });
 test('previous brand gold is absent from the active site styles', () => {
