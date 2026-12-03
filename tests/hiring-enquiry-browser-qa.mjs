@@ -83,6 +83,20 @@ try {
     // route; its fixed query marker selects the correct composer state.
     let response = await page.goto(base + '/experience', { waitUntil: 'domcontentloaded', timeout: 45000 });
     assert.equal(response?.status(), 200);
+    const back = page.locator('.flow-header .flow-back');
+    await page.keyboard.press('Tab');
+    await back.focus();
+    const backStyle = await back.evaluate(el => ({
+      height: el.getBoundingClientRect().height,
+      outline: getComputedStyle(el).outlineColor
+    }));
+    assert.ok(backStyle.height >= 44, 'Experience back link touch target');
+    assert.equal(backStyle.outline, 'rgb(242, 140, 82)', 'Experience canonical focus');
+    for (const action of await page.locator('.flow-header .actions .button').all()) {
+      const rect = await action.boundingBox();
+      assert.ok(rect && rect.height >= 44 && rect.x >= -1 && rect.x + rect.width <= size.width + 1,
+        size.name + ': experience action fits viewport');
+    }
     const hireFromExperience = page.locator('.flow-header').getByRole('link', { name: /Discuss a hiring role/ });
     assert.equal(await hireFromExperience.getAttribute('href'), '/?intent=hiring#contact');
     assert.equal(await page.locator('a[href="/?intent=hiring#contact"]').count(), 2,
