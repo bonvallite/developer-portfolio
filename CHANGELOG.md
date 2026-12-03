@@ -1,3 +1,10 @@
+## 2026-12-03 — Modern Web foundation candidate
+
+- Target: JRV portfolio, `fix/modern-web-foundation-20261203`, base `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` (main includes merged PR #117; older candidate records are historical).
+- Files: `app/cinematic-home.css`, `tests/portfolio-palette.test.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: inherit canonical colours, scope the existing homepage border shade separately, consolidate homepage focus colour to the canonical focus token and document the alias. Nested components may now inherit the canonical border rather than the homepage shade; visual comparison required. No root palette, consent, content, dependencies or production changes.
+- Validation: source review and regression assertions updated. Exact-head CI, responsive visual comparison and keyboard testing pending. Official legacy scanner not executed. Release requires separate approval.
+
 ## 2026-11-29 - Non-floating privacy choices candidate
 
 - **Target:** JRV developer portfolio, review branch `fix/privacy-notice-footer-20261129`, based on main `1c874fdbbe1109dc3e3419ce9fba90543915f252`. No Shopify theme or production change.
