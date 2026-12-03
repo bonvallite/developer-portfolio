@@ -257,10 +257,10 @@ export default function Home() {
               <h3 id="jrv2-websites-index-title">All 11 websites</h3>
               <span>VISIT THE PUBLISHED HOMEPAGES</span>
             </div>
-            {/* Include the displayed index and store name in each accessible link name. */}
+            {/* Use the native link text as the accessible name; describe the new tab separately. */}
             <div className="jrv2-websites-links">
               {storefronts.map(([name, url], index) =>
-                <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={String(index + 1).padStart(2, '0') + ' ' + name + ', visit homepage in a new tab'}>
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab">
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <strong>{name}</strong>
                   <ArrowUpRight size={16} aria-hidden="true"/>

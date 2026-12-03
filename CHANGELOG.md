@@ -1,3 +1,9 @@
+## 2026-12-03 — Native gallery and website link naming
+
+- Draft PR #124; `app/experience/StorefrontShowcase.tsx`, `app/page.tsx`, `tests/homepage-browser-qa.mjs`, `tests/live-production-audit.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `docs/PRODUCTION_AUDIT.md`, `CHANGELOG.md`.
+- Run 47080955170 failed the homepage gate again; downloaded and extracted candidate report 15705104256. Replace custom accessible-name overrides with native text-derived names for the numbered gallery controls and external links, with a separate new-tab description. Scope test locators to gallery index buttons by visible store text. One Chromium live keyboard sequence failed an immediate state assertion; confirm interactive hydration with an actual selection and await state transitions. No visual change, no suppression or relaxation of accessibility rules.
+- All five non-homepage routes remain axe-clean in candidate scans at three widths. Firefox and WebKit live jobs passed. New exact-head CI required before authorised production release; previous production remains live.
+
 ## 2026-12-03 — Correct remaining homepage accessible names
 
 - Draft PR #124; files `app/experience/StorefrontShowcase.tsx`, `app/page.tsx`, `tests/homepage-browser-qa.mjs`, `tests/live-production-audit.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `docs/PRODUCTION_AUDIT.md`, `CHANGELOG.md`.

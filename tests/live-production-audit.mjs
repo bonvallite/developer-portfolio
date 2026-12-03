@@ -98,11 +98,14 @@ try {
       assert.equal(requests.length,0,'Rejection persists after reload');
       const showcase = page.locator('#websites .cinematic-showcase');
       const choices = showcase.locator('.cinematic-showcase-index button');
+      // Confirm hydration through a real selection before testing keyboard shortcuts.
+      await choices.filter({hasText:'Eve Curls'}).click();
+      await choices.filter({hasText:'Eve Curls'}).and(page.locator('[aria-pressed="true"]')).waitFor();
       await showcase.focus(); await page.keyboard.press('End');
-      assert.equal(await choices.last().getAttribute('aria-pressed'),'true');
+      await choices.last().and(page.locator('[aria-pressed="true"]')).waitFor();
       await page.keyboard.press('Home');
-      assert.equal(await choices.first().getAttribute('aria-pressed'),'true');
-      await showcase.getByRole('button',{name:/^Show (?:\d{2} )?Eve Curls$/}).click();
+      await choices.first().and(page.locator('[aria-pressed="true"]')).waitFor();
+      await choices.filter({hasText:'Eve Curls'}).click();
       assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(),'Eve Curls');
       const skip=page.getByRole('link',{name:'Skip to main content'});
       await skip.focus(); await page.keyboard.press('Enter');
