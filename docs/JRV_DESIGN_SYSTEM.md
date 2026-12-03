@@ -79,6 +79,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+3 December 2026 — Shared CSS candidate: canonical Ember focus on selected shared dark surfaces (standards, hiring, service links, case context, gallery controls and contact dock), with system Highlight in forced colours. Shared container gutters use logical inline padding at existing sizes. Preserve light preview and archive exceptions, root tokens and route clipping pending individual overflow review.
+
 3 December 2026 — Decorative motion candidate: keep the hero status accent and interactive console static, retaining their colours, shadow and responsive perspective. Preserve finite GSAP entrance motion, existing reduced-motion handling and user-triggered demonstrations. Avoid indefinite decorative movement and repeated shadow painting. Exact-head browser validation pending.
 
 3 December 2026 — Service focus candidate: the four shared service routes use the canonical Ember focus outline for links and FAQ summaries, with native system Highlight in forced-colours mode. Existing light-paper exceptions and global case-study focus rules are unchanged. Browser tests cover ordinary and emulated forced-colours focus; exact-head validation pending.
