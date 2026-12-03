@@ -22,9 +22,10 @@ export default function StorefrontShowcase({ stores }: { stores: ReadonlyArray<S
     setMotionKey((previous) => previous + 1);
   }, [count]);
 
-  // Keyboard shortcuts are scoped to the focused gallery, not the whole page,
-  // so arrow navigation never interferes with normal document scrolling.
+  // Shortcuts apply only when the gallery itself has focus. Descendant
+  // links/buttons retain their normal keyboard behaviour; ignore modifiers.
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowRight') { event.preventDefault(); navigate(active + 1); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); navigate(active - 1); }
     if (event.key === 'Home') { event.preventDefault(); navigate(0); }
@@ -46,12 +47,12 @@ export default function StorefrontShowcase({ stores }: { stores: ReadonlyArray<S
           <StorefrontPreview name={name} url={url}/>
         </div>
         <div className="cinematic-showcase-navigation">
-          <button type="button" onClick={() => navigate(active - 1)} aria-label="Previous storefront"><ArrowLeft size={19}/><span>Previous</span></button>
+          <button type="button" onClick={() => navigate(active - 1)} aria-label="Previous storefront"><ArrowLeft size={19} aria-hidden="true"/><span>Previous</span></button>
           <span className="cinematic-showcase-current" role="status" aria-live="polite">{name}</span>
-          <button type="button" onClick={() => navigate(active + 1)} aria-label="Next storefront"><span>Next</span><ArrowRight size={19}/></button>
+          <button type="button" onClick={() => navigate(active + 1)} aria-label="Next storefront"><span>Next</span><ArrowRight size={19} aria-hidden="true"/></button>
         </div>
       </div>
-      <div className="cinematic-showcase-progress" role="presentation">
+      <div className="cinematic-showcase-progress" role="group" aria-label="Choose a storefront by position">
         {stores.map(([label], index) =>
           <button key={label} type="button" aria-label={`Show ${label}`} aria-current={index === active ? 'true' : undefined} onClick={() => navigate(index)}><span className={index === active ? 'selected' : ''}/></button>)}
       </div>
@@ -59,7 +60,7 @@ export default function StorefrontShowcase({ stores }: { stores: ReadonlyArray<S
         {stores.map(([label], index) =>
           <button key={label} type="button" className={index === active ? 'active' : ''} aria-pressed={index === active} onClick={() => navigate(index)}><span className="cinematic-index-number">{String(index + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={14} aria-hidden="true"/></button>)}
       </div>
-      <p className="cinematic-showcase-hint">Use the arrows or choose a store. While the gallery is focused, Left/Right and Home/End also work. Locally hosted captures were taken 19 November 2026 and may show dated promotions or overlays. Missing images offer direct live-site links without remote screenshot requests.</p>
+      <p className="cinematic-showcase-hint">Use the arrows or choose a store. When the gallery itself has focus, Left/Right and Home/End also work. Locally hosted captures were taken 19 November 2026 and may show dated promotions or overlays. Missing images offer direct live-site links without remote screenshot requests.</p>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import FeaturedSystemsLab from './components/FeaturedSystemsLab';
 import { storefronts } from './data/storefronts';
 import LeadComposer from './components/LeadComposer';
 import GsapHeroMotion from './components/GsapHeroMotion';
+import MobileNavigation from './components/MobileNavigation';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
 
@@ -135,11 +136,14 @@ export default function Home() {
           <Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link>
         </nav>
         <a href="#contact" className="jrv2-header-cta">Start a conversation <ArrowUpRight size={15} aria-hidden="true" /></a>
-        <details className="jrv2-mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a><Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link><a href="#contact">Get in touch</a></nav></details>
+        {/* Native disclosure stays usable without hydration; the client wrapper
+            adds Escape, focus-leave and link-selection dismissal only. */}
+        <MobileNavigation><nav aria-label="Mobile navigation"><a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a><Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link><a href="#contact">Get in touch</a></nav></MobileNavigation>
       </div>
     </header>
 
-    <div id="main-content">
+    {/* Programmatic focus target for the existing keyboard skip link. */}
+    <div id="main-content" tabIndex={-1}>
       <section className="jrv2-hero" id="home" aria-labelledby="jrv2-title">
         <div className="jrv2-hero-grid" aria-hidden="true" />
         <div className="jrv2-wrap jrv2-hero-inner">

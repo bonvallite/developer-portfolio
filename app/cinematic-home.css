@@ -16,8 +16,11 @@
 .jrv2-page a:focus-visible,.jrv2-page button:focus-visible,.jrv2-page textarea:focus-visible,.jrv2-page summary:focus-visible{outline:3px solid #8ce3da;outline-offset:4px}
 .jrv2-wrap{width:min(100% - 88px,1500px);margin-inline:auto}
 .jrv2-overline,.jrv2-eyebrow{color:var(--jrv-teal);font-size:11px;font-weight:750;letter-spacing:2.2px;line-height:1.6}
-.jrv2-skip{position:absolute!important;left:20px;top:-100px;z-index:10000;padding:12px 16px;background:#d3f4ed;color:#101f28}
+/* The skip link is visible in the current viewport on focus, even after
+   scrolling. Its native target has tabindex=-1 and clears the sticky header. */
+.jrv2-skip{position:fixed!important;left:20px;top:-100px;z-index:10000;padding:12px 16px;background:#d3f4ed;color:#101f28}
 .jrv2-skip:focus{top:12px}
+.jrv2-page #main-content{scroll-margin-top:96px}
 .jrv2-topline{height:31px;border-bottom:1px solid #ffffff12;background:#0b0d11}
 .jrv2-topline .jrv2-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#848b97;font-size:9px;letter-spacing:2px;font-weight:650}
 .jrv2-header{height:89px;position:sticky;top:0;z-index:70;background:#0c0e13ee;border-bottom:1px solid #ffffff20;backdrop-filter:blur(16px)}
@@ -31,10 +34,14 @@
 .jrv2-header-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:13px 17px;white-space:nowrap;background:#38c7bc;color:#101f28;border:1px solid #38c7bc;font-size:12px;font-weight:850;letter-spacing:.2px}
 .jrv2-header-cta:hover{background:#ffb58b;transform:translateY(-2px)}
 .jrv2-mobile-menu{display:none;position:relative}
-.jrv2-mobile-menu summary{list-style:none;cursor:pointer;display:flex;gap:13px;align-items:center;font-size:12px;color:#f1e8d8;font-weight:800}
+/* Native disclosure: 44px controls and a scrollable panel that fits short
+   mobile viewports. No focus trap or modal semantics; closed content is hidden. */
+.jrv2-mobile-menu summary{list-style:none;cursor:pointer;display:flex;gap:13px;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:12px;color:#f1e8d8;font-weight:800}
 .jrv2-mobile-menu summary::-webkit-details-marker{display:none}
-.jrv2-mobile-menu nav{position:absolute;right:0;top:36px;width:min(310px,90vw);border:1px solid #2c7676;background:#15191e;box-shadow:0 20px 65px #000a;padding:8px;display:flex;flex-direction:column}
-.jrv2-mobile-menu nav a{padding:14px;border-bottom:1px solid #ffffff12;font-size:14px}
+.jrv2-mobile-menu nav{position:absolute;right:0;top:calc(100% + 4px);width:min(310px,calc(100vw - 40px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;border:1px solid #2c7676;background:#15191e;box-shadow:0 20px 65px #000a;padding:8px;display:flex;flex-direction:column}
+.jrv2-mobile-menu:not([open]) nav{display:none}
+.jrv2-mobile-menu nav a{display:flex;align-items:center;flex-shrink:0;min-height:44px;padding:14px;border-bottom:1px solid #ffffff12;font-size:14px}
+.jrv2-mobile-menu nav a:focus-visible{outline-offset:-3px}
 .jrv2-mobile-menu nav a:last-child{color:#38c7bc}
 .jrv2-hero{min-height:760px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 84% 15%,#23555c32,transparent 55%),radial-gradient(ellipse at 22% 75%,#1a223243,transparent 55%),#0b1419}
 .jrv2-hero:before{content:"";position:absolute;inset:-20% -16% auto auto;width:900px;height:760px;background:radial-gradient(circle,#36a6a01e,transparent 63%);pointer-events:none;z-index:-1}
@@ -42,7 +49,10 @@
 .jrv2-hero-inner{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(40px,5vw,95px);align-items:center;padding-top:clamp(84px,7vw,124px);padding-bottom:78px;min-height:710px}
 .jrv2-hero-copy{position:relative;z-index:2}
 .jrv2-eyebrow{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:1.45px}
-.jrv2-pulse{flex:0 0 7px;height:7px;background:#f28c52;border-radius:50%;box-shadow:0 0 0 6px #38c7bc15;animation:jrv2-pulse 2.7s ease-in-out infinite}
+/* Decorative pulse is a single 2.7s accent, never a persistent loop.
+   Default is static; reduced-motion and older browsers need no animation. */
+.jrv2-pulse{flex:0 0 7px;height:7px;background:#f28c52;border-radius:50%;box-shadow:0 0 0 6px #38c7bc15}
+@media(prefers-reduced-motion:no-preference){.jrv2-pulse{animation:jrv2-pulse 2.7s ease-in-out 1}}
 @keyframes jrv2-pulse{50%{box-shadow:0 0 0 13px #38c7bc04}}
 .jrv2-hero h1{font-size:clamp(64px,7.1vw,128px);letter-spacing:-.079em;line-height:.92;font-weight:710;margin:34px 0 32px;max-width:770px}
 .jrv2-hero h1 span,.jrv2-page h2 em,.jrv2-contact-heading h2 em{font-style:normal;color:#f28c52}
@@ -79,8 +89,9 @@
 .jrv2-hero-path-text strong{font-size:12px;line-height:1.4;color:var(--jrv-paper)}
 .jrv2-hero-path-text span{color:#b6cdd0;font-size:10px;line-height:1.45}
 .jrv2-hero-showcase{min-width:0;position:relative;perspective:1200px}
-.jrv2-console{position:relative;z-index:2;border:1px solid #2c767680;background:linear-gradient(146deg,#25231f 0%,#171b23 44%,#0f131a 100%);border-radius:17px;box-shadow:0 38px 110px #0009,0 0 90px #36a6a015;overflow:hidden;transform:rotateY(-3deg) rotateX(1deg);animation:jrv2-float 9s ease-in-out infinite}
-@keyframes jrv2-float{50%{transform:rotateY(0deg) rotateX(0deg) translateY(-8px)}}
+.jrv2-console{position:relative;z-index:2;border:1px solid #2c767680;background:linear-gradient(146deg,#25231f 0%,#171b23 44%,#0f131a 100%);border-radius:17px;box-shadow:0 38px 110px #0009,0 0 90px #36a6a015;overflow:hidden;transform:rotateY(-3deg) rotateX(1deg)}
+/* The interactive workbench already overrides the legacy console tilt.
+   Do not reintroduce automatic floating motion on its controls. */
 .jrv2-console-top,.jrv2-console-bottom{display:flex;align-items:center;justify-content:space-between;padding:14px 19px;gap:10px;border-bottom:1px solid #ffffff24;color:#38c7bc;font-size:10px;letter-spacing:1px}
 .jrv2-console-top b{font-weight:750;color:#8ce3da}
 .jrv2-console-top>span:last-child{color:#9298a5}
@@ -355,8 +366,13 @@
 .jrv2-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
-.jrv2-page *, .jrv2-page *:before,.jrv2-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.jrv2-console{transform:none!important}
+/* Stop decorative animations and spatial movement, not colour feedback.
+   Workbench metric transitions and gallery motion have their own scoped rules. */
+.jrv2-page *, .jrv2-page *:before,.jrv2-page *:after{animation:none!important;scroll-behavior:auto!important}
+.jrv2-page a,.jrv2-page button{transition:background-color .18s,border-color .18s,color .18s!important}
+.jrv2-case{transition:border-color .18s,box-shadow .18s}
+.jrv2-service{transition:border-color .2s}
+.jrv2-page a:hover,.jrv2-page button:hover,.jrv2-case:hover,.jrv2-service:hover,.jrv2-console{transform:none!important}
 }
 
 /* Ember & Teal iteration: visible first-screen seniority, readable editorial scale,
@@ -402,7 +418,7 @@
 @media(max-width:1050px){.jrv2-websites-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.jrv2-websites-links{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-websites-after{align-items:flex-start;flex-direction:column;gap:14px}}
 @media(max-width:490px){.jrv2-websites-links{grid-template-columns:minmax(0,1fr)}.jrv2-websites-index-head{align-items:flex-start;flex-direction:column;gap:6px}}
-@media(prefers-reduced-motion:reduce){.jrv2-websites a{transition:none!important}}
+/* Reduced-motion colour feedback is owned by the homepage rule above. */
 
 /* 24 Nov 2026: additive Commerce Experience Lab showcase.
    JRV global tokens only, no remote assets, no changes to existing cards.

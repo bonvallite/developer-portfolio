@@ -206,7 +206,11 @@
   .jrv2-workbench .jrv2-console-bottom>span:first-child{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
-  .jrv2-workbench,.jrv2-workbench *{animation:none!important;transition:none!important;transform:none!important}
+  /* The two data illustrations change size instantly; interactive colour
+     feedback remains available through the shared homepage styles. */
+  .jrv2-workbench .jrv2-lab-progress>span,.jrv2-workbench .jrv2-lab-chart-column i{transition:none!important}
+  .jrv2-workbench,.jrv2-workbench *{animation:none!important}
+  .jrv2-workbench{transform:none!important}
 }
 
 /* The four static case-card illustrations are navigation previews, not live

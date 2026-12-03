@@ -3,8 +3,8 @@
  * Scoped to .jrv2-page to preserve the rest of the portfolio.
  * Uses canonical JRV global --jrv-* CSS palette variables wherever possible;
  * translucent decorations preserve the approved Obsidian, Teal and Ember hues.
- * No remote images or scripts. All movement is decorative, disabled under
- * prefers-reduced-motion. Diagram is a conceptual architectural illustration.
+ * No remote images or scripts. A bounded decorative flow accent runs once
+ * only for no-preference visitors. Diagram is a conceptual illustration.
  */
 .jrv2-page .jrv2-flagship{scroll-margin-top:96px;position:relative;border-block:1px solid #385259;background:radial-gradient(ellipse at 15% 40%,#38c7bc0e,transparent 55%),radial-gradient(ellipse at 88% 18%,#f28c5212,transparent 55%),var(--jrv-bg)}
 .jrv2-flagship-shell{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(34px,5vw,76px);align-items:center}
@@ -46,7 +46,9 @@
 .jrv2-flagship-wire span{font-size:8px;font-weight:850;letter-spacing:.03em}
 .jrv2-flagship-wire i{display:block;height:2px;background:linear-gradient(90deg,var(--jrv-teal),var(--jrv-ember));position:relative;margin-top:8px}
 .jrv2-flagship-wire i:after{content:"";position:absolute;right:0;top:-3px;border-left:6px solid var(--jrv-ember);border-top:4px solid transparent;border-bottom:4px solid transparent}
-.jrv2-flagship-wire i:before{content:"";position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:#fff4cf;box-shadow:0 0 11px var(--jrv-ember);animation:jrv2-flagship-travel 3s ease-in-out infinite alternate}
+.jrv2-flagship-wire i:before{content:"";position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:#fff4cf;box-shadow:0 0 11px var(--jrv-ember)}
+/* One brief decorative pass; static paths and labels carry the meaning. */
+@media(prefers-reduced-motion:no-preference) and (min-width:681px){.jrv2-flagship-wire i:before{animation:jrv2-flagship-travel 3s ease-in-out 1}}
 @keyframes jrv2-flagship-travel{from{left:0}to{left:calc(100% - 6px)}}
 .jrv2-flagship-return{display:flex;align-items:center;gap:12px;margin-top:22px;padding:15px 17px;border:1px solid #3d7470;border-radius:7px;background:#15312fc9;color:#d5efeb;font-size:11px;line-height:1.55}
 .jrv2-flagship-return svg{color:var(--jrv-teal);flex-shrink:0}
@@ -78,5 +80,6 @@
  .jrv2-flagship-windowbar small{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
- .jrv2-page .jrv2-flagship *, .jrv2-page .jrv2-flagship *:before,.jrv2-page .jrv2-flagship *:after{animation:none!important;transition:none!important}
+ .jrv2-page .jrv2-flagship *, .jrv2-page .jrv2-flagship *:before,.jrv2-page .jrv2-flagship *:after{animation:none!important}
+ .jrv2-flagship-primary:hover,.jrv2-flagship-secondary:hover{transform:none!important}
 }
