@@ -1,3 +1,11 @@
+## 2026-12-03 — Modern web production publication and initial validation
+
+- Owner explicitly approved PR #122; merged validated head `30a43e71976ceb654afb8f8745070f274d6df4c5` into `main` as `11d8e5c97444892935d83a969a8c59863a94da02`. Vercel production deployment `dpl_4Aw96du8vyA7Y7VKcjcdhnehaYbG` READY; both apex and www aliases assigned to that deployment, apex redirect configured as 308 to www. Build-to-ready interval approximately 61 seconds.
+- Actual production GET checks returned 200 on homepage, robots.txt, sitemap.xml, CartonCloud, analytics lab, B2B modernisation, Spend & Save, commerce integration engineering, experience and privacy. HTML canonical tags use the production domain; preview-only X-Robots-Tag absent on these ten responses. Verified DENY, nosniff, no-referrer, same-origin COOP, restricted Permissions-Policy and HSTS max-age 63072000. Robots allows public pages, disallows /api/ and declares production sitemap; XML response includes production URLs.
+- [Main push CI 47076200926](https://github.com/bonvallite/developer-portfolio/actions/runs/47076200926) completed successfully. Pre-release exact-head workflows and preview HTTP security headers passed. Production runtime log query for this deployment (30-minute window, error/fatal) returned no matching groups; no configured log drains were returned. This is limited observation, not a guarantee of error-free client-side execution.
+- Previous production deployment `dpl_BSbenWULeP4pZriqHsYGUXtaCDEe` / `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` recorded as rollback baseline. Rollback-candidate listing denied HTTP 403; formal eligibility not verified. No rollback performed.
+- Outstanding: live browser interaction/consent and real-device assessment, production Lighthouse and field Core Web Vitals; CSP deferred. Pre-release local synthetic evidence is not production benchmarking. Documentation-only update; no further application changes. Verify any resulting documentation deployment separately.
+
 ## 2026-12-03 — Modern web release assessment (not published)
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`. Tested source: `d9f7dd98ce53dbcc45dc5f09a824d10abaf7345c`.
