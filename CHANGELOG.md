@@ -1,3 +1,9 @@
+## 2026-12-03 — Live browser audit candidate
+
+- Target: draft PR #123, `test/live-production-audit-20261203`. Files: `.github/workflows/production-browser-audit.yml`, `tests/live-production-audit.mjs`, `docs/PRODUCTION_AUDIT.md`, `CHANGELOG.md`.
+- Add independent production Chromium/axe audit: 18 rendered route/viewport samples, two homepage interaction/consent sequences and ten HTTP checks. Intercept optional tracking and other external/non-read requests; no personal data, live submissions or analytics delivery. Capture JSON findings, log concise samples, fail on critical accessibility and interaction regressions. Keep noncritical axe findings visible for triage.
+- Reviewed existing local browser tests and Chrome accessibility/axe API guidance; pinned Playwright 1.56.1 and axe-core 4.14.1. Workflow execution pending. No production code or settings modified; no merge authorised.
+
 ## 2026-12-03 — Live production Lighthouse baseline candidate
 
 - Target: `test/live-production-audit-20261203`, public portfolio production URL; no application or Vercel setting changes.
