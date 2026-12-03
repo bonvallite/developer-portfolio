@@ -3,6 +3,7 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowUpRight, Copy, Mail, ShieldCheck } from 'lucide-react';
 
+// Direct contact cards live in the homepage section above this email composer.
 // No lead database, third-party form, or tracking of visitor-entered text.
 // The brief stays in React memory and is passed to the visitor's email app.
 // The link's DOM href contains only the fixed email template, never a typed
@@ -62,9 +63,9 @@ export default function LeadComposer() {
 
   return <div className="jrv2-lead" aria-labelledby="jrv2-lead-heading">
     <div className="jrv2-lead-intro">
-      <span className="jrv2-overline">YOUR NEXT STEP / DIRECT CONTACT</span>
+      <span className="jrv2-overline">YOUR NEXT STEP / EMAIL ENQUIRY</span>
       <h3 id="jrv2-lead-heading">{intent === 'role' ? 'Tell me about the role.' : 'Start with the challenge.'}</h3>
-      <p>Choose the kind of conversation and open a pre-filled email. No account or server-side submission. Optional details stay in local component memory until email handoff.</p>
+      <p>Prefer a structured email? Choose the kind of conversation and open a pre-filled draft. No account or server-side submission. Optional details stay in local component memory until email handoff.</p>
       <div className="jrv2-lead-promise"><ShieldCheck size={19} aria-hidden="true" /> The website does not submit your brief. Your email app handles the draft and sending.</div>
     </div>
     <div className="jrv2-lead-form">

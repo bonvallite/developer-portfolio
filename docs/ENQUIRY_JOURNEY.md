@@ -33,6 +33,12 @@ Contact choices are links, remain keyboard-operable and have visible focus outli
 - **Vercel:** Exact-head preview `dpl_FVu6qw5M86JCfTPshev6roeKcDTR` READY. Production deployment `dpl_6HpFimqrgbTKW8tJi6oavZ1cnGWf` confirmed READY with `www.jrvallite.com` and `jrvallite.com` assigned to the reviewed v1.14 code; GitHub post-merge source validation `45103204365` succeeded.
 - **Boundaries:** Browser checks do not certify legal compliance, screen-reader performance across all devices or third-party vendor settings. No real messages or Shopify/customer data changes were made.
 
+## 29 November 2026: Direct contact candidate
+
+The homepage section 07 / YOUR NEXT MOVE places four equally prominent contact cards immediately above the existing email composer. It offers owner-confirmed WhatsApp (`https://api.whatsapp.com/send?phone=639075480000`), FaceTime (`facetime:+639075480000`) and iMessage/SMS (`sms:+639075480000`) alongside a direct email link. The four-column desktop grid switches to two columns at 820px; the email composer remains available below. These fixed destinations do not transmit the local brief or reuse email analytics markers. External app availability depends on device and registration; email remains a fallback. No message is sent automatically. Previous candidate CI run 46242377241 passed; validation of the revised layout, exact-head build and native app handoff remains pending.
+
+The owner reported Chrome `ERR_CERT_AUTHORITY_INVALID` on `wa.me`. The direct WhatsApp HTTPS endpoint avoids the initial short-domain connection; it does not bypass certificate validation or guarantee connectivity on the affected device. The visible number and email provide alternate contact routes. Native handoff and affected-device retest pending.
+
 ## Historical v1.13 enquiry release verification
 
 - **PR and commit:** PR #102 merged on 23 November 2026 as `ba78cd8ae6688e06411d965428deef490899ba84`; reviewed source `b8fdc07277d84f6ca70d6703ab4f7172d5f2bf07`.
