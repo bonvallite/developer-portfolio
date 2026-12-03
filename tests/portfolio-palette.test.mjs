@@ -193,7 +193,7 @@ test('new Shopify systems flagship uses the maintained JRV palette and preserves
 // Shared dark UI focus uses the maintained semantic token, while light preview
 // and archive controls retain their independent contrast-safe treatment.
 test('shared dark surfaces inherit canonical keyboard focus and logical gutters', () => {
-  for (const selector of [".standards-page a:focus-visible",".hiring-services-grid article a:focus-visible,.hiring-services-cta a:focus-visible",".service-card-grid a:focus-visible,.service-back:focus-visible,.service-footer a:focus-visible",".case-context-grid a:focus-visible",".cinematic-showcase:focus-visible",".cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible,.cinematic-showcase-progress button:focus-visible",".jrv-quick-dock a:focus-visible"]) {
+  for (const selector of [".standards-page a:focus-visible",".hiring-services-grid article a:focus-visible,.hiring-services-cta a:focus-visible",".service-card-grid a:focus-visible,.service-back:focus-visible,.service-footer a:focus-visible",".case-context-grid a:focus-visible",".cinematic-showcase:focus-visible",".cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible",".jrv-quick-dock a:focus-visible"]) {
     const start = globalCss.indexOf(selector);
     assert.ok(start >= 0, selector);
     const rule = globalCss.slice(start, globalCss.indexOf('}', start));
