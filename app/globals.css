@@ -264,21 +264,21 @@
 .cinematic-showcase-slide .storefront-device.desktop .storefront-screen{transform:perspective(1200px) rotateY(-2deg);transform-origin:right}
 .cinematic-showcase-slide .storefront-device.mobile .storefront-screen{transform:translateY(10px) rotate(1deg);box-shadow:0 23px 35px #0009}
 .cinematic-showcase-navigation{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:20px 0 4px;position:relative;z-index:1}
-.cinematic-showcase-navigation button{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--jrv-border);border-radius:999px;background:var(--jrv-surface);color:#d3f4ed;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.cinematic-showcase-navigation button{min-block-size:44px;min-inline-size:44px;display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--jrv-border);border-radius:999px;background:var(--jrv-surface);color:#d3f4ed;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .cinematic-showcase-navigation button:hover{background:#394149;border-color:#8ce3da;transform:translateY(-2px)}
-.cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible,.cinematic-showcase-progress button:focus-visible{outline:2px solid var(--jrv-focus);outline-offset:3px}
+.cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible{outline:2px solid var(--jrv-focus);outline-offset:3px}
 .cinematic-showcase-current{font-size:13px;color:var(--jrv-fg);text-align:center}
 .cinematic-showcase-progress{display:flex;justify-content:center;gap:1px;padding:10px 0 16px}
-.cinematic-showcase-progress button{border:0;padding:7px 3px;background:transparent;cursor:pointer;flex:1;max-width:60px}
-.cinematic-showcase-progress span{display:block;height:3px;width:100%;border-radius:3px;background:var(--jrv-border);transition:background .25s,transform .25s}
+/* Progress is visual only; the named index is the sole direct-selection control. */
+.cinematic-showcase-progress span{display:block;height:3px;flex:1;max-width:60px;border-radius:3px;background:var(--jrv-border);transition:background .25s,transform .25s}
 .cinematic-showcase-progress span.selected{background:#38c7bc;transform:scaleY(1.5)}
-.cinematic-showcase-index{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 13px;scrollbar-width:thin;scrollbar-color:#6b7780 transparent}
-.cinematic-showcase-index button{white-space:nowrap;display:inline-flex;gap:8px;align-items:center;flex:0 0 auto;background:var(--jrv-surface);border:1px solid var(--jrv-border);border-radius:12px;color:#d1d8dc;padding:12px;font:inherit;font-size:12px;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.cinematic-showcase-index{display:flex;gap:9px;overflow-x:auto;padding:8px 6px 13px;scrollbar-width:thin;scrollbar-color:#6b7780 transparent}
+.cinematic-showcase-index button{min-block-size:44px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;flex:0 0 auto;background:var(--jrv-surface);border:1px solid var(--jrv-border);border-radius:12px;color:#d1d8dc;padding:12px;font:inherit;font-size:12px;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
 .cinematic-showcase-index button:hover{border-color:var(--jrv-teal);background:#1a4049;transform:translateY(-2px)}
 .cinematic-showcase-index button.active{color:#d3f4ed;border-color:#38c7bc;background:#17313b}
 .cinematic-index-number{font-size:10px;color:#b7c2c7;font-variant-numeric:tabular-nums}
 .cinematic-showcase-hint{color:#aebbc2;font-size:11px;line-height:1.6;margin:9px 0 0}
-@keyframes cinematic-showcase-arrive{from{opacity:0;transform:translate3d(0,19px,0) scale(.975);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes cinematic-showcase-arrive{from{opacity:0;transform:translate3d(0,19px,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @media(max-width:640px){.cinematic-showcase{border-radius:16px}.cinematic-showcase-top{align-items:flex-end}.cinematic-showcase-top p{font-size:13px}.cinematic-showcase-slide .storefront-preview-pair{grid-template-columns:minmax(0,1.4fr) minmax(94px,1fr)}.cinematic-showcase-navigation button{padding:10px}.cinematic-showcase-current{max-width:100px;font-size:12px}.cinematic-showcase-index button{padding:11px 10px}}
 @media(max-width:385px){.cinematic-showcase-navigation button span{display:none}.cinematic-showcase-slide .storefront-device>.overline{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.cinematic-showcase-slide{animation:none!important}.cinematic-showcase-navigation button,.cinematic-showcase-progress span,.cinematic-showcase-index button{transition:none!important}.cinematic-showcase-navigation button:hover,.cinematic-showcase-index button:hover{transform:none}.cinematic-showcase-slide .storefront-device.desktop .storefront-screen,.cinematic-showcase-slide .storefront-device.mobile .storefront-screen{transform:none}}
@@ -403,6 +403,6 @@
   .service-card-grid a:focus-visible,.service-back:focus-visible,.service-footer a:focus-visible,
   .case-context-grid a:focus-visible,
   .cinematic-showcase:focus-visible,
-  .cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible,.cinematic-showcase-progress button:focus-visible,
+  .cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible,
   .jrv-quick-dock a:focus-visible{outline-color:Highlight}
 }
