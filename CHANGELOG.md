@@ -1,3 +1,11 @@
+## 2026-12-03 — Responsive component and gallery regression candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `tests/portfolio-palette.test.mjs`, `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Fix: run 47070198798 failed because the palette regression still expected the removed gallery progress-button selector. Update that selector to match the remaining interactive controls without weakening the canonical focus check.
+- Change: mobile native disclosure uses 44px targets and viewport-bounded scrolling with vh/dvh fallback; case and contact grids can shrink, contact actions and email wrap. Add 320px homepage coverage and keyboard/geometry assertions. Preserve navigation destinations, consent, gallery and project content.
+- Validation: diagnosed actual CI failure from job 144127341183 logs; inspected CSS and upstream architecture guidance. New exact-head CI, preview and manual visual review pending. Production unchanged.
+
 ## 2026-12-03 — Shared storefront gallery navigation candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
