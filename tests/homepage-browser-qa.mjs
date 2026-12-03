@@ -22,6 +22,7 @@ const viewports = [
   { name: 'desktop', width: 1366, height: 768 },
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'mobile', width: 390, height: 844 },
+  { name: 'narrow', width: 320, height: 568 },
 ];
 
 await mkdir(output, { recursive: true });
@@ -32,7 +33,7 @@ try {
   for (const size of viewports) {
     const context = await browser.newContext({
       viewport: { width: size.width, height: size.height },
-      reducedMotion: size.name === 'mobile' ? 'reduce' : 'no-preference',
+      reducedMotion: size.width <= 390 ? 'reduce' : 'no-preference',
       acceptDownloads: true,
     });
     const page = await context.newPage();
@@ -315,9 +316,21 @@ try {
 
     if (size.width < 970) {
       const menu = page.locator('.jrv2-mobile-menu');
-      await menu.locator('summary').click();
-      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens');
-      await menu.locator('summary').click();
+      const trigger = menu.locator('summary');
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens by keyboard');
+      const rect = await trigger.boundingBox();
+      assert.ok(rect && rect.height >= 44 && rect.width >= 44, 'Mobile menu target');
+      const geometry = await menu.locator('nav').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, width: innerWidth,
+          height: r.height, viewportHeight: innerHeight, scroll: getComputedStyle(el).overflowY };
+      });
+      assert.ok(geometry.left >= -1 && geometry.right <= geometry.width + 1, 'Menu fits viewport');
+      assert.ok(geometry.height <= geometry.viewportHeight && geometry.scroll === 'auto', 'Menu scrolls within short viewport');
+      await trigger.press('Enter');
+      assert.equal(await menu.getAttribute('open'), null, 'Mobile navigation closes by keyboard');
     }
 
     const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3);
