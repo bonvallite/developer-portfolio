@@ -1,3 +1,10 @@
+## 2026-12-03 — Shared storefront gallery navigation candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/experience/StorefrontShowcase.tsx`, `app/globals.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: replace duplicate progress buttons with decorative progress segments, explicitly name the eleven native selection buttons, scope keyboard shortcuts to the gallery root, increase navigation/index touch targets and focus clearance, and remove animated blur from the finite arrival transition. Preserve both gallery routes, local image assets, dated capture notice, fallback links, four project cards, consent and reduced motion.
+- Validation: previous candidate `1b62396` passed source/build checks; browser QA still running when inspected. Reviewed upstream accessibility guidance and authored keyboard, selection count and size checks. New exact-head CI, visual review and preview verification pending. Production unchanged.
+
 ## 2026-12-03 — Homepage visual refinement candidate
 
 - Target: draft PR #122, `fix/modern-web-foundation-20261203`.
