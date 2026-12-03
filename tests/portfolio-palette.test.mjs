@@ -39,7 +39,10 @@ test('shared site has one documented obsidian teal and ember palette', () => {
   assert.match(globalCss, /\.primary\{background:var\(--jrv-ember\);color:var\(--jrv-bg\)\}/);
   assert.match(serviceCss, /\.jrv-svc\{background:var\(--jrv-bg\);color:var\(--jrv-fg\)/);
   assert.match(serviceCss, /background:var\(--jrv-ember\)/);
-  assert.match(homeCss, /--jrv-teal:#38c7bc/);
+  assert.doesNotMatch(homeCss, /--jrv-(?:bg|teal|muted|border):/);
+  assert.match(homeCss, /--jrv-paper:var\(--jrv-fg\)/);
+  assert.match(homeCss, /--jrv-home-border:#31505a/);
+  assert.match(homeCss, /outline:3px solid var\(--jrv-focus\)/);
   assert.doesNotMatch(homeCss, /--jrv-gold:/);
 });
 test('previous brand gold is absent from the active site styles', () => {
@@ -185,4 +188,25 @@ test('new Shopify systems flagship uses the maintained JRV palette and preserves
   assert.match(guide,/PR #101 merged 23 November 2026/);
   assert.match(guide,/\| 23 November 2026 \| 1\.11 \| Publish PR #100 to production/);
   assert.match(guide,/PR #100 was approved and merged/);
+});
+
+// Shared dark UI focus uses the maintained semantic token, while light preview
+// and archive controls retain their independent contrast-safe treatment.
+test('shared dark surfaces inherit canonical keyboard focus and logical gutters', () => {
+  for (const selector of [".standards-page a:focus-visible",".hiring-services-grid article a:focus-visible,.hiring-services-cta a:focus-visible",".service-card-grid a:focus-visible,.service-back:focus-visible,.service-footer a:focus-visible",".case-context-grid a:focus-visible",".cinematic-showcase:focus-visible",".cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible",".jrv-quick-dock a:focus-visible"]) {
+    const start = globalCss.indexOf(selector);
+    assert.ok(start >= 0, selector);
+    const rule = globalCss.slice(start, globalCss.indexOf('}', start));
+    assert.ok(rule.includes('solid var(--jrv-focus)'), selector + ': canonical focus');
+  }
+  assert.ok(globalCss.includes('.container{max-width:1180px;margin:0 auto;padding-inline:32px}'));
+  assert.ok(globalCss.includes('.container{padding-inline:21px}'));
+  assert.ok(globalCss.includes('@media(forced-colors:active)'));
+  assert.ok(globalCss.includes('{outline-color:Highlight}'));
+});
+
+// Lazy image placeholders must not repaint indefinitely while offscreen.
+test('preview loading frames use a static brand background', () => {
+  assert.doesNotMatch(globalCss, /pa-preview-skeleton/);
+  assert.ok(globalCss.includes('background:linear-gradient(110deg,var(--jrv-bg),var(--jrv-surface),var(--jrv-bg))'));
 });

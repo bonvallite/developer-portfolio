@@ -1,3 +1,90 @@
+## 2026-12-03 — Modern web release assessment (not published)
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`. Tested source: `d9f7dd98ce53dbcc45dc5f09a824d10abaf7345c`.
+- Evidence: [Portfolio checks 47072641633](https://github.com/bonvallite/developer-portfolio/actions/runs/47072641633) and [Theme engineering browser QA 47072641514](https://github.com/bonvallite/developer-portfolio/actions/runs/47072641514) completed successfully, including source safety, unit/Python tests, TypeScript, build, rendered SEO, homepage, diagram, consent and colour-system browser checks. Exact-source Vercel preview `dpl_3RhxGyPBPEh4JxiEMJ7otsdz2Uag` READY.
+- Local synthetic navigation evidence: twelve samples across six routes at 1366x768 and 390x844 had observed LCP 144–244 ms, observed CLS 0, no horizontal overflow, runtime errors or unconsented tracking requests. Homepage desktop/mobile observed LCP 244/192 ms. These are local samples, not Lighthouse scores, field INP or evidence of a before/after improvement.
+- Release preparation: latest observed READY production deployment `dpl_BSbenWULeP4pZriqHsYGUXtaCDEe` at `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` is the baseline to verify for rollback; confirm active domain assignment and rollback eligibility before release. No production assignment, merge or rollback performed.
+- Outstanding: manual screenshot assessment, deployed HTTP headers, Lighthouse comparison and explicit owner release approval. CSP deferred for compatibility review; no claim of full WCAG conformance. This documentation-only commit requires fresh exact-head CI and preview verification before merge. After approval, verify merged SHA, production deployment, both domains, key routes, indexing/security headers and consent-off behaviour; document actual post-deployment results. If a regression occurs, verify rollback target and restore the approved baseline with owner authorisation.
+
+## 2026-12-03 — Preview indexing and dock regression candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `next.config.ts`, `tests/cinematic-home.test.mjs`, `tests/privacy-choice-layout.test.mjs`, `CHANGELOG.md`.
+- Fix: CI run 47071413515 reported two stale source assertions following the dock optimisation. Commits 94f2817 and 5fc86c4 retain threshold, footer exclusion and frame lifecycle assertions without reverting the optimisation.
+- Change: add an application-level preview-only X-Robots-Tag noindex, nofollow rule as defence in depth alongside Vercel's automatic preview noindex. Leave production, local builds, existing route-specific indexing rules, canonical URLs, sitemap and robots.txt unchanged. Noindex does not replace deployment authentication. Existing security headers and explicit analytics consent remain unchanged; CSP is deferred pending nonce/vendor compatibility review.
+- Validation: reviewed source and Google Search Central/Vercel response-header guidance; added source assertions. Fresh CI, actual preview response headers and manual browser validation pending. Production unchanged.
+
+## 2026-12-03 — Rendering and contact dock performance candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/components/QuickContactDock.tsx`, `app/globals.css`, `tests/portfolio-palette.test.mjs`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: avoid dock listeners on excluded routes, coalesce scroll/resize/footer notifications into one pending animation frame, skip geometry reads below the reveal threshold and cancel pending work on cleanup. Replace infinite preview shimmer with a static brand gradient; retain local lazy images, stable frames and fallback links. Correct stale remote-screenshot documentation.
+- Validation: inspected prior CI and source, consulted Chrome CSS and web.dev rendering guidance, added source and browser assertions. Fresh exact-head CI, contact dock behaviour verification, preview and measured Web Vitals comparison pending. Production unchanged; no tracking or dependency changes.
+
+## 2026-12-03 — Shared inner-page consistency candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/globals.css`, `app/components/cinematic-service.css`, `tests/hiring-enquiry-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: shared Flow/Experience header typography and spacing become fluid, back links reuse canonical teal and Ember focus with forced-colours fallback, demo and service navigation have 44px minimum targets, and Experience CTAs wrap. Preserve dedicated project diagram layouts, résumé reading surfaces, contact destinations, and consent.
+- Validation: prior candidate `d39f1a1` passed validate in run 47070566145 and theme engineering browser run 47070566148; remaining browser QA was still in progress at inspection. Added Experience target, focus and containment assertions. Exact-head CI, preview and manual comparison pending. Production unchanged.
+
+## 2026-12-03 — Responsive component and gallery regression candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `tests/portfolio-palette.test.mjs`, `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Fix: run 47070198798 failed because the palette regression still expected the removed gallery progress-button selector. Update that selector to match the remaining interactive controls without weakening the canonical focus check.
+- Change: mobile native disclosure uses 44px targets and viewport-bounded scrolling with vh/dvh fallback; case and contact grids can shrink, contact actions and email wrap. Add 320px homepage coverage and keyboard/geometry assertions. Preserve navigation destinations, consent, gallery and project content.
+- Validation: diagnosed actual CI failure from job 144127341183 logs; inspected CSS and upstream architecture guidance. New exact-head CI, preview and manual visual review pending. Production unchanged.
+
+## 2026-12-03 — Shared storefront gallery navigation candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/experience/StorefrontShowcase.tsx`, `app/globals.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: replace duplicate progress buttons with decorative progress segments, explicitly name the eleven native selection buttons, scope keyboard shortcuts to the gallery root, increase navigation/index touch targets and focus clearance, and remove animated blur from the finite arrival transition. Preserve both gallery routes, local image assets, dated capture notice, fallback links, four project cards, consent and reduced motion.
+- Validation: previous candidate `1b62396` passed source/build checks; browser QA still running when inspected. Reviewed upstream accessibility guidance and authored keyboard, selection count and size checks. New exact-head CI, visual review and preview verification pending. Production unchanged.
+
+## 2026-12-03 — Homepage visual refinement candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: remove competing headline size overrides, retain effective desktop type scale and introduce intentional responsive tablet/mobile values, tighten mobile hero whitespace, increase supporting copy and audience label readability, and use fluid section spacing. Preserve content, CTA destinations, GSAP, gallery, project studio, palette and consent.
+- Validation: source and upstream CSS architecture review; new headline text-fit and CTA size assertions authored. Previous shared CSS candidate was still in CI when inspected. Exact-head CI, preview and manual visual comparison pending; no production release.
+
+## 2026-12-03 — Shared CSS architecture candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/globals.css`, `tests/portfolio-palette.test.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: selected dark-surface focus rules reuse the canonical Ember token and system Highlight in forced colours. Shared container gutters use logical inline padding without changing values or breakpoints. Keep light preview and archive contrast rules and existing route clipping; avoid blanket layout changes.
+- Validation: prior candidate `52b4056` passed both jobs in Actions run 47068413515. Reviewed source and upstream CSS guidance; added source regression assertions. New exact-head CI, preview and visual comparison pending. Production unchanged.
+
+## 2026-12-03 — Decorative motion optimisation candidate
+
+- Target: portfolio draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: remove infinite pulse and console float keyframes; retain static shadow, desktop perspective and existing responsive transform reset. Preserve finite GSAP hero entrance, reduced-motion handling, interactive controls and consent. No new dependencies or palette changes.
+- Validation: prior candidate `34faa58` passed both jobs in Actions run 47066434163. Source review and new browser assertions authored for all existing viewport sizes. New exact-head CI, preview, manual visual review and measured performance impact pending. Dedicated upstream motion guide path returned 404 during inspection; CSS and accessibility guidance retrieved. Production unchanged.
+
+## 2026-12-03 — Shared service focus candidate
+
+- Target: draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/components/cinematic-service.css`, `tests/hiring-enquiry-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: consolidate service link and FAQ keyboard focus rules under the existing canonical Ember token; use system Highlight in forced colours. Preserve route content, consent, contact actions and the ten root tokens. No blanket global overflow or light-paper changes.
+- Validation: previous candidate `ad4f378` passed source/build validation and homepage browser QA in run 47065809108; remaining browser tests were still running at inspection. New desktop/mobile focus and emulated forced-colours assertions authored; new exact-head CI and manual high-contrast review pending. Production unchanged.
+
+## 2026-12-03 — Homepage landmark and keyboard navigation candidate
+
+- Target: portfolio draft PR #122, `fix/modern-web-foundation-20261203`.
+- Files: `app/page.tsx`, `app/cinematic-home.css`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: move main landmark inside the page wrapper, exclude repeated header/footer, make the first meaningful hero label a native skip destination without adding a tab stop, preserve focus indication and sticky-header clearance; remove inherited clipping only for this main. Existing global overflow elsewhere is intentionally unchanged pending route-level QA.
+- Validation: previous candidate `7734394` passed both jobs in Actions run 47064526634; its preview was READY. New browser assertions authored, source review performed, new exact-head CI and manual visual/forced-colours QA pending. No production release.
+
+## 2026-12-03 — Modern Web foundation candidate
+
+- Target: JRV portfolio, `fix/modern-web-foundation-20261203`, base `7ad47dc7e5442763f30361fb2bad6b2fae68d12e` (main includes merged PR #117; older candidate records are historical).
+- Files: `app/cinematic-home.css`, `tests/portfolio-palette.test.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`.
+- Change: inherit canonical colours, scope the existing homepage border shade separately, consolidate homepage focus colour to the canonical focus token and document the alias. Nested components may now inherit the canonical border rather than the homepage shade; visual comparison required. No root palette, consent, content, dependencies or production changes.
+- Validation: source review and regression assertions updated. Exact-head CI, responsive visual comparison and keyboard testing pending. Official legacy scanner not executed. Release requires separate approval.
+
 ## 2026-11-29 - Non-floating privacy choices candidate
 
 - **Target:** JRV developer portfolio, review branch `fix/privacy-notice-footer-20261129`, based on main `1c874fdbbe1109dc3e3419ce9fba90543915f252`. No Shopify theme or production change.

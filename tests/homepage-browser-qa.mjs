@@ -22,6 +22,7 @@ const viewports = [
   { name: 'desktop', width: 1366, height: 768 },
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'mobile', width: 390, height: 844 },
+  { name: 'narrow', width: 320, height: 568 },
 ];
 
 await mkdir(output, { recursive: true });
@@ -32,7 +33,7 @@ try {
   for (const size of viewports) {
     const context = await browser.newContext({
       viewport: { width: size.width, height: size.height },
-      reducedMotion: size.name === 'mobile' ? 'reduce' : 'no-preference',
+      reducedMotion: size.width <= 390 ? 'reduce' : 'no-preference',
       acceptDownloads: true,
     });
     const page = await context.newPage();
@@ -79,8 +80,29 @@ try {
     const liveSites = page.locator('#websites .jrv2-websites-links a');
     assert.equal(await liveSites.count(), 11, size.name + ': eleven published homepage links');
     assert.equal(await showcase.count(), 1, size.name + ': restored desktop/mobile preview gallery');
+    for (const frame of await showcase.locator('.storefront-screen').all()) {
+      assert.equal(await frame.evaluate(el => getComputedStyle(el).animationName), 'none',
+        size.name + ': no repeating image placeholder animation');
+    }
+    assert.equal(await page.locator('.jrv-quick-dock').count(), 0, 'Homepage has no secondary contact dock');
     const choices = showcase.locator('.cinematic-showcase-index button');
     assert.equal(await choices.count(), 11, size.name + ': all approved sites selectable');
+    // One named selection control per store, with no duplicate progress tab stops.
+    assert.equal(await showcase.locator('.cinematic-showcase-progress button').count(), 0);
+    assert.equal(await showcase.locator('.cinematic-showcase-progress span').count(), 11);
+    for (const control of await showcase.locator('.cinematic-showcase-navigation button, .cinematic-showcase-index button').all()) {
+      const height = await control.evaluate(el => el.offsetHeight);
+      assert.ok(height >= 44, size.name + ': gallery control target');
+    }
+    await showcase.focus();
+    await page.keyboard.press('End');
+    assert.equal(await choices.last().getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('Home');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true');
+    await choices.first().focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true',
+      size.name + ': descendant arrow keys do not switch gallery');
     await showcase.getByRole('button', { name: 'Show Eve Curls' }).click();
     assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(), 'Eve Curls');
     assert.equal(await showcase.locator('.storefront-device').count(), 2,
@@ -120,6 +142,12 @@ try {
         size.name + ': first-screen audience link must be touch accessible');
     }
     assert.equal(await page.locator('.jrv2-console').count(), 1, 'Visual commerce engine');
+    // Decorative accents and the interactive console must remain stationary
+    // after load; the separate finite GSAP hero entrance is intentionally kept.
+    for (const selector of ['.jrv2-pulse', '.jrv2-console']) {
+      assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).animationName),
+        'none', size.name + ': no continuous decorative animation on ' + selector);
+    }
 
     const consent = page.locator('.jrv-consent');
     await consent.waitFor({ state: 'visible' });
@@ -158,6 +186,20 @@ try {
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 
+    // Native skip navigation bypasses the repeated header, retains the
+    // seniority label before the H1, and does not add a sequential tab stop.
+    assert.equal(await page.locator('main').count(), 1, size.name + ': single main landmark');
+    assert.equal(await page.locator('main header.jrv2-header, main footer.jrv2-footer').count(), 0);
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await skip.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.id === 'jrv2-intro');
+    assert.equal(await page.locator('#jrv2-intro').getAttribute('tabindex'), '-1');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => document.querySelector('main')?.contains(document.activeElement)),
+      size.name + ': subsequent Tab remains inside main content');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+
     // Interactive project studio is real local UI, not four decorative cards.
     // Verify every mode, keyboard selection, and a deterministic fictional
     // result without contacting Shopify, warehouse systems, or analytics.
@@ -179,6 +221,21 @@ try {
       assert.ok(bounds.labelLeft !== undefined && bounds.labelRight !== undefined &&
         bounds.labelLeft >= bounds.left - 1 && bounds.labelRight <= bounds.right + 1,
         size.name + ': project mode label escapes its own button');
+    }
+    // Check real text geometry, not merely document overflow (hero artwork clips).
+    const heroText = await page.locator('#jrv2-title').evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const bounds = el.getBoundingClientRect();
+      return { fits: [...range.getClientRects()].every(rect =>
+        rect.left >= bounds.left - 2 && rect.right <= bounds.right + 2),
+        font: parseFloat(getComputedStyle(el).fontSize) };
+    });
+    assert.ok(heroText.fits, size.name + ': hero headline must fit its column');
+    assert.ok(heroText.font >= 38, size.name + ': readable hero heading');
+    for (const cta of await page.locator('.jrv2-hero-actions a').all()) {
+      const rect = await cta.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': hero CTA touch target');
     }
     // The redesigned headline should not dominate the entire first screen.
     if (size.width >= 970) {
@@ -264,9 +321,21 @@ try {
 
     if (size.width < 970) {
       const menu = page.locator('.jrv2-mobile-menu');
-      await menu.locator('summary').click();
-      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens');
-      await menu.locator('summary').click();
+      const trigger = menu.locator('summary');
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens by keyboard');
+      const rect = await trigger.boundingBox();
+      assert.ok(rect && rect.height >= 44 && rect.width >= 44, 'Mobile menu target');
+      const geometry = await menu.locator('nav').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, width: innerWidth,
+          height: r.height, viewportHeight: innerHeight, scroll: getComputedStyle(el).overflowY };
+      });
+      assert.ok(geometry.left >= -1 && geometry.right <= geometry.width + 1, 'Menu fits viewport');
+      assert.ok(geometry.height <= geometry.viewportHeight && geometry.scroll === 'auto', 'Menu scrolls within short viewport');
+      await trigger.press('Enter');
+      assert.equal(await menu.getAttribute('open'), null, 'Mobile navigation closes by keyboard');
     }
 
     const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3);

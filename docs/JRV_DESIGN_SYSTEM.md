@@ -28,6 +28,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 **Supporting route-specific shades:** The cinematic homepage also uses approved hover Ember `#FFAB79`. The light editorial demo uses cool paper `#EDF6F4` and dark teal `#102B35`. These are scoped supporting values, not alternative primary brand colours. Reuse `var(--jrv-*)` where possible.
 
+**3 December 2026 foundation candidate:** The homepage inherits canonical root tokens rather than redeclaring them. Its paper alias references `--jrv-fg`; the existing homepage border shade `#31505A` is scoped as `--jrv-home-border` and does not override the shared `--jrv-border` inherited by nested components. Homepage keyboard focus uses `--jrv-focus`. No root token values changed. See [Modern Web Guidance CSS architecture](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/css/css.md). Browser verification pending.
+
 ## Styling rules
 
 1. **Backgrounds and typography:** Use Obsidian, deep teal panels and readable light text on dark pages. Avoid arbitrary gold/bronze as JRV brand accents.
@@ -76,6 +78,26 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+3 December 2026 — Performance candidate: static brand-gradient preview placeholders replace repeating background-position shimmer; retain frame dimensions, local lazy images, fade and error fallback. The contact dock registers listeners only on eligible routes and coalesces geometry reads into a pending frame, preserving its threshold and privacy-footer exclusion. No field performance improvement claimed; exact-head validation pending.
+
+3 December 2026 — Inner-page consistency candidate: shared Flow/Experience headers use fluid title and back-link spacing, canonical teal navigation and Ember focus; shared demo back links and service headers use 44px minimum targets. Experience actions wrap without changing destinations. Preserve bespoke project diagram layouts and light résumé exceptions. Exact-head QA pending.
+
+3 December 2026 — Responsive component candidate: retain native mobile disclosure with a 44px trigger and links, viewport-bounded scrollable menu with dynamic viewport fallback, shrinkable case and contact grids, wrap-safe contact actions and narrow-screen email. Add 320px homepage browser coverage. Gallery focus regression contract follows the remaining controls after decorative progress conversion; no root token changes.
+
+3 December 2026 — Gallery navigation candidate: retain eleven named native selection buttons and manual previous/next controls; progress is non-interactive and hidden from assistive technology to eliminate duplicate tab stops. Gallery-root shortcuts do not intercept descendant keys. All selection/navigation controls have 44px minimum height, index focus has extra clearance, and finite arrival motion uses transform/opacity without animated blur. Preserve the local captures, fallback links and reduced motion.
+
+3 December 2026 — Homepage visual refinement candidate: consolidate the hero heading cascade into an effective desktop scale and intentional tablet/mobile scales, tighten mobile hero whitespace, improve audience-card and supporting copy readability, and make section spacing fluid. Preserve headline, CTA destinations, desktop three-line target, interactive studio, canonical colours and consent. Visual approval and exact-head QA pending.
+
+3 December 2026 — Shared CSS candidate: canonical Ember focus on selected shared dark surfaces (standards, hiring, service links, case context, gallery controls and contact dock), with system Highlight in forced colours. Shared container gutters use logical inline padding at existing sizes. Preserve light preview and archive exceptions, root tokens and route clipping pending individual overflow review.
+
+3 December 2026 — Decorative motion candidate: keep the hero status accent and interactive console static, retaining their colours, shadow and responsive perspective. Preserve finite GSAP entrance motion, existing reduced-motion handling and user-triggered demonstrations. Avoid indefinite decorative movement and repeated shadow painting. Exact-head browser validation pending.
+
+3 December 2026 — Service focus candidate: the four shared service routes use the canonical Ember focus outline for links and FAQ summaries, with native system Highlight in forced-colours mode. Existing light-paper exceptions and global case-study focus rules are unchanged. Browser tests cover ordinary and emulated forced-colours focus; exact-head validation pending.
+
+3 December 2026 — Homepage landmark candidate: separate header/footer from native main, focus the first meaningful hero label using a native fragment and negative tabindex, retain visible Ember focus and system Highlight in forced colours. Scope overflow relief to the homepage main only. Browser verification pending.
+
+3 December 2026 — Foundation candidate: remove duplicated homepage canonical tokens, isolate the existing homepage border shade and unify homepage focus colours. `app/cinematic-home.css`, `tests/portfolio-palette.test.mjs`. Source review performed; exact-head CI and browser comparison pending. No production release.
 
 | Date | Version | Decision and affected areas | PR / verification / release |
 | --- | --- | --- | --- |

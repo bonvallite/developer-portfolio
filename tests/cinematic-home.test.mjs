@@ -95,7 +95,10 @@ test('storytelling and lead capture are interactive without collecting visitor d
   assert.match(leads, /maxLength=\{600\}/);
   assert.doesNotMatch(leads, /fetch\(|localStorage|analytics\.track|gtag\(/);
   assert.match(dock, /handledRoutes\.has\(pathname\)/);
-  assert.match(dock, /window\.scrollY > Math\.max\(560/);
+  // The early return preserves the original strict reveal threshold.
+  assert.match(dock, /if \(window\.scrollY <= Math\.max\(560, window\.innerHeight \* 0\.7\)\) \{\s*setVisible\(false\);\s*return;/);
+  assert.match(dock, /window\.requestAnimationFrame\(update\)/);
+  assert.match(dock, /window\.cancelAnimationFrame\(frame\)/);
   assert.match(dock, /mailto:hello@jrvallite\.com/);
 });
 
@@ -201,4 +204,12 @@ test('all 21 imported public homepage captures match archived source checksums',
       image.filename + ': changed screenshot requires provenance/visual review');
   }
   assert.ok(!filenames.has('axlrodd-desktop.webp'), 'Incomplete Axlrodd desktop capture must remain excluded');
+});
+
+// Vercel already supplies preview noindex; the application adds a scoped
+// defence-in-depth rule, never a production-wide indexing restriction.
+test('preview-wide indexing restriction is environment scoped', () => {
+  assert.ok(headers.includes("...(process.env.VERCEL_ENV === 'preview'"));
+  assert.ok(headers.includes("? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]"));
+  assert.match(headers, /source: '\/:path\*'/);
 });

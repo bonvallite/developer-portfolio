@@ -5,12 +5,12 @@
    23 November: project/hiring decisions remain distinct in the hero and
    responsive closing cards; fixed mailto prompts require no new form. */
 .jrv-svc{background:var(--jrv-bg);color:var(--jrv-fg);min-height:100vh}
-.jrv-svc .container{max-width:1480px;width:min(100% - 72px,1480px);padding-left:0;padding-right:0}
+.jrv-svc .container{max-width:1480px;width:min(100% - 72px,1480px);padding-inline:0}
 .jrv-svc .overline{color:#38c7bc;letter-spacing:2px;font-size:10px;font-weight:800}
 .jrv-svc .service-header{min-height:85px;gap:24px;position:relative;z-index:2;display:flex;justify-content:space-between}
 .jrv-svc-wordmark{font-size:24px;color:#8ce3da;font-weight:900;letter-spacing:-1.8px}
-.jrv-svc .service-back{margin-right:auto}
-.jrv-svc .service-header .button{min-height:43px;padding-inline:14px;border-color:#36a6a0;border-radius:0;font-size:12px}
+.jrv-svc .service-back{margin-inline-end:auto;min-block-size:44px}
+.jrv-svc .service-header .button{min-height:44px;padding-inline:14px;border-color:#36a6a0;border-radius:0;font-size:12px}
 .jrv-svc .service-header .button:hover{background:#17313b}
 .jrv-svc .service-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,4vw,75px);align-items:center;position:relative;isolation:isolate;padding-top:clamp(72px,7vw,120px);padding-bottom:clamp(75px,7vw,115px);min-height:665px;background:none}
 .jrv-svc .jrv-svc-hero-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.4;background-image:linear-gradient(#36a6a00f 1px,transparent 1px),linear-gradient(90deg,#36a6a00f 1px,transparent 1px);background-size:57px 57px}
@@ -65,7 +65,12 @@
 .jrv-svc .jrv-svc-contact-routes article .jrv-svc-evidence-link{margin-top:12px}
 .jrv-svc .service-bottom-cta .jrv-svc-contact-note{font-size:12px;color:var(--jrv-muted);line-height:1.7;margin-top:22px;margin-bottom:0}
 .jrv-svc .service-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:32px;padding-bottom:42px;max-width:1480px}
-.jrv-svc a:focus-visible{outline:3px solid #8ce3da;outline-offset:3px}
+/* Shared focus token for all four service routes; keep native outline
+   geometry and let forced-colours users retain their system highlight. */
+.jrv-svc a:focus-visible,.jrv-svc-faq summary:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+@media(forced-colors:active){
+  .jrv-svc a:focus-visible,.jrv-svc-faq summary:focus-visible{outline-color:Highlight}
+}
 @media(max-width:1100px){.jrv-svc .service-hero{grid-template-columns:1fr;max-width:850px}.jrv-svc .jrv-svc-hero-art{transform:none;max-width:720px}.jrv-svc .service-hero h1{font-size:clamp(47px,8vw,77px)}.jrv-svc .service-section{padding-top:80px;padding-bottom:80px}}
 @media(max-width:720px){.jrv-svc .container{width:min(100% - 36px,1480px)}.jrv-svc .service-header{flex-wrap:wrap;min-height:70px;gap:13px;padding-top:13px;padding-bottom:13px}.jrv-svc .service-header .button{font-size:11px;min-height:39px}.jrv-svc-wordmark{font-size:20px}.jrv-svc .service-hero{padding-top:65px;padding-bottom:74px;gap:27px}.jrv-svc .service-hero h1{font-size:clamp(42px,9.6vw,64px);letter-spacing:-.06em}.jrv-svc .service-hero .actions{align-items:stretch}.jrv-svc .service-hero .button{flex:1}.jrv-svc-art-body{padding:23px}.jrv-svc-art-body h2{font-size:43px;margin-bottom:25px}.jrv-svc-art-steps{margin-bottom:24px}.jrv-svc-art-steps>div{padding:12px 5px}.jrv-svc-art-steps strong{font-size:10px}.jrv-svc-art-steps small{font-size:8px}.jrv-svc .service-section{padding-top:65px;padding-bottom:65px}.jrv-svc .service-section h2{font-size:clamp(35px,8vw,53px)}.jrv-svc .service-card-grid{grid-template-columns:1fr}.jrv-svc .service-card-grid article{padding:24px;min-height:auto}.jrv-svc .service-bottom-cta{padding:34px 23px;margin-bottom:36px}.jrv-svc .service-footer{flex-direction:column;align-items:flex-start;gap:18px}}
 @media(max-width:420px){.jrv-svc .service-hero .button{flex:1 1 100%;justify-content:space-between}.jrv-svc .service-header .button{max-width:180px;font-size:10px}.jrv-svc-art-body h2{font-size:35px}.jrv-svc-art-steps{gap:5px}.jrv-svc-art-steps strong{font-size:9px}}
@@ -82,6 +87,7 @@
 .jrv-svc-faq details{background:var(--jrv-surface);border:1px solid var(--jrv-border);border-radius:10px;padding:0 20px;min-width:0}
 .jrv-svc-faq summary{min-height:44px;padding:16px 0;cursor:pointer;color:var(--jrv-fg);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .jrv-svc-faq summary::marker{color:var(--jrv-teal)}
-.jrv-svc-faq summary:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
 .jrv-svc-faq details[open]{border-color:var(--jrv-teal)}
 .jrv-svc-faq p{color:var(--jrv-muted);line-height:1.75;margin:0 0 20px;overflow-wrap:anywhere}
+
+/* Keep service navigation aligned with shared inner-page touch targets. */

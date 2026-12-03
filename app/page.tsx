@@ -123,9 +123,9 @@ function CaseVisual({ mode }: { mode: typeof cases[number]['visual'] }) {
 }
 
 export default function Home() {
-  return <main className="jrv2-page">
+  return <div className="jrv2-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
-    <a href="#main-content" className="jrv2-skip">Skip to main content</a>
+    <a href="#jrv2-intro" className="jrv2-skip">Skip to main content</a>
     <div className="jrv2-topline"><div className="jrv2-wrap"><span>JRV / COMMERCE ENGINEERING</span><span>SHOPIFY · SYSTEMS · EXPERIENCE</span></div></div>
     <header className="jrv2-header">
       <div className="jrv2-wrap jrv2-header-inner">
@@ -139,14 +139,16 @@ export default function Home() {
       </div>
     </header>
 
-    <div id="main-content">
+    {/* Native main landmark excludes repeated navigation and the footer.
+        The skip link focuses the first meaningful hero element without adding a tab stop. */}
+    <main id="main-content">
       <section className="jrv2-hero" id="home" aria-labelledby="jrv2-title">
         <div className="jrv2-hero-grid" aria-hidden="true" />
         <div className="jrv2-wrap jrv2-hero-inner">
           {/* GSAP enhances this copy only after hydration; static HTML and
               keyboard-accessible links remain visible without JavaScript. */}
           <GsapHeroMotion>
-            <div className="jrv2-eyebrow"><span className="jrv2-pulse" aria-hidden="true" /> 9 YEARS OF SHOPIFY & ECOMMERCE EXPERIENCE</div>
+            <div id="jrv2-intro" tabIndex={-1} className="jrv2-eyebrow"><span className="jrv2-pulse" aria-hidden="true" /> 9 YEARS OF SHOPIFY & ECOMMERCE EXPERIENCE</div>
             <h1 id="jrv2-title">I build Shopify stores.<br/><span>And the systems behind them.</span></h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, from conversion-focused storefronts to the systems that keep orders moving.</p>
             <p className="jrv2-hero-support">Custom Liquid sections and merchant-editable templates, B2B buying, Python analytics, custom apps, APIs and Cloudflare Workers. Explore working demonstrations and documented engineering decisions.</p>
@@ -315,10 +317,10 @@ export default function Home() {
         <div className="jrv2-contact-heading"><span className="jrv2-overline">07 / YOUR NEXT MOVE</span><h2 id="jrv2-contact-title">Let's make your next<br/><em>move matter.</em></h2><p>From targeted Shopify improvements to bigger commerce systems, start with a practical conversation.</p></div>
         <LeadComposer />
       </div></section>
-    </div>
+    </main>
     <footer className="jrv2-footer"><div className="jrv2-wrap">
       <div className="jrv2-footer-top"><div><a className="jrv2-wordmark" href="#home" aria-label="JRV, back to top"><span>{'{JRV}'}</span></a><p>Commerce engineering for thoughtful Shopify experiences and reliable operations.</p></div><div className="jrv2-footer-links"><div><strong>EXPLORE</strong><Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/projects/commerce-integration-engineering">Systems engineering lab</Link><Link href="/editorial-homepage-demo">Storefront demo</Link><Link href="/data-extraction-automation">Data engineering</Link><Link href="/shopify-flow">Shopify Flow</Link></div><div><strong>CONNECT</strong><a href="mailto:hello@jrvallite.com" data-jrv-track="email" data-jrv-intent="general" data-jrv-source="footer">Email</a><Link href="/resume">Résumé designs</Link><a href="https://www.linkedin.com/in/bonvallite/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://g.dev/bonvallite" target="_blank" rel="noopener noreferrer">Google Developer</a><a href="https://en.wikipedia.org/wiki/Special:Contributions/Bonvallite" target="_blank" rel="noopener noreferrer">Wikipedia contributions</a></div><div><strong>ACCOUNT / LEGAL</strong><Link href="/privacy">Privacy & analytics</Link><Link href="/experience#training">Professional training</Link><a href="https://webmail.jrvallite.com/" target="_blank" rel="noopener noreferrer nofollow">Webmail login</a></div></div></div>
       <div className="jrv2-footer-bottom"><span>© {new Date().getFullYear()} JRV / SHOPIFY COMMERCE ENGINEERING</span><span>NO CLIENT DATA IN THE DEMOS</span><a href="#home">BACK TO TOP ↑</a></div>
     </div></footer>
-  </main>;
+  </div>;
 }

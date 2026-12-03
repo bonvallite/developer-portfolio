@@ -24,7 +24,9 @@ export default function StorefrontShowcase({ stores }: { stores: ReadonlyArray<S
 
   // Keyboard shortcuts are scoped to the focused gallery, not the whole page,
   // so arrow navigation never interferes with normal document scrolling.
+  // Descendant native controls keep their own keyboard behaviour.
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowRight') { event.preventDefault(); navigate(active + 1); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); navigate(active - 1); }
     if (event.key === 'Home') { event.preventDefault(); navigate(0); }
@@ -51,13 +53,14 @@ export default function StorefrontShowcase({ stores }: { stores: ReadonlyArray<S
           <button type="button" onClick={() => navigate(active + 1)} aria-label="Next storefront"><span>Next</span><ArrowRight size={19}/></button>
         </div>
       </div>
-      <div className="cinematic-showcase-progress" role="presentation">
+      {/* Visual progress mirrors the named index below; avoid eleven duplicate tab stops. */}
+      <div className="cinematic-showcase-progress" aria-hidden="true">
         {stores.map(([label], index) =>
-          <button key={label} type="button" aria-label={`Show ${label}`} aria-current={index === active ? 'true' : undefined} onClick={() => navigate(index)}><span className={index === active ? 'selected' : ''}/></button>)}
+          <span key={label} className={index === active ? 'selected' : ''}/>)}
       </div>
-      <div className="cinematic-showcase-index" aria-label="Choose a storefront">
+      <div className="cinematic-showcase-index" role="group" aria-label="Choose a storefront">
         {stores.map(([label], index) =>
-          <button key={label} type="button" className={index === active ? 'active' : ''} aria-pressed={index === active} onClick={() => navigate(index)}><span className="cinematic-index-number">{String(index + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={14} aria-hidden="true"/></button>)}
+          <button key={label} type="button" className={index === active ? 'active' : ''} aria-label={`Show ${label}`} aria-pressed={index === active} onClick={() => navigate(index)}><span className="cinematic-index-number">{String(index + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={14} aria-hidden="true"/></button>)}
       </div>
       <p className="cinematic-showcase-hint">Use the arrows or choose a store. While the gallery is focused, Left/Right and Home/End also work. Locally hosted captures were taken 19 November 2026 and may show dated promotions or overlays. Missing images offer direct live-site links without remote screenshot requests.</p>
     </section>
