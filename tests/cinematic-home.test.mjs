@@ -95,7 +95,10 @@ test('storytelling and lead capture are interactive without collecting visitor d
   assert.match(leads, /maxLength=\{600\}/);
   assert.doesNotMatch(leads, /fetch\(|localStorage|analytics\.track|gtag\(/);
   assert.match(dock, /handledRoutes\.has\(pathname\)/);
-  assert.match(dock, /window\.scrollY > Math\.max\(560/);
+  // The early return preserves the original strict reveal threshold.
+  assert.match(dock, /if \(window\.scrollY <= Math\.max\(560, window\.innerHeight \* 0\.7\)\) \{\s*setVisible\(false\);\s*return;/);
+  assert.match(dock, /window\.requestAnimationFrame\(update\)/);
+  assert.match(dock, /window\.cancelAnimationFrame\(frame\)/);
   assert.match(dock, /mailto:hello@jrvallite\.com/);
 });
 
