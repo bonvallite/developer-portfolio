@@ -189,3 +189,18 @@ test('new Shopify systems flagship uses the maintained JRV palette and preserves
   assert.match(guide,/\| 23 November 2026 \| 1\.11 \| Publish PR #100 to production/);
   assert.match(guide,/PR #100 was approved and merged/);
 });
+
+// Shared dark UI focus uses the maintained semantic token, while light preview
+// and archive controls retain their independent contrast-safe treatment.
+test('shared dark surfaces inherit canonical keyboard focus and logical gutters', () => {
+  for (const selector of [".standards-page a:focus-visible",".hiring-services-grid article a:focus-visible,.hiring-services-cta a:focus-visible",".service-card-grid a:focus-visible,.service-back:focus-visible,.service-footer a:focus-visible",".case-context-grid a:focus-visible",".cinematic-showcase:focus-visible",".cinematic-showcase-navigation button:focus-visible,.cinematic-showcase-index button:focus-visible,.cinematic-showcase-progress button:focus-visible",".jrv-quick-dock a:focus-visible"]) {
+    const start = globalCss.indexOf(selector);
+    assert.ok(start >= 0, selector);
+    const rule = globalCss.slice(start, globalCss.indexOf('}', start));
+    assert.ok(rule.includes('solid var(--jrv-focus)'), selector + ': canonical focus');
+  }
+  assert.ok(globalCss.includes('.container{max-width:1180px;margin:0 auto;padding-inline:32px}'));
+  assert.ok(globalCss.includes('.container{padding-inline:21px}'));
+  assert.ok(globalCss.includes('@media(forced-colors:active)'));
+  assert.ok(globalCss.includes('{outline-color:Highlight}'));
+});
