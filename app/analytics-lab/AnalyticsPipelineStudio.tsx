@@ -257,7 +257,7 @@ export default function AnalyticsPipelineStudio() {
             <span><Database size={16} aria-hidden="true"/> FICTIONAL OUTPUT PREVIEW</span><span>CSV SHAPE</span>
           </div>
           <p className="al-studio-question">{currentExample.question}</p>
-          <div className="al-studio-table-scroll">
+          <div className="al-studio-table-scroll" role="region" aria-label="Python example output table" tabIndex={0}>
             <table>
               <thead><tr>{currentExample.columns.map(col => <th key={col} scope="col">{col}</th>)}</tr></thead>
               <tbody>{currentExample.rows.map((row, idx) => <tr key={idx}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>

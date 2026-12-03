@@ -142,7 +142,8 @@
 .cb2b .cb2b-rules p{color:#c2dcda}
 .cb2b .cb2b-rules span{background:#26555a;color:#c3f3ec}
 .cb2b .cb2b-lab-product{background:#e6f1ef;color:#182a2b}
-.cb2b .cb2b-product-top{color:#527677}
+/* Small product-preview labels need AA contrast on the light product card. */
+.cb2b .cb2b-product-top{color:#304853}
 .cb2b .cb2b-product-price{border-color:#9cbeb9}
 .cb2b .cb2b-product-price strong{color:#144448}
 .cb2b .cb2b-product-badge{background:#c0e6df;color:#164a4b}

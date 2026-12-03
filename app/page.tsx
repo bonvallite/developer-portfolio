@@ -129,7 +129,7 @@ export default function Home() {
     <div className="jrv2-topline"><div className="jrv2-wrap"><span>JRV / COMMERCE ENGINEERING</span><span>SHOPIFY · SYSTEMS · EXPERIENCE</span></div></div>
     <header className="jrv2-header">
       <div className="jrv2-wrap jrv2-header-inner">
-        <a href="#home" className="jrv2-wordmark" aria-label="JRV portfolio, back to top"><span>{'{JRV}'}</span><small>SHOPIFY COMMERCE ENGINEERING</small></a>
+        <a href="#home" className="jrv2-wordmark" aria-label="{JRV} Shopify Commerce Engineering, back to top"><span>{'{JRV}'}</span><small>SHOPIFY COMMERCE ENGINEERING</small></a>
         <nav aria-label="Primary navigation" className="jrv2-main-nav">
           <a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a>
           <Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link>
@@ -259,8 +259,8 @@ export default function Home() {
             </div>
             <div className="jrv2-websites-links">
               {storefronts.map(([name, url], index) =>
-                <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={'Visit ' + name + ' homepage in a new tab'}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={name + ', visit homepage in a new tab'}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <strong>{name}</strong>
                   <ArrowUpRight size={16} aria-hidden="true"/>
                 </a>)}

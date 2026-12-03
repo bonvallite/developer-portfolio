@@ -54,7 +54,7 @@ export default function SecurityLab(){
  </div>
  <div data-security-output className="jrv-security-output"><h3>{event?.title??'Execution inspector'}</h3><p>{event?.status.toUpperCase()??'Awaiting execution'}</p><details open><summary>Input</summary><pre>{event?JSON.stringify(event.input,null,2):'No request yet'}</pre></details><details open><summary>Result</summary><pre>{event?JSON.stringify(event.output,null,2):'No result yet'}</pre></details></div>
  </div>
- <div className="jrv-security-steps" aria-label="Security execution trace">{result?.steps.map((s,i)=><button type="button" key={s.id} aria-pressed={index===i} onClick={()=>setIndex(i)}><small>{String(s.id).padStart(2,'0')} · {s.status}</small>{s.title}</button>)}</div>
+ <div className="jrv-security-steps" role="group" aria-label="Security execution trace">{result?.steps.map((s,i)=><button type="button" key={s.id} aria-pressed={index===i} onClick={()=>setIndex(i)}><small>{String(s.id).padStart(2,'0')} · {s.status}</small>{s.title}</button>)}</div>
  <p className="jrv-security-note">Select any completed step to inspect its input and output. Rejections terminate the trace. The replay example models consume-once state before any code exchange; it does not prove distributed atomicity or production replay protection.</p>
  </div>;
 }

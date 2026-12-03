@@ -277,8 +277,8 @@ export default function CinematicB2B(){
           </div>
         </div>
         <div className="cb2b-bar-grid" role="group" aria-label="Select reporting month">
-          {monthly.map((m,i)=><button type="button" className={'cb2b-bar-month '+(i===6?'is-launch ':'')+(selectedMonth===i?'is-chosen':'')} key={m.short} aria-pressed={selectedMonth===i} aria-label={m.full+' 2026, '+formatMoney(values[i])+(i===6?', reported implementation month':'')} onClick={()=>setSelectedMonth(i)}>
-            <span className="cb2b-bar-track"><span className="cb2b-bar-fill" style={{height:(values[i]===0?0:Math.max(3,values[i]/maxValue*100))+'%'}}/></span><span className="cb2b-bar-label">{m.short}{i===6?' ✦':''}</span>
+          {monthly.map((m,i)=><button type="button" className={'cb2b-bar-month '+(i===6?'is-launch ':'')+(selectedMonth===i?'is-chosen':'')} key={m.short} aria-pressed={selectedMonth===i} aria-label={(m.short===m.full?m.full:m.short+' ('+m.full+')')+' 2026, '+formatMoney(values[i])+(i===6?', reported implementation month':'')} onClick={()=>setSelectedMonth(i)}>
+            <span className="cb2b-bar-track"><span className="cb2b-bar-fill" style={{height:(values[i]===0?0:Math.max(3,values[i]/maxValue*100))+'%'}}/></span><span className="cb2b-bar-label">{m.short}{i===6?<span aria-hidden="true"> ✦</span>:null}</span>
           </button>)}
         </div>
         <div className="cb2b-history-detail" aria-live="polite">

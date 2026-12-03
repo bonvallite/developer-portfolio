@@ -313,3 +313,7 @@
     animation:none!important;transition:none!important;transform:none!important;
   }
 }
+
+/* The narrow-screen output table is independently scrollable by keyboard. */
+.al-studio-table-scroll:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:2px}
+@media(forced-colors:active){.al-studio-table-scroll:focus-visible{outline-color:Highlight}}

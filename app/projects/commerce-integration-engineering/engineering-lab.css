@@ -172,7 +172,7 @@
 .cie-editor-top button{border:1px solid #375a5e;border-radius:5px;color:#c9e3df;background:#163138;padding:7px 12px;display:flex;align-items:center;gap:8px;font-size:10px}
 .cie-editor-body{display:flex;gap:15px;align-items:stretch;padding:20px 18px;overflow-x:auto;min-height:345px}
 .cie-editor-body pre{margin:0;overflow-x:auto;min-width:0;flex:1;font:12px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;color:#c6f0e8}
-.cie-editor-lines{display:flex;flex-direction:column;text-align:right;min-width:25px;color:#51737b;font:12px/1.85 ui-monospace,Consolas,monospace;border-right:1px solid #ffffff18;padding-right:11px;user-select:none}
+.cie-editor-lines{display:flex;flex-direction:column;text-align:right;min-width:25px;color:var(--jrv-muted);font:12px/1.85 ui-monospace,Consolas,monospace;border-right:1px solid #ffffff18;padding-right:11px;user-select:none}
 .cie-editor-caption{display:flex;justify-content:space-between;gap:24px;padding:20px 24px;border-top:1px solid #2a3b41;background:#101f27}
 .cie-editor-caption>div:first-child{max-width:560px}
 .cie-editor-caption>div:first-child span{font-size:9px;letter-spacing:.14em;color:var(--cie-teal);font-weight:800}
@@ -320,18 +320,18 @@
 .cie-customer-email{padding:clamp(17px,2.3vw,28px);font-family:Arial,Helvetica,sans-serif}
 .cie-customer-email-brand{display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid #cbc3b7;padding-bottom:15px;margin-bottom:17px}
 .cie-customer-email-brand span{font-size:11px;letter-spacing:.08em;font-weight:900;color:#304853}
-.cie-customer-email-brand strong{font-size:10px;color:#786f61}
+.cie-customer-email-brand strong{font-size:10px;color:#4b5350}
 .cie-customer-email h4{font-size:clamp(19px,2.5vw,29px);color:#263c45;line-height:1.2;letter-spacing:-.04em;margin:0 0 14px}
 .cie-customer-email>p{font-size:12px;line-height:1.75;color:#3f535a;margin:0 0 15px}
 .cie-customer-email-eta{background:#fff;border-left:4px solid #38a89e;padding:15px 18px;margin:18px 0}
 .cie-customer-email-eta>span{font-size:9px;color:#57717a;font-weight:900;letter-spacing:.1em}
 .cie-customer-email-eta>strong{display:block;font-size:clamp(20px,2.5vw,28px);margin:10px 0;color:#223d46}
 .cie-customer-email-eta dl{display:grid;grid-template-columns:115px minmax(0,1fr);gap:8px;margin:15px 0 0;font-size:11px}
-.cie-customer-email-eta dt{color:#6b7a7e}.cie-customer-email-eta dd{margin:0;color:#354b52;font-weight:800;overflow-wrap:anywhere}
+.cie-customer-email-eta dt{color:#40545a}.cie-customer-email-eta dd{margin:0;color:#354b52;font-weight:800;overflow-wrap:anywhere}
 .cie-customer-email-tracking{display:grid;gap:5px;border:1px solid #d1bdae;background:#faf6ef;padding:14px;margin:15px 0}
 .cie-customer-email-tracking strong{font-size:12px;color:#2c454b}
 .cie-customer-email-tracking span{font-size:11px;color:#627277;line-height:1.5}
-.cie-customer-email .cie-customer-email-fineprint{font-size:10px;line-height:1.7;color:#647579;margin-top:18px}
+.cie-customer-email .cie-customer-email-fineprint{font-size:10px;line-height:1.7;color:#40545a;margin-top:18px}
 .cie-customer-email-missing{font-weight:700;color:#8c604e!important}
 .cie-sms-display{display:grid;align-content:center;gap:18px;padding:28px 20px;min-height:350px;background:linear-gradient(145deg,#f5f2ed,#e9ece9)}
 .cie-sms-display>.cie-sms-sender{font-size:10px;font-weight:850;letter-spacing:.1em;text-align:center;color:#677c80}
@@ -373,3 +373,9 @@
 .cie-studio-index-grid a:hover{border-color:var(--jrv-teal)}
 @media(max-width:850px){.cie-studio-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.cie-studio-index-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Keyboard access to scrollable code, payload and recovery regions; keep the
+   focus ring inside clipped panels. Dark line numbers use the canonical muted
+   token; the illustrative light email retains darker readable text shades. */
+.cie-page :is(pre[tabindex="0"],.jrv-recovery-inbox):focus-visible{outline:3px solid var(--jrv-focus);outline-offset:-3px}
+@media(forced-colors:active){.cie-page :is(pre[tabindex="0"],.jrv-recovery-inbox):focus-visible{outline-color:Highlight}}

@@ -46,7 +46,7 @@ export default function LifecycleTour(){
     <div className="jrv-life-top"><span>ARCHITECTURE / READ-ONLY TOUR</span><span>CHAPTER {String(chapter.id).padStart(2,'0')} / 14</span></div>
     <LifecycleTopology activeEdges={chapter.edges} activeNodes={activeNodes} module={chapter.module}/>
     <h3>{chapter.title}</h3><p>{chapter.detail}</p>
-    <div className="jrv-tour-payload"><span>EVENT OUTPUTS · LOCAL EXAMPLE</span><pre>{JSON.stringify(chapter.events.map((e:{operation:string;output:unknown})=>({operation:e.operation,output:e.output})),null,2)}</pre></div>
+    <div className="jrv-tour-payload"><span>EVENT OUTPUTS · LOCAL EXAMPLE</span><pre tabIndex={0} role="region" aria-label="Local example event outputs">{JSON.stringify(chapter.events.map((e:{operation:string;output:unknown})=>({operation:e.operation,output:e.output})),null,2)}</pre></div>
     <div className="jrv-tour-controls"><button type="button" disabled={active===0} onClick={()=>setActive(i=>i-1)}>Previous chapter</button><button type="button" disabled={active===13} onClick={()=>setActive(i=>i+1)}>Next chapter</button></div>
    </div>
    <div className="jrv-tour-chapters">
