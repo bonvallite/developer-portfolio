@@ -15,7 +15,8 @@ type Props = { children: ReactNode };
  *
  * Preserve the exact jrv2-hero-copy class: responsive CSS and browser tests
  * use it. Children remain fully server-rendered and visible before hydration.
- * We never animate opacity/visibility, so no initial blank heading is possible.
+ * 4 Dec: keep the H1 and keyboard skip destination stationary. Only the
+ * lead receives a small, finite transform; no initial blank heading is possible.
  *
  * The hook scopes selector access and reverts tweens on unmount; matchMedia
  * handles users who change their reduced-motion preference during a session.
@@ -23,6 +24,8 @@ type Props = { children: ReactNode };
  */
 export default function GsapHeroMotion({ children }: Props) {
   const scope = useRef<HTMLDivElement>(null);
+  // A preference change may cancel this entrance, never restart it on the same mount.
+  const played = useRef(false);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -31,18 +34,16 @@ export default function GsapHeroMotion({ children }: Props) {
       const container = scope.current;
       if (!container) return;
       // Explicitly local selectors; no cross-page or global element motion.
-      const targets = container.querySelectorAll<HTMLElement>(
-        '.jrv2-eyebrow, #jrv2-title, .jrv2-hero-lead'
-      );
-      if (targets.length === 0) return;
+      const targets = container.querySelectorAll<HTMLElement>('.jrv2-hero-lead');
+      if (targets.length === 0 || played.current) return;
+      played.current = true;
 
       gsap.fromTo(
         targets,
-        { y: 12 },
+        { y: 6 },
         {
           y: 0,
-          duration: 0.65,
-          stagger: 0.09,
+          duration: 0.32,
           ease: 'power2.out',
           overwrite: 'auto',
           clearProps: 'transform',

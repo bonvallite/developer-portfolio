@@ -32,7 +32,10 @@ test('all four service routes preserve specific canonicals and the shared enquir
 
 test('hiring links reach an existing client-side composer without placing a brief in URLs', () => {
   assert.ok(experience.includes('href="/?intent=hiring#contact"'));
-  assert.match(experience, /FOR HIRING TEAMS \/ NEXT STEP/);
+  // 4 Dec: Phase 5 replaced the decorative overline with the direct
+  // heading. Guard the semantic destination and actionable hiring link.
+  assert.match(experience, /aria-labelledby="experience-hiring-next"/);
+  assert.match(experience, /<h2 id="experience-hiring-next"[^>]*>Need hands-on Shopify expertise\?<\/h2>/);
   assert.match(composer, /new URLSearchParams\(window\.location\.search\)\.get\('intent'\) === 'hiring'/);
   assert.match(composer, /setIntent\('role'\)/);
   assert.match(composer, /intent === 'role' \? 'Tell me about the role\.'/);

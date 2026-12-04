@@ -58,6 +58,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 18. **Inner-page editorial alignment (4 December 2026 candidate):** The shared four-service template uses a native three-stage process figure, descriptive headings and open summaries, with 44px minimum service links. Preserve indexed route data, schema, real process steps, FAQs, evidence, fixed project/hiring email drafts and privacy links. Shared case-study context uses open summaries and canonical colours. Experience and Shopify Flow use descriptive H1s; keep their credentials, public references, real sequence labels and source boundaries. Do not alter bespoke interactive lab internals, light editorial or résumé layouts for visual uniformity.
 
+19. **Purposeful motion (4 December 2026 candidate):** Keep the homepage H1, skip target and actions stationary. Permit a brief 6px/0.32s lead entrance and smaller transform-only selected-stage cues. Shipping explanations remain fully visible until a short once-only sequence or replay starts. Explicit event playback must stop on reduced-motion changes and manual inspection, with scoped cleanup of timers and listeners. Preserve native scrolling, manual controls, all fictional failure boundaries and dependency pins. No animation of decorative headings or new global scroll system.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
@@ -88,6 +90,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+4 December 2026 — Hallmark Phase 6 candidate: reduce homepage entrance to the lead, shorten selected-stage and shipping motion, remove animated brightness filters, defer shipping start values, and cancel event playback on runtime reduced-motion changes. Keep GSAP pins, static SSR, native navigation, existing evidence and all failure gates. Correct the Phase 5 hiring source-test assertion (run 47330867627 failed on the removed decorative overline; preserve the semantic heading and hiring link). Phase 5 Vercel preview READY; exact Phase 6 CI, browser screenshots and automated Hallmark lint pending. Production unchanged.
 
 4 December 2026 — Hallmark Phase 5 inner-page alignment: update shared four-service template and stylesheet, shared case-study evidence navigation, Experience and Shopify Flow headings; replace decorative repeated hero shell and fixed-height summary cards with native process and open summaries. Retain all route content, SEO, evidence, real interactions, email intents and privacy. Phase 4 Vercel preview READY; its exact-head CI was still running when checked. Added source and browser checks; Phase 5 exact-head CI, screenshot review and automated Hallmark lint pending. Production unchanged.
 

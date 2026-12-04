@@ -147,19 +147,32 @@ export default function IntegrationLab() {
   // Optional automatic narration: the identical local step state used by
   // manual navigation advances until the scenario's actual failure boundary.
   // A rejected signature cannot animate into a successful Shopify write.
+  // 4 Dec: changing the motion preference stops playback and clears its timer;
+  // manually selected stages and existing failure boundaries stay authoritative.
   useEffect(() => {
     if (!playing) return;
     const last = stopAt ?? stages.length - 1;
     if (step >= last) { setPlaying(false); return; }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) { setPlaying(false); return; }
     const timer = window.setTimeout(() => {
+      if (motion.matches) { setPlaying(false); return; }
       setStep(index => Math.min(index + 1, last));
       setShowRecovery(false);
     }, 1150);
-    return () => window.clearTimeout(timer);
+    const stopForReducedMotion = (event: MediaQueryListEvent) => {
+      if (event.matches) { window.clearTimeout(timer); setPlaying(false); }
+    };
+    motion.addEventListener('change', stopForReducedMotion);
+    return () => {
+      window.clearTimeout(timer);
+      motion.removeEventListener('change', stopForReducedMotion);
+    };
   }, [playing, step, stopAt]);
 
   function togglePlayback() {
     if (playing) { setPlaying(false); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setShowRecovery(false);
     setStep(0);
     setPlaying(true);
