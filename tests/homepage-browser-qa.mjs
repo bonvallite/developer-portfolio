@@ -7,7 +7,9 @@
 // The privacy preferences control must have a 44px touch target and report its
 // expanded state; reopening/rejecting must not enable analytics.
 // The goal-led hero routes are native links to existing contact and experience
-// pages. Validate both at four sizes and never submit user information.
+// pages. Validate both across the maintained viewport matrix and never submit user information.
+// 5 Dec: focused fresh-visit Hallmark geometry checks at 1024/1280/1920px;
+// the normal interaction matrix also checks field contrast and button labels.
 // 22 Nov latest-main showcase integration: keep the 11-site gallery and four
 // original projects while adding a distinct, separately linked systems lab.
 // This check reads a local Next.js server and uses no external provider data.
@@ -30,6 +32,39 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const summary = [];
 
 try {
+  // Official Hallmark render sampled these widths, which the earlier full
+  // interaction matrix missed. Retain the fresh consent notice during checks.
+  for (const size of [
+    {width:1024,height:768}, {width:1280,height:800}, {width:1920,height:1080},
+  ]) {
+    const context = await browser.newContext({ viewport:size, reducedMotion:'reduce' });
+    try {
+      const page = await context.newPage();
+      await page.goto(baseURL + '/', {waitUntil:'domcontentloaded',timeout:45000});
+      await page.locator('.jrv-consent').waitFor({state:'visible'});
+      await page.evaluate(()=>document.fonts.ready);
+      const result = await page.evaluate(()=>{
+        const header = document.querySelector('.jrv2-header-inner').getBoundingClientRect();
+        const nav = document.querySelector('.jrv2-main-nav');
+        const menu = document.querySelector('.jrv2-mobile-menu');
+        const cta = document.querySelector('.jrv2-hero-actions .jrv2-cta-primary').getBoundingClientRect();
+        const hero = document.querySelector('.jrv2-hero').getBoundingClientRect();
+        return { width:innerWidth, height:innerHeight, scrollWidth:document.documentElement.scrollWidth,
+          headerLeft:header.left, headerRight:header.right,
+          menuVisible:getComputedStyle(menu).display!=='none',
+          navVisible:getComputedStyle(nav).display!=='none',
+          ctaBottom:cta.bottom, heroBottom:hero.bottom };
+      });
+      assert.ok(result.scrollWidth <= size.width+1, size.width + ': no first-visit horizontal overflow');
+      assert.ok(result.headerLeft >= -1 && result.headerRight <= size.width+1, size.width + ': header fits');
+      assert.equal(result.menuVisible,size.width<=1340);
+      assert.equal(result.navVisible,size.width>1340);
+      if(size.width>=1280) assert.ok(result.ctaBottom <= size.height+1, size.width + ': primary CTA fits initial viewport');
+      if(size.width===1920) assert.ok(result.heroBottom <= size.height+1, '1920: initial hero fits viewport');
+      console.log('Hallmark fresh-visit geometry',JSON.stringify(result));
+      await page.screenshot({path:output+'/hallmark-'+size.width+'.png',animations:'disabled'});
+    } finally { await context.close(); }
+  }
   for (const size of viewports) {
     const context = await browser.newContext({
       viewport: { width: size.width, height: size.height },
@@ -377,7 +412,7 @@ try {
       'Visitor-entered brief must not appear in the mailto anchor href');
     assert.ok(emailHref?.includes('Company%3A'), 'Static role enquiry template remains available');
 
-    if (size.width < 970) {
+    if (size.width <= 1340) {
       const menu = page.locator('.jrv2-mobile-menu');
       const trigger = menu.locator('summary');
       await trigger.focus();
@@ -396,6 +431,33 @@ try {
       assert.equal(await menu.getAttribute('open'), null, 'Mobile navigation closes by keyboard');
     }
 
+    // Measure the actual field border against its adjacent surface, not
+    // just the palette values in source. Retain text/keyboard accessibility.
+    const fieldContrast = await page.locator('#jrv2-project-brief').evaluate(el => {
+      const luminance = value => {
+        const channels = value.match(/[\d.]+/g).slice(0,3).map(Number).map(x => {
+          const n=x/255; return n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4;
+        });
+        return channels[0]*0.2126+channels[1]*0.7152+channels[2]*0.0722;
+      };
+      const border=luminance(getComputedStyle(el).borderTopColor);
+      const surface=luminance(getComputedStyle(el.closest('.jrv2-lead-form')).backgroundColor);
+      return (Math.max(border,surface)+0.05)/(Math.min(border,surface)+0.05);
+    });
+    assert.ok(fieldContrast>=3,size.name+': contact field border is at least 3:1 against surrounding surface');
+    for (const control of await page.locator('.jrv2-lab-cta,.jrv2-lead-choice,.jrv2-lead-actions .jrv2-cta').all()) {
+      const geometry=await control.evaluate(el=>{
+        const rects=[];
+        for(const node of el.childNodes) {
+          if(node.nodeType!==Node.TEXT_NODE||!node.textContent.trim())continue;
+          const range=document.createRange();range.selectNodeContents(node);
+          for(const rect of range.getClientRects())if(rect.width>0)rects.push(rect.top);
+        }
+        return { lines:rects.length?Math.max(...rects)-Math.min(...rects)<3: true,
+          height:el.getBoundingClientRect().height,label:el.textContent.trim() };
+      });
+      assert.ok(geometry.lines && geometry.height>=44,size.name+': control label fits on one line: '+geometry.label);
+    }
     const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3);
     assert.equal(horizontalOverflow, false, size.name + ': horizontal overflow');
 

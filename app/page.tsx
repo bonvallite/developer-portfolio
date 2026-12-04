@@ -42,6 +42,9 @@ import './components/commerce-workbench.css';
 // audience choices, interactive labs, evidence disclaimers and consent intact.
 // 4 Dec: Phase 7.2 uses readable labels and comma-separated metadata;
 // remove decorative capability dots without changing the actual skill names.
+// 5 Dec: compact first-screen introduction and meaningful short link labels
+// address the measured Hallmark fold and wrapping findings. Retain both
+// audience paths, all project links, technical evidence and consent behaviour.
 export const metadata: Metadata = {
   title: 'Shopify Developer, Ecommerce Management & CRO',
   description: 'Shopify developer for ecommerce teams. Explore Liquid storefronts, CRO, B2B workflows, custom apps and API integration case studies.',
@@ -68,7 +71,7 @@ const services = [
 const cases = [
   {
     id: '01', tag: 'Customer experience and automation', title: 'Spend & Save order rewards',
-    intro: 'Spend & Save: a clear customer-facing milestone journey, with a separate post-checkout fulfilment workflow.',
+    intro: 'Customer-facing reward milestones and post-checkout fulfilment.',
     challenge: 'Give shoppers meaningful progress without promising a cart gift that has not been added yet.',
     response: 'An interactive ladder demo explains how cart visuals, rules and Shopify Flow work together.',
     href: '/projects/spend-and-save', link: 'Explore the reward journey',
@@ -77,7 +80,7 @@ const cases = [
   },
   {
     id: '02', tag: 'Data engineering and analytics', title: 'Python ecommerce analytics',
-    intro: 'A Python analytics pipeline, interactive funnel, module explorer and synthetic acquisition dashboard.',
+    intro: 'Python pipeline, funnel, module explorer and synthetic acquisition data.',
     challenge: 'Multiple platforms define and export different underlying records.',
     response: 'Source-specific retrieval patterns, structured CSV outputs and a transparent record of limitations.',
     href: '/analytics-lab', link: 'Try the Python analytics lab',
@@ -86,7 +89,7 @@ const cases = [
   },
   {
     id: '03', tag: 'Serverless integration', title: 'Shopify and CartonCloud integration',
-    intro: 'Shopify operational flows connected to delivery estimates, warehouse signals and tracking status.',
+    intro: 'Order estimates, warehouse events and tracking updates.',
     challenge: 'Systems need to exchange updates reliably, without duplicate events or brittle manual steps.',
     response: 'A documented architecture for authentication, webhook processing and recoverable synchronisation.',
     href: '/cartoncloud-integration', link: 'Explore the integration',
@@ -95,7 +98,7 @@ const cases = [
   },
   {
     id: '04', tag: 'B2B storefront systems', title: 'Shopify B2B buying experience',
-    intro: 'Explore a modern B2B purchasing experience with understandable pricing tiers and weight-based logic.',
+    intro: 'Catalogue pricing tiers and weight-based B2B buying.',
     challenge: 'Business buying decisions often involve catalogue rules and complex quantity requirements.',
     response: 'A fictional-data experience designed to make purchasing rules easier to navigate and validate.',
     href: '/b2b-modernisation', link: 'See the B2B experience',
@@ -149,7 +152,7 @@ export default function Home() {
           <GsapHeroMotion>
             <div id="jrv2-intro" tabIndex={-1} className="jrv2-eyebrow">9 years of Shopify and ecommerce experience</div>
             <h1 id="jrv2-title">I build Shopify stores.<br/><span>And the systems behind them.</span></h1>
-            <p className="jrv2-hero-lead">Shopify development and ecommerce management, from conversion-focused Liquid storefronts and B2B to custom apps and fulfilment automation.</p>
+            <p className="jrv2-hero-lead">Shopify development and ecommerce management, spanning Liquid storefronts, B2B, custom apps and fulfilment automation.</p>
             <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
             {/* Choose a visitor goal immediately, without competing lead forms.
                 Project enquiries use the existing consent-safe homepage contact;
@@ -172,7 +175,6 @@ export default function Home() {
             <span className="jrv2-hero-orbit jrv2-hero-orbit-one" aria-hidden="true"/><span className="jrv2-hero-orbit jrv2-hero-orbit-two" aria-hidden="true"/>
           </div>
         </div>
-        <div className="jrv2-wrap jrv2-scroll-note"><span>Scroll to explore</span><span aria-hidden="true">↓</span></div>
       </section>
 
       <div className="jrv2-capability-strip" aria-label="Core skills and technologies"><div className="jrv2-wrap"><span>Shopify & Liquid</span><span>JavaScript</span><span>API engineering</span><span>B2B commerce</span><span>Technical SEO</span><span>Conversion optimisation</span></div></div>
@@ -200,7 +202,7 @@ export default function Home() {
               </div>
             </article>)}
           </div>
-          <div className="jrv2-work-after"><p>Explore an original brand-neutral Shopify storefront laboratory, from editorial hero and educational sections to product discovery, navigation and code.</p><Link href="/projects/storefront-engineering#technical-lab">Explore the commerce experience lab <ArrowUpRight size={17} aria-hidden="true"/></Link><Link href="/experience">Explore the project archive <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
+          <div className="jrv2-work-after"><p>Explore the original storefront lab and detailed project archive.</p><Link href="/projects/storefront-engineering#technical-lab">Storefront lab <ArrowUpRight size={17} aria-hidden="true"/></Link><Link href="/experience">Project archive <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
         </div>
       </section>
 
@@ -216,7 +218,7 @@ export default function Home() {
             <h2 id="jrv2-lab-title">Shopify storefront engineering lab</h2>
             <p>Explore how a Shopify shopping experience comes together, from editorial hero and product education to navigation, product options, and the code that connects them.</p>
             <p className="jrv2-lab-tags">Liquid, CSS, JavaScript and Online Store 2.0</p>
-            <Link className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab">Explore diagrams, workflows and code <ArrowUpRight size={18} aria-hidden="true"/></Link>
+            <Link className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab">Explore storefront lab <ArrowUpRight size={18} aria-hidden="true"/></Link>
             <p className="jrv2-lab-disclaimer">Original fictional demonstration. No merchant data or live checkout.</p>
           </div>
           <figure className="jrv2-lab-journey">
@@ -245,7 +247,7 @@ export default function Home() {
               <p className="jrv2-lab-tags">Liquid, schema, JSON templates and GSAP</p>
             </div>
             <div className="jrv2-theme-action">
-              <Link className="jrv2-lab-cta" href="/theme-engineering">Explore the theme editor and source code <ArrowUpRight size={18} aria-hidden="true"/></Link>
+              <Link className="jrv2-lab-cta" href="/theme-engineering">Explore theme lab <ArrowUpRight size={18} aria-hidden="true"/></Link>
               <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
             </div>
           </div>
@@ -287,7 +289,7 @@ export default function Home() {
           </div>
           <div className="jrv2-websites-after">
             <p>These are self-reported contributions, not client endorsements or claims of exclusive authorship. Homepage previews were captured on 19 November 2026 and may show promotions or overlays. The gallery uses locally hosted captures only, with direct live-site links when a preview is unavailable; current homepages may look different.</p>
-            <Link href="/experience#storefronts">See the experience and homepage case study <ArrowUpRight size={16} aria-hidden="true"/></Link>
+            <Link href="/experience#storefronts">Storefront case studies <ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
         </div>
       </section>
@@ -331,7 +333,7 @@ export default function Home() {
       </section>
 
       <section className="jrv2-section jrv2-about" id="about" aria-labelledby="jrv2-about-title">
-        <div className="jrv2-wrap jrv2-about-layout"><div><h2 id="jrv2-about-title">Technical depth. Commercial perspective.</h2></div><div><p>I work across the layers of ecommerce that customers see and the systems that keep a business running. That means storefront design, B2B logic, fulfilment automation, analytics diagnostics and ongoing improvement.</p><p>The aim is straightforward: reduce unnecessary complexity, build useful experiences and leave the next person with something they can maintain.</p><Link href="/experience" className="jrv2-text-link">Explore responsibilities and experience <ArrowUpRight size={17} aria-hidden="true"/></Link><div className="jrv2-about-tags" id="skills"><span>Liquid</span><span>TypeScript</span><span>React</span><span>Shopify Flow</span><span>APIs and webhooks</span><span>Analytics</span></div></div></div>
+        <div className="jrv2-wrap jrv2-about-layout"><div><h2 id="jrv2-about-title">Technical depth. Commercial perspective.</h2></div><div><p>I work across the layers of ecommerce that customers see and the systems that keep a business running. That means storefront design, B2B logic, fulfilment automation, analytics diagnostics and ongoing improvement.</p><p>The aim is straightforward: reduce unnecessary complexity, build useful experiences and leave the next person with something they can maintain.</p><Link href="/experience" className="jrv2-text-link">Professional experience <ArrowUpRight size={17} aria-hidden="true"/></Link><div className="jrv2-about-tags" id="skills"><span>Liquid</span><span>TypeScript</span><span>React</span><span>Shopify Flow</span><span>APIs and webhooks</span><span>Analytics</span></div></div></div>
       </section>
 
       <section className="jrv2-contact-section" id="contact" aria-labelledby="jrv2-contact-title"><div className="jrv2-wrap">

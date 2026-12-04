@@ -192,6 +192,15 @@ test('homepage studio and approach preserve real interactions without fake windo
   assert.doesNotMatch(studioCss.replace(/--[\w-]+:\s*#[0-9a-f]+\s*;/gi, ''), /#[0-9a-f]{3,8}\b/i);
 });
 
+test('Hallmark responsive correction preserves native navigation and contrast', () => {
+  assert.match(css, /@media\(max-width:1340px\)\{/);
+  assert.match(css, /\.jrv2-lead-form textarea\{[^}]*border:1px solid var\(--jrv-muted\)/);
+  assert.doesNotMatch(home, /jrv2-scroll-note/);
+  assert.match(home, /Explore storefront lab/);
+  assert.match(home, /Explore theme lab/);
+  assert.doesNotMatch(css, /\.jrv2-hero\{min-height:760px/);
+});
+
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
   for (const fragment of [
     'aria-label="Choose how to work together"',
