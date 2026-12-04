@@ -16,7 +16,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * GSAP only adds a brief sequential highlight when the diagram enters view.
  *
  * ScrollTrigger is scoped and used once, with an explicit Replay button for
- * readers who want to see the path again. Reduced-motion users see the full
+ * readers who want to see the path again. 4 Dec: defer fromTo start values
+ * until playback (immediateRender:false), preserve readable connectors and
+ * remove brightness filters. Explicit replay consumes the once-only trigger.
+ * Reduced-motion users see the full
  * static diagram and no replay control. None of this performs a rate lookup,
  * changes checkout, accesses private client configuration or sends analytics.
  */
@@ -37,23 +40,24 @@ export default function ShippingFlowMotion({ children }: { children: ReactNode }
       const sequence = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
       sequence.fromTo(
         services,
-        { y: 14, filter: 'brightness(0.87)' },
-        { y: 0, filter: 'brightness(1)', stagger: 0.22,
-          duration: 0.55, clearProps: 'transform,filter' }
+        { y: 6 },
+        { y: 0, stagger: 0.12, duration: 0.3,
+          immediateRender: false, clearProps: 'transform' }
       );
       if (connectors.length) {
         sequence.fromTo(
           connectors,
-          { scaleY: 0.15, transformOrigin: 'top center' },
-          { scaleY: 1, duration: 0.38, stagger: 0.1, clearProps: 'transform' },
+          { scaleY: 0.7, transformOrigin: 'top center' },
+          { scaleY: 1, duration: 0.24, stagger: 0.06,
+            immediateRender: false, clearProps: 'transform,transformOrigin' },
           '-=0.12'
         );
       }
       sequence.fromTo(
         outcome,
-        { scale: 0.965, filter: 'brightness(1.32)' },
-        { scale: 1, filter: 'brightness(1)', duration: 0.58,
-          clearProps: 'transform,filter' },
+        { scale: 0.985 },
+        { scale: 1, duration: 0.3, immediateRender: false,
+          clearProps: 'transform' },
         '-=0.05'
       );
 
@@ -61,7 +65,10 @@ export default function ShippingFlowMotion({ children }: { children: ReactNode }
         trigger: root, start: 'top 80%', once: true,
         onEnter: () => sequence.restart(),
       });
-      replay.current = () => sequence.restart();
+      replay.current = () => {
+        trigger.kill();
+        sequence.restart();
+      };
       return () => {
         replay.current = null;
         trigger.kill();

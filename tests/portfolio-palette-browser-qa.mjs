@@ -97,6 +97,18 @@ try {
           assert.ok(approvedEmberStates.includes(background),
             item.path + ': CTA colour ' + background + ' is not default/hover JRV ember');
         }
+        if (item.primary?.startsWith('.jrv-svc')) {
+          assert.equal(await page.locator('.jrv-svc-process li').count(), 3, item.path + ': native process stages');
+          assert.equal(await page.locator('.jrv-svc-art-heading,.jrv-svc-art-footer').count(), 0);
+          for (const link of await page.locator('.service-header .button,.service-back,.service-card-grid a,.jrv-svc-contact-routes .button').all()) {
+            const rect = await link.boundingBox();
+            assert.ok(rect && rect.height >= 44, item.path + ': 44px service target');
+          }
+        }
+        for (const link of await page.locator('.case-context-grid a').all()) {
+          const rect = await link.boundingBox();
+          assert.ok(rect && rect.height >= 44, item.path + ': 44px case-context target');
+        }
         if (item.teal) {
           const element = page.locator(item.teal).first();
           await element.waitFor({ state: 'attached' });

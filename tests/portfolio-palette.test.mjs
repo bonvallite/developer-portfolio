@@ -31,6 +31,22 @@ const activeFiles = [
   'app/editorial-homepage-demo/demo.module.css',
   'public/portfolio/eve-curls-markets.svg',
 ];
+// Shared inner-page editorial components preserve evidence and contact paths.
+test('inner-page summaries use direct headings, open layouts and accessible links', () => {
+  const service = read('app/components/ServicePage.tsx');
+  const context = read('app/components/CaseStudyContext.tsx');
+  assert.match(service, /<figure className="jrv-svc-hero-art">/);
+  assert.match(service, /<ol className="jrv-svc-process">/);
+  assert.doesNotMatch(service, /jrv-svc-art-heading|jrv-svc-art-footer|jrv-svc-art-steps/);
+  assert.doesNotMatch(serviceCss, /\.jrv-svc \.service-card-grid article:hover/);
+  assert.match(serviceCss, /min-block-size:44px/);
+  assert.match(context, /Evidence boundary:/);
+  assert.doesNotMatch(context, /CASE STUDY \/ TECHNICAL EVIDENCE/);
+  assert.match(globalCss, /\.case-context-grid article\{border-block-start:1px solid var\(--jrv-border\)/);
+  assert.match(read('app/experience/page.tsx'), /<h1>Shopify and ecommerce experience<\/h1>/);
+  assert.match(read('app/shopify-flow/page.tsx'), /<h1>Shopify Flow automation patterns<\/h1>/);
+});
+
 test('shared site has one documented obsidian teal and ember palette', () => {
   assert.match(globalCss, /--jrv-bg:#0b1419/);
   assert.match(globalCss, /--jrv-teal:#38c7bc/);

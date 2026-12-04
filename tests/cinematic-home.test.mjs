@@ -78,12 +78,13 @@ test('project studio demonstrates four genuine, fictional client-side interactio
   assert.match(studio, /const weight = cutA \* 750 \+ cutB \* 1200/);
   assert.match(studio, /const subtotal = cutA \* 2800 \+ cutB \* 3000/);
   assert.match(studio, /const saving = Math\.round\(subtotal \* discount \/ 100\)/);
-  assert.match(studio, /FICTIONAL DATASET/);
-  assert.match(studio, /NOT A LIVE STORE/);
+  assert.match(studio, /Fictional dataset/);
+  assert.match(studio, /not a live store/);
   assert.match(studio, /aria-live="polite"/);
   assert.match(home, /jrv2-case-stack/);
-  assert.match(studioCss, /--wb-orange:#f28c52/);
-  assert.match(studioCss, /--wb-teal:#38c7bc/);
+  assert.match(studioCss, /var\(--jrv-ember\)/);
+  assert.match(studioCss, /var\(--jrv-teal\)/);
+  assert.doesNotMatch(studioCss, /--wb-(?:orange|teal|fg):/);
 });
 
 test('storytelling and lead capture are interactive without collecting visitor data', () => {
@@ -118,13 +119,95 @@ test('common response headers reduce referrer, framing and device exposure', () 
   assert.match(headers, /source: '\/case-studies\/ecommerce-analytics\/:path\*'/);
 });
 
+// The 4 Dec editorial candidate keeps the factual skip target, the established
+// H1 and native routes, but removes redundant status and section decoration.
+test('homepage uses direct section headings and a concise hero introduction', () => {
+  assert.match(home, /id="jrv2-intro" tabIndex=\{-1\} className="jrv2-eyebrow">9 years of Shopify and ecommerce experience/);
+  assert.equal((home.match(/className="jrv2-hero-lead"/g) ?? []).length, 1);
+  assert.doesNotMatch(home, /jrv2-pulse|jrv2-hero-support|className="jrv2-overline"/);
+  assert.doesNotMatch(css, /\.jrv2-pulse\b|\.jrv2-hero-support\b/);
+  for (const [id, title] of [
+    ['work', 'Selected engineering projects'], ['lab', 'Shopify storefront engineering lab'],
+    ['theme-feature', 'Reusable Shopify theme engineering'], ['services', 'Shopify and ecommerce expertise'],
+    ['approach', 'How I approach a project'], ['principles', 'Engineering principles'],
+    ['audience', 'Work with me'], ['contact', 'Your next move'],
+  ]) assert.ok(home.includes(`<h2 id="jrv2-${id}-title">${title}</h2>`), title);
+});
+
+// Featured lab illustrations are native explanatory lists, with distinct
+// layouts and links to the original interactive case studies.
+test('featured lab stories use distinct compositions and preserve destinations', () => {
+  for (const fragment of [
+    'jrv2-lab-feature-storefront', 'jrv2-lab-feature-theme',
+    'jrv2-lab-journey-steps', 'jrv2-theme-map-steps',
+    '<figcaption>Example customer journey</figcaption>',
+    'How merchant settings become storefront content (conceptual)',
+    'className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab"',
+    'className="jrv2-lab-cta" href="/theme-engineering"',
+    'Original fictional demonstration. No merchant data or live checkout.',
+    'Original reference implementation and interactive simulations, not a live merchant theme.',
+  ]) assert.ok(home.includes(fragment), fragment);
+  assert.doesNotMatch(home, /jrv2-lab-preview/);
+  assert.doesNotMatch(css, /\.jrv2-lab-preview/);
+  assert.match(css, /\.jrv2-theme-map-steps\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:620px\)\{\.jrv2-theme-map-steps\{grid-template-columns:minmax\(0,1fr\)/);
+});
+
+// The four real studio demos remain interactive. The index is an editorial
+// article list, not another imitation dashboard or collection of hover cards.
+test('open project and service summaries preserve evidence and destinations', () => {
+  assert.match(home, /className="jrv2-case" key=\{item.id\}/);
+  assert.match(home, /<dl className="jrv2-case-story">/);
+  assert.match(home, /item\.stack\.join\(', '\)/);
+  assert.match(home, /data-jrv-track="case" data-jrv-case=\{item.visual\}/);
+  assert.doesNotMatch(home, /CaseVisual|jrv2-case-visual|jrv2-service-top/);
+  assert.doesNotMatch(css + studioCss, /\.jrv2-case-visual\b|\.jrv2-service-top\b|\.jrv2-case:hover|\.jrv2-service:hover/);
+  for (const name of ['Spend & Save order rewards', 'Python ecommerce analytics', 'Shopify and CartonCloud integration', 'Shopify B2B buying experience']) {
+    assert.ok(home.includes(name), name);
+  }
+});
+
+// The homepage inherits the exact root palette and keeps only documented
+// supporting shades; typography and CTA defaults have one owning stylesheet.
+test('homepage and workbench use canonical colour tokens without duplicate hero overrides', () => {
+  const canonicalHex = /#(?:0b1419|122b34|38c7bc|8ce3da|f28c52|ffb58b|eaf4f3|a9c1c3|365b63)(?![0-9a-f])/i;
+  assert.doesNotMatch(css + studioCss, canonicalHex);
+  assert.match(css, /--jrv-home-ember-hover:#ffab79/);
+  assert.match(css, /--jrv-home-ghost-hover:#91e2d9/);
+  assert.equal((css.match(/\.jrv2-cta-primary\{/g) ?? []).length, 1);
+  assert.equal((css.match(/\.jrv2-cta-primary:hover\{/g) ?? []).length, 1);
+  assert.match(css, /\.jrv2-page \.jrv2-hero h1\{font-size:clamp\(43px,3\.85vw,61px\)/);
+  assert.doesNotMatch(studioCss, /\.jrv2-page \.jrv2-hero (?:h1|\.jrv2-hero-lead)/);
+  assert.doesNotMatch(studioCss, /\.jrv2-page \.jrv2-hero-inner/);
+});
+
+test('homepage studio and approach preserve real interactions without fake window chrome', () => {
+  assert.doesNotMatch(studio + journey, /jrv2-console-dots|jrv2-mini-window-head|●/);
+  assert.doesNotMatch(css + studioCss, /\.jrv2-console-dots\b|\.jrv2-mini-window-head\b/);
+  assert.match(studio, /Local logic, fictional data/);
+  assert.match(studio, /Interactive concept, not a live store/);
+  assert.match(journey, /<figure className="jrv2-journey-visual">/);
+  assert.match(journey, /active\.labels\.map\(label => <li key=\{label\}>\{label\}<\/li>\)/);
+  assert.doesNotMatch(studioCss, /transition:\s*(?:width|height)\b/);
+  assert.doesNotMatch(studioCss.replace(/--[\w-]+:\s*#[0-9a-f]+\s*;/gi, ''), /#[0-9a-f]{3,8}\b/i);
+});
+
+test('Hallmark responsive correction preserves native navigation and contrast', () => {
+  assert.match(css, /@media\(max-width:1340px\)\{/);
+  assert.match(css, /\.jrv2-lead-form textarea\{[^}]*border:1px solid var\(--jrv-muted\)/);
+  assert.doesNotMatch(home, /jrv2-scroll-note/);
+  assert.match(home, /Explore storefront lab/);
+  assert.match(home, /Explore theme lab/);
+  assert.doesNotMatch(css, /\.jrv2-hero\{min-height:760px/);
+});
+
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
   for (const fragment of [
     'aria-label="Choose how to work together"',
     'className="jrv2-hero-paths"',
     '<a href="#contact" className="jrv2-hero-path">',
     '<Link href="/experience" className="jrv2-hero-path">',
-    'ECOMMERCE TEAMS', 'HIRING TEAMS',
+    'Ecommerce teams', 'Hiring teams',
     'Discuss a Shopify challenge', 'Review Shopify experience',
     'Cloudflare Workers', 'Python analytics', 'Custom apps',
   ]) {

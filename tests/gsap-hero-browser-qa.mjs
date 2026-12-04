@@ -48,8 +48,8 @@ try {
     assert.equal(await page.locator('#contact').count(), 1, 'unique contact destination');
     assert.equal(await page.locator('#work').count(), 1, 'unique project destination');
 
-    // Allow React hydration and the 650ms staggered transform to settle.
-    // No opacity/display hiding is allowed for static, reduced-motion users.
+    // Allow React hydration and the brief lead-only transform to settle.
+    // The heading and keyboard skip target must remain stationary.
     await page.waitForTimeout(1100);
     const state = await page.evaluate(() => {
       const heading = document.querySelector('#jrv2-title');
@@ -58,6 +58,8 @@ try {
         hidden: getComputedStyle(heading).visibility === 'hidden',
         opacity: getComputedStyle(heading).opacity,
         transformInline: heading.style.transform,
+        leadTransform: scope?.querySelector('.jrv2-hero-lead')?.style.transform,
+        skipTransform: scope?.querySelector('#jrv2-intro')?.style.transform,
         scrollWidth: document.documentElement.scrollWidth,
         width: window.innerWidth,
         rootTag: scope?.tagName,
@@ -68,6 +70,13 @@ try {
     assert.equal(Number(state.opacity), 1, 'heading remains opaque');
     assert.ok(!state.transformInline || state.transformInline === 'none',
       'GSAP clears temporary transform after animation or never adds it for reduced motion');
+    assert.ok(!state.leadTransform || state.leadTransform === 'none', 'lead transform clears');
+    assert.ok(!state.skipTransform || state.skipTransform === 'none', 'skip target remains stationary');
+    // Runtime preference changes must leave the hero readable and stationary.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('.jrv2-hero-copy #jrv2-title, .jrv2-hero-copy #jrv2-intro, .jrv2-hero-copy .jrv2-hero-lead')]
+        .every(el => getComputedStyle(el).transform === 'none'));
     assert.ok(state.scrollWidth <= state.width + 2, preset.name + ': no horizontal overflow');
     assert.deepEqual(errors, [], preset.name + ': no browser exceptions');
     await hero.screenshot({ path: dir + '/' + preset.name + '-hero.png', animations: 'disabled' });

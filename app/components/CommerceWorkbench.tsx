@@ -16,25 +16,25 @@ type DataSource = 'shopify' | 'ga4' | 'search';
 
 const projects = [
   {
-    key: 'rewards', number: '01', label: 'REWARDS', icon: Gift,
+    key: 'rewards', number: '01', label: 'Rewards', icon: Gift,
     title: 'The storefront meets the workflow.',
     deck: 'Move the fictional basket through three reward milestones. The cart visual explains eligibility; Shopify Flow handles eligible gifts after checkout.',
     href: '/projects/spend-and-save', cta: 'Explore reward engineering',
   },
   {
-    key: 'analytics', number: '02', label: 'DATA LAB', icon: BarChart3,
+    key: 'analytics', number: '02', label: 'Data lab', icon: BarChart3,
     title: 'Make the data tell a clearer story.',
     deck: 'Switch between three fictional data sources to see the reporting layer change. The full lab explains Python extraction, validation, and handover.',
     href: '/analytics-lab', cta: 'Explore the Python analytics lab',
   },
   {
-    key: 'integration', number: '03', label: 'WEBHOOKS', icon: Workflow,
+    key: 'integration', number: '03', label: 'Webhooks', icon: Workflow,
     title: 'Follow a warehouse event.',
     deck: 'Advance a simulated event through the integration boundary. The real case study documents the design and its verified limits.',
     href: '/cartoncloud-integration', cta: 'Explore the integration',
   },
   {
-    key: 'b2b', number: '04', label: 'WHOLESALE', icon: Boxes,
+    key: 'b2b', number: '04', label: 'Wholesale', icon: Boxes,
     title: 'A pricing rule you can inspect.',
     deck: 'Change fictional product quantities and see the weight, qualifying tier, and order estimate recalculate without a checkout connection.',
     href: '/b2b-modernisation', cta: 'Explore B2B modernisation',
@@ -93,10 +93,11 @@ export default function CommerceWorkbench() {
 
   return (
     <section className="jrv2-console jrv2-workbench" aria-label="Interactive portfolio project studio">
+      {/* 4 Dec: a plain studio heading replaces decorative window controls.
+          The fictional-data boundary stays visible at every viewport. */}
       <div className="jrv2-console-top">
-        <span className="jrv2-console-dots" aria-hidden="true"><i/><i/><i/></span>
-        <b>JRV / PROJECT STUDIO</b>
-        <span>REAL LOGIC · FICTIONAL DATA</span>
+        <b>Interactive project studio</b>
+        <span>Local logic, fictional data</span>
       </div>
       <div className="jrv2-workbench-tabs" role="group" aria-label="Choose an interactive project preview">
         {projects.map(project => (
@@ -111,7 +112,6 @@ export default function CommerceWorkbench() {
       </div>
       <div className="jrv2-console-body jrv2-workbench-body">
         <div className="jrv2-workbench-copy">
-          <span className="jrv2-console-label">WORKING PREVIEW / {active.number}</span>
           <h2 aria-live="polite" aria-atomic="true">{active.title}</h2>
           <p>{active.deck}</p>
         </div>
@@ -120,7 +120,7 @@ export default function CommerceWorkbench() {
           {mode === 'rewards' && (
             <div className="jrv2-lab-rewards" aria-label="Fictional cart reward simulator">
               <div className="jrv2-lab-metric">
-                <span>DEMO BASKET TOTAL</span>
+                <span>Demo basket total</span>
                 <strong>{money(basket * 100)}</strong>
                 <small>Next milestone: {nextMilestone ? '$' + nextMilestone.amount : 'all reached'}</small>
               </div>
@@ -163,7 +163,7 @@ export default function CommerceWorkbench() {
               </div>
               <div className="jrv2-lab-chart-head">
                 <strong>{selectedSource.metric} / sample week</strong>
-                <span>FICTIONAL DATASET</span>
+                <span>Fictional dataset</span>
               </div>
               <div className="jrv2-lab-chart" role="img"
                 aria-label={'Fictional ' + selectedSource.metric.toLowerCase() + ' over seven periods: ' + selectedSource.values.join(', ')}>
@@ -228,9 +228,9 @@ export default function CommerceWorkbench() {
                 ))}
               </div>
               <div className="jrv2-lab-b2b-summary">
-                <span>COMBINED WEIGHT <strong>{(weight / 1000).toFixed(2)} kg</strong></span>
-                <span>FICTIONAL TIER <strong>{discount === 0 ? 'STANDARD' : discount + '% OFF'}</strong></span>
-                <span>ESTIMATED TOTAL <strong>{money(total)}</strong></span>
+                <span>Combined weight <strong>{(weight / 1000).toFixed(2)} kg</strong></span>
+                <span>Fictional tier <strong>{discount === 0 ? 'Standard' : discount + '% off'}</strong></span>
+                <span>Estimated total <strong>{money(total)}</strong></span>
               </div>
               <output className="jrv2-lab-status" aria-live="polite">
                 {money(subtotal)} subtotal − {money(saving)} fictional saving.
@@ -240,13 +240,9 @@ export default function CommerceWorkbench() {
         </div>
 
         <div className="jrv2-workbench-footer">
-          <span>INTERACTIVE CONCEPT · NOT A LIVE STORE</span>
+          <span>Interactive concept, not a live store</span>
           <Link href={active.href}>{active.cta} <ArrowUpRight size={15} aria-hidden="true"/></Link>
         </div>
-      </div>
-      <div className="jrv2-console-bottom">
-        <span>EXPLORE THE INTERFACE · INSPECT THE CASE STUDY</span>
-        <span><span aria-hidden="true">●</span> <b>LOCAL DEMO</b></span>
       </div>
     </section>
   );

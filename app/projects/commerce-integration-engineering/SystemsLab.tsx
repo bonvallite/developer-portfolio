@@ -66,20 +66,33 @@ export function ArchitectureLab() {
   // An optional, explicitly started walkthrough advances the SAME fictional
   // React stage state as the manual Next button. It never calls Shopify or
   // implies a live webhook. Stop on the final step, flow switch or selection.
+  // 4 Dec: a runtime reduced-motion change cancels the active timer and
+  // playback state rather than merely hiding the Pause control.
   useEffect(()=>{
     if(!playing) return;
     if(step>=flow.steps.length-1){setPlaying(false);return;}
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(motion.matches){setPlaying(false);return;}
     const timer=window.setTimeout(()=>{
+      if(motion.matches){setPlaying(false);return;}
       setStep(index=>Math.min(index+1,flow.steps.length-1));
       setNodeId(null);
     },1150);
-    return ()=>window.clearTimeout(timer);
+    const stopForReducedMotion=(event:MediaQueryListEvent)=>{
+      if(event.matches){window.clearTimeout(timer);setPlaying(false);}
+    };
+    motion.addEventListener('change',stopForReducedMotion);
+    return ()=>{
+      window.clearTimeout(timer);
+      motion.removeEventListener('change',stopForReducedMotion);
+    };
   },[playing,step,flow.steps.length]);
   const changeFlow=(index:number)=>{setPlaying(false);setFlowIndex(index);setStep(0);setNodeId(null);};
   const selectStep=(index:number)=>{setPlaying(false);setStep(index);setNodeId(null);};
   const goNext=()=>{setPlaying(false);setStep(index=>(index+1)%flow.steps.length);setNodeId(null);};
   const togglePlayback=()=>{
     if(playing){setPlaying(false);return;}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     setStep(0);setNodeId(null);setPlaying(true);
   };
   return <div ref={scope} className="cie-arch-lab">
@@ -94,7 +107,7 @@ export function ArchitectureLab() {
           <path d="M500 438 L500 290" />
         </svg>
         <div className="cie-nodes">
-          {NODES.map(({id,title,subtitle,icon:Icon})=><button key={id} type="button" data-gsap-focus={current.node===id?'true':undefined} className={'cie-node cie-node--'+id+' '+(current.node===id?'is-flow-active ':'')+(detailNode.id===id?'is-inspected':'')} onClick={()=>setNodeId(id)} aria-pressed={detailNode.id===id}><Icon size={id==='worker'?31:23} aria-hidden="true" /><strong>{title}</strong><span>{subtitle}</span></button>)}
+          {NODES.map(({id,title,subtitle,icon:Icon})=><button key={id} type="button" data-gsap-focus={current.node===id?'true':undefined} className={'cie-node cie-node--'+id+' '+(current.node===id?'is-flow-active ':'')+(detailNode.id===id?'is-inspected':'')} onClick={()=>{setPlaying(false);setNodeId(id);}} aria-pressed={detailNode.id===id}><Icon size={id==='worker'?31:23} aria-hidden="true" /><strong>{title}</strong><span>{subtitle}</span></button>)}
         </div>
         <div className="cie-network-label" aria-hidden="true"><span className="cie-network-blink" /> SIX CONCEPTUAL SYSTEM NODES</div>
       </div>

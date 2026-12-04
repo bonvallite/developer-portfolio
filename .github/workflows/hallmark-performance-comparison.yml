@@ -1,0 +1,96 @@
+# 5 Dec 2026: compare the exact deployed source baseline and draft candidate
+# as local production builds on the same runner per device. No secrets,
+# live-site requests, Vercel promotion, or consent opt-in. Advisory timings;
+# collection/completeness failures are real failures.
+name: Hallmark performance comparison
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: hallmark-performance-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    if: github.head_ref == 'design/hallmark-homepage-editorial-20261204' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    env:
+      AUDIT_DEVICE: ${{ matrix.device }}
+      BASELINE_SHA: e9f0dddf83c778a722a9d2b2031d99a34e973dac
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e9f0dddf83c778a722a9d2b2031d99a34e973dac
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Resolve identical dependencies and build both revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASELINE_SHA"
+          cmp candidate/package.json baseline/package.json
+          npm install --prefix "$RUNNER_TEMP/jrv-lhci" --no-audit --no-fund @lhci/cli@0.16.1
+          (cd candidate && npm install --package-lock --no-audit --no-fund && npm run build)
+          cp candidate/package-lock.json baseline/package-lock.json
+          (cd baseline && npm ci --no-audit --no-fund && npm run build)
+          mkdir -p reports
+          {
+            node --version
+            google-chrome --version
+            "$RUNNER_TEMP/jrv-lhci/node_modules/.bin/lhci" --version
+            sha256sum candidate/package-lock.json baseline/package-lock.json
+            printf 'baseline=%s\ncandidate=%s\n' "$BASELINE_SHA" "$CANDIDATE_SHA"
+          } | tee reports/environment.txt
+      - name: Collect three Lighthouse samples per route and revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=commonjs -e 'const fs=require("node:fs"); const c=require("./candidate/lighthouserc.cjs"); c.ci.collect.url=["/","/shopify-developer","/projects/commerce-integration-engineering"].map(p=>"http://127.0.0.1:3100"+p); fs.writeFileSync(process.env.RUNNER_TEMP+"/jrv-comparison.cjs","module.exports="+JSON.stringify({ci:{collect:c.ci.collect}}));'
+          # Counterbalance which revision runs first by device; never run
+          # competing Lighthouse processes or both Next servers together.
+          if [ "$AUDIT_DEVICE" = desktop ]; then order="baseline candidate"; else order="candidate baseline"; fi
+          for variant in $order; do
+            (
+              cd "$variant"
+              node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100 > "$GITHUB_WORKSPACE/reports/$variant-server.log" 2>&1 &
+              server=$!
+              trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+              for attempt in $(seq 1 60); do
+                if curl -fsS http://127.0.0.1:3100/ -o /dev/null; then break; fi
+                sleep 1
+              done
+              curl -fsS http://127.0.0.1:3100/ -o /dev/null
+              "$RUNNER_TEMP/jrv-lhci/node_modules/.bin/lhci" collect --config="$RUNNER_TEMP/jrv-comparison.cjs"
+              mkdir -p "$GITHUB_WORKSPACE/reports/$variant"
+              cp .lighthouseci/lhr-*.json "$GITHUB_WORKSPACE/reports/$variant/"
+            )
+          done
+      - name: Compare medians and verify sample completeness
+        run: node candidate/scripts/compare-hallmark-performance.mjs reports
+      - name: Retain comparison and raw Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hallmark-performance-${{ matrix.device }}
+          path: reports/
+          retention-days: 14
+          if-no-files-found: warn
