@@ -1,8 +1,8 @@
 # GSAP integration — JRV portfolio
 
-**Updated:** 26 November 2026  
-**Status:** Published to JRV production through PR #106 on 26 November 2026 (merge `7ec6d0c`).  
-**Design system:** v1.15 published; v1.14 remains in release history.
+**Updated:** 5 December 2026  
+**Status:** Hallmark Phase 6 motion refinements published through PR #125 (merge `f33ac37`, production `dpl_3gLqUdXVvn58V5e74ujWBYJUWurz` READY). Initial GSAP publication through PR #106 on 26 November 2026 (`7ec6d0c`) remains in history.  
+**Design system:** v1.16 published; v1.15 and earlier releases remain in history.
 
 ## Official source and dependency versions
 
@@ -14,7 +14,7 @@
 
 ## Scope of the first working example
 
-`app/components/GsapHeroMotion.tsx` wraps the existing homepage hero copy. The 4 December Hallmark candidate limits the entrance to the short lead: 6px over 0.32 seconds, with the H1, keyboard skip destination and CTAs stationary. The earlier published version used a 12px, 0.65-second stagger. The component deliberately avoids `opacity: 0` or hiding content: the complete copy and CTAs are server-rendered, readable before hydration, and accessible to keyboard users even if animations or JavaScript fail.
+`app/components/GsapHeroMotion.tsx` wraps the existing homepage hero copy. The Hallmark refinement published 5 December limits the entrance to the short lead: 6px over 0.32 seconds, with the H1, keyboard skip destination and CTAs stationary. The earlier published version used a 12px, 0.65-second stagger. The component deliberately avoids `opacity: 0` or hiding content: the complete copy and CTAs are server-rendered, readable before hydration, and accessible to keyboard users even if animations or JavaScript fail.
 
 The component is client-only, uses the official `useGSAP()` hook to bind its work to a single React ref, registers the hook, and uses `gsap.matchMedia()` to respect `prefers-reduced-motion: no-preference`. GSAP context/media reverts transforms and listeners on unmount or a change to the motion preference. The homepage does **not** use `ScrollTrigger`, `ScrollSmoother`, additional global scroll listeners, external fonts, or marketing trackers. The separate shipping case study uses `ScrollTrigger` locally as explained below.
 
@@ -101,3 +101,8 @@ Phase 10 candidate: native chapter anchors retain existing scoped motion control
 ## 4 December 2026 — Hallmark Phase 6 candidate
 
 Preserve all existing GSAP dependency pins and scoped React ownership. Hero lead-only motion (6px, 0.32s), selected-stage transforms (scale 0.985, 0.28s; detail 4px, 0.24s), shorter shipping sequence with deferred initial values and no brightness filters, and runtime playback cancellation for the two event studios. Node inspection also pauses the systems walkthrough. No scroll hijack, new plugin, client data or business-rule change. Existing bespoke lifecycle animations were not rewritten. Source and browser regression checks added; exact-head CI and visual comparison pending. See [GSAP matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/), [GSAP React](https://gsap.com/resources/React/) and [fromTo](https://gsap.com/docs/v3/GSAP/gsap.fromTo()/).
+
+
+## 5 December 2026 — Hallmark motion publication
+
+PR #125 published the previously documented Phase 6 changes without new GSAP dependencies. Exact candidate `a6245ffffbbee021c0fa0b7de8bb83f938961c65` passed the full portfolio browser suite 47424039212, including the dedicated GSAP and runtime reduced-motion assertions. Live cross-browser run 47426585886 passed all three engines with reduced motion enabled. This verifies the audited states, not full-motion smoothness on physical devices. No application code changed in this release-documentation commit.
