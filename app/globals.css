@@ -196,20 +196,21 @@
 
 /* Stage 4 case-study authority panel: links observed technical evidence to
    relevant hiring services without inventing measurable outcomes or exposing
-   personally identifying author profiles. Reuses the site's established palette. */
-.case-context{border-top:1px solid #46515a}
+   personally identifying author profiles. 4 Dec: open editorial evidence
+   summaries, canonical colours, visible focus and 44px link targets. */
+.case-context{border-block-start:1px solid var(--jrv-border)}
 .case-context h2{font-size:clamp(26px,3.2vw,42px);line-height:1.2;margin:16px 0 19px}
-.case-context>p{max-width:850px;font-size:15px;line-height:1.8;color:#c5cdd1}
-.case-context .case-context-limit{border-left:3px solid #38c7bc;padding:9px 0 9px 17px;margin-top:18px}
+.case-context>p{max-width:850px;font-size:15px;line-height:1.8;color:var(--jrv-muted)}
+.case-context .case-context-limit{border-inline-start:3px solid var(--jrv-teal);padding:9px 0 9px 17px;margin-top:18px}
 .case-context h3{font-size:24px;margin:32px 0 19px}
-.case-context-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-bottom:28px}
-.case-context-grid article{border:1px solid #414d56;border-radius:12px;background:#1c252d;padding:24px;min-width:0}
+.case-context-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,44px);margin-bottom:28px}
+.case-context-grid article{border-block-start:1px solid var(--jrv-border);background:transparent;padding-block-start:20px;min-width:0}
 .case-context-grid h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:19px;margin:0 0 10px}
-.case-context-grid p{color:#c1cbd0;font-size:14px;line-height:1.7}
-.case-context-grid a{display:inline-flex;align-items:center;gap:8px;color:#8ce3da;font-size:13px;margin-top:16px;text-decoration:underline;text-underline-offset:4px}
-.case-context-grid a:hover{color:#d3f4ed}
+.case-context-grid p{color:var(--jrv-muted);font-size:15px;line-height:1.7}
+.case-context-grid a{display:inline-flex;align-items:center;gap:8px;color:var(--jrv-teal-light);font-size:14px;margin-top:16px;min-block-size:44px;max-inline-size:100%;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
+.case-context-grid a:hover{color:var(--jrv-fg)}
 .case-context-grid a:focus-visible{outline:2px solid var(--jrv-focus);outline-offset:4px}
-@media(max-width:720px){.case-context-grid{grid-template-columns:1fr}.case-context-grid article{padding:21px}}
+@media(max-width:720px){.case-context-grid{grid-template-columns:1fr}}
 
 /* Stage 1 homepage hero: balance the longer service-led headline on desktop and mobile without changing headings on other pages. */
 #home.hero h1 { font-size: clamp(38px, 4.8vw, 68px); line-height: 1.12; letter-spacing: -2.2px; max-width: 1100px; }

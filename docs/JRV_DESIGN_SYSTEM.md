@@ -56,6 +56,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 17. **Homepage token ownership and cascade (4 December 2026 candidate):** The ten root tokens stay unchanged. Reuse them for exact matching solid colours in `cinematic-home.css` and `commerce-workbench.css`; retain existing translucent artwork, non-identical supporting shades and semantic demo states. Keep the documented hover shades route-scoped. The homepage stylesheet owns the hero typography, layout, background and CTA defaults, including previously effective desktop/tablet/mobile values. The workbench stylesheet owns its studio-only controls and state presentation. Do not reintroduce shadowed default or cross-component hero overrides.
 
+18. **Inner-page editorial alignment (4 December 2026 candidate):** The shared four-service template uses a native three-stage process figure, descriptive headings and open summaries, with 44px minimum service links. Preserve indexed route data, schema, real process steps, FAQs, evidence, fixed project/hiring email drafts and privacy links. Shared case-study context uses open summaries and canonical colours. Experience and Shopify Flow use descriptive H1s; keep their credentials, public references, real sequence labels and source boundaries. Do not alter bespoke interactive lab internals, light editorial or résumé layouts for visual uniformity.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
@@ -86,6 +88,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+4 December 2026 — Hallmark Phase 5 inner-page alignment: update shared four-service template and stylesheet, shared case-study evidence navigation, Experience and Shopify Flow headings; replace decorative repeated hero shell and fixed-height summary cards with native process and open summaries. Retain all route content, SEO, evidence, real interactions, email intents and privacy. Phase 4 Vercel preview READY; its exact-head CI was still running when checked. Added source and browser checks; Phase 5 exact-head CI, screenshot review and automated Hallmark lint pending. Production unchanged.
 
 4 December 2026 — Hallmark Phase 4 token/cascade candidate: replace 76 exact canonical colour literal occurrences in the two prior stylesheets through token adoption or removal of shadowed declarations. Preserve the root palette, existing supporting tints, alpha gradients, hover colours, responsive heading sizes and interactive studio behaviour. Consolidate hero background, CTA and base console declarations and relocate effective heading/mobile rules from the workbench into the homepage stylesheet. Source regression guards and rendered token/heading assertions added. Phase 3 preview `4011599` READY; Phase 3 CI 47329768179/47329768371 not yet completed when checked. Exact-head CI, screenshots and automated Hallmark lint pending. No production release.
 
