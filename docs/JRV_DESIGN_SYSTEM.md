@@ -48,6 +48,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 12. **Published systems engineering flagship:** The homepage contains a separate interactive Shopify app / Cloudflare Worker / Workers KV / CartonCloud engineering case study after the eleven website previews and four existing project cards. Preserve the original `/cartoncloud-integration` page. Reuse Obsidian / Electric Teal / Ember in conceptual CSS-only diagrams, preserve reduced motion and accessible CTAs, and clearly label fictional API and customer-message demonstrations. **Production** is indexable with a distinct self canonical and sitemap entry. **Vercel previews** remain `noindex,nofollow` and omit the new route from their sitemap. Worker-based ETA writes are verified source behaviour; the five-minute notice and Shopify email-first/SMS-if-no-email fallback are merchant-reported, not proof of message sending or receipt.
 
+14. **Homepage editorial hierarchy (4 December 2026 candidate):** Prefer descriptive section headings over numbered, tracked uppercase section labels and repeated accent-coloured headline fragments. Preserve meaningful numbers, factual experience, demonstration state and technical labels. Keep one concise hero introduction before the existing primary and secondary actions; retain the distinct client/hiring links, native skip destination and finite GSAP entrance. Ember remains the primary action and focus colour, with intentional hero emphasis; no new root tokens or changes to nested demo state styling. Keep the contact section’s “Your next move” identity.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
@@ -78,6 +80,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+4 December 2026 — Hallmark-informed homepage editorial candidate: remove the decorative hero status dot and redundant section overlines, replace slogan-like headings with descriptive titles, condense the hero introduction, and use canonical Ember/foreground tokens for the touched declarations. Preserve the H1, experience fact, native anchor IDs, two audience paths, four-project studio, eleven-site gallery, all lab links, contact composer, brand assets and consent. Manual source review only; actual Hallmark lint, exact-head CI, desktop/mobile screenshots and owner approval are pending. No production release.
 
 3 December 2026 — Performance candidate: static brand-gradient preview placeholders replace repeating background-position shimmer; retain frame dimensions, local lazy images, fade and error fallback. The contact dock registers listeners only on eligible routes and coalesces geometry reads into a pending frame, preserving its threshold and privacy-footer exclusion. No field performance improvement claimed; exact-head validation pending.
 

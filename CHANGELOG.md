@@ -1,3 +1,10 @@
+## 2026-12-04 — Hallmark-informed homepage editorial hierarchy candidate
+
+- Target: `design/hallmark-homepage-editorial-20261204`, based on verified production source `e9f0dddf83c778a722a9d2b2031d99a34e973dac`; no production assignment or merge authorised.
+- Files: `app/page.tsx`, `app/cinematic-home.css`, `tests/cinematic-home.test.mjs`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, `CHANGELOG.md`. Remove decorative status dot and redundant numbered section eyebrows, use descriptive sentence-case headings, shorten hero copy to one supporting paragraph, retain “Your next move” as the contact heading, and reuse existing Ember and foreground tokens for touched declarations. Purpose: improve editorial hierarchy, content scanability and action emphasis using a manual Hallmark review.
+- Preserve established H1 and GSAP selectors, native skip target, all anchors, distinct client/hiring links, four-project workbench, eleven public storefronts, original lab and case-study links, existing contact composer, source-safety disclosures, consent, brand assets and root palette. Inline comments and living design rules updated. No new dependency or analytics change.
+- Validation: checked source substitutions against exact base; added regression assertions for heading semantics, factual label, single hero paragraph and absence of decorative status dot. Exact-head CI, Vercel preview, desktop/mobile visual and cross-browser review, and automated Hallmark lint remain pending. Production unchanged.
+
 ## 2026-12-03 — PR #124 production release and completed post-deployment audit
 
 - PR #124 merged as `e0c7c3e65b99f54979c5ba223fe68720471753ae`; Vercel `dpl_48v6GxztScb1JSuZ9gDxmCSm8tqB` READY, www and apex aliases verified. Exact candidate `246fffaccb86345ab0de7f823b1c35ed3c00c873` passed runs 47082034611 and 47082034671; main validation 47083299001 passed. Recovery reference: `dpl_2TKXJ5MF8Ekzdfhwbh72XDUdhayA` (rollback availability not tested).

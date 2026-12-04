@@ -53,19 +53,21 @@
 .jrv2-hero-grid{position:absolute;inset:0;background-image:linear-gradient(#38c7bc09 1px,transparent 1px),linear-gradient(90deg,#38c7bc09 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,#000 48%,#000 100%);pointer-events:none;z-index:-1}
 .jrv2-hero-inner{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(40px,5vw,95px);align-items:center;padding-top:clamp(84px,7vw,124px);padding-bottom:78px;min-height:710px}
 .jrv2-hero-copy{position:relative;z-index:2;min-width:0}
-.jrv2-eyebrow{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:1.45px}
-/* Decorative status accent stays static; avoid continuous shadow repaint. */
-.jrv2-pulse{flex:0 0 7px;height:7px;background:#f28c52;border-radius:50%;box-shadow:0 0 0 6px #38c7bc15}
+/* 4 Dec: factual hero experience label is sentence case, without a status dot.
+   Retain the selector for the skip-link destination and finite GSAP entrance. */
+.jrv2-eyebrow{font-size:13px;letter-spacing:0;font-weight:650}
 /* One responsive headline scale; keep the desktop three-line editorial composition. */
 .jrv2-hero h1{font-size:clamp(43px,5.6vw,91px);letter-spacing:-.055em;line-height:1.02;font-weight:710;margin-block:clamp(20px,2.5vw,34px) clamp(22px,2.4vw,32px);max-width:770px}
-.jrv2-hero h1 span,.jrv2-page h2 em,.jrv2-contact-heading h2 em{font-style:normal;color:#f28c52}
-.jrv2-hero-lead{font-size:clamp(20px,1.9vw,27px);line-height:1.55;color:#e1dfdc;max-width:665px;margin:0 0 16px;letter-spacing:-.5px;font-weight:440}
-.jrv2-hero-support{font-size:14px;line-height:1.8;color:#a1a6b1;max-width:560px;margin:0 0 32px}
+/* Ember highlights the hero and remaining demonstration-specific emphasis;
+   direct homepage section headings no longer rely on accent-coloured fragments. */
+.jrv2-hero h1 span,.jrv2-page h2 em,.jrv2-contact-heading h2 em{font-style:normal;color:var(--jrv-ember)}
+/* One concise supporting paragraph before the primary actions. */
+.jrv2-hero-lead{font-size:clamp(20px,1.9vw,27px);line-height:1.55;color:var(--jrv-fg);max-width:665px;margin:0 0 28px;letter-spacing:-.5px;font-weight:440}
 .jrv2-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .jrv2-cta{min-height:55px;display:inline-flex;justify-content:center;align-items:center;gap:11px;padding:0 20px;font-size:12px;font-weight:825;letter-spacing:.15px}
 .jrv2-cta:hover{transform:translateY(-3px)}
-.jrv2-cta-primary{background:#f28c52;color:#101f28;border:1px solid #f28c52}
-.jrv2-cta-primary:hover{background:#ffb58b}
+.jrv2-cta-primary{background:var(--jrv-ember);color:#101f28;border:1px solid var(--jrv-ember)}
+.jrv2-cta-primary:hover{background:var(--jrv-ember-light)}
 .jrv2-cta-ghost{border:1px solid #36a6a0;color:#d3f4ed;background:#ffffff03}
 .jrv2-cta-ghost:hover{border-color:#8ce3da;background:#ffffff0a}
 /* Goal-led shortcuts sit under the primary project and secondary work actions. Their
@@ -305,7 +307,7 @@
 .jrv2-hero-inner{padding-block-start:clamp(40px,8vw,58px);gap:28px}
 .jrv2-hero h1{font-size:clamp(38px,8.5vw,59px);letter-spacing:-.045em}
 .jrv2-hero-lead{font-size:18px}
-.jrv2-hero-support{font-size:14px;line-height:1.65;margin-block-end:24px}
+
 .jrv2-hero-actions{align-items:stretch}
 .jrv2-hero-actions .jrv2-cta{flex:1}
 .jrv2-hero-paths{gap:10px;margin-top:23px}
@@ -333,7 +335,7 @@
 }
 @media(max-width:490px){
 
-.jrv2-eyebrow{font-size:9px;letter-spacing:.9px}
+.jrv2-eyebrow{font-size:12px;letter-spacing:0}
 .jrv2-hero-actions .jrv2-cta{flex-basis:100%;width:100%;justify-content:space-between}
 .jrv2-hero-paths{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:21px}
 .jrv2-hero-path{min-height:75px;padding:12px 14px}

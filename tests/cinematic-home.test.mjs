@@ -118,6 +118,21 @@ test('common response headers reduce referrer, framing and device exposure', () 
   assert.match(headers, /source: '\/case-studies\/ecommerce-analytics\/:path\*'/);
 });
 
+// The 4 Dec editorial candidate keeps the factual skip target, the established
+// H1 and native routes, but removes redundant status and section decoration.
+test('homepage uses direct section headings and a concise hero introduction', () => {
+  assert.match(home, /id="jrv2-intro" tabIndex=\{-1\} className="jrv2-eyebrow">9 years of Shopify and ecommerce experience/);
+  assert.equal((home.match(/className="jrv2-hero-lead"/g) ?? []).length, 1);
+  assert.doesNotMatch(home, /jrv2-pulse|jrv2-hero-support|className="jrv2-overline"/);
+  assert.doesNotMatch(css, /\.jrv2-pulse\b|\.jrv2-hero-support\b/);
+  for (const [id, title] of [
+    ['work', 'Selected engineering projects'], ['lab', 'Shopify storefront engineering lab'],
+    ['theme-feature', 'Reusable Shopify theme engineering'], ['services', 'Shopify and ecommerce expertise'],
+    ['approach', 'How I approach a project'], ['principles', 'Engineering principles'],
+    ['audience', 'Work with me'], ['contact', 'Your next move'],
+  ]) assert.ok(home.includes(`<h2 id="jrv2-${id}-title">${title}</h2>`), title);
+});
+
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
   for (const fragment of [
     'aria-label="Choose how to work together"',

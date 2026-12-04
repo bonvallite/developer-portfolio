@@ -142,12 +142,14 @@ try {
         size.name + ': first-screen audience link must be touch accessible');
     }
     assert.equal(await page.locator('.jrv2-console').count(), 1, 'Visual commerce engine');
-    // Decorative accents and the interactive console must remain stationary
-    // after load; the separate finite GSAP hero entrance is intentionally kept.
-    for (const selector of ['.jrv2-pulse', '.jrv2-console']) {
-      assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).animationName),
-        'none', size.name + ': no continuous decorative animation on ' + selector);
-    }
+    // The decorative status dot is removed. The interactive console stays
+    // stationary; the separate finite GSAP entrance remains intentional.
+    assert.equal(await page.locator('.jrv2-pulse').count(), 0, size.name + ': no decorative status dot');
+    assert.equal(await page.locator('.jrv2-console').evaluate(el => getComputedStyle(el).animationName),
+      'none', size.name + ': no continuous decorative console animation');
+    assert.equal(await page.locator('.jrv2-hero-copy > p').count(), 1, size.name + ': concise hero introduction');
+    assert.equal(await page.getByRole('heading', { name: 'Selected engineering projects', exact: true }).count(), 1);
+    assert.equal(await page.getByRole('heading', { name: 'Your next move', exact: true }).count(), 1);
 
     const consent = page.locator('.jrv-consent');
     await consent.waitFor({ state: 'visible' });
