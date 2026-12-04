@@ -203,42 +203,57 @@ export default function Home() {
 
 
       {/* 24 Nov 2026: additive, brand-neutral Shopify lab showcase.
-          This section does not alter existing project cards or site gallery.
-          The demonstration is fictional; the CTA jumps to the technical navigation in the separate case study. */}
-      <section className="jrv2-section jrv2-lab-feature" aria-labelledby="jrv2-lab-title">
+          4 Dec 2026: use a native ordered list to explain the customer journey,
+          not a simulated dashboard. This is an illustration, not live checkout;
+          the existing CTA opens the interactive technical lab. The four original
+          project cards and website gallery remain unchanged. */}
+      <section className="jrv2-section jrv2-lab-feature jrv2-lab-feature-storefront" aria-labelledby="jrv2-lab-title">
         <div className="jrv2-wrap jrv2-lab-layout">
           <div className="jrv2-lab-copy">
             <h2 id="jrv2-lab-title">Shopify storefront engineering lab</h2>
             <p>Explore how a Shopify shopping experience comes together, from editorial hero and product education to navigation, product options, and the code that connects them.</p>
-            <div className="jrv2-lab-tags" aria-label="Demonstrated skills"><span>Liquid</span><span>CSS</span><span>JavaScript</span><span>Online Store 2.0</span></div>
+            <p className="jrv2-lab-tags">Liquid · CSS · JavaScript · Online Store 2.0</p>
             <Link className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab">Explore diagrams, workflows and code <ArrowUpRight size={18} aria-hidden="true"/></Link>
             <p className="jrv2-lab-disclaimer">Original fictional demonstration. No merchant data or live checkout.</p>
           </div>
-          <div className="jrv2-lab-preview" aria-label="Illustration of the storefront engineering process">
-            <div className="jrv2-lab-preview-top"><span>COMMERCE EXPERIENCE LAB</span><span>01 / 04</span></div>
-            <div className="jrv2-lab-preview-hero"><span>EDITORIAL EXPERIENCE</span><strong>Discover. Understand. Shop.</strong><p>From visual storytelling to confident product decisions.</p></div>
-            <div className="jrv2-lab-preview-grid"><div><Code2 size={21} aria-hidden="true"/><strong>Behind the code</strong><small>Liquid · CSS · JS</small></div><div><Workflow size={21} aria-hidden="true"/><strong>Interactive workflow</strong><small>Architecture · Journey</small></div></div>
-          </div>
+          <figure className="jrv2-lab-journey">
+            <figcaption>Example customer journey</figcaption>
+            <ol className="jrv2-lab-journey-steps">
+              <li><strong>Discover</strong><p>Editorial homepages and campaigns introduce the range.</p></li>
+              <li><strong>Explore</strong><p>Collection navigation and delivery guidance help customers find suitable products.</p></li>
+              <li><strong>Evaluate</strong><p>Product education, variants and responsive controls support a decision.</p></li>
+              <li><strong>Purchase</strong><p>The cart leads to Shopify-managed checkout in a real implementation.</p></li>
+            </ol>
+          </figure>
         </div>
       </section>
 
-      {/* 29 Nov: additive source-backed theme showcase. Reuse the established
-          lab layout; keep existing projects, gallery, motion and consent unchanged.
-          The original reference and local simulations are not a live merchant theme. */}
-      <section className="jrv2-section jrv2-lab-feature" id="theme-engineering-feature" aria-labelledby="jrv2-theme-feature-title">
+      {/* 29 Nov: additive source-backed theme showcase.
+          4 Dec 2026: use a wide architectural composition distinct from the
+          customer journey. The three roles describe conceptual relationships,
+          not a literal execution sequence. The reference and simulations
+          are not a live merchant theme. */}
+      <section className="jrv2-section jrv2-lab-feature jrv2-lab-feature-theme" id="theme-engineering-feature" aria-labelledby="jrv2-theme-feature-title">
         <div className="jrv2-wrap jrv2-lab-layout">
-          <div className="jrv2-lab-copy">
-            <h2 id="jrv2-theme-feature-title">Reusable Shopify theme engineering</h2>
-            <p>Custom sections, reusable blocks and independent JSON templates let marketing teams update supported content without editing theme code. Complex functionality stays in documented Liquid, CSS and JavaScript.</p>
-            <div className="jrv2-lab-tags" aria-label="Theme engineering technologies"><span>Liquid</span><span>Schema</span><span>JSON templates</span><span>GSAP</span></div>
-            <Link className="jrv2-lab-cta" href="/theme-engineering">Explore the theme editor and source code <ArrowUpRight size={18} aria-hidden="true"/></Link>
-            <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
+          <div className="jrv2-lab-copy jrv2-theme-intro">
+            <div>
+              <h2 id="jrv2-theme-feature-title">Reusable Shopify theme engineering</h2>
+              <p>Custom sections, reusable blocks and independent JSON templates let marketing teams update supported content without editing theme code. Complex functionality stays in documented Liquid, CSS and JavaScript.</p>
+              <p className="jrv2-lab-tags">Liquid · Schema · JSON templates · GSAP</p>
+            </div>
+            <div className="jrv2-theme-action">
+              <Link className="jrv2-lab-cta" href="/theme-engineering">Explore the theme editor and source code <ArrowUpRight size={18} aria-hidden="true"/></Link>
+              <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
+            </div>
           </div>
-          <div className="jrv2-lab-preview" aria-label="Illustrative merchant content to storefront architecture">
-            <div className="jrv2-lab-preview-top"><span>MODULAR THEME ARCHITECTURE</span><span>01 / 04</span></div>
-            <div className="jrv2-lab-preview-hero"><span>MERCHANT SETTINGS</span><strong>Schema → JSON → Liquid</strong><p>Independent template settings feed reusable sections and nested blocks.</p></div>
-            <div className="jrv2-lab-preview-grid"><div><Layers3 size={21} aria-hidden="true"/><strong>Reusable blocks</strong><small>Content · Media · CTA</small></div><div><Code2 size={21} aria-hidden="true"/><strong>Documented code</strong><small>Source · Tests · Handover</small></div></div>
-          </div>
+          <figure className="jrv2-theme-map">
+            <figcaption>How merchant settings become storefront content (conceptual)</figcaption>
+            <ul role="list" className="jrv2-theme-map-steps">
+              <li><Code2 size={27} aria-hidden="true"/><strong>Section schema</strong><p>Defines editable settings and allowed blocks.</p></li>
+              <li><Layers3 size={27} aria-hidden="true"/><strong>JSON templates</strong><p>Compose sections and store their configured settings and blocks.</p></li>
+              <li><Workflow size={27} aria-hidden="true"/><strong>Liquid sections and blocks</strong><p>Render content using those settings and Shopify data.</p></li>
+            </ul>
+          </figure>
         </div>
       </section>
 

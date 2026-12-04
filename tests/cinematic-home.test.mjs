@@ -133,6 +133,25 @@ test('homepage uses direct section headings and a concise hero introduction', ()
   ]) assert.ok(home.includes(`<h2 id="jrv2-${id}-title">${title}</h2>`), title);
 });
 
+// Featured lab illustrations are native explanatory lists, with distinct
+// layouts and links to the original interactive case studies.
+test('featured lab stories use distinct compositions and preserve destinations', () => {
+  for (const fragment of [
+    'jrv2-lab-feature-storefront', 'jrv2-lab-feature-theme',
+    'jrv2-lab-journey-steps', 'jrv2-theme-map-steps',
+    '<figcaption>Example customer journey</figcaption>',
+    'How merchant settings become storefront content (conceptual)',
+    'className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab"',
+    'className="jrv2-lab-cta" href="/theme-engineering"',
+    'Original fictional demonstration. No merchant data or live checkout.',
+    'Original reference implementation and interactive simulations, not a live merchant theme.',
+  ]) assert.ok(home.includes(fragment), fragment);
+  assert.doesNotMatch(home, /jrv2-lab-preview/);
+  assert.doesNotMatch(css, /\.jrv2-lab-preview/);
+  assert.match(css, /\.jrv2-theme-map-steps\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:620px\)\{\.jrv2-theme-map-steps\{grid-template-columns:minmax\(0,1fr\)/);
+});
+
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
   for (const fragment of [
     'aria-label="Choose how to work together"',

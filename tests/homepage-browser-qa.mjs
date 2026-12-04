@@ -75,6 +75,26 @@ try {
     const newRouteResponse = await page.request.get(baseURL + '/projects/commerce-integration-engineering');
     assert.equal(newRouteResponse.status(), 200, size.name + ': engineering route returns HTTP 200');
 
+    // Featured lab illustrations remain readable native lists with responsive
+    // compositions, accessible links and unchanged interactive destinations.
+    const journeyFigure = page.locator('.jrv2-lab-journey');
+    const themeFigure = page.locator('.jrv2-theme-map');
+    assert.equal(await journeyFigure.locator('ol > li').count(), 4, size.name + ': four journey stages');
+    assert.equal(await themeFigure.locator('ul > li').count(), 3, size.name + ': three architecture roles');
+    assert.equal(await page.locator('.jrv2-lab-preview').count(), 0, size.name + ': no repeated preview shell');
+    assert.equal(await page.locator('.jrv2-lab-feature-storefront .jrv2-lab-cta').getAttribute('href'), '/projects/storefront-engineering#technical-lab');
+    assert.equal(await page.locator('#theme-engineering-feature .jrv2-lab-cta').getAttribute('href'), '/theme-engineering');
+    for (const link of await page.locator('.jrv2-lab-cta').all()) {
+      const rect = await link.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': lab CTA target height');
+    }
+    for (const figure of [journeyFigure, themeFigure]) {
+      assert.ok(await figure.evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+        size.name + ': lab figure fits its own width');
+    }
+    const columns = await themeFigure.locator('ul').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length);
+    assert.equal(columns, size.width <= 620 ? 1 : 3, size.name + ': architecture layout adapts to viewport');
+
     // Website references are present without waiting on remote image delivery.
     const showcase = page.locator('#websites .cinematic-showcase');
     const liveSites = page.locator('#websites .jrv2-websites-links a');

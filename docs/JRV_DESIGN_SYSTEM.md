@@ -50,6 +50,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 14. **Homepage editorial hierarchy (4 December 2026 candidate):** Prefer descriptive section headings over numbered, tracked uppercase section labels and repeated accent-coloured headline fragments. Preserve meaningful numbers, factual experience, demonstration state and technical labels. Keep one concise hero introduction before the existing primary and secondary actions; retain the distinct client/hiring links, native skip destination and finite GSAP entrance. Ember remains the primary action and focus colour, with intentional hero emphasis; no new root tokens or changes to nested demo state styling. Keep the contact section’s “Your next move” identity.
 
+15. **Featured project storytelling (4 December 2026 candidate):** Use compositions suited to the actual subject. The storefront lab pairs its introduction with an ordered customer journey; the theme lab uses a wide explanatory figure for three conceptual architecture roles. Preserve native list semantics, reading order, truthful demonstration boundaries, existing case-study links and 44px minimum touch height. Stack on narrow screens and avoid repeated decorative browser chrome and nested preview cards. Use canonical JRV tokens without adding assets, scripts or motion for static illustrations.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
@@ -80,6 +82,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+4 December 2026 — Hallmark Phase 2 candidate: replace two matching nested lab previews with a four-stage ordered customer journey and a full-width three-role theme architecture figure; use flat technology text, native captions/lists, wrap-safe CTAs, forced-colours focus and shared JRV tokens. Phase 1 commit `739e2c4` passed portfolio checks (47328143131), live/candidate browser audit (47328143190) and has a READY Vercel preview. Phase 2 source and responsive assertions added; exact-head validation, screenshot review and automated Hallmark lint pending. No production release.
 
 4 December 2026 — Hallmark-informed homepage editorial candidate: remove the decorative hero status dot and redundant section overlines, replace slogan-like headings with descriptive titles, condense the hero introduction, and use canonical Ember/foreground tokens for the touched declarations. Preserve the H1, experience fact, native anchor IDs, two audience paths, four-project studio, eleven-site gallery, all lab links, contact composer, brand assets and consent. Manual source review only; actual Hallmark lint, exact-head CI, desktop/mobile screenshots and owner approval are pending. No production release.
 

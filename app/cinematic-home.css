@@ -418,27 +418,36 @@
 @media(prefers-reduced-motion:reduce){.jrv2-websites a{transition:none!important}}
 
 /* 24 Nov 2026: additive Commerce Experience Lab showcase.
-   JRV global tokens only, no remote assets, no changes to existing cards.
-   Static visual composition respects reduced-motion preferences. */
-.jrv2-lab-feature{padding:clamp(48px,7vw,100px) 0;border-top:1px solid var(--jrv-home-border,#365b63)}
-.jrv2-lab-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
-.jrv2-lab-copy h2{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.045em;margin:20px 0;color:var(--jrv-fg,#eaf4f3)}
-.jrv2-lab-copy h2 em{font-style:normal;color:var(--jrv-ember,#f28c52)}
-.jrv2-lab-copy>p{max-width:540px;color:var(--jrv-muted,#a9c1c3);line-height:1.7}
-.jrv2-lab-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
-.jrv2-lab-tags span{border:1px solid var(--jrv-home-border,#365b63);border-radius:50px;padding:8px 12px;color:var(--jrv-fg,#eaf4f3);font-size:12px}
-.jrv2-lab-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border-radius:8px;background:var(--jrv-ember,#f28c52);color:#0b1419;text-decoration:none;font-weight:750}
+   4 Dec 2026: give the customer journey and theme architecture distinct
+   editorial compositions. Native figures/lists retain DOM reading order;
+   no simulated browser chrome, remote assets or new motion. Shared tokens,
+   44px minimum CTA height and wrap-safe labels preserve accessibility. */
+.jrv2-lab-feature{padding:clamp(48px,7vw,100px) 0;border-block-start:1px solid var(--jrv-home-border)}
+.jrv2-lab-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,70px);align-items:start}
+.jrv2-lab-copy{min-width:0}
+.jrv2-lab-copy h2{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.045em;margin:0 0 20px;color:var(--jrv-fg);overflow-wrap:break-word}
+.jrv2-lab-copy p{max-width:540px;color:var(--jrv-muted);line-height:1.7}
+.jrv2-lab-copy .jrv2-lab-tags{margin-block:24px;color:var(--jrv-teal-light);font-size:14px;line-height:1.65}
+.jrv2-lab-cta{display:inline-flex;align-items:center;gap:12px;min-block-size:44px;max-inline-size:100%;padding:14px 18px;border-radius:8px;background:var(--jrv-ember);color:var(--jrv-bg);text-decoration:none;font-weight:750;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.jrv2-lab-cta svg{flex-shrink:0}
+.jrv2-lab-cta:hover{background:var(--jrv-ember-light)}
 .jrv2-lab-cta:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
-.jrv2-lab-copy .jrv2-lab-disclaimer{font-size:12px;margin-top:18px}
-.jrv2-lab-preview{background:var(--jrv-surface,#122b34);border:1px solid var(--jrv-home-border,#365b63);border-radius:16px;padding:18px;min-width:0}
-.jrv2-lab-preview-top{display:flex;justify-content:space-between;gap:12px;color:var(--jrv-teal,#38c7bc);font-size:10px;letter-spacing:.13em;padding:5px 3px 16px}
-.jrv2-lab-preview-hero{padding:clamp(22px,4vw,48px);min-height:250px;background:linear-gradient(135deg,#204550,#0b1419);border-radius:10px;display:flex;flex-direction:column;justify-content:center}
-.jrv2-lab-preview-hero>span{color:var(--jrv-teal,#38c7bc);font-size:11px;letter-spacing:.12em}
-.jrv2-lab-preview-hero strong{display:block;color:var(--jrv-fg,#eaf4f3);font-size:clamp(26px,3vw,40px);line-height:1.1;margin:16px 0}
-.jrv2-lab-preview-hero p{color:var(--jrv-muted,#a9c1c3);font-size:14px;line-height:1.5}
-.jrv2-lab-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.jrv2-lab-preview-grid>div{display:flex;flex-direction:column;gap:8px;background:#0b1419;border-radius:9px;padding:18px;color:var(--jrv-teal,#38c7bc)}
-.jrv2-lab-preview-grid strong{color:var(--jrv-fg,#eaf4f3);font-size:14px}
-.jrv2-lab-preview-grid small{color:var(--jrv-muted,#a9c1c3)}
-@media(max-width:850px){.jrv2-lab-layout{grid-template-columns:1fr}}
-@media(max-width:430px){.jrv2-lab-preview-grid{grid-template-columns:1fr}.jrv2-lab-preview-hero{min-height:200px}}
+.jrv2-lab-copy .jrv2-lab-disclaimer{font-size:12px;margin-block-start:18px}
+.jrv2-lab-journey,.jrv2-theme-map{min-width:0;margin:0}
+.jrv2-lab-journey figcaption,.jrv2-theme-map figcaption{font-size:clamp(17px,2vw,22px);font-weight:650;color:var(--jrv-fg);line-height:1.4;margin-block-end:18px}
+.jrv2-lab-journey-steps{margin:0;padding-inline-start:2rem;list-style:decimal}
+.jrv2-lab-journey-steps li{padding:15px 0 15px 8px;border-block-start:1px solid var(--jrv-border)}
+.jrv2-lab-journey-steps li::marker{color:var(--jrv-teal);font-size:15px;font-weight:750}
+.jrv2-lab-journey-steps strong,.jrv2-theme-map-steps strong{display:block;color:var(--jrv-fg);font-size:clamp(17px,2vw,23px);line-height:1.3;font-weight:650}
+.jrv2-lab-journey-steps p,.jrv2-theme-map-steps p{margin:8px 0 0;color:var(--jrv-muted);font-size:14px;line-height:1.65}
+.jrv2-lab-feature-theme .jrv2-lab-layout{grid-template-columns:minmax(0,1fr)}
+.jrv2-theme-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,70px);align-items:end}
+.jrv2-theme-action{min-width:0;padding-block-end:8px}
+.jrv2-theme-map{background:var(--jrv-surface);padding:clamp(20px,4vw,42px);border:1px solid var(--jrv-border)}
+/* Explicit list role in the matching markup preserves Safari list semantics. */
+.jrv2-theme-map-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);list-style:none;margin:0;padding:0}
+.jrv2-theme-map-steps li{min-width:0;border-block-start:2px solid var(--jrv-teal);padding-block-start:20px}
+.jrv2-theme-map-steps svg{color:var(--jrv-teal);margin-block-end:18px}
+@media(max-width:850px){.jrv2-lab-layout,.jrv2-theme-intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.jrv2-theme-map-steps{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.jrv2-lab-cta:focus-visible{outline-color:Highlight}.jrv2-theme-map-steps li{border-block-start-color:CanvasText}}
