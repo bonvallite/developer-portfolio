@@ -3,10 +3,14 @@
  * Route-specific presentation for the real React-controlled hero previews.
  * Fictional data, no network calls, no third-party imagery or new fonts.
  * Ember orange highlights actions; electric teal indicates the active system.
+ * 4 Dec 2026: exact brand colours inherit the global JRV tokens. The muted
+ * studio tint and data-state surfaces retain their existing distinct shades;
+ * homepage hover uses the documented route token. Homepage heading layout
+ * belongs to cinematic-home.css, not the studio stylesheet.
  * The existing page-wide reduced-motion rule disables animated transitions.
  */
 .jrv2-workbench{
-  --wb-teal:#38c7bc;--wb-orange:#f28c52;--wb-fg:#eaf4f3;--wb-muted:#acc7c8;
+  --wb-muted:#acc7c8;
   min-width:0;isolation:isolate;border:1px solid #4b817c;
   background:radial-gradient(ellipse at 92% 0%,#38c7bc20,transparent 48%),linear-gradient(145deg,#1a343b,#0c1c24 58%,#09151d);
   box-shadow:0 30px 100px #0009,0 0 80px #38c7bc14;
@@ -16,9 +20,9 @@
   background:#0c1c24d9;color:#a5c0c2;border-bottom-color:#36555c;
   font-size:10px;padding:14px 20px;
 }
-.jrv2-workbench .jrv2-console-top b{color:#eaf4f3;letter-spacing:1.5px}
-.jrv2-workbench .jrv2-console-dots i{background:var(--wb-orange)}
-.jrv2-workbench .jrv2-console-dots i:nth-child(2){background:var(--wb-teal);opacity:1}
+.jrv2-workbench .jrv2-console-top b{color:var(--jrv-fg);letter-spacing:1.5px}
+.jrv2-workbench .jrv2-console-dots i{background:var(--jrv-ember)}
+.jrv2-workbench .jrv2-console-dots i:nth-child(2){background:var(--jrv-teal);opacity:1}
 .jrv2-workbench .jrv2-console-dots i:nth-child(3){background:#b9c7cc;opacity:.75}
 .jrv2-workbench-tabs{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
@@ -33,13 +37,13 @@
 .jrv2-workbench-tab:last-child{border-right:0}
 .jrv2-workbench-tab:hover{background:#193640;color:#ecfcfb}
 .jrv2-workbench-tab.is-active{
-  color:#eaf4f3;background:#173540;border-bottom-color:var(--wb-orange);
+  color:var(--jrv-fg);background:#173540;border-bottom-color:var(--jrv-ember);
 }
-.jrv2-workbench-tab.is-active svg{color:var(--wb-orange)}
+.jrv2-workbench-tab.is-active svg{color:var(--jrv-ember)}
 .jrv2-workbench-body{padding:29px clamp(18px,2.7vw,36px) 25px}
 .jrv2-workbench .jrv2-console-body:after{background:radial-gradient(circle,#38c7bc1f,transparent 65%);z-index:-1}
 .jrv2-workbench-copy{max-width:560px;position:relative;z-index:1}
-.jrv2-workbench .jrv2-console-label{color:var(--wb-teal);letter-spacing:1.8px;font-size:10px}
+.jrv2-workbench .jrv2-console-label{color:var(--jrv-teal);letter-spacing:1.8px;font-size:10px}
 .jrv2-workbench .jrv2-workbench-copy h2{
   font-size:clamp(27px,2.45vw,38px);line-height:1.06;letter-spacing:-1.2px;
   margin:11px 0 10px;font-weight:730;color:#f1faf9;
@@ -65,7 +69,7 @@
 .jrv2-lab-progress{height:9px;border-radius:999px;overflow:hidden;background:#29444c;border:1px solid #3a656b}
 .jrv2-lab-progress>span{
   display:block;height:100%;border-radius:inherit;
-  background:linear-gradient(90deg,var(--wb-teal),var(--wb-orange));
+  background:linear-gradient(90deg,var(--jrv-teal),var(--jrv-ember));
   transition:width .36s ease;
 }
 .jrv2-lab-milestones{list-style:none;margin:12px 0 15px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -78,7 +82,7 @@
   flex:0 0 auto;display:grid;place-items:center;min-width:28px;height:26px;
   padding:0 3px;border-radius:5px;background:#233b45;color:#c8d9d9;font-weight:850;font-size:9px;
 }
-.jrv2-lab-milestones li.is-earned>span{background:#38c7bc;color:#071c20}
+.jrv2-lab-milestones li.is-earned>span{background:var(--jrv-teal);color:#071c20}
 .jrv2-lab-milestones strong{font-size:9px;line-height:1.4;font-weight:780}
 .jrv2-lab-status{
   display:block;min-height:19px;color:#c6dadd;font-size:11px;line-height:1.55;
@@ -86,11 +90,11 @@
 .jrv2-lab-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .jrv2-lab-actions button{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:36px;padding:8px 14px;border:1px solid var(--wb-orange);
-  border-radius:6px;background:var(--wb-orange);color:#0a1a1d;cursor:pointer;
+  min-height:36px;padding:8px 14px;border:1px solid var(--jrv-ember);
+  border-radius:6px;background:var(--jrv-ember);color:#0a1a1d;cursor:pointer;
   font-weight:850;font-size:11px;
 }
-.jrv2-lab-actions button:hover{background:#ffab79;border-color:#ffab79}
+.jrv2-lab-actions button:hover{background:var(--jrv-home-ember-hover,var(--jrv-ember-light));border-color:var(--jrv-home-ember-hover,var(--jrv-ember-light))}
 .jrv2-lab-actions button.is-quiet{background:#162a33;border-color:#4a6c72;color:#d9eeee}
 .jrv2-lab-actions button.is-quiet:hover{background:#25414b}
 .jrv2-lab-actions button:disabled{opacity:.45;cursor:not-allowed}
@@ -99,8 +103,8 @@
   padding:7px 11px;border:1px solid #3c626c;border-radius:5px;
   background:#132a34;color:#b7cccf;font-size:10px;font-weight:780;cursor:pointer;
 }
-.jrv2-lab-source-tabs button:hover{border-color:var(--wb-teal)}
-.jrv2-lab-source-tabs button.is-active{background:#265a5c;border-color:var(--wb-teal);color:#f0fffc}
+.jrv2-lab-source-tabs button:hover{border-color:var(--jrv-teal)}
+.jrv2-lab-source-tabs button.is-active{background:#265a5c;border-color:var(--jrv-teal);color:#f0fffc}
 .jrv2-lab-chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e4f7f4;margin:9px 0 4px}
 .jrv2-lab-chart-head strong{font-size:11px}
 .jrv2-lab-chart-head span{font-size:9px;letter-spacing:1.1px;color:#f6ad80}
@@ -113,10 +117,10 @@
 .jrv2-lab-chart-column i{
   display:block;width:100%;max-width:40px;max-height:103px;min-height:6px;
   flex-shrink:1;border-radius:5px 5px 0 0;
-  background:linear-gradient(180deg,var(--wb-teal),#1d5f69);
+  background:linear-gradient(180deg,var(--jrv-teal),#1d5f69);
   transition:height .3s ease;
 }
-.jrv2-lab-chart-column:nth-child(4n) i{background:linear-gradient(180deg,var(--wb-orange),#874b34)}
+.jrv2-lab-chart-column:nth-child(4n) i{background:linear-gradient(180deg,var(--jrv-ember),#874b34)}
 .jrv2-lab-chart-column small{color:#8da4aa;font-size:8px}
 .jrv2-lab-event-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0 21px}
 .jrv2-lab-event-node{
@@ -128,10 +132,10 @@
   content:"";width:5px;height:5px;border-radius:50%;
   position:absolute;right:8px;top:12px;background:#4b6971;
 }
-.jrv2-lab-event-node.is-current{border-color:var(--wb-orange);background:#2e3030}
-.jrv2-lab-event-node.is-current:after{background:var(--wb-orange);box-shadow:0 0 0 4px #f28c521b}
+.jrv2-lab-event-node.is-current{border-color:var(--jrv-ember);background:#2e3030}
+.jrv2-lab-event-node.is-current:after{background:var(--jrv-ember);box-shadow:0 0 0 4px #f28c521b}
 .jrv2-lab-event-node.is-complete{border-color:#2f998e}
-.jrv2-lab-event-node.is-complete:after{background:#38c7bc}
+.jrv2-lab-event-node.is-complete:after{background:var(--jrv-teal)}
 .jrv2-lab-event-node>span{font-size:10px;font-weight:850;color:#79bdb7}
 .jrv2-lab-event-node strong{font-size:12px;color:#f0f8f7}
 .jrv2-lab-event-node small{font-size:10px;line-height:1.4;color:#b2c9cb}
@@ -148,7 +152,7 @@
   display:grid;place-items:center;width:32px;height:32px;border:1px solid #3f7c79;
   background:#173c41;color:#e8f8f4;border-radius:5px;cursor:pointer;
 }
-.jrv2-lab-quantity button:hover{border-color:var(--wb-orange);color:#ffb58b}
+.jrv2-lab-quantity button:hover{border-color:var(--jrv-ember);color:var(--jrv-ember-light)}
 .jrv2-lab-quantity button:disabled{opacity:.35;cursor:not-allowed}
 .jrv2-lab-quantity output{min-width:17px;text-align:center;font-size:13px;font-weight:780;color:#fff}
 .jrv2-lab-b2b-summary{
@@ -161,7 +165,7 @@
 }
 .jrv2-lab-b2b-summary strong{color:#f0fcf9;font-size:14px;letter-spacing:-.4px;white-space:nowrap}
 .jrv2-lab-b2b-summary>span:last-child{border-color:#a36f51;background:#322a29}
-.jrv2-lab-b2b-summary>span:last-child strong{color:#ffb58b}
+.jrv2-lab-b2b-summary>span:last-child strong{color:var(--jrv-ember-light)}
 .jrv2-workbench-footer{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   flex-wrap:wrap;margin-top:17px;
@@ -170,7 +174,7 @@
 .jrv2-workbench-footer a{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#ffb48c;font-weight:840}
 .jrv2-workbench-footer a:hover{color:#fcd2bc;text-decoration:underline;text-underline-offset:4px}
 .jrv2-workbench .jrv2-console-bottom{background:#0b2029;border-top-color:#33545d;color:#a0b9bc}
-.jrv2-workbench .jrv2-console-bottom b{color:#38c7bc}
+.jrv2-workbench .jrv2-console-bottom b{color:var(--jrv-teal)}
 @media(max-width:970px){
   .jrv2-workbench{max-width:760px;margin-inline:auto}
 }
@@ -214,25 +218,14 @@
    rules above remain unchanged. */
 
 /* Screenshot review at 1600, 1366 and 390 px, 21 Nov:
-   A larger legacy H1 wrapped over five desktop lines and hid the project
-   studio's value. Keep a crisp three-line desktop statement while retaining
-   legibility on mobile; make the four tabs genuinely fit a phone viewport.
-   The page-wide button font inheritance otherwise overrules tab font sizes. */
-.jrv2-page .jrv2-hero h1{
-  font-size:clamp(43px,3.85vw,61px);line-height:1.065;
-  letter-spacing:-.054em;
-}
+   Retain the effective tab sizing with sufficient specificity to override
+   page-wide button font inheritance. The headline sizing now lives solely
+   in cinematic-home.css, preserving its reviewed values. */
 .jrv2-page .jrv2-workbench-tab{font-size:11px;line-height:1.2}
-@media(max-width:970px){
-  .jrv2-page .jrv2-hero h1{font-size:clamp(43px,5.6vw,61px)}
-}
 @media(max-width:720px){
   .jrv2-page .jrv2-workbench-tab{font-size:10px;letter-spacing:.2px}
 }
 @media(max-width:490px){
-  .jrv2-page .jrv2-hero-inner{padding-top:52px}
-  .jrv2-page .jrv2-hero h1{font-size:40px;line-height:1.055}
-  .jrv2-page .jrv2-hero-lead{font-size:17px;line-height:1.5}
   .jrv2-page .jrv2-workbench-tab{font-size:8px;line-height:1.15;letter-spacing:.05px}
   .jrv2-workbench .jrv2-console-top>span:last-child{display:none}
   .jrv2-workbench .jrv2-console-top b{

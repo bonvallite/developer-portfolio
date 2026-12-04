@@ -82,8 +82,9 @@ test('project studio demonstrates four genuine, fictional client-side interactio
   assert.match(studio, /NOT A LIVE STORE/);
   assert.match(studio, /aria-live="polite"/);
   assert.match(home, /jrv2-case-stack/);
-  assert.match(studioCss, /--wb-orange:#f28c52/);
-  assert.match(studioCss, /--wb-teal:#38c7bc/);
+  assert.match(studioCss, /var\(--jrv-ember\)/);
+  assert.match(studioCss, /var\(--jrv-teal\)/);
+  assert.doesNotMatch(studioCss, /--wb-(?:orange|teal|fg):/);
 });
 
 test('storytelling and lead capture are interactive without collecting visitor data', () => {
@@ -164,6 +165,20 @@ test('open project and service summaries preserve evidence and destinations', ()
   for (const name of ['Spend & Save order rewards', 'Python ecommerce analytics', 'Shopify and CartonCloud integration', 'Shopify B2B buying experience']) {
     assert.ok(home.includes(name), name);
   }
+});
+
+// The homepage inherits the exact root palette and keeps only documented
+// supporting shades; typography and CTA defaults have one owning stylesheet.
+test('homepage and workbench use canonical colour tokens without duplicate hero overrides', () => {
+  const canonicalHex = /#(?:0b1419|122b34|38c7bc|8ce3da|f28c52|ffb58b|eaf4f3|a9c1c3|365b63)(?![0-9a-f])/i;
+  assert.doesNotMatch(css + studioCss, canonicalHex);
+  assert.match(css, /--jrv-home-ember-hover:#ffab79/);
+  assert.match(css, /--jrv-home-ghost-hover:#91e2d9/);
+  assert.equal((css.match(/\.jrv2-cta-primary\{/g) ?? []).length, 1);
+  assert.equal((css.match(/\.jrv2-cta-primary:hover\{/g) ?? []).length, 1);
+  assert.match(css, /\.jrv2-page \.jrv2-hero h1\{font-size:clamp\(43px,3\.85vw,61px\)/);
+  assert.doesNotMatch(studioCss, /\.jrv2-page \.jrv2-hero (?:h1|\.jrv2-hero-lead)/);
+  assert.doesNotMatch(studioCss, /\.jrv2-page \.jrv2-hero-inner/);
 });
 
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {

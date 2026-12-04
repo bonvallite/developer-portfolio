@@ -269,6 +269,19 @@ try {
     });
     assert.ok(heroText.fits, size.name + ': hero headline must fit its column');
     assert.ok(heroText.font >= 38, size.name + ': readable hero heading');
+    // Consolidation must preserve the effective scale previously supplied by
+    // workbench overrides, not resurrect the older oversized hero rules.
+    const expectedHeroFont = size.width <= 490 ? 40 :
+      Math.min(61, Math.max(43, size.width * (size.width <= 970 ? 0.056 : 0.0385)));
+    assert.ok(Math.abs(heroText.font - expectedHeroFont) <= 0.1,
+      size.name + ': consolidated hero scale remains unchanged');
+    const homepageTokens = await page.locator('.jrv2-page').evaluate(el => {
+      const styles = getComputedStyle(el);
+      return ['--jrv-bg', '--jrv-teal', '--jrv-ember', '--jrv-fg', '--jrv-home-ember-hover', '--jrv-home-ghost-hover']
+        .map(name => styles.getPropertyValue(name).trim().toLowerCase());
+    });
+    assert.deepEqual(homepageTokens, ['#0b1419', '#38c7bc', '#f28c52', '#eaf4f3', '#ffab79', '#91e2d9'],
+      size.name + ': canonical palette and approved hover shades');
     for (const cta of await page.locator('.jrv2-hero-actions a').all()) {
       const rect = await cta.boundingBox();
       assert.ok(rect && rect.height >= 44, size.name + ': hero CTA touch target');
