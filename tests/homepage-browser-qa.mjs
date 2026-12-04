@@ -144,6 +144,20 @@ try {
     assert.deepEqual(screenshotServiceRequests, [], size.name + ': no third-party screenshot requests');
 
     assert.equal(await page.locator('.jrv2-service').count(), 4, 'Four linked services');
+    // Editorial index replaces duplicate decorative visuals, not case evidence.
+    assert.equal(await page.locator('.jrv2-case-visual,.jrv2-service-top').count(), 0);
+    assert.equal(await page.locator('.jrv2-case-story dt').count(), 8);
+    assert.equal(await page.locator('.jrv2-case-link[data-jrv-track="case"]').count(), 4);
+    for (const item of await page.locator('.jrv2-case,.jrv2-service').all()) {
+      assert.ok(await item.evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+        size.name + ': editorial summary fits');
+    }
+    for (const link of await page.locator('.jrv2-case-link,.jrv2-service a,.jrv2-service-bridge a').all()) {
+      const rect = await link.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': editorial summary CTA target');
+    }
+    const caseColumns = await page.locator('.jrv2-case').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length);
+    assert.equal(caseColumns, size.width <= 850 ? 1 : 2, size.name + ': case rows stack responsively');
     assert.ok(await page.locator('.jrv2-hero-actions a').count() >= 2, 'Prominent hero actions');
     // Two purposeful visitor journeys begin before the selected project list:
     // owners can reach direct contact, while hiring teams reach experience.

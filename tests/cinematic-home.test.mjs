@@ -152,6 +152,20 @@ test('featured lab stories use distinct compositions and preserve destinations',
   assert.match(css, /@media\(max-width:620px\)\{\.jrv2-theme-map-steps\{grid-template-columns:minmax\(0,1fr\)/);
 });
 
+// The four real studio demos remain interactive. The index is an editorial
+// article list, not another imitation dashboard or collection of hover cards.
+test('open project and service summaries preserve evidence and destinations', () => {
+  assert.match(home, /className="jrv2-case" key=\{item.id\}/);
+  assert.match(home, /<dl className="jrv2-case-story">/);
+  assert.match(home, /item\.stack\.join\(' · '\)/);
+  assert.match(home, /data-jrv-track="case" data-jrv-case=\{item.visual\}/);
+  assert.doesNotMatch(home, /CaseVisual|jrv2-case-visual|jrv2-service-top/);
+  assert.doesNotMatch(css + studioCss, /\.jrv2-case-visual\b|\.jrv2-service-top\b|\.jrv2-case:hover|\.jrv2-service:hover/);
+  for (const name of ['Spend & Save order rewards', 'Python ecommerce analytics', 'Shopify and CartonCloud integration', 'Shopify B2B buying experience']) {
+    assert.ok(home.includes(name), name);
+  }
+});
+
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
   for (const fragment of [
     'aria-label="Choose how to work together"',

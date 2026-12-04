@@ -90,7 +90,7 @@ assert.ok(integratedHome.includes('href="/cartoncloud-integration"'),
 assert.ok(integratedHome.includes('id="websites"'),
   'Approved eleven-website gallery must remain on homepage');
 assert.equal((integratedHome.match(/class="jrv2-case-heading"/g) || []).length, 4,
-  'All four original selected-work cards must remain');
+  'All four original selected-work articles must remain');
 const integratedLab = await readPage('/projects/commerce-integration-engineering');
 const engineeringRobots = attr(findTag(integratedLab, 'meta', 'name', 'robots') || '', 'content');
 assert.doesNotMatch(engineeringRobots, /noindex/i,

@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
-  ArrowRight, ArrowUpRight, BriefcaseBusiness, ChartNoAxesCombined,
-  Code2, Layers3, MoveUpRight, Network, ShieldCheck,
-  ShoppingBag, Sparkles, Workflow,
+  ArrowRight, ArrowUpRight, BriefcaseBusiness,
+  Code2, Layers3, MoveUpRight, ShieldCheck, Sparkles, Workflow,
 } from 'lucide-react';
 import HomeJourney from './components/HomeJourney';
 import CommerceWorkbench from './components/CommerceWorkbench';
@@ -53,48 +52,51 @@ export const metadata: Metadata = {
   },
 };
 
+// Open service summaries link to the existing detailed service routes.
 const services = [
-  { number: '01', title: 'Shopify development', summary: 'Reusable Liquid sections, merchant-editable templates, responsive product and collection pages, and maintainable theme systems.', href: '/shopify-developer', link: 'Explore development', icon: Code2 },
-  { number: '02', title: 'Ecommerce management', summary: 'Product operations, B2B catalogues, merchandising, promotions, reporting and the daily details that keep a store moving.', href: '/ecommerce-management', link: 'Explore management', icon: ShoppingBag },
-  { number: '03', title: 'Conversion optimisation', summary: 'Customer-journey diagnostics, analytics quality, discoverability, technical SEO and evidence-led prioritisation.', href: '/shopify-cro', link: 'Explore CRO', icon: ChartNoAxesCombined },
-  { number: '04', title: 'Custom apps & integrations', summary: 'APIs, webhooks, serverless processing, Shopify Flow and operational systems designed for reliable handover.', href: '/shopify-app-development', link: 'Explore integrations', icon: Network },
+  { title: 'Shopify development', summary: 'Reusable Liquid sections, merchant-editable templates, responsive product and collection pages, and maintainable theme systems.', href: '/shopify-developer', link: 'Explore development' },
+  { title: 'Ecommerce management', summary: 'Product operations, B2B catalogues, merchandising, promotions, reporting and the daily details that keep a store moving.', href: '/ecommerce-management', link: 'Explore management' },
+  { title: 'Conversion optimisation', summary: 'Customer-journey diagnostics, analytics quality, discoverability, technical SEO and evidence-led prioritisation.', href: '/shopify-cro', link: 'Explore CRO' },
+  { title: 'Custom apps & integrations', summary: 'APIs, webhooks, serverless processing, Shopify Flow and operational systems designed for reliable handover.', href: '/shopify-app-development', link: 'Explore integrations' },
 ];
 
 // Four flagship case studies: rewards, analytics, integrations and B2B.
+// 4 Dec: editorial index replaces duplicate static visuals; the visual key
+// remains the existing consent-gated case tracking value used by the studio.
 const cases = [
   {
-    id: '01', tag: 'AUTOMATION / CUSTOMER EXPERIENCE', title: 'A smarter way to reward every order.',
+    id: '01', tag: 'Customer experience and automation', title: 'Spend & Save order rewards',
     intro: 'Spend & Save: a clear customer-facing milestone journey, with a separate post-checkout fulfilment workflow.',
     challenge: 'Give shoppers meaningful progress without promising a cart gift that has not been added yet.',
     response: 'An interactive ladder demo explains how cart visuals, rules and Shopify Flow work together.',
-    href: '/projects/spend-and-save', link: 'Explore the reward journey', icon: Layers3,
+    href: '/projects/spend-and-save', link: 'Explore the reward journey',
     visual: 'rewards', note: 'Conceptual rules and a fictional demonstration',
     stack: ['Liquid', 'JavaScript', 'Shopify Flow'],
   },
   {
-    id: '02', tag: 'DATA / PYTHON / JAVASCRIPT', title: 'From scattered metrics to clearer decisions.',
+    id: '02', tag: 'Data engineering and analytics', title: 'Python ecommerce analytics',
     intro: 'A Python analytics pipeline, interactive funnel, module explorer and synthetic acquisition dashboard.',
     challenge: 'Multiple platforms define and export different underlying records.',
     response: 'Source-specific retrieval patterns, structured CSV outputs and a transparent record of limitations.',
-    href: '/analytics-lab', link: 'Try the Python analytics lab', icon: ChartNoAxesCombined,
+    href: '/analytics-lab', link: 'Try the Python analytics lab',
     visual: 'analytics', note: 'Real engineering patterns, fictional dashboard data',
     stack: ['Python', 'GA4', 'Data validation'],
   },
   {
-    id: '03', tag: 'INTEGRATIONS / SERVERLESS', title: 'Commerce does not stop at checkout.',
+    id: '03', tag: 'Serverless integration', title: 'Shopify and CartonCloud integration',
     intro: 'Shopify operational flows connected to delivery estimates, warehouse signals and tracking status.',
     challenge: 'Systems need to exchange updates reliably, without duplicate events or brittle manual steps.',
     response: 'A documented architecture for authentication, webhook processing and recoverable synchronisation.',
-    href: '/cartoncloud-integration', link: 'Explore the integration', icon: Workflow,
+    href: '/cartoncloud-integration', link: 'Explore the integration',
     visual: 'integration', note: 'Architectural case study; no production secrets',
     stack: ['Cloudflare Workers', 'Webhooks', 'Shopify APIs'],
   },
   {
-    id: '04', tag: 'B2B / STOREFRONT SYSTEMS', title: 'Wholesale buying, without the guesswork.',
+    id: '04', tag: 'B2B storefront systems', title: 'Shopify B2B buying experience',
     intro: 'Explore a modern B2B purchasing experience with understandable pricing tiers and weight-based logic.',
     challenge: 'Business buying decisions often involve catalogue rules and complex quantity requirements.',
     response: 'A fictional-data experience designed to make purchasing rules easier to navigate and validate.',
-    href: '/b2b-modernisation', link: 'See the B2B experience', icon: ShoppingBag,
+    href: '/b2b-modernisation', link: 'See the B2B experience',
     visual: 'b2b', note: 'Independent interactive demonstration',
     stack: ['Shopify B2B', 'Catalogues', 'UI engineering'],
   },
@@ -116,15 +118,6 @@ const schema = JSON.stringify({
   url: 'https://www.jrvallite.com/',
   description: 'Shopify development, ecommerce management, conversion optimisation and custom commerce integrations.',
 }).replace(/</g, '\\u003c');
-
-function CaseVisual({ mode }: { mode: typeof cases[number]['visual'] }) {
-  return <div className={'jrv2-case-visual jrv2-case-visual-' + mode} aria-hidden="true">
-    {mode === 'rewards' && <div className="jrv2-visual-rewards"><div className="jrv2-ui-meta">CART REWARD PROGRESSION <span>VISUAL DEMO</span></div><div className="jrv2-reward-line"><i/><i/><i/></div><div className="jrv2-reward-steps"><span>$150</span><span>$200</span><span>$300</span></div><div className="jrv2-ui-foot">MILESTONES → ORDER AUTOMATION</div></div>}
-    {mode === 'analytics' && <div className="jrv2-visual-analytics"><div className="jrv2-ui-meta">REPORTING PIPELINE <span>CSV / MANIFEST</span></div><div className="jrv2-micro-bars">{[30,48,41,72,55,78,66,91,70,86].map((height,index)=><i key={index} style={{height:height+'%'}} />)}</div><div className="jrv2-ui-foot">DATA SOURCES → CHECKS → HANDOVER</div></div>}
-    {mode === 'integration' && <div className="jrv2-visual-integration"><div className="jrv2-ui-meta">SYSTEM INTEGRATION <span>EVENT-DRIVEN</span></div><div className="jrv2-system-link"><span>SHOPIFY</span><i/><span>WORKER</span><i/><span>WAREHOUSE</span></div><div className="jrv2-ui-foot">WEBHOOKS / STATUS / RETRIES</div></div>}
-    {mode === 'b2b' && <div className="jrv2-visual-b2b"><div className="jrv2-ui-meta">B2B PURCHASE JOURNEY <span>FICTIONAL</span></div><div className="jrv2-tier-stack"><span><b>01</b> CATALOGUE</span><span><b>02</b> WEIGHT RULES</span><span><b>03</b> CHECKOUT</span></div><div className="jrv2-ui-foot">BUSINESS BUYING / CLEARER RULES</div></div>}
-  </div>;
-}
 
 export default function Home() {
   return <div className="jrv2-page">
@@ -185,14 +178,22 @@ export default function Home() {
       <section className="jrv2-section jrv2-work" id="work" aria-labelledby="jrv2-work-title">
         <div className="jrv2-wrap">
           <div className="jrv2-section-head"><div><h2 id="jrv2-work-title">Selected engineering projects</h2></div><p>Try the four working previews in the studio above, then explore the problems, architecture, implementation choices, and demonstrations behind each project.</p></div>
+          {/* 4 Dec: open editorial rows keep the project names, problem,
+              response, evidence boundaries and native case links. The actual
+              interactive previews remain in CommerceWorkbench above. */}
           <div className="jrv2-case-grid">
-            {cases.map((item, index) => <article className={'jrv2-case jrv2-case-' + (index+1)} key={item.id}>
-              <div className="jrv2-case-heading"><span>{item.id} / {item.tag}</span><item.icon size={22} strokeWidth={1.5} aria-hidden="true"/></div>
-              <CaseVisual mode={item.visual}/>
+            {cases.map(item => <article className="jrv2-case" key={item.id} aria-labelledby={'jrv2-case-title-' + item.id}>
+              <div className="jrv2-case-heading">
+                <p className="jrv2-case-category">{item.tag}</p>
+                <h3 id={'jrv2-case-title-' + item.id}>{item.title}</h3>
+                <p className="jrv2-case-lede">{item.intro}</p>
+                <p className="jrv2-case-stack">{item.stack.join(' · ')}</p>
+              </div>
               <div className="jrv2-case-content">
-                <h3>{item.title}</h3><p className="jrv2-case-lede">{item.intro}</p>
-                <div className="jrv2-case-stack" aria-label="Project technologies"><span>TECH STACK</span>{item.stack.map(technology => <b key={technology}>{technology}</b>)}</div>
-                <div className="jrv2-case-story"><div><span>THE CHALLENGE</span><p>{item.challenge}</p></div><div><span>THE RESPONSE</span><p>{item.response}</p></div></div>
+                <dl className="jrv2-case-story">
+                  <div><dt>Challenge</dt><dd>{item.challenge}</dd></div>
+                  <div><dt>Approach</dt><dd>{item.response}</dd></div>
+                </dl>
                 <div className="jrv2-case-bottom"><span className="jrv2-case-note">{item.note}</span><Link href={item.href} className="jrv2-case-link" data-jrv-track="case" data-jrv-case={item.visual}>{item.link} <MoveUpRight size={16} aria-hidden="true"/></Link></div>
               </div>
             </article>)}
@@ -297,8 +298,10 @@ export default function Home() {
       <section className="jrv2-section jrv2-services" id="services" aria-labelledby="jrv2-services-title">
         <div className="jrv2-wrap">
           <div className="jrv2-section-head"><div><h2 id="jrv2-services-title">Shopify and ecommerce expertise</h2></div><p>Hire for a defined challenge or a broader commerce engineering role. Each area is backed by technical work you can examine.</p></div>
-          <div className="jrv2-services-grid">{services.map(s=><article key={s.number} className="jrv2-service"><div className="jrv2-service-top"><span>{s.number} / SERVICE</span><s.icon size={26} strokeWidth={1.5} aria-hidden="true" /></div><h3>{s.title}</h3><p>{s.summary}</p><Link href={s.href}>{s.link} <ArrowUpRight size={17} aria-hidden="true" /></Link></article>)}</div>
-          <div className="jrv2-service-bridge"><span>NEED HELP DECIDING WHERE TO START?</span><a href="#contact">Share your challenge <ArrowRight size={17} aria-hidden="true"/></a></div>
+          {/* Open summaries use headings and native links instead of numbered
+              service badges, repeated icons and fixed-height hover cards. */}
+          <div className="jrv2-services-grid">{services.map(s=><article key={s.href} className="jrv2-service"><h3>{s.title}</h3><p>{s.summary}</p><Link href={s.href}>{s.link} <ArrowUpRight size={17} aria-hidden="true" /></Link></article>)}</div>
+          <div className="jrv2-service-bridge"><span>Need help deciding where to start?</span><a href="#contact">Share your challenge <ArrowRight size={17} aria-hidden="true"/></a></div>
         </div>
       </section>
 

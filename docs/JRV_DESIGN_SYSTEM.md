@@ -52,6 +52,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 15. **Featured project storytelling (4 December 2026 candidate):** Use compositions suited to the actual subject. The storefront lab pairs its introduction with an ordered customer journey; the theme lab uses a wide explanatory figure for three conceptual architecture roles. Preserve native list semantics, reading order, truthful demonstration boundaries, existing case-study links and 44px minimum touch height. Stack on narrow screens and avoid repeated decorative browser chrome and nested preview cards. Use canonical JRV tokens without adding assets, scripts or motion for static illustrations.
 
+16. **Open editorial project and service summaries (4 December 2026 candidate):** Retain four named project articles, problem/approach evidence, technology text, demonstration boundaries and existing native tracked links. Replace duplicate static hero-studio graphics and hover cards with open two-column rows that stack on small screens. Service summaries use open columns and one top divider, without numbered labels or fixed-height decorative shells. Keep real interactive previews, native headings, readable text, 44px minimum link targets, and canonical tokens. Scope styles to the homepage.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
@@ -82,6 +84,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 **Automatic drift protection:** `npm test` verifies each `--jrv-*` CSS token against the matching documented HEX code below and verifies that developer guidance links to this file. A colour change to `app/globals.css` without a corresponding update here fails the test. Human review remains necessary for visual quality and use of route-scoped exceptions.
 
 ## Design-system history (maintained)
+
+4 December 2026 — Hallmark Phase 3 candidate: replace the four duplicate static project previews with open editorial articles and the four boxed service cards with open summaries. Preserve all project/service links, problem/approach details, technology names, fictional-data disclosures, existing case tracking markers, real studio interactions, gallery and palette. Remove unused CSS from the homepage and workbench stylesheet; no new assets or scripts. Phase 2 preview READY at `453fbad`; portfolio/browser runs 47329277911/47329277952 were still running when checked. Source and browser regression assertions updated; exact Phase 3 checks and visual review pending. Production unchanged.
 
 4 December 2026 — Hallmark Phase 2 candidate: replace two matching nested lab previews with a four-stage ordered customer journey and a full-width three-role theme architecture figure; use flat technology text, native captions/lists, wrap-safe CTAs, forced-colours focus and shared JRV tokens. Phase 1 commit `739e2c4` passed portfolio checks (47328143131), live/candidate browser audit (47328143190) and has a READY Vercel preview. Phase 2 source and responsive assertions added; exact-head validation, screenshot review and automated Hallmark lint pending. No production release.
 
