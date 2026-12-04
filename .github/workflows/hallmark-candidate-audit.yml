@@ -1,0 +1,70 @@
+# 4 Dec 2026: isolated, PR-only Hallmark diagnostic for the JRV candidate.
+# Pinned upstream checker, read-only contents, no deployment or analytics secrets.
+# A nonzero checker exit or unexecuted render is a finding, not a passing audit.
+name: Hallmark candidate audit
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  hallmark:
+    if: github.head_ref == 'design/hallmark-homepage-editorial-20261204' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Nutlope/hallmark
+          ref: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
+          path: .hallmark-upstream
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install isolated audit browser and build candidate
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hallmark-tools" --ignore-scripts --no-audit --no-fund --package-lock=false puppeteer-core@24.38.0
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Static and rendered Hallmark diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hallmark
+          export HALLMARK_PUPPETEER="$RUNNER_TEMP/hallmark-tools"
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          npm run start -- --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/hallmark-next.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3100/ -o /dev/null
+          checker=".hallmark-upstream/skills/hallmark/scripts/sloplint.mjs"
+          set +e
+          node "$checker" app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx --genre editorial --scope page --json > artifacts/hallmark/static.json 2> artifacts/hallmark/static.stderr
+          static_status=$?
+          node "$checker" --url http://127.0.0.1:3100/ --genre editorial --scope page --json > artifacts/hallmark/render.json 2> artifacts/hallmark/render.stderr
+          render_status=$?
+          set -e
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; for (const phase of ["static","render"]) {const report=JSON.parse(readFileSync("artifacts/hallmark/"+phase+".json","utf8")); console.log("HALLMARK_"+phase.toUpperCase(),JSON.stringify(report.summary)); if(phase==="render"&&report.summary.render!=="ran") process.exitCode=1;}'
+          printf 'Checker exit codes: static=%s render=%s\n' "$static_status" "$render_status"
+          test "$static_status" -eq 0 && test "$render_status" -eq 0
+      - name: Retain exact-head findings and rendered screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hallmark-candidate-audit
+          path: |
+            artifacts/hallmark/
+            .hallmark/shots/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

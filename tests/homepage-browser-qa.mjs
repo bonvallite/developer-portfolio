@@ -241,6 +241,15 @@ try {
     // result without contacting Shopify, warehouse systems, or analytics.
     const studio = page.locator('.jrv2-workbench');
     assert.equal(await studio.count(), 1, size.name + ': interactive studio present');
+    assert.equal(await page.locator('.jrv2-console-dots,.jrv2-mini-window-head,.jrv2-console-bottom').count(), 0);
+    assert.ok(await studio.getByText('Local logic, fictional data', {exact:true}).isVisible());
+    assert.ok(await studio.getByText('Interactive concept, not a live store', {exact:true}).isVisible());
+    assert.equal(await page.locator('.jrv2-journey-visual li').count(), 3);
+    for (const tab of await studio.locator('.jrv2-workbench-tab').all()) {
+      const rect = await tab.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': studio tab target height');
+      assert.equal(await tab.evaluate(el=>getComputedStyle(el).letterSpacing), 'normal' === await tab.evaluate(el=>getComputedStyle(el).letterSpacing) ? 'normal' : '0px');
+    }
     assert.equal(await studio.locator('.jrv2-workbench-tab').count(), 4,
       size.name + ': four visible project modes');
     // A previous narrow-screen screenshot showed mode labels extending beyond
@@ -297,7 +306,7 @@ try {
 
     assert.equal(await studio.locator('.jrv2-workbench-copy h2[aria-live="polite"]').count(), 1,
       size.name + ': focused screen reader announcement');
-    assert.equal(await studio.getByRole('button', { name: 'REWARDS' }).getAttribute('aria-pressed'),
+    assert.equal(await studio.getByRole('button', { name: 'Rewards' }).getAttribute('aria-pressed'),
       'true', size.name + ': reward preview starts selected');
     assert.equal(await studio.getByRole('progressbar').getAttribute('aria-valuenow'), '175');
     await studio.getByRole('button', { name: 'Add $50' }).click();
@@ -306,7 +315,7 @@ try {
     await studio.getByRole('button', { name: 'Reset' }).click();
     assert.equal(await studio.getByRole('progressbar').getAttribute('aria-valuenow'), '175');
 
-    await studio.getByRole('button', { name: 'DATA LAB' }).click();
+    await studio.getByRole('button', { name: 'Data lab' }).click();
     await studio.getByRole('button', { name: 'GA4' }).click();
     await studio.getByText('Sessions / sample week').waitFor();
     assert.equal(await studio.getByRole('button', { name: 'GA4' }).getAttribute('aria-pressed'),
@@ -314,14 +323,14 @@ try {
     assert.match(await studio.getByRole('img').getAttribute('aria-label') || '',
       /Fictional sessions over seven periods/);
 
-    await studio.getByRole('button', { name: 'WEBHOOKS' }).click();
+    await studio.getByRole('button', { name: 'Webhooks' }).click();
     await studio.getByRole('button', { name: 'Advance event' }).click();
     await studio.getByRole('button', { name: 'Advance event' }).click();
     await studio.getByText('Simulated step 3 of 4: Tracking event mapped.').waitFor();
     await studio.getByRole('button', { name: 'Reset' }).click();
     await studio.getByText('Simulated step 1 of 4: Order event prepared.').waitFor();
 
-    const wholesale = studio.getByRole('button', { name: 'WHOLESALE' });
+    const wholesale = studio.getByRole('button', { name: 'Wholesale' });
     await wholesale.focus();
     await page.keyboard.press('Enter');
     assert.equal(await wholesale.getAttribute('aria-pressed'), 'true',
@@ -334,7 +343,7 @@ try {
     assert.equal(await studio.locator('.jrv2-workbench-footer a').getAttribute('href'),
       '/b2b-modernisation');
 
-    await studio.getByRole('button', { name: 'REWARDS' }).click();
+    await studio.getByRole('button', { name: 'Rewards' }).click();
     assert.equal(await studio.getByRole('progressbar').getAttribute('aria-valuenow'), '175');
 
     // Only the selected heading is a live announcement. Keyboard activation

@@ -78,8 +78,8 @@ test('project studio demonstrates four genuine, fictional client-side interactio
   assert.match(studio, /const weight = cutA \* 750 \+ cutB \* 1200/);
   assert.match(studio, /const subtotal = cutA \* 2800 \+ cutB \* 3000/);
   assert.match(studio, /const saving = Math\.round\(subtotal \* discount \/ 100\)/);
-  assert.match(studio, /FICTIONAL DATASET/);
-  assert.match(studio, /NOT A LIVE STORE/);
+  assert.match(studio, /Fictional dataset/);
+  assert.match(studio, /not a live store/);
   assert.match(studio, /aria-live="polite"/);
   assert.match(home, /jrv2-case-stack/);
   assert.match(studioCss, /var\(--jrv-ember\)/);
@@ -158,7 +158,7 @@ test('featured lab stories use distinct compositions and preserve destinations',
 test('open project and service summaries preserve evidence and destinations', () => {
   assert.match(home, /className="jrv2-case" key=\{item.id\}/);
   assert.match(home, /<dl className="jrv2-case-story">/);
-  assert.match(home, /item\.stack\.join\(' · '\)/);
+  assert.match(home, /item\.stack\.join\(', '\)/);
   assert.match(home, /data-jrv-track="case" data-jrv-case=\{item.visual\}/);
   assert.doesNotMatch(home, /CaseVisual|jrv2-case-visual|jrv2-service-top/);
   assert.doesNotMatch(css + studioCss, /\.jrv2-case-visual\b|\.jrv2-service-top\b|\.jrv2-case:hover|\.jrv2-service:hover/);
@@ -181,13 +181,24 @@ test('homepage and workbench use canonical colour tokens without duplicate hero 
   assert.doesNotMatch(studioCss, /\.jrv2-page \.jrv2-hero-inner/);
 });
 
+test('homepage studio and approach preserve real interactions without fake window chrome', () => {
+  assert.doesNotMatch(studio + journey, /jrv2-console-dots|jrv2-mini-window-head|●/);
+  assert.doesNotMatch(css + studioCss, /\.jrv2-console-dots\b|\.jrv2-mini-window-head\b/);
+  assert.match(studio, /Local logic, fictional data/);
+  assert.match(studio, /Interactive concept, not a live store/);
+  assert.match(journey, /<figure className="jrv2-journey-visual">/);
+  assert.match(journey, /active\.labels\.map\(label => <li key=\{label\}>\{label\}<\/li>\)/);
+  assert.doesNotMatch(studioCss, /transition:\s*(?:width|height)\b/);
+  assert.doesNotMatch(studioCss.replace(/--[\w-]+:\s*#[0-9a-f]+\s*;/gi, ''), /#[0-9a-f]{3,8}\b/i);
+});
+
 test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
   for (const fragment of [
     'aria-label="Choose how to work together"',
     'className="jrv2-hero-paths"',
     '<a href="#contact" className="jrv2-hero-path">',
     '<Link href="/experience" className="jrv2-hero-path">',
-    'ECOMMERCE TEAMS', 'HIRING TEAMS',
+    'Ecommerce teams', 'Hiring teams',
     'Discuss a Shopify challenge', 'Review Shopify experience',
     'Cloudflare Workers', 'Python analytics', 'Custom apps',
   ]) {
