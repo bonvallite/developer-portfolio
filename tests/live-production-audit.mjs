@@ -1,3 +1,4 @@
+// 5 December 2026: audit-branch-only trigger for PR #125 production release f33ac37. Existing checks and targets are unchanged.
 // Live public-site audit. No deployment, external navigation, form submission
 // or analytics delivery. Browser request interception records attempted tracking
 // before blocking it; consent acceptance is tested only with stubbed providers.
