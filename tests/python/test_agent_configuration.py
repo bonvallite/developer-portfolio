@@ -64,3 +64,16 @@ class AgentConfigurationTests(unittest.TestCase):
         self.assertIn("separate read-only parent session", instructions)
         self.assertIn("automatically", guide)
         self.assertIn("keep the patch local", instructions)
+
+    def test_impeccable_routing_is_conditional(self):
+        """Design guidance does not install tools or supersede approved JRV rules."""
+        role = tomllib.loads((ROOT / ".codex/agents/ui_ux_design_engineer.toml").read_text(encoding="utf-8"))
+        instructions = role["developer_instructions"]
+        guide = (ROOT / "docs/AI_ENGINEERING_TEAM.md").read_text(encoding="utf-8")
+        for phrase in ("Use Impeccable when available", "JRV Design System is authoritative",
+                       "Hallmark", "Modern Web Guidance", "do not claim the skill ran",
+                       "without separate approval"):
+            self.assertIn(phrase, instructions)
+        for phrase in ("Impeccable 4.3.1", "does not establish installation",
+                       "conditional guidance only", "four-thread cap"):
+            self.assertIn(phrase, guide)

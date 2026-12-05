@@ -43,7 +43,8 @@ test('progressive animation adds no content hiding or visitor data channel', () 
   assert.doesNotMatch(component, /import[^\n]*ScrollTrigger|registerPlugin\s*\(\s*ScrollTrigger/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /client-only GSAP v3 entrance/);
-  assert.match(guide, /Status:\*\* Published to JRV production/);
+  // Current published motion refinement and original GSAP release evidence both matter.
+  assert.match(guide, /\*\*Status:\*\* Hallmark Phase 6 motion refinements published through PR #125/);
   assert.match(guide, /GitHub Actions 45782301947/);
   assert.match(guide, /useGSAP/);
 });

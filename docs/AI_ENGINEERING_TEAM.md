@@ -28,7 +28,7 @@ Performance, accessibility and security are review-only by instruction. Current 
 | Specialist | Scope | Typical output |
 | --- | --- | --- |
 | Next.js & React Engineer | App Router, components, TypeScript, Node.js APIs, public fictional commerce examples | Scoped implementation and contract tests |
-| UI/UX Design Engineer | Responsive layout, JRV tokens, typography, mobile | Component changes and design evidence |
+| UI/UX Design Engineer | Responsive layout, JRV tokens, typography, mobile; Impeccable-informed critique/audit/polish when available | Scoped component changes and design evidence |
 | GSAP Animation Engineer | Scoped motion, GSAP React lifecycle, reduced motion | Motion implementation and regression scenarios |
 | Performance Engineer | LCP, INP, CLS, Lighthouse, bundles, images, caching | Measured findings and testable recommendations |
 | Accessibility Engineer | WCAG 2.2 AA-oriented review, keyboard, focus, screen readers | Independent findings with criterion and reproduction |
@@ -58,6 +58,12 @@ Read [JRV Design System](JRV_DESIGN_SYSTEM.md), [production audit](PRODUCTION_AU
 
 The lead maps architecture and dependencies first, sets acceptance criteria, assigns each shared file to one owner and resolves conflicts. Use disjoint file assignments or separate worktrees. Independent read-only investigation can run in parallel; write to shared files sequentially. Do not start specialists only to fill the cap. For enforced read-only review of a writable candidate, use a separate restricted session before/after implementation.
 
+## UI/UX design review tools
+
+The UI/UX Design Engineer owns Impeccable routing within the existing ten-role roster and four-thread cap. The maintained JRV Design System is authoritative; Impeccable supplements craft and UX review, Hallmark supplies independent heuristic findings, and GoogleChrome Modern Web Guidance informs browser implementation. Use current, available skill instructions for critique, audit or polish only within the lead's approved scope. Check runtime skill discovery/version before invocation and load the relevant project context. Preserve the released palette, approved exceptions, functional studios, consent, accessible native behaviour and factual copy; a detector finding alone does not authorise a redesign, suppression or waiver. Review desktop/mobile evidence and hand off to independent QA/accessibility as applicable.
+
+Impeccable 4.3.1 was available in the ChatGPT skill inventory on 5 December 2026; that does not establish installation or discovery in Codex. The role contains conditional guidance only, no vendored skill, dependency, executable, hooks, workflow or new permission. If unavailable, record the limitation and perform a labelled manual review; never claim a skill run. Installation, downloading tools and hooks require separate approval. Do not treat v1.16 Hallmark acceptance as a permanent waiver.
+
 ## Delivery workflow
 
 1. Confirm the exact repository/ref, current release, recovery reference and user-approved scope; read AGENTS.md, ENGINEERING_STANDARDS.md, relevant source, comments and changelog.
@@ -86,6 +92,6 @@ Mobile: Codex Remote can control a compatible paired desktop host. Open the revi
 
 ## Structural validation
 
-Run `python3 -m unittest discover -s tests/python -p test_agent_configuration.py -v`. The existing Python 3.12 CI discovery includes the new test without workflow changes. It parses eleven TOML files, checks ten names, required fields, reviewer instructions, the configured four-child cap, inherited settings and documentation scope. It cannot prove Codex runtime discovery, permissions, orchestration or actual concurrency. Full repository checks, exact-head CI, preview and runtime smoke tests are pending for the reconciled candidate.
+Run `python3 -m unittest discover -s tests/python -p test_agent_configuration.py -v`. The existing Python 3.12 CI discovery includes the new test without workflow changes. It parses eleven TOML files, checks ten names, required fields, reviewer instructions, the configured four-child cap, inherited settings and documentation scope. It cannot prove Codex runtime discovery, permissions, orchestration or actual concurrency. The initial reconciled candidate had a READY preview and two stale Node release-documentation assertions failed; Python and downstream browser checks were skipped. The follow-up corrects only those assertions and adds a structural check for optional Impeccable routing. Exact-head CI, preview and runtime smoke tests for the follow-up remain pending.
 
 References checked 5 December 2026: [OpenAI custom Codex agents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), [upstream schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json), [Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud), and [GoogleChrome Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance).
