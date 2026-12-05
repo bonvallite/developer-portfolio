@@ -192,9 +192,11 @@ test('new Shopify systems flagship uses the maintained JRV palette and preserves
   // v1.14 mobile consent accessibility is published alongside the earlier
   // PR #100/101/102 commerce and hiring showcases; preserve release history.
   assert.match(guide,/12\. \*\*Published systems engineering flagship:/);
-  // JRV v1.15 is published through PR #106; preserve the previous v1.14
-  // and earlier palette, privacy and engineering release history.
-  assert.match(guide,/\*\*Version:\*\* 1\.15 \(GSAP animations and diagrams published\)/);
+  // v1.16 is published through PR #125; retain v1.15 and earlier release evidence.
+  // Only the documented release expectation changes; the palette and UI checks remain.
+  assert.match(guide,/\*\*Version:\*\* 1\.16 \(Hallmark editorial and motion refinement\), published 5 December 2026/);
+  assert.match(guide,/\*\*Latest release: PR #125, 5 December 2026\*\*/);
+  assert.match(guide,/\| 26 November 2026 \| 1\.15 \| Publish stable GSAP 3/);
   assert.match(guide,/PR #106 merged 26 November 2026/);
   assert.match(guide,/\| 23 November 2026 \| 1\.14 \| Published:/);
   assert.match(guide,/PR #103 merged 23 November 2026/);
