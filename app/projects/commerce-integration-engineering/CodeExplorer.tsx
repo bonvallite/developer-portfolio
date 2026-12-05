@@ -193,7 +193,7 @@ export default function CodeExplorer() {
       </div>
       <div className="cie-editor-body">
         <div className="cie-editor-lines" aria-hidden="true">{active.code.split('\n').map((_,i)=><span key={i}>{String(i+1).padStart(2,'0')}</span>)}</div>
-        <pre><code>{active.code}</code></pre>
+        <pre tabIndex={0} role="region" aria-label="Displayed code example"><code>{active.code}</code></pre>
       </div>
       <div className="cie-editor-caption">
         <div><span>WHY THIS EXISTS</span><h3>{active.title}</h3><p>{active.context}</p></div>

@@ -41,6 +41,25 @@ try {
       assert.equal(await project.getAttribute('data-jrv-intent'), 'project');
       assert.equal(await hiring.getAttribute('data-jrv-intent'), 'hiring');
       assert.equal(await hiring.getAttribute('data-jrv-source'), 'service_page');
+      // Keyboard focus uses the shared Ember ring on ordinary dark surfaces.
+      // Forced colours must retain an outline, not rely on a box shadow.
+      await page.keyboard.press('Tab');
+      await project.focus();
+      const ring = await project.evaluate(el => {
+        const style = getComputedStyle(el);
+        return { colour: style.outlineColor, width: style.outlineWidth, style: style.outlineStyle };
+      });
+      assert.deepEqual(ring, { colour: 'rgb(242, 140, 82)', width: '3px', style: 'solid' }, service + ': canonical focus ring');
+      const faq = page.locator('.jrv-svc-faq summary').first();
+      if (await faq.count()) {
+        await faq.focus();
+        assert.equal(await faq.evaluate(el => getComputedStyle(el).outlineColor), ring.colour);
+      }
+      await page.emulateMedia({ forcedColors: 'active' });
+      await project.focus();
+      assert.equal(await project.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+      assert.equal(await project.evaluate(el => getComputedStyle(el).outlineWidth), '3px');
+      await page.emulateMedia({ forcedColors: 'none' });
       const projectHref = await project.getAttribute('href');
       const hiringHref = await hiring.getAttribute('href');
       assert.match(projectHref || '', /^mailto:hello@jrvallite\.com\?subject=/);
@@ -64,6 +83,20 @@ try {
     // route; its fixed query marker selects the correct composer state.
     let response = await page.goto(base + '/experience', { waitUntil: 'domcontentloaded', timeout: 45000 });
     assert.equal(response?.status(), 200);
+    const back = page.locator('.flow-header .flow-back');
+    await page.keyboard.press('Tab');
+    await back.focus();
+    const backStyle = await back.evaluate(el => ({
+      height: el.getBoundingClientRect().height,
+      outline: getComputedStyle(el).outlineColor
+    }));
+    assert.ok(backStyle.height >= 44, 'Experience back link touch target');
+    assert.equal(backStyle.outline, 'rgb(242, 140, 82)', 'Experience canonical focus');
+    for (const action of await page.locator('.flow-header .actions .button').all()) {
+      const rect = await action.boundingBox();
+      assert.ok(rect && rect.height >= 44 && rect.x >= -1 && rect.x + rect.width <= size.width + 1,
+        size.name + ': experience action fits viewport');
+    }
     const hireFromExperience = page.locator('.flow-header').getByRole('link', { name: /Discuss a hiring role/ });
     assert.equal(await hireFromExperience.getAttribute('href'), '/?intent=hiring#contact');
     assert.equal(await page.locator('a[href="/?intent=hiring#contact"]').count(), 2,

@@ -23,13 +23,15 @@ test('GSAP focus follows selected React stage and reverts for reduced motion', (
   assert.match(hook, /prefers-reduced-motion: no-preference/);
   assert.match(hook, /revertOnUpdate: true/);
   assert.match(hook, /return \(\) => media\.revert\(\)/);
-  assert.doesNotMatch(hook, /opacity:\s*0|visibility:\s*'hidden'|fetch\(|sendBeacon|dataLayer|localStorage/);
+  assert.doesNotMatch(hook, /opacity:\s*0|visibility:\s*'hidden'|fetch\(|sendBeacon|dataLayer|localStorage|filter:\s*'brightness/);
 });
 test('shipping responsibility map is readable without GSAP and replay is optional', () => {
   assert.match(shipping, /gsap\.registerPlugin\(useGSAP, ScrollTrigger\)/);
   assert.match(shipping, /ScrollTrigger\.create\(/);
   assert.match(shipping, /once: true/);
   assert.match(shipping, /sequence\.restart\(\)/);
+  assert.equal((shipping.match(/immediateRender: false/g) ?? []).length, 3);
+  assert.doesNotMatch(shipping, /filter:\s*'brightness/);
   assert.match(shipping, /prefers-reduced-motion: no-preference/);
   assert.match(shippingPage, /<ShippingFlowMotion>/);
   assert.match(shippingPage, /<\/ShippingFlowMotion>/);
@@ -52,6 +54,11 @@ test('engineering and CartonCloud timelines cannot play beyond their stage gates
   assert.match(carton, /Math\.min\(index \+ 1, last\)/);
   assert.match(carton, /disabled=\{futureBlocked\}/);
   assert.match(cartonCss, /button\.is-play\{display:none!important\}/);
+  for (const source of [commerce, carton]) {
+    assert.match(source, /motion\.addEventListener\('change',\s*stopForReducedMotion\)/);
+    assert.match(source, /motion\.removeEventListener\('change',\s*stopForReducedMotion\)/);
+    assert.match(source, /if\s*\(motion\.matches\)\s*\{\s*setPlaying\(false\)/);
+  }
 });
 test('Spend and Save animated inspector is still controlled by manual selection', () => {
   assert.match(spend, /useDiagramStageMotion\(selected\)/);

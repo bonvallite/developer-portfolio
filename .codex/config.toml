@@ -1,7 +1,7 @@
 # Project-scoped engineering workflow; no website runtime dependency.
-# Ten specialist definitions are available. Start with three or four relevant
-# specialists; the concurrent thread ceiling is four, excluding the lead.
-# Inherit the user's model, approval and environment settings.
+# Four concurrently open child threads, excluding the lead; use waves.
+# Trust and runtime/managed settings determine effective behaviour.
+# Inherit parent model, approvals, permissions, provider and MCP servers.
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 4

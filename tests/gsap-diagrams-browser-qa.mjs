@@ -57,7 +57,16 @@ try {
       await page.waitForFunction(() =>
         document.querySelectorAll('.cie-event-track-item')[1]?.getAttribute('aria-pressed') === 'true',
       null, { timeout: 3500 });
-      await playFlow.click();
+      // Changing the preference while playing must stop progression,
+      // not just hide the playback button. Manual next remains available.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.waitForFunction(() =>
+        document.querySelector('.cie-play-button')?.getAttribute('aria-pressed') === 'false');
+      const selected = await engineering.locator('.cie-event-track-item[aria-pressed="true"]').innerText();
+      await page.waitForTimeout(1300);
+      assert.equal(await engineering.locator('.cie-event-track-item[aria-pressed="true"]').innerText(), selected);
+      assert.equal(await playFlow.isVisible(), false);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
       assert.equal(await playFlow.getAttribute('aria-pressed'), 'false');
     } else {
       await engineering.locator('.cie-event-track-item').nth(1).click();
@@ -86,6 +95,20 @@ try {
     assert.equal(await studio.locator('.jrv-integration-lab__timeline button.is-stopped').count(), 1);
     assert.equal(await studio.locator('.jrv-integration-lab__timeline button:disabled').count(), 4);
     assert.match(await studio.locator('.jrv-integration-lab__detail').innerText(), /No real API write or notification occurred/);
+    if (sample.motion === 'no-preference') {
+      // Test a second walkthrough interrupted by a live preference change,
+      // separately from the invalid-signature stop tested above.
+      await playTrace.click();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.waitForFunction(() =>
+        document.querySelector('.jrv-integration-lab__actions button.is-play')?.getAttribute('aria-pressed') === 'false');
+      const activeStep = await studio.locator('.jrv-integration-lab__timeline button[aria-pressed="true"]').innerText();
+      await page.waitForTimeout(1300);
+      assert.equal(await studio.locator('.jrv-integration-lab__timeline button[aria-pressed="true"]').innerText(), activeStep);
+      assert.equal(await playTrace.isVisible(), false);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      assert.equal(await playTrace.getAttribute('aria-pressed'), 'false');
+    }
     await studio.screenshot({ path: output + '/' + sample.name + '-cartoncloud.png', animations: 'disabled' });
 
     // Spend & Save remains an interactive but fictional state inspector.

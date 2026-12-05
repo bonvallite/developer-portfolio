@@ -24,7 +24,7 @@ function Screenshot({ name, url, device }: { name: string; url: string; device: 
         ? <div className="storefront-shot-unavailable" role="status">
             <ImageOff size={20} aria-hidden="true"/>
             <p>{localShot ? 'Preview unavailable' : `${device === 'desktop' ? 'Desktop' : 'Mobile'} preview not archived`}</p>
-            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`View ${name} live website instead`}>View live site <ArrowUpRight size={12} aria-hidden="true"/></a>
+            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`View live site: ${name}`}>View live site <ArrowUpRight size={12} aria-hidden="true"/></a>
           </div>
         : <img src={localShot}
             alt={`${device === 'desktop' ? 'Desktop' : 'Mobile'} homepage preview of ${name}`}
@@ -36,7 +36,7 @@ function Screenshot({ name, url, device }: { name: string; url: string; device: 
 
 export default function StorefrontPreview({ name, url }: { name: string; url: string }) {
   return <article className="storefront-preview-card">
-    <div className="storefront-preview-head"><h3>{name}</h3><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${name} website`}>Visit website <ArrowUpRight size={15}/></a></div>
+    <div className="storefront-preview-head"><h3>{name}</h3><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit website: ${name}`}>Visit website <ArrowUpRight size={15}/></a></div>
     <div className="storefront-preview-pair"><Screenshot name={name} url={url} device="desktop"/><Screenshot name={name} url={url} device="mobile"/></div>
   </article>;
 }

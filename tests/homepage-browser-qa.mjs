@@ -7,7 +7,9 @@
 // The privacy preferences control must have a 44px touch target and report its
 // expanded state; reopening/rejecting must not enable analytics.
 // The goal-led hero routes are native links to existing contact and experience
-// pages. Validate both at four sizes and never submit user information.
+// pages. Validate both across the maintained viewport matrix and never submit user information.
+// 5 Dec: focused fresh-visit Hallmark geometry checks at 1024/1280/1920px;
+// the normal interaction matrix also checks field contrast and button labels.
 // 22 Nov latest-main showcase integration: keep the 11-site gallery and four
 // original projects while adding a distinct, separately linked systems lab.
 // This check reads a local Next.js server and uses no external provider data.
@@ -22,6 +24,7 @@ const viewports = [
   { name: 'desktop', width: 1366, height: 768 },
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'mobile', width: 390, height: 844 },
+  { name: 'narrow', width: 320, height: 568 },
 ];
 
 await mkdir(output, { recursive: true });
@@ -29,10 +32,43 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const summary = [];
 
 try {
+  // Official Hallmark render sampled these widths, which the earlier full
+  // interaction matrix missed. Retain the fresh consent notice during checks.
+  for (const size of [
+    {width:1024,height:768}, {width:1280,height:800}, {width:1920,height:1080},
+  ]) {
+    const context = await browser.newContext({ viewport:size, reducedMotion:'reduce' });
+    try {
+      const page = await context.newPage();
+      await page.goto(baseURL + '/', {waitUntil:'domcontentloaded',timeout:45000});
+      await page.locator('.jrv-consent').waitFor({state:'visible'});
+      await page.evaluate(()=>document.fonts.ready);
+      const result = await page.evaluate(()=>{
+        const header = document.querySelector('.jrv2-header-inner').getBoundingClientRect();
+        const nav = document.querySelector('.jrv2-main-nav');
+        const menu = document.querySelector('.jrv2-mobile-menu');
+        const cta = document.querySelector('.jrv2-hero-actions .jrv2-cta-primary').getBoundingClientRect();
+        const hero = document.querySelector('.jrv2-hero').getBoundingClientRect();
+        return { width:innerWidth, height:innerHeight, scrollWidth:document.documentElement.scrollWidth,
+          headerLeft:header.left, headerRight:header.right,
+          menuVisible:getComputedStyle(menu).display!=='none',
+          navVisible:getComputedStyle(nav).display!=='none',
+          ctaBottom:cta.bottom, heroBottom:hero.bottom };
+      });
+      assert.ok(result.scrollWidth <= size.width+1, size.width + ': no first-visit horizontal overflow');
+      assert.ok(result.headerLeft >= -1 && result.headerRight <= size.width+1, size.width + ': header fits');
+      assert.equal(result.menuVisible,size.width<=1340);
+      assert.equal(result.navVisible,size.width>1340);
+      if(size.width>=1280) assert.ok(result.ctaBottom <= size.height+1, size.width + ': primary CTA fits initial viewport');
+      if(size.width===1920) assert.ok(result.heroBottom <= size.height+1, '1920: initial hero fits viewport');
+      console.log('Hallmark fresh-visit geometry',JSON.stringify(result));
+      await page.screenshot({path:output+'/hallmark-'+size.width+'.png',animations:'disabled'});
+    } finally { await context.close(); }
+  }
   for (const size of viewports) {
     const context = await browser.newContext({
       viewport: { width: size.width, height: size.height },
-      reducedMotion: size.name === 'mobile' ? 'reduce' : 'no-preference',
+      reducedMotion: size.width <= 390 ? 'reduce' : 'no-preference',
       acceptDownloads: true,
     });
     const page = await context.newPage();
@@ -74,34 +110,89 @@ try {
     const newRouteResponse = await page.request.get(baseURL + '/projects/commerce-integration-engineering');
     assert.equal(newRouteResponse.status(), 200, size.name + ': engineering route returns HTTP 200');
 
+    // Featured lab illustrations remain readable native lists with responsive
+    // compositions, accessible links and unchanged interactive destinations.
+    const journeyFigure = page.locator('.jrv2-lab-journey');
+    const themeFigure = page.locator('.jrv2-theme-map');
+    assert.equal(await journeyFigure.locator('ol > li').count(), 4, size.name + ': four journey stages');
+    assert.equal(await themeFigure.locator('ul > li').count(), 3, size.name + ': three architecture roles');
+    assert.equal(await page.locator('.jrv2-lab-preview').count(), 0, size.name + ': no repeated preview shell');
+    assert.equal(await page.locator('.jrv2-lab-feature-storefront .jrv2-lab-cta').getAttribute('href'), '/projects/storefront-engineering#technical-lab');
+    assert.equal(await page.locator('#theme-engineering-feature .jrv2-lab-cta').getAttribute('href'), '/theme-engineering');
+    for (const link of await page.locator('.jrv2-lab-cta').all()) {
+      const rect = await link.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': lab CTA target height');
+    }
+    for (const figure of [journeyFigure, themeFigure]) {
+      assert.ok(await figure.evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+        size.name + ': lab figure fits its own width');
+    }
+    const columns = await themeFigure.locator('ul').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length);
+    assert.equal(columns, size.width <= 620 ? 1 : 3, size.name + ': architecture layout adapts to viewport');
+
     // Website references are present without waiting on remote image delivery.
     const showcase = page.locator('#websites .cinematic-showcase');
     const liveSites = page.locator('#websites .jrv2-websites-links a');
     assert.equal(await liveSites.count(), 11, size.name + ': eleven published homepage links');
     assert.equal(await showcase.count(), 1, size.name + ': restored desktop/mobile preview gallery');
+    for (const frame of await showcase.locator('.storefront-screen').all()) {
+      assert.equal(await frame.evaluate(el => getComputedStyle(el).animationName), 'none',
+        size.name + ': no repeating image placeholder animation');
+    }
+    assert.equal(await page.locator('.jrv-quick-dock').count(), 0, 'Homepage has no secondary contact dock');
     const choices = showcase.locator('.cinematic-showcase-index button');
     assert.equal(await choices.count(), 11, size.name + ': all approved sites selectable');
-    await showcase.getByRole('button', { name: 'Show Eve Curls' }).click();
+    // One named selection control per store, with no duplicate progress tab stops.
+    assert.equal(await showcase.locator('.cinematic-showcase-progress button').count(), 0);
+    assert.equal(await showcase.locator('.cinematic-showcase-progress span').count(), 11);
+    for (const control of await showcase.locator('.cinematic-showcase-navigation button, .cinematic-showcase-index button').all()) {
+      const height = await control.evaluate(el => el.offsetHeight);
+      assert.ok(height >= 44, size.name + ': gallery control target');
+    }
+    await showcase.focus();
+    await page.keyboard.press('End');
+    assert.equal(await choices.last().getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('Home');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true');
+    await choices.first().focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true',
+      size.name + ': descendant arrow keys do not switch gallery');
+    await choices.filter({ hasText: 'Eve Curls' }).click();
     assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(), 'Eve Curls');
     assert.equal(await showcase.locator('.storefront-device').count(), 2,
       size.name + ': one desktop/mobile device pair per selected storefront');
-    await showcase.getByRole('button', { name: 'Show Peter Augustus' }).click();
+    await choices.filter({ hasText: 'Peter Augustus' }).click();
     assert.equal((await showcase.locator('.cinematic-showcase-current').innerText()).trim(), 'Peter Augustus');
     const siteTarget = await liveSites.first().boundingBox();
     assert.ok(siteTarget && siteTarget.height >= 44,
       size.name + ': published website CTA provides an accessible touch target');
     assert.ok((await liveSites.first().getAttribute('href'))?.startsWith('https://www.peteraugustus.com.au/'));
-    await showcase.getByRole('button', { name: 'Show Axlrodd' }).click();
+    await choices.filter({ hasText: 'Axlrodd' }).click();
     assert.equal(await showcase.locator('.storefront-device.desktop .storefront-shot-unavailable').count(), 1,
       size.name + ': excluded desktop capture shows an honest fallback');
     assert.equal(await showcase.locator('.storefront-device.mobile img').count(), 1,
       size.name + ': mobile preview remains a local WebP');
     assert.equal(await showcase.locator('.storefront-device.desktop .storefront-shot-unavailable a').getAttribute('href'),
       'https://axlrodd.com/', size.name + ': fallback links to the original site');
-    await showcase.getByRole('button', { name: 'Show Peter Augustus' }).click();
+    await choices.filter({ hasText: 'Peter Augustus' }).click();
     assert.deepEqual(screenshotServiceRequests, [], size.name + ': no third-party screenshot requests');
 
     assert.equal(await page.locator('.jrv2-service').count(), 4, 'Four linked services');
+    // Editorial index replaces duplicate decorative visuals, not case evidence.
+    assert.equal(await page.locator('.jrv2-case-visual,.jrv2-service-top').count(), 0);
+    assert.equal(await page.locator('.jrv2-case-story dt').count(), 8);
+    assert.equal(await page.locator('.jrv2-case-link[data-jrv-track="case"]').count(), 4);
+    for (const item of await page.locator('.jrv2-case,.jrv2-service').all()) {
+      assert.ok(await item.evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+        size.name + ': editorial summary fits');
+    }
+    for (const link of await page.locator('.jrv2-case-link,.jrv2-service a,.jrv2-service-bridge a').all()) {
+      const rect = await link.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': editorial summary CTA target');
+    }
+    const caseColumns = await page.locator('.jrv2-case').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length);
+    assert.equal(caseColumns, size.width <= 850 ? 1 : 2, size.name + ': case rows stack responsively');
     assert.ok(await page.locator('.jrv2-hero-actions a').count() >= 2, 'Prominent hero actions');
     // Two purposeful visitor journeys begin before the selected project list:
     // owners can reach direct contact, while hiring teams reach experience.
@@ -120,6 +211,14 @@ try {
         size.name + ': first-screen audience link must be touch accessible');
     }
     assert.equal(await page.locator('.jrv2-console').count(), 1, 'Visual commerce engine');
+    // The decorative status dot is removed. The interactive console stays
+    // stationary; the separate finite GSAP entrance remains intentional.
+    assert.equal(await page.locator('.jrv2-pulse').count(), 0, size.name + ': no decorative status dot');
+    assert.equal(await page.locator('.jrv2-console').evaluate(el => getComputedStyle(el).animationName),
+      'none', size.name + ': no continuous decorative console animation');
+    assert.equal(await page.locator('.jrv2-hero-copy > p').count(), 1, size.name + ': concise hero introduction');
+    assert.equal(await page.getByRole('heading', { name: 'Selected engineering projects', exact: true }).count(), 1);
+    assert.equal(await page.getByRole('heading', { name: 'Your next move', exact: true }).count(), 1);
 
     const consent = page.locator('.jrv-consent');
     await consent.waitFor({ state: 'visible' });
@@ -158,11 +257,34 @@ try {
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 
+    // Native skip navigation bypasses the repeated header, retains the
+    // seniority label before the H1, and does not add a sequential tab stop.
+    assert.equal(await page.locator('main').count(), 1, size.name + ': single main landmark');
+    assert.equal(await page.locator('main header.jrv2-header, main footer.jrv2-footer').count(), 0);
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await skip.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.id === 'jrv2-intro');
+    assert.equal(await page.locator('#jrv2-intro').getAttribute('tabindex'), '-1');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => document.querySelector('main')?.contains(document.activeElement)),
+      size.name + ': subsequent Tab remains inside main content');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+
     // Interactive project studio is real local UI, not four decorative cards.
     // Verify every mode, keyboard selection, and a deterministic fictional
     // result without contacting Shopify, warehouse systems, or analytics.
     const studio = page.locator('.jrv2-workbench');
     assert.equal(await studio.count(), 1, size.name + ': interactive studio present');
+    assert.equal(await page.locator('.jrv2-console-dots,.jrv2-mini-window-head,.jrv2-console-bottom').count(), 0);
+    assert.ok(await studio.getByText('Local logic, fictional data', {exact:true}).isVisible());
+    assert.ok(await studio.getByText('Interactive concept, not a live store', {exact:true}).isVisible());
+    assert.equal(await page.locator('.jrv2-journey-visual li').count(), 3);
+    for (const tab of await studio.locator('.jrv2-workbench-tab').all()) {
+      const rect = await tab.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': studio tab target height');
+      assert.equal(await tab.evaluate(el=>getComputedStyle(el).letterSpacing), 'normal' === await tab.evaluate(el=>getComputedStyle(el).letterSpacing) ? 'normal' : '0px');
+    }
     assert.equal(await studio.locator('.jrv2-workbench-tab').count(), 4,
       size.name + ': four visible project modes');
     // A previous narrow-screen screenshot showed mode labels extending beyond
@@ -180,6 +302,34 @@ try {
         bounds.labelLeft >= bounds.left - 1 && bounds.labelRight <= bounds.right + 1,
         size.name + ': project mode label escapes its own button');
     }
+    // Check real text geometry, not merely document overflow (hero artwork clips).
+    const heroText = await page.locator('#jrv2-title').evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const bounds = el.getBoundingClientRect();
+      return { fits: [...range.getClientRects()].every(rect =>
+        rect.left >= bounds.left - 2 && rect.right <= bounds.right + 2),
+        font: parseFloat(getComputedStyle(el).fontSize) };
+    });
+    assert.ok(heroText.fits, size.name + ': hero headline must fit its column');
+    assert.ok(heroText.font >= 38, size.name + ': readable hero heading');
+    // Consolidation must preserve the effective scale previously supplied by
+    // workbench overrides, not resurrect the older oversized hero rules.
+    const expectedHeroFont = size.width <= 490 ? 40 :
+      Math.min(61, Math.max(43, size.width * (size.width <= 970 ? 0.056 : 0.0385)));
+    assert.ok(Math.abs(heroText.font - expectedHeroFont) <= 0.1,
+      size.name + ': consolidated hero scale remains unchanged');
+    const homepageTokens = await page.locator('.jrv2-page').evaluate(el => {
+      const styles = getComputedStyle(el);
+      return ['--jrv-bg', '--jrv-teal', '--jrv-ember', '--jrv-fg', '--jrv-home-ember-hover', '--jrv-home-ghost-hover']
+        .map(name => styles.getPropertyValue(name).trim().toLowerCase());
+    });
+    assert.deepEqual(homepageTokens, ['#0b1419', '#38c7bc', '#f28c52', '#eaf4f3', '#ffab79', '#91e2d9'],
+      size.name + ': canonical palette and approved hover shades');
+    for (const cta of await page.locator('.jrv2-hero-actions a').all()) {
+      const rect = await cta.boundingBox();
+      assert.ok(rect && rect.height >= 44, size.name + ': hero CTA touch target');
+    }
     // The redesigned headline should not dominate the entire first screen.
     if (size.width >= 970) {
       const headlineLines = await page.locator('#jrv2-title').evaluate(heading => {
@@ -191,7 +341,7 @@ try {
 
     assert.equal(await studio.locator('.jrv2-workbench-copy h2[aria-live="polite"]').count(), 1,
       size.name + ': focused screen reader announcement');
-    assert.equal(await studio.getByRole('button', { name: 'REWARDS' }).getAttribute('aria-pressed'),
+    assert.equal(await studio.getByRole('button', { name: 'Rewards' }).getAttribute('aria-pressed'),
       'true', size.name + ': reward preview starts selected');
     assert.equal(await studio.getByRole('progressbar').getAttribute('aria-valuenow'), '175');
     await studio.getByRole('button', { name: 'Add $50' }).click();
@@ -200,7 +350,7 @@ try {
     await studio.getByRole('button', { name: 'Reset' }).click();
     assert.equal(await studio.getByRole('progressbar').getAttribute('aria-valuenow'), '175');
 
-    await studio.getByRole('button', { name: 'DATA LAB' }).click();
+    await studio.getByRole('button', { name: 'Data lab' }).click();
     await studio.getByRole('button', { name: 'GA4' }).click();
     await studio.getByText('Sessions / sample week').waitFor();
     assert.equal(await studio.getByRole('button', { name: 'GA4' }).getAttribute('aria-pressed'),
@@ -208,14 +358,14 @@ try {
     assert.match(await studio.getByRole('img').getAttribute('aria-label') || '',
       /Fictional sessions over seven periods/);
 
-    await studio.getByRole('button', { name: 'WEBHOOKS' }).click();
+    await studio.getByRole('button', { name: 'Webhooks' }).click();
     await studio.getByRole('button', { name: 'Advance event' }).click();
     await studio.getByRole('button', { name: 'Advance event' }).click();
     await studio.getByText('Simulated step 3 of 4: Tracking event mapped.').waitFor();
     await studio.getByRole('button', { name: 'Reset' }).click();
     await studio.getByText('Simulated step 1 of 4: Order event prepared.').waitFor();
 
-    const wholesale = studio.getByRole('button', { name: 'WHOLESALE' });
+    const wholesale = studio.getByRole('button', { name: 'Wholesale' });
     await wholesale.focus();
     await page.keyboard.press('Enter');
     assert.equal(await wholesale.getAttribute('aria-pressed'), 'true',
@@ -228,7 +378,7 @@ try {
     assert.equal(await studio.locator('.jrv2-workbench-footer a').getAttribute('href'),
       '/b2b-modernisation');
 
-    await studio.getByRole('button', { name: 'REWARDS' }).click();
+    await studio.getByRole('button', { name: 'Rewards' }).click();
     assert.equal(await studio.getByRole('progressbar').getAttribute('aria-valuenow'), '175');
 
     // Only the selected heading is a live announcement. Keyboard activation
@@ -262,13 +412,52 @@ try {
       'Visitor-entered brief must not appear in the mailto anchor href');
     assert.ok(emailHref?.includes('Company%3A'), 'Static role enquiry template remains available');
 
-    if (size.width < 970) {
+    if (size.width <= 1340) {
       const menu = page.locator('.jrv2-mobile-menu');
-      await menu.locator('summary').click();
-      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens');
-      await menu.locator('summary').click();
+      const trigger = menu.locator('summary');
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await menu.getAttribute('open'), '', 'Mobile navigation opens by keyboard');
+      const rect = await trigger.boundingBox();
+      assert.ok(rect && rect.height >= 44 && rect.width >= 44, 'Mobile menu target');
+      const geometry = await menu.locator('nav').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, width: innerWidth,
+          height: r.height, viewportHeight: innerHeight, scroll: getComputedStyle(el).overflowY };
+      });
+      assert.ok(geometry.left >= -1 && geometry.right <= geometry.width + 1, 'Menu fits viewport');
+      assert.ok(geometry.height <= geometry.viewportHeight && geometry.scroll === 'auto', 'Menu scrolls within short viewport');
+      await trigger.press('Enter');
+      assert.equal(await menu.getAttribute('open'), null, 'Mobile navigation closes by keyboard');
     }
 
+    // Measure the actual field border against its adjacent surface, not
+    // just the palette values in source. Retain text/keyboard accessibility.
+    const fieldContrast = await page.locator('#jrv2-project-brief').evaluate(el => {
+      const luminance = value => {
+        const channels = value.match(/[\d.]+/g).slice(0,3).map(Number).map(x => {
+          const n=x/255; return n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4;
+        });
+        return channels[0]*0.2126+channels[1]*0.7152+channels[2]*0.0722;
+      };
+      const border=luminance(getComputedStyle(el).borderTopColor);
+      const surface=luminance(getComputedStyle(el.closest('.jrv2-lead-form')).backgroundColor);
+      return (Math.max(border,surface)+0.05)/(Math.min(border,surface)+0.05);
+    });
+    assert.ok(fieldContrast>=3,size.name+': contact field border is at least 3:1 against surrounding surface');
+    for (const control of await page.locator('.jrv2-lab-cta,.jrv2-lead-choice,.jrv2-lead-actions .jrv2-cta').all()) {
+      const geometry=await control.evaluate(el=>{
+        const rects=[];
+        for(const node of el.childNodes) {
+          if(node.nodeType!==Node.TEXT_NODE||!node.textContent.trim())continue;
+          const range=document.createRange();range.selectNodeContents(node);
+          for(const rect of range.getClientRects())if(rect.width>0)rects.push(rect.top);
+        }
+        return { lines:rects.length?Math.max(...rects)-Math.min(...rects)<3: true,
+          height:el.getBoundingClientRect().height,label:el.textContent.trim() };
+      });
+      assert.ok(geometry.lines && geometry.height>=44,size.name+': control label fits on one line: '+geometry.label);
+    }
     const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3);
     assert.equal(horizontalOverflow, false, size.name + ': horizontal overflow');
 

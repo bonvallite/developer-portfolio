@@ -23,23 +23,40 @@ export default function QuickContactDock() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // Routes with their own contact actions require no dock listeners at all.
+    if (handledRoutes.has(pathname) || pathname.startsWith('/resume')) {
+      setVisible(false);
+      return;
+    }
     const footer = document.getElementById('jrv-privacy-footer');
+    let frame: number | null = null;
+    // Coalesce scroll, resize and footer-size notifications into one pending
+    // frame. Read geometry before updating state; avoid a layout read for
+    // each individual event, or while the first-screen threshold is unmet.
     const update = () => {
+      frame = null;
+      if (window.scrollY <= Math.max(560, window.innerHeight * 0.7)) {
+        setVisible(false);
+        return;
+      }
       const bounds = footer?.getBoundingClientRect();
       const footerVisible = bounds && bounds.height > 0 && bounds.top < window.innerHeight && bounds.bottom > 0;
-      const next = window.scrollY > Math.max(560, window.innerHeight * 0.7) && !footerVisible;
-      setVisible(previous => previous === next ? previous : next);
+      setVisible(previous => previous === !footerVisible ? previous : !footerVisible);
     };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    const schedule = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     // The footer can expand without a scroll when preferences are opened.
-    const observer = footer && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    const observer = footer && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
     if (footer) observer?.observe(footer);
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
       observer?.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, [pathname]);
 

@@ -55,3 +55,8 @@ Combined freight and notification CI 45950982152 passed both jobs. Phase 9 run 4
 ## Release readiness follow-up — mobile first paint
 
 Commit 3d66e3a passed both CI jobs (45951631001), including all nine module browser suites. The exact-head Vercel preview dpl_F56eeJELUF8NKWdBiBLCvpz5aEGA returned HTTP 200 with the chapter index and recovery module. Synthetic desktop/mobile LCP observations were 308/276 ms; desktop shift was 0, mobile 0.3028 on every sampled route. Shared consent notice insertion is a likely cause, not yet causally verified. The new draft preserves normal-flow mobile privacy and existing opt-in decisions using SSR initial markup and a local-only visibility bootstrap. Adds geometry-only shift attribution and first-paint regression tests; no real-user performance claim. New exact-head tests, preview visual review and owner confidentiality/release approval remain pending.
+
+
+## 4 December 2026 — cumulative Hallmark candidate navigation QA
+
+Run 47331376654 passed all 270 Node unit tests, 16 Python tests, source safety, TypeScript, build, rendered SEO and the dedicated GSAP and logistics module tests. The whole-page test failed at 768px on the immediate URL hash assertion (empty hash instead of `#recovery-lab`). The retained screenshot artefact 15839779029 shows the nine chapter links at 768px, and exact-head source confirms the native anchor and unique destination. A navigation timing race is suspected, not proven. Await the native keyboard-triggered URL hash and the recovery heading in the viewport, retaining all subsequent recovery-state and network assertions. No application navigation change; re-run the full suite to establish whether the test correction is sufficient.
