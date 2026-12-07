@@ -1,3 +1,10 @@
+## 2026-12-08 — Shopify local delivery gift case study
+
+- Draft PR #126. Added `app/projects/shopify-local-delivery-gifts/page.tsx` and `story.module.css`. The first-person story follows the three-order investigation, the platform restriction confirmed by Shopify Support, and the pre-checkout option to test. It explains how the theme’s promotion data and two gift mechanisms affect rollout. Production identifiers and the private Flow export are excluded. The article uses the existing portfolio palette and focus token.
+- Updated `app/shopify-developer/page.tsx`, `app/sitemap.ts` and `tests/seo-rendered-metadata.mjs`. Link the full story from the service page. Give it a self-canonical and article metadata, and include it in the production sitemap. Preview indexing continues to follow the site-wide preview header.
+- Passed production build and types, publication safety, focused service tests, rendered metadata and sitemap checks, and Chromium keyboard and reading layout checks at 320, 390 and 1366 px with JavaScript disabled. The full Node suite passed 270 of 272 tests. The two repeat failures are the GSAP and design-system assertions confirmed on the untouched base.
+- Portfolio draft for release review. The proposed gift change is untested on the live promotion.
+
 ## 2026-12-08 — Local delivery gift automation example
 
 - Draft PR #126. Updated `app/shopify-developer/page.tsx`, `tests/service-expansion.test.mjs` and `CHANGELOG.md`. Lead the troubleshooting section with the local delivery gift issue and reflect it in the search and social descriptions. The supplied workflow starts when an order is created and uses Add order line item to amend qualifying orders. Shopify documents that orders using native local delivery cannot be edited. Adding the gift before checkout is an option to evaluate. [Order editing considerations](https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/considerations#shipping) and [Add order line item](https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-line-item).

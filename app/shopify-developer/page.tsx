@@ -19,7 +19,7 @@ const content: ServiceContent = {
   "lead": "Build, customise and maintain Shopify storefronts with reusable Liquid sections, merchant-editable templates and responsive shopping experiences. Give your marketing team control over routine content changes while keeping complex functionality maintainable.",
   "audience": "For ecommerce teams looking to hire a Shopify developer or commission improvements to an existing Shopify store.",
   // Keep these examples grounded in observed symptoms and the checks used to investigate them.
-  // Public project links below provide context for the shipping and analytics examples.
+  // The evidence section links to the full local delivery story and related demonstrations.
   challengesHeading: "Shopify problems I’ve investigated",
   challenges: [
     {
@@ -95,6 +95,11 @@ const content: ServiceContent = {
   ],
   // Link to the published source-backed showcase alongside existing evidence.
   "evidence": [
+    {
+      title: "Shopify Flow and local delivery gifts",
+      description: "Read how three failed orders exposed an order-editing restriction and what moving gift insertion to the cart would involve.",
+      href: "/projects/shopify-local-delivery-gifts",
+    },
     {title:"Custom Shopify theme engineering",description:"Explore reusable Liquid sections, nested blocks, merchant-managed JSON templates and the actual reference source.",href:"/theme-engineering"},
     {
       title: "Shopify shipping and subscription checkout",
