@@ -22,6 +22,8 @@ export type ServiceContent = {
   lead: string;
   audience: string;
   // Optional editorial sections are server-rendered; omitted routes keep their existing layout.
+  // A route can name its problem section to match the examples it publishes.
+  challengesHeading?: string;
   challenges?: { title: string; description: string }[];
   deliverables?: { title: string; description: string }[];
   questions?: { question: string; answer: string }[];
@@ -79,7 +81,7 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
         </figure>
       </section>
       {content.challenges?.length ? <section className="container section service-section" aria-labelledby="service-challenges">
-        <h2 id="service-challenges">Problems I solve</h2>
+        <h2 id="service-challenges">{content.challengesHeading ?? 'Problems I solve'}</h2>
         <div className="service-card-grid">{content.challenges.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
       </section> : null}
       <section className="container section service-section" aria-labelledby="service-scope">

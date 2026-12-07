@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import ServicePage, { type ServiceContent } from '../components/ServicePage';
 
-// Search intent and canonical URL are unique to this service route.
-// Do not add personal identity schema or claim externally published App Store apps.
-// 21 Nov crawl: the concise service description is mirrored in Open Graph
-// so search and sharing snippets agree; the canonical and keywords stay put.
+// Use the same route-specific summary for search and social sharing.
+const description = 'Shopify developer for custom Liquid themes, B2B and storefront troubleshooting. See examples involving mobile menus, checkout shipping and GA4 tracking.';
+
 export const metadata: Metadata = {
   title: "Shopify Developer | Custom Themes, Liquid & B2B",
-  description: "Custom Shopify development for reusable Liquid sections, editable templates, product pages, B2B commerce and ongoing theme maintenance.",
+  description,
   alternates: { canonical: '/shopify-developer' },
-  openGraph: { title: "Shopify Developer | Custom Themes, Liquid & B2B", description: "Custom Shopify development for reusable Liquid sections, editable templates, product pages, B2B commerce and ongoing theme maintenance.", url: 'https://www.jrvallite.com/shopify-developer' },
+  openGraph: { title: "Shopify Developer | Custom Themes, Liquid & B2B", description, url: 'https://www.jrvallite.com/shopify-developer' },
 };
 
 const content: ServiceContent = {
@@ -19,14 +18,28 @@ const content: ServiceContent = {
   "heading": "Custom Shopify development built for your business",
   "lead": "Build, customise and maintain Shopify storefronts with reusable Liquid sections, merchant-editable templates and responsive shopping experiences. Give your marketing team control over routine content changes while keeping complex functionality maintainable.",
   "audience": "For ecommerce teams looking to hire a Shopify developer or commission improvements to an existing Shopify store.",
-  // Scope describes offered capabilities, not guaranteed results or Shopify plan entitlements.
-  // Project scope is agreed after discovery; these are capabilities, not guaranteed outcomes.
+  // Keep these examples grounded in observed symptoms and the checks used to investigate them.
+  // Public project links below provide context for the shipping and analytics examples.
+  challengesHeading: "Shopify problems I’ve investigated",
   challenges: [
-    { title: "Marketing updates require a developer", description: "Expose supported campaign, media and merchandising controls through reusable sections and blocks so routine updates can be made in the theme editor." },
-    { title: "A premium theme cannot meet your requirements", description: "Extend an existing theme while reviewing vendor dependencies, app compatibility and future upgrade risks." },
-    { title: "Product pages lack flexibility", description: "Use resource-aware templates, metafields and metaobjects to present relevant product information without duplicating layouts." },
-    { title: "Storefront changes introduce regressions", description: "Investigate responsive behaviour, script conflicts and purchase journeys in an unpublished theme before an approved release." }
+    {
+      title: "Mobile menu broke after a Shopify theme upgrade",
+      description: "The updated Liquid header was still loading CSS and JavaScript bundles from the previous theme version. I traced the menu failure to that mismatch. I now check the header markup and its assets together during upgrade reviews.",
+    },
+    {
+      title: "Shopify pages included the same stylesheet twice",
+      description: "I found the same CSS URL referenced twice in the rendered HTML across three templates. I used the repeated URL to narrow the investigation to shared theme and app includes, where duplicate references can affect stylesheet order.",
+    },
+    {
+      title: "Shipping charges looked wrong on subscription orders",
+      description: "I compared Shopify shipping rates, discounts and final charges alongside Recharge subscription rules and Zapiet delivery zones. One apparent exception showed the original shipping rate with a full discount applied. The amount charged was the field that resolved it.",
+    },
+    {
+      title: "Shopify orders and GA4 purchases did not match",
+      description: "I found fewer purchases in Google Analytics 4 than orders in Shopify for the same reporting period. I compared the two sources using aligned dates and order exclusions, then treated consent and purchase event delivery as possible causes to investigate.",
+    },
   ],
+  // Project scope is agreed after discovery and depends on merchant requirements.
   deliverables: [
     { title: "Reusable storefront components", description: "Agreed Liquid sections, nested blocks, JSON templates and scoped CSS or JavaScript with merchant-editable controls." },
     { title: "Design-to-Shopify implementation", description: "Responsive implementation of approved Figma designs or agreed layouts, including mobile and interaction states." },
@@ -79,6 +92,16 @@ const content: ServiceContent = {
   // Link to the published source-backed showcase alongside existing evidence.
   "evidence": [
     {title:"Custom Shopify theme engineering",description:"Explore reusable Liquid sections, nested blocks, merchant-managed JSON templates and the actual reference source.",href:"/theme-engineering"},
+    {
+      title: "Shopify shipping and subscription checkout",
+      description: "See how mixed carts, subscription orders and shipping discounts were reviewed against final checkout charges.",
+      href: "/shipping-integration",
+    },
+    {
+      title: "Shopify and GA4 purchase reconciliation",
+      description: "Use sample data to compare the two purchase counts and see which reporting definitions to check.",
+      href: "/analytics-lab",
+    },
     {
       "title": "Custom homepage architecture",
       "description": "A modular Shopify homepage case study with responsive sections and theme-editor considerations.",

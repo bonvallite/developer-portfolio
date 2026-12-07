@@ -1,3 +1,9 @@
+## 2026-12-08 — Shopify troubleshooting examples
+
+- Draft portfolio change based on `b84e528`. Updated `app/shopify-developer/page.tsx`, `app/components/ServicePage.tsx` and `CHANGELOG.md`. Use the existing problems section to explain four investigations involving a mobile menu after a theme upgrade, duplicate stylesheet references, subscription shipping charges and Shopify versus GA4 purchase counts. Link the public shipping case study and sample-data analytics demo. Update the matching search and social descriptions so visitors can find the troubleshooting content. The shared heading accepts route-specific wording and defaults to the existing label on other service pages.
+- Validation passed for TypeScript, the production build, publication safety, 16 Python tests, six focused service tests and the rendered SEO, sitemap and crawler checks. Chromium verified all four examples in the initial HTML and at 320, 390 and 1366 px with JavaScript disabled. Checked mobile keyboard navigation to both evidence links and the default heading on another service route. The full Node suite passed 270 of 272 tests, with the same GSAP and design-system assertions failing on the untouched base.
+- Draft for review. Production publication requires approval.
+
 ## 2026-12-05 — PR #125 Hallmark refinement published (v1.16)
 
 - Owner explicitly authorised the documented residual Hallmark findings and production release on 5 December 2026. PR #125 merged into main as `f33ac3793d99404cfd6a5a4dd6e73ee7d3cd625b` (10 commits, 35 files; no content difference from approved candidate). Vercel Git integration published `dpl_3gLqUdXVvn58V5e74ujWBYJUWurz`, READY, exact merge SHA, both www.jrvallite.com and jrvallite.com assigned. Previous production reference `dpl_CJT6b3LZTV1yhaxgYfkBCWZGDsQR` / `e9f0dddf83c778a722a9d2b2031d99a34e973dac`; rollback availability not tested.
