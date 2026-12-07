@@ -152,6 +152,7 @@ assert.ok(b2bHtml.includes('href="/b2b-modernisation"'),
 // than source literals so the root Next.js branding suffix is counted.
 // Noindex résumé pages intentionally stay out of search and the sitemap.
 const auditedSnippets = [
+  ['/projects/shopify-local-delivery-gifts', 'Shopify Flow Gifts and Local Delivery', ['Shopify Flow', 'gift-with-purchase', 'local delivery']],
   // 29 Nov: public storefront case study uses the root brand suffix exactly once.
   ['/projects/storefront-engineering', 'Custom Shopify Storefront Engineering', ['Shopify', 'Liquid', 'navigation']],
   ['/', 'Shopify Developer, Ecommerce Management & CRO', ['Shopify', 'CRO', 'B2B']],
@@ -267,5 +268,16 @@ for (const route of ['/resume/ats/pdf', '/resume/classic/pdf']) {
   assert.ok(chooserHtml.includes('href="' + route + '"'),
     'Approved résumé choice missing: ' + route);
 }
+
+const localDeliveryStoryPath = '/projects/shopify-local-delivery-gifts';
+const localDeliveryStory = await readPage(localDeliveryStoryPath);
+const shopifyDeveloper = await readPage('/shopify-developer');
+assert.ok(xml.includes('<loc>https://www.jrvallite.com' + localDeliveryStoryPath + '</loc>'),
+  'Local delivery story must enter the production sitemap');
+assert.ok(shopifyDeveloper.includes('href="' + localDeliveryStoryPath + '"'),
+  'Shopify Developer page must link to the local delivery story');
+assert.equal(attr(findTag(localDeliveryStory, 'meta', 'property', 'og:type') || '', 'content'), 'article');
+assert.ok(localDeliveryStory.includes('What Shopify Support found in the three orders'),
+  'The support investigation must render as article content');
 
 console.log('Rendered metadata, original résumé retirement redirect, both approved downloads, crawler headers and sitemap regression: PASSED');

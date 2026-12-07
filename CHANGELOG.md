@@ -1,3 +1,22 @@
+## 2026-12-08 — Shopify local delivery gift case study
+
+- Draft PR #126. Added `app/projects/shopify-local-delivery-gifts/page.tsx` and `story.module.css`. The first-person story follows the three-order investigation, the platform restriction confirmed by Shopify Support, and the pre-checkout option to test. It explains how the theme’s promotion data and two gift mechanisms affect rollout. Production identifiers and the private Flow export are excluded. The article uses the existing portfolio palette and focus token.
+- Updated `app/shopify-developer/page.tsx`, `app/sitemap.ts` and `tests/seo-rendered-metadata.mjs`. Link the full story from the service page. Give it a self-canonical and article metadata, and include it in the production sitemap. Preview indexing continues to follow the site-wide preview header.
+- Passed production build and types, publication safety, focused service tests, rendered metadata and sitemap checks, and Chromium keyboard and reading layout checks at 320, 390 and 1366 px with JavaScript disabled. The full Node suite passed 270 of 272 tests. The two repeat failures are the GSAP and design-system assertions confirmed on the untouched base.
+- Portfolio draft for release review. The proposed gift change is untested on the live promotion.
+
+## 2026-12-08 — Local delivery gift automation example
+
+- Draft PR #126. Updated `app/shopify-developer/page.tsx`, `tests/service-expansion.test.mjs` and `CHANGELOG.md`. Lead the troubleshooting section with the local delivery gift issue and reflect it in the search and social descriptions. The supplied workflow starts when an order is created and uses Add order line item to amend qualifying orders. Shopify documents that orders using native local delivery cannot be edited. Adding the gift before checkout is an option to evaluate. [Order editing considerations](https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/considerations#shipping) and [Add order line item](https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-line-item).
+- The portfolio uses a generalised account of the issue. The original workflow is private. The six focused service tests, publication safety scan, Next.js build and type checks, and rendered SEO checks passed. Chromium confirmed the five examples and both evidence links at 320, 390 and 1366 px. The full Node suite again passed 270 of 272 tests with the same two assertions failing on the original base.
+- Portfolio draft for release review. The live promotion was not modified or tested.
+
+## 2026-12-08 — Shopify troubleshooting examples
+
+- Draft portfolio change based on `b84e528`. Updated `app/shopify-developer/page.tsx`, `app/components/ServicePage.tsx` and `CHANGELOG.md`. Use the existing problems section to explain four investigations involving a mobile menu after a theme upgrade, duplicate stylesheet references, subscription shipping charges and Shopify versus GA4 purchase counts. Link the public shipping case study and sample-data analytics demo. Update the matching search and social descriptions so visitors can find the troubleshooting content. The shared heading accepts route-specific wording and defaults to the existing label on other service pages.
+- Validation passed for TypeScript, the production build, publication safety, 16 Python tests, six focused service tests and the rendered SEO, sitemap and crawler checks. Chromium verified all four examples in the initial HTML and at 320, 390 and 1366 px with JavaScript disabled. Checked mobile keyboard navigation to both evidence links and the default heading on another service route. The full Node suite passed 270 of 272 tests, with the same GSAP and design-system assertions failing on the untouched base.
+- Draft for review. Production publication requires approval.
+
 ## 2026-12-05 — PR #125 Hallmark refinement published (v1.16)
 
 - Owner explicitly authorised the documented residual Hallmark findings and production release on 5 December 2026. PR #125 merged into main as `f33ac3793d99404cfd6a5a4dd6e73ee7d3cd625b` (10 commits, 35 files; no content difference from approved candidate). Vercel Git integration published `dpl_3gLqUdXVvn58V5e74ujWBYJUWurz`, READY, exact merge SHA, both www.jrvallite.com and jrvallite.com assigned. Previous production reference `dpl_CJT6b3LZTV1yhaxgYfkBCWZGDsQR` / `e9f0dddf83c778a722a9d2b2031d99a34e973dac`; rollback availability not tested.

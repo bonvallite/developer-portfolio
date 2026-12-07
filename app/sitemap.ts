@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/projects/storefront-engineering', '/css-lab', '/python-automation', '/data-extraction-automation', '/privacy',
     // Published engineering showcases are included in production only.
     ...(!isVercelPreview ? ['/theme-engineering'] : []),
-    ...(!isVercelPreview ? ['/projects/commerce-integration-engineering'] : []),
+    ...(!isVercelPreview ? ['/projects/commerce-integration-engineering', '/projects/shopify-local-delivery-gifts'] : []),
   ];
   return paths.map((path) => ({
     url: new URL(path, 'https://www.jrvallite.com').toString(),
