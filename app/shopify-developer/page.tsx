@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ServicePage, { type ServiceContent } from '../components/ServicePage';
 
 // Use the same route-specific summary for search and social sharing.
-const description = 'Shopify developer for custom Liquid themes, B2B and storefront troubleshooting. See examples involving mobile menus, checkout shipping and GA4 tracking.';
+const description = 'Shopify developer for Liquid themes, B2B and troubleshooting. See examples involving Shopify Flow gifts, local delivery, subscription shipping and GA4.';
 
 export const metadata: Metadata = {
   title: "Shopify Developer | Custom Themes, Liquid & B2B",
@@ -22,6 +22,10 @@ const content: ServiceContent = {
   // Public project links below provide context for the shipping and analytics examples.
   challengesHeading: "Shopify problems I’ve investigated",
   challenges: [
+    {
+      title: "Shopify Flow stopped adding free gifts to local delivery orders",
+      description: "A spend-threshold promotion used Shopify Flow to add free gift line items after checkout. Once we introduced Shopify’s native local delivery, eligible local orders stopped receiving the gift line. I traced the issue to Shopify’s order-editing restriction for that delivery method. Adding the gift to the cart before checkout is the alternative I identified for testing.",
+    },
     {
       title: "Mobile menu broke after a Shopify theme upgrade",
       description: "The updated Liquid header was still loading CSS and JavaScript bundles from the previous theme version. I traced the menu failure to that mismatch. I now check the header markup and its assets together during upgrade reviews.",

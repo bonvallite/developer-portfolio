@@ -5,11 +5,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const routes = ['shopify-developer', 'shopify-app-development', 'ecommerce-management', 'shopify-cro'];
-test('all service routes supply four challenges, four deliverables and five FAQs', () => {
+test('service routes supply their expected challenges, four deliverables and five FAQs', () => {
   for (const route of routes) {
     const source = read('app/' + route + '/page.tsx');
     const section = (start, end) => source.split(start)[1]?.split(end)[0] ?? '';
-    assert.equal((section('challenges: [', 'deliverables: [').match(/title:/g) ?? []).length, 4, route + ' challenges');
+    const expectedChallenges = route === 'shopify-developer' ? 5 : 4;
+    assert.equal((section('challenges: [', 'deliverables: [').match(/title:/g) ?? []).length, expectedChallenges, route + ' challenges');
     assert.equal((section('deliverables: [', 'questions: [').match(/title:/g) ?? []).length, 4, route + ' deliverables');
     assert.equal((section('questions: [', '"areas": [').match(/question:/g) ?? []).length, 5, route + ' FAQs');
     assert.match(source, /alternates:\s*\{ canonical:/, route + ' canonical');

@@ -1,3 +1,9 @@
+## 2026-12-08 — Local delivery gift automation example
+
+- Draft PR #126. Updated `app/shopify-developer/page.tsx`, `tests/service-expansion.test.mjs` and `CHANGELOG.md`. Lead the troubleshooting section with the local delivery gift issue and reflect it in the search and social descriptions. The supplied workflow starts when an order is created and uses Add order line item to amend qualifying orders. Shopify documents that orders using native local delivery cannot be edited. Adding the gift before checkout is an option to evaluate. [Order editing considerations](https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/considerations#shipping) and [Add order line item](https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-line-item).
+- The portfolio uses a generalised account of the issue. The original workflow is private. The six focused service tests, publication safety scan, Next.js build and type checks, and rendered SEO checks passed. Chromium confirmed the five examples and both evidence links at 320, 390 and 1366 px. The full Node suite again passed 270 of 272 tests with the same two assertions failing on the original base.
+- Portfolio draft for release review. The live promotion was not modified or tested.
+
 ## 2026-12-08 — Shopify troubleshooting examples
 
 - Draft portfolio change based on `b84e528`. Updated `app/shopify-developer/page.tsx`, `app/components/ServicePage.tsx` and `CHANGELOG.md`. Use the existing problems section to explain four investigations involving a mobile menu after a theme upgrade, duplicate stylesheet references, subscription shipping charges and Shopify versus GA4 purchase counts. Link the public shipping case study and sample-data analytics demo. Update the matching search and social descriptions so visitors can find the troubleshooting content. The shared heading accepts route-specific wording and defaults to the existing label on other service pages.
