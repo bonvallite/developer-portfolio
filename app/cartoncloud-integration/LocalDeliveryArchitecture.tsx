@@ -1,8 +1,10 @@
 import { ArrowDown, ArrowRight, Clock3, Cloud, Database, GitBranch, ShieldCheck, Truck, Workflow } from 'lucide-react';
+import LocalDeliveryMotion from './LocalDeliveryMotion';
 
-// 11 Dec 2026: public-safe, static architecture. Source-order lists describe
-// the same relationships as the visual arrows, with no added client JS, motion, live
-// credentials, merchant configuration or provider calls. The diagrams are
+// 11 Dec 2026: public-safe server-rendered architecture. Source-order lists
+// describe the same relationships as the visual arrows. Two small GSAP client
+// wrappers add optional fictional walkthroughs; no live credentials, merchant
+// configuration or provider calls. The diagrams are
 // logical responsibilities, not a timing trace or production topology.
 // Sentence-case labels, unboxed editorial technique rows and a static reading
 // order preserve hierarchy and reduce decorative density. Role=list restores
@@ -38,12 +40,12 @@ const techniques = [
   { title: 'Recoverable operations', detail: 'Retry transient failures within a bound, route exhausted retries to a dead-letter queue, and surface terminal policy failures for manual reconciliation.', icon: Cloud },
 ];
 
-function StageList({ stages }: { stages: ReadonlyArray<{ title: string; detail: string }> }) {
+function StageList({ stages, prefix }: { stages: ReadonlyArray<{ title: string; detail: string }>; prefix: 'local' | 'carrier' | 'milestone' }) {
   return (
     <ol className="cc-local-stages" role="list">
       {stages.map((stage, index) => (
-        <li key={stage.title}>
-          <span className="cc-local-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <li key={stage.title} data-local-stage={prefix + '-' + index}>
+          <span className="cc-local-step" data-local-marker aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <div><strong>{stage.title}</strong><p>{stage.detail}</p></div>
         </li>
       ))}
@@ -59,24 +61,25 @@ export default function LocalDeliveryArchitecture() {
           <h3 id="local-architecture-title">From checkout to the right delivery path</h3>
           <p>Conceptual architecture. Each branch has its own responsibilities; the standard shipping order remains the shared record.</p>
         </figcaption>
-        <div className="cc-local-node">
-          <Database size={24} aria-hidden="true" />
+        <LocalDeliveryMotion mode="routing">
+        <div className="cc-local-node" data-local-stage="checkout">
+          <Database size={24} data-local-marker aria-hidden="true" />
           <div><span className="cc-local-label">Shopify order</span><strong>Standard shipping at checkout</strong><p>Normal editing rules still apply. Existing promotional and staff workflows can operate independently.</p></div>
         </div>
         <ArrowDown className="cc-local-arrow" size={22} aria-hidden="true" />
-        <div className="cc-local-node cc-local-decision">
-          <Cloud size={26} aria-hidden="true" />
+        <div className="cc-local-node cc-local-decision" data-local-stage="route-gate">
+          <Cloud size={26} data-local-marker aria-hidden="true" />
           <div><span className="cc-local-label">Cloudflare Worker routing gate</span><strong>Check the current delivery address</strong><p>Before carrier submission, determine whether the order is in the approved local service area. Unverifiable addresses are deferred for review.</p></div>
         </div>
-        <p className="cc-local-branch-choice">Choose one path based on the current destination.</p>
+        <p className="cc-local-branch-choice" data-local-stage="route-review">Choose one path based on the current destination. If the address cannot be verified, stop for review.</p>
         <div className="cc-local-branches">
           <section className="cc-local-lane cc-local-lane-primary">
             <div className="cc-local-lane-head"><Truck size={22} aria-hidden="true" /><div><span className="cc-local-label">Approved destination</span><h4 id="local-path-title">Local delivery</h4></div></div>
-            <StageList stages={localStages}/>
+            <StageList stages={localStages} prefix="local"/>
           </section>
           <section className="cc-local-lane">
             <div className="cc-local-lane-head"><GitBranch size={22} aria-hidden="true" /><div><span className="cc-local-label">Other eligible destinations</span><h4 id="carrier-path-title">Carrier shipping</h4></div></div>
-            <StageList stages={carrierStages}/>
+            <StageList stages={carrierStages} prefix="carrier"/>
           </section>
         </div>
         <div className="cc-local-note">
@@ -84,10 +87,11 @@ export default function LocalDeliveryArchitecture() {
           <div><strong>Address changes are not a new delivery method.</strong><p>Signed order-update webhooks request fresh classification. Moves outside the local scope, conflicting event history, and changes after dispatch require operational review.</p></div>
         </div>
         <ArrowDown className="cc-local-arrow" size={22} aria-hidden="true" />
-        <div className="cc-local-node">
-          <Database size={24} aria-hidden="true" />
+        <div className="cc-local-node" data-local-stage="shared-order">
+          <Database size={24} data-local-marker aria-hidden="true" />
           <div><span className="cc-local-label">Shared order visibility</span><strong>Shopify order data and customer updates</strong><p>Use stored service, ETA and fulfilment status. The prepared Liquid notification content is designed to read these records. Actual email triggering and receipt must be validated.</p></div>
         </div>
+        </LocalDeliveryMotion>
       </figure>
 
       <figure className="cc-local-figure" aria-labelledby="local-milestone-title">
@@ -95,10 +99,11 @@ export default function LocalDeliveryArchitecture() {
           <h3 id="local-milestone-title">Staff action to verified delivery event</h3>
           <p>A repeatable sequence for genuine dispatch and completion, not an automatic promise that a parcel is moving.</p>
         </figcaption>
+        <LocalDeliveryMotion mode="milestones">
         <div className="cc-local-milestones">
-          <StageList stages={milestones}/>
-          <aside className="cc-local-recovery">
-            <ShieldCheck size={24} aria-hidden="true" />
+          <StageList stages={milestones} prefix="milestone"/>
+          <aside className="cc-local-recovery" data-local-stage="recovery">
+            <ShieldCheck size={24} data-local-marker aria-hidden="true" />
             <h4>Stop, retry or review</h4>
             <p>Acceptance into the queue is not proof of a completed write.</p>
             <dl>
@@ -110,9 +115,10 @@ export default function LocalDeliveryArchitecture() {
         </div>
         <ol className="cc-local-state-flow" role="list" aria-label="Delivery milestone order">
           <li>Fulfilled at dispatch<ArrowRight size={18} aria-hidden="true" /></li>
-          <li>Out for delivery<ArrowRight size={18} aria-hidden="true" /></li>
-          <li>Delivered after confirmation</li>
+          <li data-local-stage="state-out"><span data-local-marker>Out for delivery</span><ArrowRight size={18} aria-hidden="true" /></li>
+          <li data-local-stage="state-delivered"><span data-local-marker>Delivered after confirmation</span></li>
         </ol>
+        </LocalDeliveryMotion>
       </figure>
 
       <section className="cc-local-techniques">
