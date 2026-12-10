@@ -210,7 +210,8 @@
 
 /* 11 Dec 2026: local-delivery diagrams use the shared JRV palette and normal
  * document flow. Visual connectors are decorative; ordered lists retain the
- * sequence without CSS or JavaScript. No new motion or external assets.
+ * sequence without CSS or JavaScript. Optional GSAP playback animates only
+ * active markers; static state and readable text never depend on motion.
  * Editorial polish: unboxed figures and technique rows, sentence-case labels,
  * and a mobile branch split that never implies sequential delivery paths. */
 .cc-page .cc-local-architecture{display:grid;gap:32px;margin:36px 0;min-width:0}
@@ -264,3 +265,34 @@
 .cc-page .cc-local-jump{display:inline-flex;align-items:center;min-height:44px;color:var(--jrv-teal-light);text-decoration:underline;text-underline-offset:4px}
 .cc-page .cc-local-jump:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.cc-page .cc-local-jump{transition:none}}
+
+/* 11 Dec: optional walkthrough controls remain in normal document flow.
+ * GSAP owns short transform-only emphasis. CSS communicates the selected
+ * stage immediately, including reduced motion; no permanently running effect. */
+.cc-page .cc-local-trace{min-width:0}
+.cc-page .cc-local-trace-controls{display:grid;gap:12px;margin:0 0 28px;padding:18px 0;border-block:1px solid var(--jrv-border)}
+.cc-page .cc-local-trace-select{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--jrv-fg);font-size:.9375rem;font-weight:600}
+.cc-page .cc-local-trace-select select{min-width:0;max-width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface);color:var(--jrv-fg);font:inherit}
+.cc-page .cc-local-architecture .cc-local-trace-status{display:flex;align-items:flex-start;gap:10px;margin:0;min-height:3.3em}
+.cc-page .cc-local-trace-status strong{color:var(--jrv-fg);font-variant-numeric:tabular-nums}
+.cc-page .cc-local-trace-signal{flex:none;width:10px;height:10px;border-radius:50%;background:var(--jrv-teal);margin-top:.45rem}
+.cc-page .cc-local-trace-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cc-page .cc-local-trace-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;max-width:100%;border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface);color:var(--jrv-fg);font-size:.875rem;line-height:1.4;cursor:pointer}
+.cc-page .cc-local-trace-actions button:first-child:not(:disabled){border-color:var(--jrv-ember);color:var(--jrv-bg);background:var(--jrv-ember)}
+.cc-page .cc-local-trace-actions button:not(:disabled):hover{border-color:var(--jrv-teal)}
+.cc-page .cc-local-trace-actions button:disabled{color:var(--jrv-muted);cursor:default}
+.cc-page .cc-local-trace-actions button:focus-visible,.cc-page .cc-local-trace-select select:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+.cc-page .cc-local-architecture .cc-local-trace-caption{font-size:.8125rem;margin:0}
+.cc-page .cc-local-trace [data-local-active="true"]{outline:2px solid var(--jrv-teal);outline-offset:3px;border-radius:8px}
+.cc-page .cc-local-trace [data-local-active="true"] .cc-local-step{color:var(--jrv-bg);background:var(--jrv-teal);border-color:var(--jrv-teal)}
+.cc-page .cc-local-trace [data-local-stage="route-review"][data-local-active="true"],.cc-page .cc-local-trace [data-local-stage="recovery"][data-local-active="true"]{outline-color:var(--jrv-ember)}
+.cc-page .cc-local-trace [data-local-marker]{transform-origin:center}
+@media(max-width:760px){
+  .cc-page .cc-local-trace-select{align-items:stretch;flex-direction:column}
+  .cc-page .cc-local-trace-select select{width:100%}
+  .cc-page .cc-local-trace-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cc-page .cc-local-trace-actions button{min-width:0;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  .cc-page .cc-local-trace-actions button,.cc-page .cc-local-trace-select select{transition:none}
+}
