@@ -94,7 +94,9 @@ try {
     assert.equal(await local.locator('.cc-local-milestones .cc-local-stages li').count(), 5);
     assert.equal(await local.locator('.cc-local-state-flow li').count(), 3);
     assert.equal(await local.locator('.cc-local-technique').count(), 6);
-    assert.equal(await local.locator('button, form, input').count(), 0);
+    assert.equal(await local.locator('button').count(), 8);
+    assert.equal(await local.locator('select').count(), 2);
+    assert.equal(await local.locator('form, input').count(), 0);
     assert.ok(await local.getByText('Acceptance into the queue is not proof of a completed write.').isVisible());
     const layout = await local.locator('.cc-local-branches').evaluate(el => {
       const lanes = [...el.querySelectorAll('.cc-local-lane')].map(lane => lane.getBoundingClientRect());
@@ -106,6 +108,66 @@ try {
     assert.equal(layout.stacked, viewport.width <= 760);
     assert.equal(layout.overflow, false);
     assert.equal(await local.evaluate(el => el.scrollWidth > el.clientWidth + 2), false);
+    const routing = local.locator('[data-trace-mode="routing"]');
+    const milestone = local.locator('[data-trace-mode="milestones"]');
+    const play = routing.getByRole('button', { name: 'Play walkthrough' });
+    await routing.getByRole('combobox').waitFor();
+    // Hydration enables manual controls; wait for real interactive readiness.
+    await page.waitForFunction(() => !document.querySelector('[data-trace-mode="routing"] select')?.disabled);
+    assert.equal(await play.isDisabled(), viewport.name === 'mobile');
+    const next = routing.getByRole('button', { name: 'Next step' });
+    await next.focus();
+    assert.ok(await next.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'));
+    await page.keyboard.press('Enter');
+    await routing.locator('[data-local-stage="route-gate"][data-local-active="true"]').waitFor();
+    if (viewport.name !== 'mobile') {
+      // Check real GSAP transform activity, then cancellation on preference change.
+      await routing.getByRole('button', { name: 'Reset' }).click();
+      await play.click();
+      await page.waitForFunction(() => {
+        const signal = document.querySelector('[data-trace-mode="routing"] .cc-local-trace-signal');
+        return signal && getComputedStyle(signal).transform !== 'none';
+      }, null, { timeout: 1800 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.waitForFunction(() => document.querySelector('[data-trace-mode="routing"] button[aria-pressed]')?.getAttribute('aria-pressed') === 'false');
+      const stopped = await routing.locator('.cc-local-trace-status').innerText();
+      await page.waitForTimeout(1800);
+      assert.equal(await routing.locator('.cc-local-trace-status').innerText(), stopped);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.waitForFunction(() => !document.querySelector('[data-trace-mode="routing"] button[aria-pressed]')?.disabled);
+      assert.equal(await play.getAttribute('aria-pressed'), 'false');
+    }
+    // Branch isolation: carrier route highlights carrier only.
+    await routing.getByRole('combobox').selectOption({ label: 'Carrier shipping' });
+    await next.click();
+    await next.click();
+    await routing.locator('[data-local-stage="carrier-0"][data-local-active="true"]').waitFor();
+    assert.equal(await routing.locator('.cc-local-lane-primary [data-local-active="true"]').count(), 0);
+    await routing.getByRole('combobox').selectOption({ label: 'Address cannot be verified' });
+    await next.click();
+    await next.click();
+    await routing.locator('[data-local-stage="route-review"][data-local-active="true"]').waitFor();
+    assert.equal(await next.isDisabled(), true);
+    assert.equal(await routing.locator('.cc-local-lane [data-local-active="true"]').count(), 0);
+    assert.match(await routing.locator('.cc-local-trace-status').innerText(), /Neither delivery path is claimed/);
+    await milestone.getByRole('combobox').selectOption({ label: 'Conflicting or invalid request' });
+    const nextMilestone = milestone.getByRole('button', { name: 'Next step' });
+    for (let index = 0; index < 3; index++) await nextMilestone.click();
+    await milestone.locator('[data-local-stage="recovery"][data-local-active="true"]').waitFor();
+    assert.equal(await nextMilestone.isDisabled(), true);
+    assert.equal(await milestone.locator('.cc-local-state-flow [data-local-active="true"]').count(), 0);
+    assert.match(await milestone.locator('.cc-local-trace-status').innerText(), /No new delivery event is represented/);
+    await milestone.getByRole('combobox').selectOption({ label: 'Confirmed delivery request' });
+    for (let index = 0; index < 5; index++) await nextMilestone.click();
+    await milestone.locator('[data-local-stage="state-delivered"][data-local-active="true"]').waitFor();
+    assert.equal(await nextMilestone.isDisabled(), true);
+    assert.match(await milestone.locator('.cc-local-trace-status').innerText(), /Email receipt is a separate check/);
+    await routing.getByRole('button', { name: 'Reset' }).click();
+    await milestone.getByRole('button', { name: 'Reset' }).click();
+    assert.equal(await local.locator('[data-local-active="true"]').count(), 0);
+    for (const button of await local.locator('.cc-local-trace-actions button').all()) {
+      assert.ok(await button.evaluate(el => el.getBoundingClientRect().height >= 44), '44px motion control');
+    }
     // Save the actual local chapter, separately from the existing whole-page capture.
     await local.screenshot({ path: output + '/local-delivery-' + viewport.name + '.png', animations: 'disabled' });
 
