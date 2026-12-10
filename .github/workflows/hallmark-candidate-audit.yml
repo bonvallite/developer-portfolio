@@ -52,7 +52,7 @@ jobs:
           set +e
           if [ "$GITHUB_HEAD_REF" = "feature/local-delivery-engineering-case-study" ]; then
             route="/cartoncloud-integration"
-            sources=(app/cartoncloud-integration/page.tsx app/cartoncloud-integration/LocalDeliveryArchitecture.tsx app/cartoncloud-integration/cartoncloud-showcase.css app/cartoncloud-integration/IntegrationLab.tsx app/cartoncloud-integration/integration-lab.css app/globals.css)
+            sources=(app/cartoncloud-integration/page.tsx app/cartoncloud-integration/LocalDeliveryArchitecture.tsx app/cartoncloud-integration/LocalDeliveryMotion.tsx app/cartoncloud-integration/cartoncloud-showcase.css app/cartoncloud-integration/IntegrationLab.tsx app/cartoncloud-integration/integration-lab.css app/globals.css)
           else
             route="/"
             sources=(app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx)
