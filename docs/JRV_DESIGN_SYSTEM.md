@@ -226,3 +226,8 @@ Production browser audit run 47078623888 identified serious label-in-name, contr
 ### 3 December 2026 — Accessibility remediation published and verified
 
 Native text names for gallery controls and links, named keyboard-scroll regions, contrast corrections and existing JRV tokens are now published via PR #124 (`e0c7c3e`). Exact candidate CI and post-deployment browser audit 47084255596 passed. All 54 rendered samples across three engines and three widths reported zero axe violations; Lighthouse run 47084255310 met the 100 accessibility median target on all six routes on both device profiles. No root palette, brand assets or consent policy changes. See `docs/PRODUCTION_AUDIT.md` for evidence and limitations. This does not certify full WCAG conformance.
+
+
+### 11 December 2026 — Local Delivery case-study candidate
+
+The existing CartonCloud route gains a public-safe static architecture diagram, staff milestone sequence and technique cards. Use the existing canonical Obsidian, surface, Teal, Ember, foreground, muted and border tokens. Teal marks system paths; Ember marks routing decisions and recovery, with explicit text labels. Semantic figure captions and ordered lists provide the reading sequence independently of visual connectors; decorative icons are hidden from assistive technology. CSS Grid becomes a single column at narrow widths. No new colour token, brand exception, animation, media dependency or live request. Preserve the existing interactive studio and separate engineering route. Candidate browser/contrast/CI review pending; published v1.16 remains unchanged.
