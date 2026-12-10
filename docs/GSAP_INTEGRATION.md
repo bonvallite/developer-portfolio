@@ -1,8 +1,8 @@
 # GSAP integration — JRV portfolio
 
-**Updated:** 5 December 2026  
-**Status:** Hallmark Phase 6 motion refinements published through PR #125 (merge `f33ac37`, production `dpl_3gLqUdXVvn58V5e74ujWBYJUWurz` READY). Initial GSAP publication through PR #106 on 26 November 2026 (`7ec6d0c`) remains in history.  
-**Design system:** v1.16 published; v1.15 and earlier releases remain in history.
+**Updated:** 11 December 2026  
+**Status:** Published to JRV production: Hallmark Phase 6 motion refinements through PR #125 (merge `f33ac37`, production `dpl_3gLqUdXVvn58V5e74ujWBYJUWurz` READY). Initial GSAP publication through PR #106 on 26 November 2026 (`7ec6d0c`) remains in history.  
+**Design system:** v1.16 published; v1.15 and earlier releases remain in history. Local Delivery motion is a draft PR #127 candidate, not published.
 
 ## Official source and dependency versions
 
@@ -106,3 +106,11 @@ Preserve all existing GSAP dependency pins and scoped React ownership. Hero lead
 ## 5 December 2026 — Hallmark motion publication
 
 PR #125 published the previously documented Phase 6 changes without new GSAP dependencies. Exact candidate `a6245ffffbbee021c0fa0b7de8bb83f938961c65` passed the full portfolio browser suite 47424039212, including the dedicated GSAP and runtime reduced-motion assertions. Live cross-browser run 47426585886 passed all three engines with reduced motion enabled. This verifies the audited states, not full-motion smoothness on physical devices. No application code changed in this release-documentation commit.
+
+## 11 December 2026 — Local Delivery diagram walkthroughs (PR #127 candidate)
+
+Two page-local `LocalDeliveryMotion.tsx` client wrappers enhance the existing server-rendered `LocalDeliveryArchitecture.tsx` figures. The routing walkthrough follows one of local, carrier or address-review paths. The separate staff walkthrough follows dispatch, confirmed delivery, conflicting request or exhausted-retry paths. React owns the selected scenario, bounded step and explicit Play/Pause, Previous, Next and Reset controls. The selected node is outlined immediately; a short scoped GSAP timeline emphasises its marker and the control's current-stage cue. The cadence is illustrative, not a production queue delay. Playback never traverses a rejected path into a successful fulfilment event. No live request, notification, private configuration or customer data.
+
+Use the existing `gsap@3.15.1` and `@gsap/react@2.1.2` pins. `useGSAP`, `gsap.matchMedia()`, `revertOnUpdate` and cleanup of the local marker, preference listener and playback timer isolate motion from all other case studies. The static figures and semantic lists remain available without client JavaScript; controls are initially disabled until hydration. Reduced-motion visitors retain manual selection and state feedback without transforms or playback; a preference change stops playback and does not restart it automatically. No new plugin, scroll hijack, content hiding or dependencies. Official reference: [GSAP React](https://github.com/greensock/react), [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/).
+
+Source and browser coverage is added to the existing CartonCloud suites. Exact-head CI, responsive rendering, keyboard, runtime preference cancellation, failure paths and transform cleanup remain acceptance checks. Previous PR #127 run 48676557767 failed on two stale documentation assertions, and run 48676557863 reported Hallmark static 621 FAIL / 368 REFLEX / 23 WARN and rendered 1 FAIL / 11 REFLEX / 4 WARN. Those diagnostics apply to the earlier candidate, not this revision. No audit waiver or production release.
