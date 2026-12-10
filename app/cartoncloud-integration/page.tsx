@@ -13,6 +13,7 @@ import {
 // the rendered title budget, and describe integration scope without promising
 // complete order sync or measured delivery accuracy. The December follow-up
 // describes local-delivery orchestration without exposing private configuration.
+// The in-page link exposes the follow-up directly while retaining the original studio.
 export const metadata: Metadata = {
   title: 'Shopify CartonCloud Integration & Delivery App',
   description: 'Explore a Shopify and CartonCloud API integration using Cloudflare Workers for fulfilment, tracking and delivery estimates, with validation limits.',
@@ -91,6 +92,7 @@ export default function CartonCloudIntegrationCaseStudy() {
             <a href="#event-studio">Explore the interactive event studio <ArrowRight size={17} aria-hidden="true"/></a>
           </div>
           <p className="disclaimer">Illustrative architecture only. The event studio does not reproduce production payloads, secrets, client order identifiers, or a live Worker trace.</p>
+          <a href="#local-delivery-engineering" className="cc-local-jump">Read the local delivery engineering follow-up</a>
         </div>
       </section>
 
@@ -107,13 +109,13 @@ export default function CartonCloudIntegrationCaseStudy() {
           of the local fulfilment redesign. This is explanatory server-rendered
           content, not a production routing simulator or a merchant API client.
           Preserve the evidence boundary; no private thresholds or identifiers. */}
-      <section id="local-delivery-engineering" className="section container cc-challenges" style={{paddingTop:0}}>
-        <div className="section-head"><div><span className="overline">DECEMBER 2026 / ENGINEERING FOLLOW-UP</span><h2>Local delivery without sacrificing order flexibility<span className="dot">.</span></h2></div></div>
-        <p className="text-[var(--jrv-muted)] text-base leading-8 max-w-4xl">The constraint was not local delivery itself, but when Shopify permits an order to be changed. <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/considerations" className="underline underline-offset-4 text-[var(--jrv-teal-light)]">Shopify’s order-editing documentation</a> states that orders placed using its native Local Delivery method cannot be edited. That conflicted with a promotional workflow that needed to add complimentary products after checkout, as well as legitimate staff amendments before fulfilment.</p>
-        <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl mt-4">The <a href="https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-line-item" className="underline underline-offset-4 text-[var(--jrv-teal-light)]">Shopify Flow Add order line item action</a> operates on an existing order, not an active cart. Using native Local Delivery therefore blocked the required post-order gift additions. Moving gift selection into the cart was another possible approach, but would require a separate promotion implementation and would not restore general post-checkout editing. Nor could a native local order simply be converted to shipping later: Shopify also restricts changing delivery methods after purchase.</p>
-        <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl mt-4">Retaining standard shipping removes that specific native Local Delivery restriction, but does not remove Shopify’s other order-editing rules. It also creates a new engineering responsibility: preventing locally delivered orders from becoming external carrier consignments, and providing a distinct delivery lifecycle and appropriate customer communication. Native Local Delivery remains a sensible option for stores that do not need these amendments.</p>
+      <section id="local-delivery-engineering" className="section container" style={{paddingTop:0}}>
+        <div className="section-head"><div><h2>Local delivery without sacrificing order flexibility</h2></div></div>
+        <p className="cc-local-copy text-[var(--jrv-muted)] text-base leading-8"><a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/considerations" className="underline underline-offset-4 text-[var(--jrv-teal-light)]">Shopify’s order-editing documentation</a> states that orders placed using native Local Delivery cannot be edited. That blocked post-checkout promotional gift additions and staff amendments before fulfilment.</p>
+        <p className="cc-local-copy text-[var(--jrv-muted)] leading-8 mt-4">The <a href="https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-line-item" className="underline underline-offset-4 text-[var(--jrv-teal-light)]">Shopify Flow Add order line item action</a> needs an existing order. Moving gift selection into the cart would require a separate promotion implementation and would not restore general post-checkout editing. Shopify also restricts changing an order’s delivery method after purchase.</p>
         <h3 className="text-2xl mt-8 mb-4">My engineering decision</h3>
-        <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">I separated the checkout delivery method from the internal fulfilment classification. Rather than changing the platform’s native order method after purchase, I retained standard shipping and built an independent local-delivery lifecycle in the serverless integration. The aim was to preserve Shopify’s normal order-editing capability while keeping routing, delivery estimates and staff-controlled milestones consistent. The delayed classification does not convert the order to native Local Delivery or wait for a promotional workflow to finish. This replaces some of Shopify’s native convenience with a system that must be maintained, monitored and validated.</p>
+        <p className="cc-local-copy text-[var(--jrv-muted)] leading-8">I retained standard shipping and separated checkout from physical delivery classification. This preserves normal Shopify editing rules while adding a distinct local routing, estimate and staff-controlled lifecycle. Delayed classification neither converts the order nor depends on gift automation completion.</p>
+        <p className="cc-local-copy text-[var(--jrv-muted)] leading-8 mt-4">The trade-off is additional integration ownership: prevent local carrier consignments, monitor queues and validate customer updates. Native Local Delivery remains appropriate when post-checkout amendments are unnecessary.</p>
         <LocalDeliveryArchitecture/>
         <div className="border-t border-[var(--jrv-border)] mt-8 pt-6">
           <h3 className="text-2xl mb-3">Evidence and remaining acceptance tests</h3>
