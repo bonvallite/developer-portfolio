@@ -10,7 +10,8 @@ import {
 
 // 21 Nov crawl: keep CartonCloud, Shopify and delivery-app intent within
 // the rendered title budget, and describe integration scope without promising
-// complete order sync or measured delivery accuracy.
+// complete order sync or measured delivery accuracy. The December follow-up
+// describes local-delivery orchestration without exposing private configuration.
 export const metadata: Metadata = {
   title: 'Shopify CartonCloud Integration & Delivery App',
   description: 'Explore a Shopify and CartonCloud API integration using Cloudflare Workers for fulfilment, tracking and delivery estimates, with validation limits.',
@@ -99,6 +100,43 @@ export default function CartonCloudIntegrationCaseStudy() {
       <section className="section container">
         <div className="section-head"><div><span className="overline">04 / ENGINEERING CONTRIBUTION</span><h2>Built beyond the storefront<span className="dot">.</span></h2></div></div>
         <div className="quality-grid">{engineering.map(item => <article key={item.title}><item.icon size={26}/><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+      </section>
+
+      {/* December 2026 follow-up: independently written, public-safe account
+          of the local fulfilment redesign. This is explanatory server-rendered
+          content, not a production routing simulator or a merchant API client.
+          Preserve the evidence boundary; no private thresholds or identifiers. */}
+      <section id="local-delivery-engineering" className="section container cc-challenges" style={{paddingTop:0}}>
+        <div className="section-head"><div><span className="overline">DECEMBER 2026 / ENGINEERING FOLLOW-UP</span><h2>Local delivery without sacrificing order flexibility<span className="dot">.</span></h2></div></div>
+        <p className="text-[var(--jrv-muted)] text-base leading-8 max-w-4xl">The business needed to prepare and amend orders after checkout, including promotional gifts. In this workflow, Shopify’s native local delivery method restricted those edits. Treating nearby orders as ordinary carrier shipments would solve one problem but introduce another: incorrect logistics routing and customer delivery updates.</p>
+        <h3 className="text-2xl mt-8 mb-4">My engineering decision</h3>
+        <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">I separated the checkout delivery method from the internal fulfilment classification. Rather than changing the platform’s native order method after purchase, I retained standard shipping and built an independent local-delivery lifecycle in the serverless integration. The aim was to preserve Shopify’s normal order-editing capability while keeping routing, delivery estimates and staff-controlled milestones consistent.</p>
+        <div className="grid md:grid-cols-3 gap-4 mt-8">
+          <article className="border p-7">
+            <h3 className="text-xl">Protect the fulfilment boundary</h3>
+            <p className="text-[var(--jrv-muted)] leading-7 text-sm mt-3">Check the current delivery address against an approved service area. Exclude qualifying local orders from the carrier consignment path, and leave other destinations on their existing logistics route. If essential address data cannot be verified, defer the operation for review rather than guess.</p>
+          </article>
+          <article className="border p-7">
+            <h3 className="text-xl">Classify asynchronously</h3>
+            <p className="text-[var(--jrv-muted)] leading-7 text-sm mt-3">Use a delayed Cloudflare Queue job anchored to order creation, independently of individual promotion automations. Signed order-update webhooks request fresh validation; Shopify order tags and metafields expose the resulting classification and estimated delivery window without rewriting the order method.</p>
+          </article>
+          <article className="border p-7">
+            <h3 className="text-xl">Keep staff in control</h3>
+            <p className="text-[var(--jrv-muted)] leading-7 text-sm mt-3">Authenticated Shopify Flow actions request dispatch and delivery milestones only after staff confirm the physical event. The Worker checks current eligibility, fulfilment and event history before writing through the Shopify Admin GraphQL API. Sequential processing, bounded retries and a dead-letter queue support recovery; they do not guarantee exactly-once delivery.</p>
+          </article>
+        </div>
+        <h3 className="text-2xl mt-8 mb-4">One order lifecycle, separate responsibilities</h3>
+        <ol className="list-decimal pl-6 space-y-3 text-[var(--jrv-muted)] leading-7 max-w-4xl">
+          <li><strong className="text-[var(--jrv-fg)]">Checkout:</strong> retain standard shipping, so normal platform editing rules continue to apply.</li>
+          <li><strong className="text-[var(--jrv-fg)]">Routing and processing:</strong> keep approved local destinations out of the carrier path and classify them through deferred, authenticated processing.</li>
+          <li><strong className="text-[var(--jrv-fg)]">Order visibility:</strong> write the local service and estimated window to structured order data; prepare notification content to read that data rather than recalculate it.</li>
+          <li><strong className="text-[var(--jrv-fg)]">Physical fulfilment:</strong> allow explicit staff requests to record real milestones. Conflicting or ambiguous event histories require reconciliation.</li>
+        </ol>
+        <div className="border-t border-[var(--jrv-border)] mt-8 pt-6">
+          <h3 className="text-2xl mb-3">Evidence and remaining acceptance tests</h3>
+          <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">The operator reported deploying the queue and activating both staff workflows. Read-only Shopify API inspection corroborated the local classification, provider and estimated delivery fields on a sample of live orders while their standard shipping method was retained. The exact classification timing, actual post-checkout edit test, authenticated milestone execution, absence of carrier consignments and customer email receipt still require end-to-end validation. No measured time saving or revenue uplift is claimed.</p>
+          <p className="disclaimer">Public-safe account of the engineering decisions. Production implementation, service-area rules, credentials, workflow exports and customer records remain private.</p>
+        </div>
       </section>
 
       <section className="section container" style={{paddingTop:0}}>
