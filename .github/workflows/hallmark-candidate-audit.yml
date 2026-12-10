@@ -1,4 +1,5 @@
 # 4 Dec 2026: isolated, PR-only Hallmark diagnostic for the JRV candidate.
+# 11 Dec: retain the existing homepage target and audit the local-delivery case-study branch separately.
 # Pinned upstream checker, read-only contents, no deployment or analytics secrets.
 # A nonzero checker exit or unexecuted render is a finding, not a passing audit.
 name: Hallmark candidate audit
@@ -10,7 +11,7 @@ permissions:
   contents: read
 jobs:
   hallmark:
-    if: github.head_ref == 'design/hallmark-homepage-editorial-20261204' && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.head_ref == 'design/hallmark-homepage-editorial-20261204' || github.head_ref == 'feature/local-delivery-engineering-case-study') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -49,9 +50,16 @@ jobs:
           curl -fsS http://127.0.0.1:3100/ -o /dev/null
           checker=".hallmark-upstream/skills/hallmark/scripts/sloplint.mjs"
           set +e
-          node "$checker" app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx --genre editorial --scope page --json > artifacts/hallmark/static.json 2> artifacts/hallmark/static.stderr
+          if [ "$GITHUB_HEAD_REF" = "feature/local-delivery-engineering-case-study" ]; then
+            route="/cartoncloud-integration"
+            sources=(app/cartoncloud-integration/page.tsx app/cartoncloud-integration/LocalDeliveryArchitecture.tsx app/cartoncloud-integration/cartoncloud-showcase.css app/cartoncloud-integration/IntegrationLab.tsx app/cartoncloud-integration/integration-lab.css app/globals.css)
+          else
+            route="/"
+            sources=(app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx)
+          fi
+          node "$checker" "${sources[@]}" --genre editorial --scope page --json > artifacts/hallmark/static.json 2> artifacts/hallmark/static.stderr
           static_status=$?
-          node "$checker" --url http://127.0.0.1:3100/ --genre editorial --scope page --json > artifacts/hallmark/render.json 2> artifacts/hallmark/render.stderr
+          node "$checker" --url "http://127.0.0.1:3100$route" --genre editorial --scope page --json > artifacts/hallmark/render.json 2> artifacts/hallmark/render.stderr
           render_status=$?
           set -e
           node --input-type=module -e 'import {readFileSync} from "node:fs"; for (const phase of ["static","render"]) {const report=JSON.parse(readFileSync("artifacts/hallmark/"+phase+".json","utf8")); console.log("HALLMARK_"+phase.toUpperCase(),JSON.stringify(report.summary)); if(phase==="render"&&report.summary.render!=="ran") process.exitCode=1;}'
