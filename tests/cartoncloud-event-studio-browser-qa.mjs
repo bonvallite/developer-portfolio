@@ -77,6 +77,38 @@ try {
     await studio.getByRole('button', { name: 'Reset trace' }).click();
     await studio.getByRole('heading', { name: 'Shopify event received' }).waitFor();
 
+    // Local delivery is an explanatory server-rendered chapter, not a live
+    // simulator. Check that the jump link, both lanes and the milestone order
+    // are accessible and stay inside their layout at every sampled width.
+    const jump = page.getByRole('link', { name: 'Read the local delivery engineering follow-up' });
+    assert.equal(await jump.getAttribute('href'), '#local-delivery-engineering');
+    await jump.focus();
+    assert.ok(await jump.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'));
+    await page.keyboard.press('Enter');
+    assert.ok(page.url().endsWith('#local-delivery-engineering'));
+    const local = page.locator('#local-delivery-engineering');
+    await local.getByRole('heading', { name: 'Local delivery without sacrificing order flexibility' }).waitFor();
+    assert.equal(await local.locator('figure').count(), 2);
+    assert.equal(await local.locator('.cc-local-lane').count(), 2);
+    assert.equal(await local.locator('.cc-local-lane .cc-local-stages li').count(), 8);
+    assert.equal(await local.locator('.cc-local-milestones .cc-local-stages li').count(), 5);
+    assert.equal(await local.locator('.cc-local-state-flow li').count(), 3);
+    assert.equal(await local.locator('.cc-local-technique').count(), 6);
+    assert.equal(await local.locator('button, form, input').count(), 0);
+    assert.ok(await local.getByText('Acceptance into the queue is not proof of a completed write.').isVisible());
+    const layout = await local.locator('.cc-local-branches').evaluate(el => {
+      const lanes = [...el.querySelectorAll('.cc-local-lane')].map(lane => lane.getBoundingClientRect());
+      return { columns: getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,
+        overflow: el.scrollWidth > el.clientWidth + 2,
+        stacked: lanes[1].top > lanes[0].bottom - 1 };
+    });
+    assert.equal(layout.columns, viewport.width <= 760 ? 1 : 2);
+    assert.equal(layout.stacked, viewport.width <= 760);
+    assert.equal(layout.overflow, false);
+    assert.equal(await local.evaluate(el => el.scrollWidth > el.clientWidth + 2), false);
+    // Save the actual local chapter, separately from the existing whole-page capture.
+    await local.screenshot({ path: output + '/local-delivery-' + viewport.name + '.png', animations: 'disabled' });
+
     // The CTA remains accessible, private and responsive without sending email.
     const contact = page.locator('#integration-contact');
     await contact.getByRole('heading', { name: /Build the bridge/ }).waitFor();
