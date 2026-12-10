@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CaseStudyContext from '../components/CaseStudyContext';
 import IntegrationLab from './IntegrationLab';
+import LocalDeliveryArchitecture from './LocalDeliveryArchitecture';
 import './cartoncloud-showcase.css';
 import type { Metadata } from 'next';
 import {
@@ -113,27 +114,7 @@ export default function CartonCloudIntegrationCaseStudy() {
         <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl mt-4">Retaining standard shipping removes that specific native Local Delivery restriction, but does not remove Shopify’s other order-editing rules. It also creates a new engineering responsibility: preventing locally delivered orders from becoming external carrier consignments, and providing a distinct delivery lifecycle and appropriate customer communication. Native Local Delivery remains a sensible option for stores that do not need these amendments.</p>
         <h3 className="text-2xl mt-8 mb-4">My engineering decision</h3>
         <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">I separated the checkout delivery method from the internal fulfilment classification. Rather than changing the platform’s native order method after purchase, I retained standard shipping and built an independent local-delivery lifecycle in the serverless integration. The aim was to preserve Shopify’s normal order-editing capability while keeping routing, delivery estimates and staff-controlled milestones consistent. The delayed classification does not convert the order to native Local Delivery or wait for a promotional workflow to finish. This replaces some of Shopify’s native convenience with a system that must be maintained, monitored and validated.</p>
-        <div className="grid md:grid-cols-3 gap-4 mt-8">
-          <article className="border p-7">
-            <h3 className="text-xl">Protect the fulfilment boundary</h3>
-            <p className="text-[var(--jrv-muted)] leading-7 text-sm mt-3">Check the current delivery address against an approved service area. Exclude qualifying local orders from the carrier consignment path, and leave other destinations on their existing logistics route. If essential address data cannot be verified, defer the operation for review rather than guess.</p>
-          </article>
-          <article className="border p-7">
-            <h3 className="text-xl">Classify asynchronously</h3>
-            <p className="text-[var(--jrv-muted)] leading-7 text-sm mt-3">Use a delayed Cloudflare Queue job anchored to order creation, independently of individual promotion automations. Signed order-update webhooks request fresh validation; Shopify order tags and metafields expose the resulting classification and estimated delivery window without rewriting the order method.</p>
-          </article>
-          <article className="border p-7">
-            <h3 className="text-xl">Keep staff in control</h3>
-            <p className="text-[var(--jrv-muted)] leading-7 text-sm mt-3">Authenticated Shopify Flow actions request dispatch and delivery milestones only after staff confirm the physical event. The Worker checks current eligibility, fulfilment and event history before writing through the Shopify Admin GraphQL API. Sequential processing, bounded retries and a dead-letter queue support recovery; they do not guarantee exactly-once delivery.</p>
-          </article>
-        </div>
-        <h3 className="text-2xl mt-8 mb-4">One order lifecycle, separate responsibilities</h3>
-        <ol className="list-decimal pl-6 space-y-3 text-[var(--jrv-muted)] leading-7 max-w-4xl">
-          <li><strong className="text-[var(--jrv-fg)]">Checkout:</strong> retain standard shipping, so normal platform editing rules continue to apply.</li>
-          <li><strong className="text-[var(--jrv-fg)]">Routing and processing:</strong> keep approved local destinations out of the carrier path and classify them through deferred, authenticated processing.</li>
-          <li><strong className="text-[var(--jrv-fg)]">Order visibility:</strong> write the local service and estimated window to structured order data; prepare notification content to read that data rather than recalculate it.</li>
-          <li><strong className="text-[var(--jrv-fg)]">Physical fulfilment:</strong> allow explicit staff requests to record real milestones. Conflicting or ambiguous event histories require reconciliation.</li>
-        </ol>
+        <LocalDeliveryArchitecture/>
         <div className="border-t border-[var(--jrv-border)] mt-8 pt-6">
           <h3 className="text-2xl mb-3">Evidence and remaining acceptance tests</h3>
           <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">The operator reported deploying the queue and activating both staff workflows. Read-only Shopify API inspection corroborated the local classification, provider and estimated delivery fields on a sample of live orders while their standard shipping method was retained. The exact classification timing, actual post-checkout edit test, authenticated milestone execution, absence of carrier consignments and customer email receipt still require end-to-end validation. No measured time saving or revenue uplift is claimed.</p>
