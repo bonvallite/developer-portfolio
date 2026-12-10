@@ -79,3 +79,11 @@ The route-scoped visual presentation retains JRV obsidian, electric teal and emb
 ## Public showcase
 
 See [the CartonCloud case study](./app/cartoncloud-integration/page.tsx) in the Next.js portfolio, subject to deployment validation. All diagrams and terminology are independently reconstructed from the project description; no private implementation or live customer data is supplied.
+
+## December 2026: preserving order flexibility with local delivery orchestration
+
+Native Shopify Local Delivery restricts order editing, conflicting with post-checkout gift additions and staff amendments. Standard shipping avoids that specific restriction but requires an independent routing and delivery lifecycle. Cart-stage gift selection was considered as a distinct alternative; it would not restore general order editing. See [Shopify order-editing considerations](https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/considerations) and [Add order line item](https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-order-line-item).
+
+The conceptual architecture in `LocalDeliveryArchitecture.tsx` shows standard shipping checkout, fresh-address routing, independent deferred classification, local and carrier branches, shared Shopify order data, explicit staff milestone requests, revalidation, serial processing and recovery. These are explanatory diagrams, not a trace. The implementation uses semantic ordered lists, headings and figures, decorative SVG icons and responsive CSS Grid with existing JRV tokens. No extra JavaScript, motion, media, credentials or network calls are required.
+
+Engineering techniques: separation of concerns; signed webhooks and event-driven queues; structured metafield contract; authenticated staff intent; defensive lifecycle transitions; bounded retries and dead-letter review. At-least-once processing does not guarantee exactly-once effects. Read-only order data corroborated local classification while shipping was retained; exact timing, live editability, carrier exclusion, milestone writes and email receipt remain acceptance checks. Private thresholds, endpoints, schemas, exports and customer records remain outside the public portfolio.
