@@ -1,9 +1,12 @@
 import { ArrowDown, ArrowRight, Clock3, Cloud, Database, GitBranch, ShieldCheck, Truck, Workflow } from 'lucide-react';
 
 // 11 Dec 2026: public-safe, static architecture. Source-order lists describe
-// the same relationships as the visual arrows, with no JS, animation, live
+// the same relationships as the visual arrows, with no added client JS, motion, live
 // credentials, merchant configuration or provider calls. The diagrams are
 // logical responsibilities, not a timing trace or production topology.
+// Sentence-case labels, unboxed editorial technique rows and a static reading
+// order preserve hierarchy and reduce decorative density. Role=list restores
+// Safari list semantics when CSS removes native markers.
 const localStages = [
   { title: 'Exclude from carrier routing', detail: 'An eligible local destination must not create an external consignment.' },
   { title: 'Defer classification', detail: 'A Cloudflare Queue job is anchored to the original order time. Gift processing and staff edits remain independent.' },
@@ -29,7 +32,7 @@ const milestones = [
 const techniques = [
   { title: 'Separation of concerns', detail: 'Checkout eligibility is not the same as the physical delivery provider. Retain standard shipping without converting the order later.', icon: GitBranch },
   { title: 'Event-driven orchestration', detail: 'Authenticated webhooks and delayed jobs keep post-order processing independent. A job reads current data instead of trusting a stale event snapshot.', icon: Clock3 },
-  { title: 'Structured data contract', detail: 'Order metafields carry the delivery provider, service classification, estimated window and milestone state. Liquid reads the stored estimate rather than calculating another one.', icon: Database },
+  { title: 'Structured data contract', detail: 'Order metafields carry the delivery provider, service classification, estimated window and milestone state. The prepared Liquid template reads the stored estimate rather than calculating another one.', icon: Database },
   { title: 'Trust boundaries', detail: 'Signed Shopify events, scoped API access and authenticated staff requests separate incoming events from authorised mutations.', icon: ShieldCheck },
   { title: 'Defensive state transitions', detail: 'Check existing fulfilment events and physical readiness, reject conflicting history, and serialise processing to reduce duplicate writes. At-least-once delivery is not exactly-once.', icon: Workflow },
   { title: 'Recoverable operations', detail: 'Retry transient failures within a bound, route exhausted retries to a dead-letter queue, and surface terminal policy failures for manual reconciliation.', icon: Cloud },
@@ -58,20 +61,21 @@ export default function LocalDeliveryArchitecture() {
         </figcaption>
         <div className="cc-local-node">
           <Database size={24} aria-hidden="true" />
-          <div><span className="cc-local-label">SHOPIFY / ORDER</span><strong>Standard shipping at checkout</strong><p>Normal editing rules still apply. Existing promotional and staff workflows can operate independently.</p></div>
+          <div><span className="cc-local-label">Shopify order</span><strong>Standard shipping at checkout</strong><p>Normal editing rules still apply. Existing promotional and staff workflows can operate independently.</p></div>
         </div>
         <ArrowDown className="cc-local-arrow" size={22} aria-hidden="true" />
         <div className="cc-local-node cc-local-decision">
           <Cloud size={26} aria-hidden="true" />
-          <div><span className="cc-local-label">CLOUDFLARE WORKER / ROUTING GATE</span><strong>Check the current delivery address</strong><p>Before carrier submission, determine whether the order is in the approved local service area. Unverifiable addresses are deferred for review.</p></div>
+          <div><span className="cc-local-label">Cloudflare Worker routing gate</span><strong>Check the current delivery address</strong><p>Before carrier submission, determine whether the order is in the approved local service area. Unverifiable addresses are deferred for review.</p></div>
         </div>
+        <p className="cc-local-branch-choice">Choose one path based on the current destination.</p>
         <div className="cc-local-branches">
-          <section className="cc-local-lane cc-local-lane-primary" aria-labelledby="local-path-title">
-            <div className="cc-local-lane-head"><Truck size={22} aria-hidden="true" /><div><span className="cc-local-label">APPROVED DESTINATION</span><h4 id="local-path-title">Local delivery</h4></div></div>
+          <section className="cc-local-lane cc-local-lane-primary">
+            <div className="cc-local-lane-head"><Truck size={22} aria-hidden="true" /><div><span className="cc-local-label">Approved destination</span><h4 id="local-path-title">Local delivery</h4></div></div>
             <StageList stages={localStages}/>
           </section>
-          <section className="cc-local-lane" aria-labelledby="carrier-path-title">
-            <div className="cc-local-lane-head"><GitBranch size={22} aria-hidden="true" /><div><span className="cc-local-label">OTHER ELIGIBLE DESTINATIONS</span><h4 id="carrier-path-title">Carrier shipping</h4></div></div>
+          <section className="cc-local-lane">
+            <div className="cc-local-lane-head"><GitBranch size={22} aria-hidden="true" /><div><span className="cc-local-label">Other eligible destinations</span><h4 id="carrier-path-title">Carrier shipping</h4></div></div>
             <StageList stages={carrierStages}/>
           </section>
         </div>
@@ -82,7 +86,7 @@ export default function LocalDeliveryArchitecture() {
         <ArrowDown className="cc-local-arrow" size={22} aria-hidden="true" />
         <div className="cc-local-node">
           <Database size={24} aria-hidden="true" />
-          <div><span className="cc-local-label">SHARED ORDER VISIBILITY</span><strong>Shopify order data and customer updates</strong><p>Use stored service, ETA and fulfilment status. The appropriate Liquid notification content reads these records; actual email triggering and receipt must be validated.</p></div>
+          <div><span className="cc-local-label">Shared order visibility</span><strong>Shopify order data and customer updates</strong><p>Use stored service, ETA and fulfilment status. The prepared Liquid notification content is designed to read these records. Actual email triggering and receipt must be validated.</p></div>
         </div>
       </figure>
 
@@ -104,16 +108,18 @@ export default function LocalDeliveryArchitecture() {
             </dl>
           </aside>
         </div>
-        <div className="cc-local-state-flow" aria-label="Delivery milestone order">
-          <span>Fulfilled at dispatch</span><ArrowRight size={18} aria-hidden="true" /><span>Out for delivery</span><ArrowRight size={18} aria-hidden="true" /><span>Delivered after confirmation</span>
-        </div>
+        <ol className="cc-local-state-flow" role="list" aria-label="Delivery milestone order">
+          <li>Fulfilled at dispatch<ArrowRight size={18} aria-hidden="true" /></li>
+          <li>Out for delivery<ArrowRight size={18} aria-hidden="true" /></li>
+          <li>Delivered after confirmation</li>
+        </ol>
       </figure>
 
-      <section className="cc-local-techniques" aria-labelledby="local-techniques-title">
+      <section className="cc-local-techniques">
         <h3 id="local-techniques-title">Engineering techniques behind the solution</h3>
         <div className="cc-local-technique-grid">
           {techniques.map(({ title, detail, icon: Icon }) => (
-            <div key={title} className="cc-local-technique"><Icon size={23} aria-hidden="true" /><h4>{title}</h4><p>{detail}</p></div>
+            <div key={title} className="cc-local-technique"><Icon size={23} aria-hidden="true" /><div><h4>{title}</h4><p>{detail}</p></div></div>
           ))}
         </div>
       </section>
