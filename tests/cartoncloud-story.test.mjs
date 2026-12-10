@@ -102,3 +102,37 @@ test('local delivery chapter preserves Shopify constraints, evidence and separat
   assert.match(localCss, /cc-local-branches::before\{display:none\}/);
   assert.match(localCss, /cc-local-jump:focus-visible/);
 });
+
+
+test('local delivery walkthrough uses scoped GSAP without hiding the underlying server diagram', () => {
+  const architecture = read('app/cartoncloud-integration/LocalDeliveryArchitecture.tsx');
+  const motion = read('app/cartoncloud-integration/LocalDeliveryMotion.tsx');
+  assert.match(architecture, /<LocalDeliveryMotion mode="routing">/);
+  assert.match(architecture, /<LocalDeliveryMotion mode="milestones">/);
+  assert.match(motion, /^'use client';/);
+  assert.match(motion, /gsap\.registerPlugin\(useGSAP\)/);
+  assert.match(motion, /gsap\.timeline/);
+  assert.match(motion, /gsap\.matchMedia\(\)/);
+  assert.match(motion, /prefers-reduced-motion: no-preference/);
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(motion, /revertOnUpdate: true/);
+  assert.match(motion, /media\.revert\(\)/);
+  assert.match(motion, /window\.clearTimeout\(timer\)/);
+  assert.match(motion, /preference\.removeEventListener\('change', sync\)/);
+  assert.match(motion, /Math\.min\(index \+ 1, last\)/);
+  assert.match(motion, /if \(step >= last\)/);
+  assert.match(motion, /aria-live=\{playing \? 'off' : 'polite'\}/);
+  assert.match(motion, /disabled=\{!ready \|\| reduced\}/);
+  assert.match(motion, /Address cannot be verified/);
+  assert.match(motion, /Neither delivery path is claimed/);
+  assert.match(motion, /No new delivery event is represented/);
+  assert.match(motion, /No successful write is represented/);
+  assert.doesNotMatch(motion, /fetch\(|XMLHttpRequest|sendBeacon|localStorage|ScrollTrigger|ScrollSmoother|opacity:\s*0|visibility:\s*'hidden'|https?:\/\//);
+  const targets = new Set([...architecture.matchAll(/data-local-stage="([^"]+)"/g)].map(match => match[1]));
+  for (const [prefix, count] of [['local', 4], ['carrier', 4], ['milestone', 5]]) {
+    for (let index = 0; index < count; index++) targets.add(prefix + '-' + index);
+  }
+  for (const match of motion.matchAll(/\['([a-z-]+\d*)', '/g)) {
+    assert.ok(targets.has(match[1]), 'Walkthrough stage has a server-rendered node: ' + match[1]);
+  }
+});
