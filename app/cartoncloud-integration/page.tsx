@@ -107,7 +107,8 @@ export default function CartonCloudIntegrationCaseStudy() {
 
       {/* December 2026 follow-up: independently written, public-safe account
           of the local fulfilment redesign. This is explanatory server-rendered
-          content, not a production routing simulator or a merchant API client.
+          content with optional GSAP walkthroughs, not a production routing
+          simulator or a merchant API client.
           Preserve the evidence boundary; no private thresholds or identifiers. */}
       <section id="local-delivery-engineering" className="section container" style={{paddingTop:0}}>
         <div className="section-head"><div><h2>Local delivery without sacrificing order flexibility</h2></div></div>
