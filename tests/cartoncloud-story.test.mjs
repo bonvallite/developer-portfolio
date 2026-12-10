@@ -72,3 +72,33 @@ test('public illustrations do not connect to merchant systems or introduce media
   assert.match(routeCss, /max-width:490px/);
   assert.doesNotMatch(studioCss + routeCss, /https?:\/\/|url\(/);
 });
+
+
+// 11 Dec: independently authored local-delivery architecture, no live requests.
+test('local delivery chapter preserves Shopify constraints, evidence and separate responsibilities', () => {
+  const architecture = read('app/cartoncloud-integration/LocalDeliveryArchitecture.tsx');
+  const chapter = page.split('id="local-delivery-engineering"')[1].split('<span className="overline">05 / EVIDENCE & QA')[0];
+  assert.match(page, /href="#local-delivery-engineering"/);
+  assert.match(chapter, /native Local Delivery cannot be edited/);
+  assert.match(chapter, /Add order line item action/);
+  assert.match(chapter, /standard shipping/);
+  assert.match(chapter, /neither converts the order nor depends on gift automation completion/);
+  assert.match(chapter, /still require end-to-end validation/);
+  assert.match(chapter, /<LocalDeliveryArchitecture\/>/);
+  assert.match(architecture, /Choose one path based on the current destination/);
+  assert.match(architecture, /Exclude from carrier routing/);
+  assert.match(architecture, /CartonCloud consignment/);
+  assert.match(architecture, /Acceptance into the queue is not proof of a completed write/);
+  assert.match(architecture, /At-least-once delivery is not exactly-once/);
+  assert.match(architecture, /Customer notification receipt is a separate acceptance check/);
+  assert.match(architecture, /<ol className="cc-local-state-flow" role="list"/);
+  assert.match(architecture, /<ol className="cc-local-stages" role="list"/);
+  assert.doesNotMatch(architecture, /['"]use client['"]|fetch\(|XMLHttpRequest|sendBeacon|localStorage|https?:\/\//);
+  assert.doesNotMatch(chapter + architecture, /\.workers\.dev|\.myshopify\.com|gid:\/\/shopify\/[A-Za-z]+\/\d+|PA_REQUEST_/i);
+  const localCss = routeCss.slice(routeCss.indexOf('/* 11 Dec 2026: local-delivery'));
+  assert.doesNotMatch(localCss, /#[0-9a-f]{3,8}\b|transition:\s*all|@keyframes/i);
+  assert.match(localCss, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(localCss, /max-width:760px/);
+  assert.match(localCss, /cc-local-branches::before\{display:none\}/);
+  assert.match(localCss, /cc-local-jump:focus-visible/);
+});
