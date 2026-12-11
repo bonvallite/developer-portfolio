@@ -33,7 +33,7 @@ function addMetric(
   }, start);
   timeline.fromTo(number, { color: muted }, {
     ...timing, color: ember ? teal : endColour, duration: ember ? duration * 0.45 : duration,
-    clearProps: ember ? undefined : 'color',
+    ...(!ember && { clearProps: 'color' }),
   }, start);
   if (ember) timeline.to(number, {
     ...timing, color: endColour, duration: duration * 0.55, clearProps: 'color',
@@ -157,7 +157,7 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
             const ember = bar.classList.contains('is-ember');
             timeline.fromTo(bar, { backgroundColor: muted }, {
               ...timing, backgroundColor: teal, duration: ember ? duration * 0.45 : duration,
-              clearProps: ember ? undefined : 'backgroundColor',
+              ...(!ember && { clearProps: 'backgroundColor' }),
             }, index * stagger);
             if (ember) timeline.to(bar, {
               ...timing, backgroundColor: getComputedStyle(bar).backgroundColor,
@@ -201,9 +201,9 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
               const [start, end] = selection
                 ? [stages[selection.previous], stages[selection.selected]]
                 : time < transition ? [100, 75] : [75, 100];
-              const elapsed = selection ? time : time % transition;
+              const elapsed = selection || time < transition ? time : time - transition;
               const progress = Math.min(elapsed / transition, 1);
-              const value = !selection && time === transition * 2 ? 100 : gsap.utils.interpolate(start, end, progress);
+              const value = gsap.utils.interpolate(start, end, progress);
               price.textContent = String(Math.round(value));
             },
           }, 0);
