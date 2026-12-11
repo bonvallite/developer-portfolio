@@ -11,18 +11,20 @@ import LocalDeliveryMotion from './LocalDeliveryMotion';
 // Safari list semantics when CSS removes native markers.
 // Hallmark follow-up: branch conditions follow their headings; concise technique
 // summaries avoid repeating the full architecture and milestone descriptions.
+// Routing node captions are intentionally compact; the milestone walkthrough,
+// engineering techniques and technical documentation retain the detail.
 const localStages = [
-  { title: 'Exclude from carrier routing', detail: 'An eligible local destination must not create an external consignment.' },
-  { title: 'Defer classification', detail: 'A Cloudflare Queue job is anchored to the original order time. Gift processing and staff edits remain independent.' },
-  { title: 'Refresh and classify', detail: 'Re-read the order, validate its destination, and write the internal delivery service and estimated window to Shopify.' },
-  { title: 'Staff-controlled fulfilment', detail: 'Only a genuine dispatch or delivery can be requested by staff. The checkout method remains standard shipping.' },
+  { title: 'Exclude from carrier routing', detail: 'No external consignment for eligible local orders.' },
+  { title: 'Defer classification', detail: 'Queue from order creation, independently of gifts and edits.' },
+  { title: 'Refresh and classify', detail: 'Revalidate the address; save classification and ETA in Shopify.' },
+  { title: 'Staff-controlled fulfilment', detail: 'Record only genuine staff-confirmed dispatch and delivery.' },
 ];
 
 const carrierStages = [
-  { title: 'Preserve existing shipping path', detail: 'Eligible non-local orders continue through the original carrier integration.' },
-  { title: 'CartonCloud consignment', detail: 'The fulfilment workflow submits shipping information to the external logistics provider.' },
-  { title: 'Receive carrier events', detail: 'The integration maps tracking and delivery updates back into the Shopify order context.' },
-  { title: 'Shopify status and estimates', detail: 'Order records and customer-facing content reflect the carrier delivery pathway.' },
+  { title: 'Preserve existing shipping path', detail: 'Keep the existing carrier integration for eligible orders.' },
+  { title: 'CartonCloud consignment', detail: 'Submit eligible fulfilment to the logistics provider.' },
+  { title: 'Receive carrier events', detail: 'Map tracking and delivery events to Shopify.' },
+  { title: 'Shopify status and estimates', detail: 'Update order status and delivery estimates.' },
 ];
 
 const milestones = [
@@ -61,19 +63,19 @@ export default function LocalDeliveryArchitecture() {
       <figure className="cc-local-figure" aria-labelledby="local-architecture-title">
         <figcaption>
           <h3 id="local-architecture-title">From checkout to the right delivery path</h3>
-          <p>Conceptual architecture. Each branch has its own responsibilities; the standard shipping order remains the shared record.</p>
+          <p>Conceptual paths sharing one standard shipping order.</p>
         </figcaption>
         <LocalDeliveryMotion mode="routing">
         <div className="cc-local-node" data-local-stage="checkout">
           <Database size={24} data-local-marker aria-hidden="true" />
-          <div><span className="cc-local-label">Shopify order</span><strong>Standard shipping at checkout</strong><p>Normal editing rules still apply. Existing promotional and staff workflows can operate independently.</p></div>
+          <div><span className="cc-local-label">Shopify order</span><strong>Standard shipping at checkout</strong><p>Normal editing rules and independent promotional workflows.</p></div>
         </div>
         <ArrowDown className="cc-local-arrow" size={22} aria-hidden="true" />
         <div className="cc-local-node cc-local-decision" data-local-stage="route-gate">
           <Cloud size={26} data-local-marker aria-hidden="true" />
-          <div><span className="cc-local-label">Cloudflare Worker routing gate</span><strong>Check the current delivery address</strong><p>Before carrier submission, determine whether the order is in the approved local service area. Unverifiable addresses are deferred for review.</p></div>
+          <div><span className="cc-local-label">Cloudflare Worker routing gate</span><strong>Check the current delivery address</strong><p>Validate local eligibility before carrier submission.</p></div>
         </div>
-        <p className="cc-local-branch-choice" data-local-stage="route-review">Choose one path based on the current destination. If the address cannot be verified, stop for review.</p>
+        <p className="cc-local-branch-choice" data-local-stage="route-review">Choose one path based on the current destination. Unverifiable addresses require review.</p>
         <div className="cc-local-branches">
           <section className="cc-local-lane cc-local-lane-primary">
             <div className="cc-local-lane-head"><Truck size={22} aria-hidden="true" /><div><h4 id="local-path-title">Local delivery</h4><p className="cc-local-lane-caption">Approved destination</p></div></div>
@@ -86,12 +88,12 @@ export default function LocalDeliveryArchitecture() {
         </div>
         <div className="cc-local-note">
           <ShieldCheck size={22} aria-hidden="true" />
-          <div><strong>Address changes are not a new delivery method.</strong><p>Signed order-update webhooks request fresh classification. Moves outside the local scope, conflicting event history, and changes after dispatch require operational review.</p></div>
+          <div><strong>Address changes are not a new delivery method.</strong><p>Signed order-update webhooks request fresh classification. Review moves outside scope, conflicts and post-dispatch changes.</p></div>
         </div>
         <ArrowDown className="cc-local-arrow" size={22} aria-hidden="true" />
         <div className="cc-local-node" data-local-stage="shared-order">
           <Database size={24} data-local-marker aria-hidden="true" />
-          <div><span className="cc-local-label">Shared order visibility</span><strong>Shopify order data and customer updates</strong><p>Use stored service, ETA and fulfilment status. The prepared Liquid notification content is designed to read these records. Actual email triggering and receipt must be validated.</p></div>
+          <div><span className="cc-local-label">Shared order visibility</span><strong>Shopify order data and customer updates</strong><p>Prepared Liquid content reads stored service, ETA and status. Email triggering and receipt remain unverified.</p></div>
         </div>
         </LocalDeliveryMotion>
       </figure>
