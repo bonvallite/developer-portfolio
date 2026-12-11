@@ -96,10 +96,17 @@ try {
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
     assert.equal(await campaign.locator('ol > li').count(), 3, size.name + ': campaign stages');
     assert.ok((await campaign.textContent()).includes('Store-wide result, not campaign-attributed revenue'));
-    const campaignLink = campaign.getByRole('link', {name:'Explore ecommerce management'});
+    const campaignLink = campaign.getByRole('link', {name:'Ecommerce management', exact:true});
     assert.equal(await campaignLink.getAttribute('href'), '/ecommerce-management');
     const campaignRect = await campaignLink.boundingBox();
     assert.ok(campaignRect && campaignRect.height >= 44, size.name + ': campaign target');
+    // Measure the actual text range, not the padded link box, for wrapping.
+    const campaignLinkLines = await campaignLink.evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length;
+    });
+    assert.equal(campaignLinkLines, 1, size.name + ': campaign link remains on one line');
     assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': campaign fits viewport');
 
     // Separate flagship: don't replace the original CartonCloud case study

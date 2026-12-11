@@ -211,7 +211,8 @@ export default function Home() {
 
       {/* 11 Dec 2026: additive commercial case study, separate from the four
           engineering flagships. Keep the outcome store-wide and qualified;
-          no client identity, private figures, source or new tracking. */}
+          no client identity, private figures, source or new tracking.
+          Keep the service link concise to fit the narrowest supported viewport. */}
       <section className="jrv2-section jrv2-campaign" id="black-friday-case-study" aria-labelledby="jrv2-campaign-title">
         <div className="jrv2-wrap jrv2-lab-layout">
           <div className="jrv2-lab-copy">
@@ -219,7 +220,7 @@ export default function Home() {
             <p>In November 2026, our team focused on one premium beef range instead of a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
             <p className="jrv2-campaign-result">Highest recorded sales month</p>
             <p>November ranked first for total store sales in the historical Shopify reporting period reviewed.</p>
-            <Link className="jrv2-campaign-link" href="/ecommerce-management">Explore ecommerce management</Link>
+            <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
             <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Client identity and commercial figures are withheld.</p>
           </div>
           <div className="jrv2-campaign-strategy">

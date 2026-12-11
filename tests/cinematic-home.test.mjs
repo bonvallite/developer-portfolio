@@ -306,6 +306,8 @@ test('Black Friday case study has a scoped strategy and qualified outcome', () =
   assert.match(section, /aria-labelledby="jrv2-campaign-title"/);
   assert.match(section, /one premium beef range/);
   assert.match(section, /Highest recorded sales month/);
+  assert.match(section, /href="\/ecommerce-management">Ecommerce management<\/Link>/);
+  assert.match(css, /\.jrv2-campaign-strategy h3\{[^}]*margin:0 0 16px/);
   assert.match(section, /Store-wide result, not campaign-attributed revenue/);
   assert.match(section, /Client identity and commercial figures are withheld/);
   assert.equal((section.match(/<li>/g) ?? []).length, 3);
