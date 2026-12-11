@@ -139,15 +139,18 @@ try {
     await check(label,async()=>{
       assert.equal((await page.goto(origin+'/projects/black-friday-case-study',{waitUntil:'load',timeout:45000}))?.status(),200);
       const campaign=page.locator('#black-friday-case-study');
-      // The diagram remains selectable with reduced motion; both device
-      // previews receive one phase and the price remains a fictional index.
-      const phase=campaign.locator('[data-campaign-motion-group="phases"]');
-      await phase.getByRole('button',{name:'30 November',exact:true}).click();
-      assert.equal(await phase.locator('[data-campaign-preview]').getByText('Last day of the campaign').count(),2);
-      const release=campaign.locator('[data-campaign-motion-group="rollout"]');
-      await release.getByRole('button',{name:'Show stage: Public launch',exact:true}).click();
-      assert.equal(await release.locator('[data-campaign-price-readout]').textContent(),'75');
-      assert.equal(await campaign.locator('[data-campaign-replay]:visible').count(),0);
+      // A pull request also audits the previous production deployment. Its
+      // legacy disclosures still receive the same checks until release.
+      const hasStoryboard=await campaign.locator('[data-campaign-preview]').count()>0;
+      if(candidate || hasStoryboard){
+        const phase=campaign.locator('[data-campaign-motion-group="phases"]');
+        await phase.getByRole('button',{name:'30 November',exact:true}).click();
+        assert.equal(await phase.locator('[data-campaign-preview]').getByText('Last day of the campaign').count(),2);
+        const release=campaign.locator('[data-campaign-motion-group="rollout"]');
+        await release.getByRole('button',{name:'Show stage: Public launch',exact:true}).click();
+        assert.equal(await release.locator('[data-campaign-price-readout]').textContent(),'75');
+        assert.equal(await campaign.locator('[data-campaign-replay]:visible').count(),0);
+      }
       const template=campaign.locator('[data-campaign-demo="template"]');
       await template.locator('summary').click();
       const cyber=template.getByRole('button',{name:'Cyber Monday',exact:true});
@@ -162,9 +165,10 @@ try {
       for(const summary of await campaign.locator('.jrv2-campaign-methodology-detail summary').all()) await summary.click();
       assert.equal(await campaign.locator('.jrv2-campaign-daily-data tbody tr:visible').count(),30);
       await page.addScriptTag({content:axe.source});
-      const result=await page.evaluate(async()=>{
+      const result=await page.evaluate(async hasStoryboard=>{
         const a=await window.axe.run('#black-friday-case-study',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
-        const selectors=['.jrv2-campaign-result [data-campaign-number]','.jrv2-campaign-lead dd>span','.jrv2-campaign-context dd [data-campaign-number]','.jrv2-campaign-intro .jrv2-campaign-primary','.jrv2-campaign-intro .jrv2-campaign-link','.jrv2-campaign-daily-chart .jrv2-campaign-chart-note','.jrv2-campaign-methodology-detail summary','[data-campaign-demo="template"] button[aria-pressed="true"]','[data-campaign-demo="template"] button[aria-pressed="false"]'];
+        const selectors=[hasStoryboard?'.jrv2-campaign-result [data-campaign-number]':'.jrv2-campaign-result',
+          '.jrv2-campaign-lead dd>span',hasStoryboard?'.jrv2-campaign-context dd [data-campaign-number]':'.jrv2-campaign-context dd strong','.jrv2-campaign-intro .jrv2-campaign-primary','.jrv2-campaign-intro .jrv2-campaign-link','.jrv2-campaign-daily-chart .jrv2-campaign-chart-note','.jrv2-campaign-methodology-detail summary','[data-campaign-demo="template"] button[aria-pressed="true"]','[data-campaign-demo="template"] button[aria-pressed="false"]'];
         const rgb=s=>s.match(/[\d.]+/g)?.map(Number)||[];
         const luminance=a=>a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
         const contrast=selectors.map(selector=>{
@@ -183,7 +187,7 @@ try {
           return {selector,ratio:Math.round((Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)*100)/100};
         });
         return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),contrast,overflow:document.documentElement.scrollWidth>innerWidth+3};
-      });
+      },hasStoryboard);
       console.log('CAMPAIGN_EXPANDED '+JSON.stringify({width:viewport.width,...result}));
       assert.equal(result.violations.filter(v=>v.impact==='serious'||v.impact==='critical').length,0,'Expanded campaign serious/critical violations');
       assert.ok(result.contrast.every(v=>v.ratio!==null&&v.ratio>=4.5),'Sampled solid-surface text contrast: '+JSON.stringify(result.contrast));
