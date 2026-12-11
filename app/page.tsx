@@ -81,15 +81,15 @@ const campaignIndex = [
 ] as const;
 const campaignShares = [
   {label:'Selected product range', value:69.1, basis:'of monthly net sales'},
-  {label:'Campaign period, 16–30 Nov', value:64.5, basis:'of monthly total sales'},
+  {label:'Campaign period, 16 to 30 Nov', value:64.5, basis:'of monthly total sales'},
   {label:'First-time customers', value:62.0, basis:'of monthly total sales'},
   {label:'Black Friday to Cyber Monday', value:22.7, basis:'of monthly total sales'},
 ] as const;
 const campaignStages = [
   {date:'Early November', title:'Build anticipation', detail:'Email-first early access to one selected premium range.'},
   {date:'16 November', title:'Launch the range', detail:'Dedicated collection, focused offer and storefront merchandising.'},
-  {date:'17–26 November', title:'Sustain demand', detail:'Product education, curated selections and campaign reminders.'},
-  {date:'27–30 November', title:'Close the campaign', detail:'Black Friday through Cyber Monday, with final-day reminders.'},
+  {date:'17 to 26 November', title:'Sustain demand', detail:'Product education, curated selections and campaign reminders.'},
+  {date:'27 to 30 November', title:'Close the campaign', detail:'Black Friday through Cyber Monday, with final-day reminders.'},
 ] as const;
 
 // Open service summaries link to the existing detailed service routes.
@@ -293,7 +293,7 @@ export default function Home() {
             </figure>
           </div>
           <div className="jrv2-campaign-analysis">
-            <div><h3>Traffic and conversion</h3><p>Sessions grew 12.3% month on month, while online store conversion improved from 0.49% to 1.21%. The 16–30 November window converted at 1.47%.</p></div>
+            <div><h3>Traffic and conversion</h3><p>Sessions grew 12.3% month on month, while online store conversion improved from 0.49% to 1.21%. The 16 to 30 November window converted at 1.47%.</p></div>
             <div><h3>Range focus and basket value</h3><p>Nine of the ten highest-net-sales products came from the selected range. Its top three cuts generated 42.8% of net sales. Average order value rose 29.4% on the comparable Shopify reporting basis.</p></div>
           </div>
           <figure className="jrv2-campaign-strategy" data-campaign-motion-group="journey">
