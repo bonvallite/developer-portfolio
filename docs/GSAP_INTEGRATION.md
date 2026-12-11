@@ -151,6 +151,10 @@ The shared CampaignCaseStudy now includes ten independently replayed figures. Fo
 
 Retain the same ten GSAP figure groups and two local-state simulations. Methodology disclosures do not own animations; their readable server content remains reachable without JavaScript. Refine percentage rendering to contiguous text and extend existing browser checks to distinguish commercial context metrics from the two email metrics, plus native methodology disclosure and expanded-state accessibility. Animation lifecycle and dependencies are unchanged. Previous candidate built successfully, but rendered SEO assertions blocked its full browser suite; revised exact-head checks remain pending.
 
+### Approved next campaign motion revision (11 December 2026)
+
+[Campaign animation specification](CAMPAIGN_ANIMATION_SPEC.md) authorises a future scoped count-up and diagram enhancement with accessible static final values. Existing production motion remains unchanged until implementation and QA. The earlier decorative-only rule describes the current implementation, not the approved future revision.
+
 ## 11 December 2026 — Black Friday case study animation enhancements
 
 The shared `CampaignCaseStudy` renders complete final-state markup on both routes. `CampaignVisuals` reserves the final digit width, exposes the verified value to assistive technology throughout playback and marks its animated duplicate as hidden from assistive technology. The daily data table stays stable as a reference. Calendars and schematic diagrams retain visible dates and labels. Common-scale case study bars are decorative comparisons, with their values exposed as ordinary text. The period chart uses normalised SVG strokes for the three non-overlapping windows and a text legend sourced from the same values.

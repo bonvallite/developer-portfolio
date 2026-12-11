@@ -1,3 +1,8 @@
+## 2026-12-11 — Approved campaign animation specification
+
+- Target: JRV portfolio documentation. Record approved storyboard, exact public metrics, timing, colour roles, accessibility and release criteria in `docs/CAMPAIGN_ANIMATION_SPEC.md`; link from `AGENTS.md`, `docs/JRV_DESIGN_SYSTEM.md` and `docs/GSAP_INTEGRATION.md`.
+- Documentation only; no runtime code, dependencies, Shopify settings or metrics changed. Standalone mock-ups, inline implementation comments, runtime implementation and browser validation remain pending. Existing documentation read before append; remote verification follows commit.
+
 ## 2026-12-11 — Campaign release-readiness and evidence disclosure refinement (PR #129 candidate)
 
 - Target: portfolio feature branch, parent `99f9909`. Vercel preview READY at that commit. [Portfolio checks 48747685615](https://github.com/bonvallite/developer-portfolio/actions/runs/48747685615) passed 276 Node / 16 Python tests, build and source checks; rendered SEO metric assertion failed and dependent browser QA was skipped. Address likely fragmented dynamic percentage labels with one text expression and strengthen rendered HTML assertions to exclude script payloads and normalise React comments. Fix stale context-metric locator to test four commercial and two email metrics separately. [Accessibility/cross-browser 48747685670](https://github.com/bonvallite/developer-portfolio/actions/runs/48747685670) passed 21 candidate samples with zero axe violations. Extend the candidate-only audit to expanded template, rollout, daily table and methodology states, keyboard selection, eight computed text-contrast samples per viewport, no overflow, runtime errors or pre-consent tracking.
