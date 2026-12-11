@@ -9,6 +9,8 @@ import LocalDeliveryMotion from './LocalDeliveryMotion';
 // Sentence-case labels, unboxed editorial technique rows and a static reading
 // order preserve hierarchy and reduce decorative density. Role=list restores
 // Safari list semantics when CSS removes native markers.
+// Hallmark follow-up: branch conditions follow their headings; concise technique
+// summaries avoid repeating the full architecture and milestone descriptions.
 const localStages = [
   { title: 'Exclude from carrier routing', detail: 'An eligible local destination must not create an external consignment.' },
   { title: 'Defer classification', detail: 'A Cloudflare Queue job is anchored to the original order time. Gift processing and staff edits remain independent.' },
@@ -32,12 +34,12 @@ const milestones = [
 ];
 
 const techniques = [
-  { title: 'Separation of concerns', detail: 'Checkout eligibility is not the same as the physical delivery provider. Retain standard shipping without converting the order later.', icon: GitBranch },
-  { title: 'Event-driven orchestration', detail: 'Authenticated webhooks and delayed jobs keep post-order processing independent. A job reads current data instead of trusting a stale event snapshot.', icon: Clock3 },
-  { title: 'Structured data contract', detail: 'Order metafields carry the delivery provider, service classification, estimated window and milestone state. The prepared Liquid template reads the stored estimate rather than calculating another one.', icon: Database },
-  { title: 'Trust boundaries', detail: 'Signed Shopify events, scoped API access and authenticated staff requests separate incoming events from authorised mutations.', icon: ShieldCheck },
-  { title: 'Defensive state transitions', detail: 'Check existing fulfilment events and physical readiness, reject conflicting history, and serialise processing to reduce duplicate writes. At-least-once delivery is not exactly-once.', icon: Workflow },
-  { title: 'Recoverable operations', detail: 'Retry transient failures within a bound, route exhausted retries to a dead-letter queue, and surface terminal policy failures for manual reconciliation.', icon: Cloud },
+  { title: 'Separation of concerns', detail: 'Retain standard shipping; classify physical delivery separately.', icon: GitBranch },
+  { title: 'Event-driven orchestration', detail: 'Queue work independently and revalidate current order data before processing.', icon: Clock3 },
+  { title: 'Structured data contract', detail: 'Store service, provider, ETA and milestone state in metafields.', icon: Database },
+  { title: 'Trust boundaries', detail: 'Verify webhook signatures, API scopes and explicit staff intent.', icon: ShieldCheck },
+  { title: 'Defensive state transitions', detail: 'Reject conflicts and reduce duplicate writes. At-least-once delivery is not exactly-once.', icon: Workflow },
+  { title: 'Recoverable operations', detail: 'Bound retries, isolate exhausted jobs and reconcile terminal failures.', icon: Cloud },
 ];
 
 function StageList({ stages, prefix }: { stages: ReadonlyArray<{ title: string; detail: string }>; prefix: 'local' | 'carrier' | 'milestone' }) {
@@ -74,11 +76,11 @@ export default function LocalDeliveryArchitecture() {
         <p className="cc-local-branch-choice" data-local-stage="route-review">Choose one path based on the current destination. If the address cannot be verified, stop for review.</p>
         <div className="cc-local-branches">
           <section className="cc-local-lane cc-local-lane-primary">
-            <div className="cc-local-lane-head"><Truck size={22} aria-hidden="true" /><div><span className="cc-local-label">Approved destination</span><h4 id="local-path-title">Local delivery</h4></div></div>
+            <div className="cc-local-lane-head"><Truck size={22} aria-hidden="true" /><div><h4 id="local-path-title">Local delivery</h4><p className="cc-local-lane-caption">Approved destination</p></div></div>
             <StageList stages={localStages} prefix="local"/>
           </section>
           <section className="cc-local-lane">
-            <div className="cc-local-lane-head"><GitBranch size={22} aria-hidden="true" /><div><span className="cc-local-label">Other eligible destinations</span><h4 id="carrier-path-title">Carrier shipping</h4></div></div>
+            <div className="cc-local-lane-head"><GitBranch size={22} aria-hidden="true" /><div><h4 id="carrier-path-title">Carrier shipping</h4><p className="cc-local-lane-caption">Other eligible destinations</p></div></div>
             <StageList stages={carrierStages} prefix="carrier"/>
           </section>
         </div>
