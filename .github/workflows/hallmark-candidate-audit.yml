@@ -59,7 +59,7 @@ jobs:
             sources=(app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx app/components/CampaignMotion.tsx)
           fi
           if [ "$GITHUB_HEAD_REF" = "feature/black-friday-performance-story" ]; then
-            sources+=(app/components/CampaignCaseStudy.tsx app/projects/black-friday-case-study/page.tsx)
+            sources+=(app/components/CampaignCaseStudy.tsx app/components/CampaignExamples.tsx app/projects/black-friday-case-study/page.tsx)
           fi
           node "$checker" "${sources[@]}" --genre editorial --scope page --json > artifacts/hallmark/static.json 2> artifacts/hallmark/static.stderr
           static_status=$?

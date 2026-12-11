@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CampaignMotion from './CampaignMotion';
+import { CampaignTemplatePreview, CampaignRolloutPreview } from './CampaignExamples';
 
 // 11 December 2026: one server-rendered source for the full homepage section
 // and the dedicated case study. Keep all historical evidence and diagrams
@@ -89,6 +90,20 @@ const campaignContext = [
   {label:'Contribution to the year', value:'25.5%', note:'Share of trailing 12-month total sales'},
 ] as const;
 
+// Verified Shopify daily total sales, 1 to 30 November, Brisbane time.
+// Each day's value is rounded to the nearest integer with the month's
+// highest day (30 November) = 100. The source financial amounts stay private.
+const campaignDailyIndex = [94,50,10,12,16,19,21,0,69,35,47,13,20,17,58,62,28,42,39,46,29,39,89,52,65,74,68,45,93,100] as const;
+
+// Klaviyo November form values: aggregate submissions divided by aggregate
+// views for the two desktop/mobile forms in each stage. These are event
+// rates, not deduplicated subscribers. Counts, form IDs and audience data
+// are not published. Rates are rounded to one decimal for presentation.
+const campaignFormRates = [
+  {label:'Early access',value:5.3},
+  {label:'Public campaign',value:4.7},
+] as const;
+
 const campaignChapters = [
   {id:'campaign-strategy', label:'Launch strategy'},
   {id:'campaign-templates', label:'Curated templates'},
@@ -99,7 +114,7 @@ const campaignChapters = [
 
 export default function CampaignCaseStudy({ standalone = false }: { standalone?: boolean }) {
   // Maintain one H1 on the dedicated page and a valid subordinate outline
-  // inside the homepage. Both placements share all eight motion groups.
+  // inside the homepage. Both placements share all ten motion groups.
   // Keep the compact header separate from the numbered semantic chapters.
   const StoryTitle = standalone ? 'h1' : 'h2';
   const ChapterTitle = standalone ? 'h2' : 'h3';
@@ -227,6 +242,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 </li>)}
               </ol>
             </figure>
+            <CampaignTemplatePreview phases={campaignHeroPhases} />
           </div>
           </section>
           <section className="jrv2-campaign-chapter" id="campaign-acquisition">
@@ -294,6 +310,30 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 </div>
               </figure>
             </div>
+            <CampaignRolloutPreview inputs={campaignRolloutInputs} />
+            <div className="jrv2-campaign-acquisition-evidence">
+              <figure className="jrv2-campaign-chart" data-campaign-motion-group="form-rates">
+                <figcaption className="jrv2-campaign-figure-head">Campaign sign-up form performance</figcaption>
+                <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay form performance">Replay</button>
+                <p className="jrv2-campaign-chart-note">Klaviyo form submissions divided by form views, across desktop and mobile campaign forms. Chart scale: 0 to 10%.</p>
+                <ul className="jrv2-campaign-bars" role="list">
+                  {campaignFormRates.map(item => <li key={item.label}>
+                    <div><span>{item.label}</span><strong>{item.value.toFixed(1)}%</strong></div>
+                    <span className="jrv2-campaign-track" aria-hidden="true"><span className="jrv2-campaign-fill is-record" style={{width:(item.value / 10 * 100) + '%'}} data-campaign-bar /></span>
+                  </li>)}
+                </ul>
+                <p className="jrv2-campaign-evidence-note">Combined submission rate: 4.8%. Repeat views and submissions are possible; this is not a unique-subscriber count.</p>
+              </figure>
+              <div className="jrv2-campaign-email-evidence">
+                <DetailTitle>Email campaign evidence</DetailTitle>
+                <p>Matching campaign emails included early access, non-opener retargeting, product education, launch announcements and final-day reminders. The reviewed sends averaged the following delivery-weighted rates.</p>
+                <dl className="jrv2-campaign-context-metrics">
+                  <div><dt>Open rate</dt><dd><strong>34.1%</strong><span>Unique opens per delivered message, weighted across sends</span></dd></div>
+                  <div><dt>Click rate</dt><dd><strong>1.4%</strong><span>Unique clicks per delivered message, weighted across sends</span></dd></div>
+                </dl>
+                <p>These measures describe engagement, not incremental sales or distinct people reached across the campaign.</p>
+              </div>
+            </div>
           </div>
           </section>
           <section className="jrv2-campaign-chapter" id="campaign-results">
@@ -327,6 +367,39 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               </ul>
             </figure>
           </div>
+          {/* Actual daily totals converted to a rounded peak-day index.
+              The accessible table remains usable without JavaScript. */}
+          <figure className="jrv2-campaign-chart jrv2-campaign-daily-chart" data-campaign-motion-group="daily">
+            <figcaption className="jrv2-campaign-figure-head">November sales trajectory</figcaption>
+            <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay daily sales chart">Replay</button>
+            <p className="jrv2-campaign-chart-note">Store-wide daily total sales. 30 November, the highest day of the month, is indexed to 100. Values are rounded; an index of zero does not necessarily mean zero sales.</p>
+            <div className="jrv2-campaign-daily-plot" aria-hidden="true">
+              {campaignDailyIndex.map((value,index) => <span key={index} className={'jrv2-campaign-daily-slot ' + (index < 15 ? 'is-before' : index < 26 ? 'is-main' : 'is-weekend')}>
+                <span className="jrv2-campaign-daily-column" style={{height:value + '%'}} data-campaign-column />
+              </span>)}
+            </div>
+            <div className="jrv2-campaign-daily-axis" aria-hidden="true"><span>1 Nov</span><span>16 Nov</span><span>30 Nov</span></div>
+            <ul className="jrv2-campaign-daily-key" role="list">
+              <li><span className="jrv2-campaign-period-key is-before" aria-hidden="true"/>1 to 15 Nov: before public launch</li>
+              <li><span className="jrv2-campaign-period-key is-main" aria-hidden="true"/>16 to 26 Nov: main campaign</li>
+              <li><span className="jrv2-campaign-period-key is-weekend" aria-hidden="true"/>27 to 30 Nov: final weekend</li>
+            </ul>
+            <dl className="jrv2-campaign-milestones">
+              <div><dt>Public launch / 16 Nov</dt><dd>62</dd></div>
+              <div><dt>Black Friday / 27 Nov</dt><dd>68</dd></div>
+              <div><dt>Cyber Monday / 30 Nov</dt><dd>100</dd></div>
+            </dl>
+            <details className="jrv2-campaign-disclosure jrv2-campaign-daily-data">
+              <summary>View all 30 daily index values</summary>
+              <table>
+                <caption>Daily sales index, November 2026 (peak day = 100)</caption>
+                <thead><tr><th scope="col">Day</th><th scope="col">Sales index</th><th scope="col">Period</th></tr></thead>
+                <tbody>{campaignDailyIndex.map((value,index) => <tr key={index}>
+                  <th scope="row">{index + 1} Nov</th><td>{value}</td><td>{index < 15 ? 'Before launch' : index < 26 ? 'Main campaign' : 'Final weekend'}</td>
+                </tr>)}</tbody>
+              </table>
+            </details>
+          </figure>
           {/* Additional evidence uses verified relative figures only.
               Period shares form a partition; growth factors do not. */}
           <div className="jrv2-campaign-charts jrv2-campaign-extra-charts">
@@ -376,8 +449,9 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <p>Reporting definitions and the limits of the outcome claims.</p></div>
             </div>
           <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
+          <p className="jrv2-campaign-note">Additional evidence: Shopify daily total sales for 1 to 30 November; Klaviyo form and matching campaign-email reports for November. The daily index uses the month's highest day as 100, not the October monthly baseline. Form rates aggregate event counts by phase; email rates weight each matching send by delivery count. Neither is a deduplicated audience or a causal estimate.</p>
           <div className="jrv2-campaign-analysis jrv2-campaign-lessons">
-            <div><DetailTitle>Measurement boundaries</DetailTitle><p>First-time purchasers are not new email subscribers. Verified sign-up conversion, email-attributed revenue, repeat purchases and profitability are not established by these sales comparisons. The public promotion did not require a promo code; individual orders could still use codes.</p></div>
+            <div><DetailTitle>Measurement boundaries</DetailTitle><p>First-time purchasers are not new email subscribers. The separately verified form submission and email engagement rates do not establish unique subscriber growth, incremental revenue, repeat purchases or profitability. The public promotion did not require a promo code; individual orders could still use codes.</p></div>
             <div><DetailTitle>Post-campaign priorities</DetailTitle><p>The November review identified customer retention, checkout reliability, shipping-rule validation, gift economics and catalogue housekeeping as follow-up priorities. These are opportunities for subsequent work, not claims that all issues were resolved during the campaign.</p></div>
           </div>
           </section>

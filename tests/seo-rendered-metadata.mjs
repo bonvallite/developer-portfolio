@@ -97,9 +97,9 @@ assert.equal((integratedHome.match(/class="jrv2-case-heading"/g) || []).length, 
 const campaignPage = await readPage('/projects/black-friday-case-study');
 assert.ok(integratedHome.includes('href="/projects/black-friday-case-study"'));
 for(const html of [integratedHome,campaignPage]){
-  for(const group of ['sales','shares','journey','phases','access','rollout','periods','factors']) assert.ok(html.includes('data-campaign-motion-group="'+group+'"'));
+  for(const group of ['sales','shares','journey','phases','access','rollout','periods','factors','daily','form-rates']) assert.ok(html.includes('data-campaign-motion-group="'+group+'"'));
   for(const id of ['campaign-strategy','campaign-templates','campaign-acquisition','campaign-results','campaign-methodology']) assert.ok(html.includes('id="'+id+'"'));
-  for(const value of ['+227.4%','+149.2%','+29.4%','69.1%','64.5%','38.0%','82.8%','93.5%','25.5%']) assert.ok(html.includes(value));
+  for(const value of ['+227.4%','+149.2%','+29.4%','69.1%','64.5%','38.0%','82.8%','93.5%','25.5%','5.3%','4.7%','4.8%','34.1%','1.4%']) assert.ok(html.includes(value));
 }
 assert.doesNotMatch(attr(findTag(campaignPage,'meta','name','robots') || '','content'),/noindex/i);
 const integratedLab = await readPage('/projects/commerce-integration-engineering');

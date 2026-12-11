@@ -643,3 +643,58 @@
 @media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{font-size:clamp(1.875rem,5vw,3rem)}.jrv2-campaign-intro .jrv2-campaign-lead{padding-block-start:12px;border-block-start:1px solid var(--jrv-border)}}
 @media(max-width:700px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{padding-inline-start:0}.jrv2-campaign-acquisition{gap:32px}.jrv2-campaign-context-metrics{gap:16px}.jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:0}.jrv2-campaign-period-legend li>div{grid-template-columns:minmax(0,1fr);gap:4px}.jrv2-campaign-period-legend small{grid-column:1}}
 @media(forced-colors:active){.jrv2-campaign-intro{background:Canvas}.jrv2-campaign-brand:focus-visible{outline-color:Highlight}.jrv2-campaign-period-track{border:1px solid CanvasText}.jrv2-campaign-period-fill,.jrv2-campaign-period-key{forced-color-adjust:none;background:CanvasText!important;border:1px solid Canvas}.jrv2-campaign-period-fill.is-main,.jrv2-campaign-period-key.is-main{background:Highlight!important}}
+
+/* 11 Dec 2026: verified daily indices and email evidence, plus optional
+   native disclosure demos. Keep all visual charts static-first, labels
+   readable and controls keyboard-accessible. The original eight figures
+   and design tokens remain intact. No interactive control contacts a shop. */
+.jrv2-campaign-acquisition-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start;min-width:0}
+.jrv2-campaign-evidence-note{grid-column:1/-1;color:var(--jrv-muted);font-size:.875rem;line-height:1.6;margin:16px 0 0;max-width:60ch}
+.jrv2-campaign-email-evidence{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;min-width:0}
+.jrv2-campaign-email-evidence h3,.jrv2-campaign-email-evidence h4{font-size:1.25rem;line-height:1.3;margin:0 0 12px;color:var(--jrv-fg)}
+.jrv2-campaign-email-evidence p{font-size:.9375rem;line-height:1.6;color:var(--jrv-muted);margin:0 0 16px;max-width:60ch}
+.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-block-end:16px;gap:16px}
+.jrv2-campaign-daily-plot,.jrv2-campaign-daily-axis,.jrv2-campaign-daily-key,.jrv2-campaign-milestones,.jrv2-campaign-daily-data{grid-column:1/-1;min-width:0}
+.jrv2-campaign-daily-plot{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:end;gap:clamp(2px,.5vw,8px);height:clamp(112px,22vw,256px);border-block-end:1px solid var(--jrv-border);padding-block-start:8px}
+.jrv2-campaign-daily-slot{display:flex;align-items:flex-end;height:100%;min-width:0}
+.jrv2-campaign-daily-column{display:block;width:100%;transform-origin:center bottom;border-radius:2px 2px 0 0;background:var(--jrv-muted)}
+.jrv2-campaign-daily-slot.is-main .jrv2-campaign-daily-column{background:var(--jrv-teal)}
+.jrv2-campaign-daily-slot.is-weekend .jrv2-campaign-daily-column{background:var(--jrv-ember)}
+.jrv2-campaign-daily-axis{display:flex;justify-content:space-between;gap:8px;color:var(--jrv-muted);font-size:.8125rem;line-height:1.5;margin-block-start:8px}
+.jrv2-campaign-daily-key{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:16px 0 0;padding:0;color:var(--jrv-muted);font-size:.875rem}
+.jrv2-campaign-daily-key li{display:flex;align-items:center;gap:8px}
+.jrv2-campaign-daily-key .jrv2-campaign-period-key{margin:0;flex:none}
+.jrv2-campaign-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.jrv2-campaign-milestones>div{border-block-start:1px solid var(--jrv-border);padding-block-start:12px}
+.jrv2-campaign-milestones dt{font-size:.875rem;color:var(--jrv-muted);line-height:1.5}
+.jrv2-campaign-milestones dd{margin:4px 0 0;font-size:1.5rem;color:var(--jrv-teal-light);font-weight:700;font-variant-numeric:tabular-nums}
+.jrv2-campaign-disclosure{border:1px solid var(--jrv-border);border-radius:8px;padding:0 16px;min-width:0;background:var(--jrv-bg)}
+.jrv2-campaign-disclosure summary{cursor:pointer;min-block-size:44px;padding-block:12px;font-size:.9375rem;font-weight:650;line-height:1.5;color:var(--jrv-fg)}
+.jrv2-campaign-disclosure summary:focus-visible,.jrv2-campaign-demo-controls button:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-disclosure[open]{padding-block-end:16px}
+.jrv2-campaign-daily-data{margin-block-start:16px}
+.jrv2-campaign-daily-data table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums;line-height:1.5;table-layout:auto}
+.jrv2-campaign-daily-data caption{text-align:start;color:var(--jrv-muted);padding-block:8px 12px}
+.jrv2-campaign-daily-data th,.jrv2-campaign-daily-data td{text-align:start;padding:8px 4px;border-block-end:1px solid var(--jrv-border);overflow-wrap:anywhere}
+.jrv2-campaign-daily-data tbody th{font-weight:500}
+.jrv2-campaign-demo-note{color:var(--jrv-muted);line-height:1.6;font-size:.875rem;max-width:60ch;margin:0 0 16px}
+.jrv2-campaign-demo-controls{display:grid;gap:8px;margin-block-end:16px}
+.jrv2-campaign-demo-controls div[role="group"],.jrv2-campaign-demo-controls[role="group"]{display:flex;flex-wrap:wrap;gap:8px}
+.jrv2-campaign-demo-controls button{background:var(--jrv-surface);border:1px solid var(--jrv-muted);color:var(--jrv-fg);border-radius:6px;min-block-size:44px;max-width:100%;font:inherit;font-size:.875rem;line-height:1.45;padding:8px 12px;cursor:pointer;white-space:normal}
+.jrv2-campaign-demo-controls button[aria-pressed="true"]{background:var(--jrv-ember);color:var(--jrv-bg);border-color:var(--jrv-ember);font-weight:700}
+.jrv2-campaign-demo-device{border:1px solid var(--jrv-border);border-radius:8px;max-width:100%;width:100%;margin-inline:auto;overflow:hidden;background:var(--jrv-surface)}
+.jrv2-campaign-demo-device[data-viewport="mobile"]{max-width:320px}
+.jrv2-campaign-demo-browser{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px;border-block-end:1px solid var(--jrv-border);font-size:.8125rem;color:var(--jrv-muted)}
+.jrv2-campaign-demo-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;padding:16px}
+.jrv2-campaign-demo-hero svg{width:100%;height:auto;display:block}
+.jrv2-campaign-demo-hero strong,.jrv2-campaign-demo-stage strong{display:block;color:var(--jrv-fg);font-size:1.25rem;line-height:1.25;margin-block:8px}
+.jrv2-campaign-demo-hero p,.jrv2-campaign-demo-stage p{font-size:.9375rem;color:var(--jrv-muted);line-height:1.6;margin:8px 0}
+.jrv2-campaign-demo-hero div>span,.jrv2-campaign-demo-stage>span{font-size:.8125rem;color:var(--jrv-teal-light)}
+.jrv2-campaign-demo-hero .jrv2-campaign-demo-cta{display:inline-block;color:var(--jrv-bg);background:var(--jrv-ember);border-radius:4px;padding:8px;margin-block-start:8px}
+.jrv2-campaign-demo-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 16px}
+.jrv2-campaign-demo-products span{padding:12px 8px;border:1px solid var(--jrv-border);color:var(--jrv-muted);font-size:.8125rem;text-align:center;line-height:1.4}
+.jrv2-campaign-demo-device[data-viewport="mobile"] .jrv2-campaign-demo-hero{grid-template-columns:minmax(0,1fr)}
+.jrv2-campaign-demo-stage{padding:16px;border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface)}
+@media(max-width:850px){.jrv2-campaign-acquisition-evidence{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.jrv2-campaign-demo-hero{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-milestones{gap:8px}.jrv2-campaign-disclosure{padding-inline:12px}.jrv2-campaign-milestones dt{font-size:.8125rem}}
+@media(forced-colors:active){.jrv2-campaign-daily-column{forced-color-adjust:none;background:CanvasText!important}.jrv2-campaign-daily-slot.is-weekend .jrv2-campaign-daily-column{background:Highlight!important}.jrv2-campaign-demo-controls button[aria-pressed="true"]{border:2px solid Highlight;color:Highlight}.jrv2-campaign-disclosure summary:focus-visible,.jrv2-campaign-demo-controls button:focus-visible{outline-color:Highlight}}

@@ -142,3 +142,7 @@ The shared campaign figures retain the existing scoped CampaignMotion owner, fin
 ### 11 December 2026 — Commercial evidence charts
 
 The shared CampaignCaseStudy now has eight independently owned figures. The three disjoint period segments and five comparative growth bars reuse the existing data-campaign-bar contract. All values and labels remain in static HTML, with no new animation plugin or runtime calculation of campaign attribution. The intro has no entrance animation and its result remains immediately readable. Tests cover both routes, replay of the period figure, cancellation, no-JavaScript content and preserved original groups. Exact-head browser evidence pending.
+
+### 11 December 2026 — Daily sales and form-performance motion
+
+The shared CampaignCaseStudy now includes ten independently replayed figures. Form-rate bars use the existing horizontal contract; the 30 daily indexed columns use bottom-origin scaleY with a short finite stagger and transform cleanup. Both retain final-state server markup, readable labels and native data disclosure without JavaScript. The optional template and rollout simulations use local React state, native details and buttons rather than extra motion or plugins. They are not commerce connections. Extended browser checks exercise keyboard phase selection, viewport selection, rollout steps, daily replay, preference changes and static fallback. Exact candidate CI remains pending.

@@ -12,7 +12,8 @@ gsap.registerPlugin(useGSAP);
  * All numerical labels, bars and journey text have a complete static SSR state.
  * Historical hero phases, subscriber paths and rollout inputs use independent
  * groups; these explain campaign architecture, not live offers or sign-up logic.
- * Period shares and growth comparisons use the same decorative bar contract.
+ * Period shares, growth and form-rate comparisons use the horizontal bar
+ * contract. Daily indexed columns use bottom-origin vertical transforms.
  * Only decorative fills, markers and connector strokes animate; never animate the metric text
  * or hide it. Observe each figure independently, once per mount. Replay is
  * local to that figure, optional, and unavailable without motion support.
@@ -34,6 +35,7 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
         const replay = group.querySelector<HTMLButtonElement>('[data-campaign-replay]');
         if (!key || !replay) continue;
         const bars = group.querySelectorAll<HTMLElement>('[data-campaign-bar]');
+        const columns = group.querySelectorAll<HTMLElement>('[data-campaign-column]');
         const nodes = group.querySelectorAll<HTMLElement>('[data-campaign-node]');
         const connectors = group.querySelectorAll<SVGElement>('[data-campaign-connector]');
         const timeline = gsap.timeline({
@@ -43,6 +45,12 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
         // Defer start values until play. No layout, width or text mutations.
         if (bars.length) timeline.fromTo(bars, { scaleX: 0.16 }, {
           scaleX: 1, duration: 0.68, ease: 'power2.out', stagger: 0.09,
+          immediateRender: false, clearProps: 'transform',
+        });
+        // Daily columns use a short stagger across all 30 dates. Values and
+        // chart geometry are never changed; reduced motion reverts transforms.
+        if (columns.length) timeline.fromTo(columns, { scaleY: 0.16 }, {
+          scaleY: 1, duration: 0.64, ease: 'power2.out', stagger: 0.025,
           immediateRender: false, clearProps: 'transform',
         });
         // Connectors are decorative and retain their full shape without JS.

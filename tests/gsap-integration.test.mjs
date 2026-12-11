@@ -67,4 +67,6 @@ test('campaign figures have progressive, scoped and reversible GSAP motion', () 
   assert.match(story, /hidden data-campaign-replay/);
   assert.match(motion, /querySelectorAll<SVGElement>\('\[data-campaign-connector\]'\)/);
   assert.match(motion, /fromTo\(connectors, \{ scaleY: 0\.35 \}/);
+  assert.match(motion, /fromTo\(columns, \{ scaleY: 0\.16 \}/);
+  assert.match(motion, /querySelectorAll<HTMLElement>\('\[data-campaign-column\]'\)/);
 });
