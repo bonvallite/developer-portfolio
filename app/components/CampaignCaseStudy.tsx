@@ -10,6 +10,8 @@ import { CampaignTemplatePreview, CampaignRolloutPreview } from './CampaignExamp
 // drawings, never a merchant screenshot or actual product photograph.
 // 11 Dec audit: prioritise the lead result in the intro and keep measured
 // results separate from historical implementation and acquisition hypotheses.
+// 11 Dec release review: keep the hero focused on the result and actions;
+// preserve the detailed role narrative and report methodology in the chapters.
 // 11 Dec: relative figures only, from the November reporting period reviewed.
 // Sales indices use October 2026 = 100; each contribution has its own
 // denominator. Conversion is session-based; order and AOV changes use the
@@ -122,8 +124,9 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
 
   return (
     <CampaignMotion>
-          {/* Reading and focus order is headline, result, context/actions,
-              artwork, then the supporting scoreboard. No CSS-only reorder. */}
+          {/* Keep the reading and focus order headline, result, actions,
+              artwork, then scoreboard. Detailed role copy lives in strategy;
+              no hidden or motion-dependent primary evidence. */}
           <header className="jrv2-lab-layout jrv2-campaign-intro">
             <div className="jrv2-lab-copy jrv2-campaign-heading">
               <span className="jrv2-campaign-kicker">November 2026 / Ecommerce strategy and engineering</span>
@@ -134,11 +137,9 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <dd>
                 <strong className="jrv2-campaign-result">+227.4%</strong>
                 <span>November total sales growth versus October 2026.</span>
-                <span>3.27 times October sales across the store.</span>
               </dd>
             </dl>
             <div className="jrv2-lab-copy jrv2-campaign-summary">
-              <p>Our team focused November 2026 on one premium beef range rather than a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
               <div className="jrv2-campaign-actions">
                 {standalone ? <a className="jrv2-campaign-primary" href="#campaign-results">Explore the results</a> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">View case study</Link>}
                 <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
@@ -171,6 +172,10 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <div><ChapterTitle>Launch strategy</ChapterTitle>
                 <p>A single-range promotion, from early access to Cyber Monday.</p></div>
             </div>
+          <div className="jrv2-campaign-strategy-context">
+            <p>Our team focused November 2026 on one premium beef range rather than a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
+            <p>3.27 times October sales across the store.</p>
+          </div>
           <figure className="jrv2-campaign-strategy" data-campaign-motion-group="journey">
             <figcaption className="jrv2-campaign-figure-head">How we launched</figcaption>
             <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay campaign journey">Replay</button>
@@ -318,7 +323,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <p className="jrv2-campaign-chart-note">Klaviyo form submissions divided by form views, across desktop and mobile campaign forms. Chart scale: 0 to 10%.</p>
                 <ul className="jrv2-campaign-bars" role="list">
                   {campaignFormRates.map(item => <li key={item.label}>
-                    <div><span>{item.label}</span><strong>{item.value.toFixed(1)}%</strong></div>
+                    <div><span>{item.label}</span><strong>{item.value.toFixed(1) + '%'}</strong></div>
                     <span className="jrv2-campaign-track" aria-hidden="true"><span className="jrv2-campaign-fill is-record" style={{width:(item.value / 10 * 100) + '%'}} data-campaign-bar /></span>
                   </li>)}
                 </ul>
@@ -360,7 +365,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <p className="jrv2-campaign-chart-note">Separate measures; the shares overlap and are not parts of a single total.</p>
               <ul className="jrv2-campaign-bars" role="list">
                 {campaignShares.map(item => <li key={item.label}>
-                  <div><span>{item.label}</span><strong>{item.value.toFixed(1)}%</strong></div>
+                  <div><span>{item.label}</span><strong>{item.value.toFixed(1) + '%'}</strong></div>
                   <span className="jrv2-campaign-track" aria-hidden="true"><span className="jrv2-campaign-fill is-record" style={{width: item.value + '%'}} data-campaign-bar /></span>
                   <small>{item.basis}</small>
                 </li>)}
@@ -413,7 +418,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <ul className="jrv2-campaign-period-legend" role="list">
                 {campaignPeriods.map(period => <li key={period.tone}>
                   <span className={'jrv2-campaign-period-key is-' + period.tone} aria-hidden="true" />
-                  <div><strong>{period.value.toFixed(1)}%</strong><span>{period.label}</span><small>{period.date}</small></div>
+                  <div><strong>{period.value.toFixed(1) + '%'}</strong><span>{period.label}</span><small>{period.date}</small></div>
                 </li>)}
               </ul>
             </figure>
@@ -423,7 +428,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <p className="jrv2-campaign-chart-note">November versus October. Comparable measures, not an additive breakdown of the sales increase.</p>
               <ul className="jrv2-campaign-bars" role="list">
                 {campaignFactors.map(item => <li key={item.label}>
-                  <div><span>{item.label}</span><strong>+{item.value.toFixed(1)}%</strong></div>
+                  <div><span>{item.label}</span><strong>{'+' + item.value.toFixed(1) + '%'}</strong></div>
                   <span className="jrv2-campaign-track" aria-hidden="true"><span className={'jrv2-campaign-fill' + (item.label === 'Total sales' ? ' is-record' : '')} style={{width:(item.value / 250 * 100) + '%'}} data-campaign-bar /></span>
                 </li>)}
               </ul>
@@ -448,12 +453,27 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <div><ChapterTitle>Evidence and methodology</ChapterTitle>
                 <p>Reporting definitions and the limits of the outcome claims.</p></div>
             </div>
-          <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
-          <p className="jrv2-campaign-note">Additional evidence: Shopify daily total sales for 1 to 30 November; Klaviyo form and matching campaign-email reports for November. The daily index uses the month's highest day as 100, not the October monthly baseline. Form rates aggregate event counts by phase; email rates weight each matching send by delivery count. Neither is a deduplicated audience or a causal estimate.</p>
-          <div className="jrv2-campaign-analysis jrv2-campaign-lessons">
-            <div><DetailTitle>Measurement boundaries</DetailTitle><p>First-time purchasers are not new email subscribers. The separately verified form submission and email engagement rates do not establish unique subscriber growth, incremental revenue, repeat purchases or profitability. The public promotion did not require a promo code; individual orders could still use codes.</p></div>
-            <div><DetailTitle>Post-campaign priorities</DetailTitle><p>The November review identified customer retention, checkout reliability, shipping-rule validation, gift economics and catalogue housekeeping as follow-up priorities. These are opportunities for subsequent work, not claims that all issues were resolved during the campaign.</p></div>
-          </div>
+          {/* Keep the main attribution caveat visible. Preserve the complete
+              reporting definitions and follow-up narrative in native
+              disclosures, rather than forcing all prose onto one screen. */}
+          <p className="jrv2-campaign-methodology-lead">Store-wide result, not campaign-attributed revenue.</p>
+          <dl className="jrv2-campaign-evidence-index">
+            <div><dt>Shopify Analytics</dt><dd>Sales, conversion and daily indices</dd></div>
+            <div><dt>Klaviyo reports</dt><dd>Form submissions and email engagement</dd></div>
+            <div><dt>Reporting boundaries</dt><dd>Relative measures, no causal attribution</dd></div>
+          </dl>
+          <details className="jrv2-campaign-disclosure jrv2-campaign-methodology-detail">
+            <summary>Read reporting definitions and evidence</summary>
+            <div className="jrv2-campaign-methodology-copy">
+              <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
+              <p className="jrv2-campaign-note">Additional evidence: Shopify daily total sales for 1 to 30 November; Klaviyo form and matching campaign-email reports for November. The daily index uses the month's highest day as 100, not the October monthly baseline. Form rates aggregate event counts by phase; email rates weight each matching send by delivery count. Neither is a deduplicated audience or a causal estimate.</p>
+              <div className="jrv2-campaign-analysis jrv2-campaign-lessons"><div><DetailTitle>Measurement boundaries</DetailTitle><p>First-time purchasers are not new email subscribers. The separately verified form submission and email engagement rates do not establish unique subscriber growth, incremental revenue, repeat purchases or profitability. The public promotion did not require a promo code; individual orders could still use codes.</p></div></div>
+            </div>
+          </details>
+          <details className="jrv2-campaign-disclosure jrv2-campaign-methodology-detail">
+            <summary>Review post-campaign priorities</summary>
+            <div className="jrv2-campaign-analysis jrv2-campaign-lessons"><div><DetailTitle>Post-campaign priorities</DetailTitle><p>The November review identified customer retention, checkout reliability, shipping-rule validation, gift economics and catalogue housekeeping as follow-up priorities. These are opportunities for subsequent work, not claims that all issues were resolved during the campaign.</p></div></div>
+          </details>
           </section>
           <div className="jrv2-campaign-actions jrv2-campaign-end">
             {standalone ? <Link className="jrv2-campaign-link" href="/#black-friday-case-study">Back to homepage case study</Link> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">View case study</Link>}

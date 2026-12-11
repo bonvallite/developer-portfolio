@@ -698,3 +698,24 @@
 @media(max-width:850px){.jrv2-campaign-acquisition-evidence{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.jrv2-campaign-demo-hero{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-milestones{gap:8px}.jrv2-campaign-disclosure{padding-inline:12px}.jrv2-campaign-milestones dt{font-size:.8125rem}}
 @media(forced-colors:active){.jrv2-campaign-daily-column{forced-color-adjust:none;background:CanvasText!important}.jrv2-campaign-daily-slot.is-weekend .jrv2-campaign-daily-column{background:Highlight!important}.jrv2-campaign-demo-controls button[aria-pressed="true"]{border:2px solid Highlight;color:Highlight}.jrv2-campaign-disclosure summary:focus-visible,.jrv2-campaign-demo-controls button:focus-visible{outline-color:Highlight}}
+
+/* 11 Dec 2026: rendered release review. Keep the result and actions near the
+   heading, align the illustrative artwork alongside the complete desktop
+   intro, and preserve detailed methodology in native disclosures. The
+   attribution caveat is visible even when all disclosures are closed. */
+.jrv2-campaign-intro{grid-template-areas:"heading artwork" "result artwork" "summary artwork";align-items:center;gap:16px 40px}
+.jrv2-campaign-intro .jrv2-campaign-art{align-self:center;justify-self:center}
+.jrv2-campaign-intro .jrv2-campaign-summary .jrv2-campaign-actions{margin-block-start:0}
+.jrv2-campaign-strategy-context{display:grid;gap:8px;max-width:76ch}
+.jrv2-campaign-strategy-context p{margin:0;color:var(--jrv-muted);line-height:1.65;font-size:1rem;text-wrap:pretty}
+.jrv2-campaign-strategy-context p:last-child{color:var(--jrv-teal-light);font-weight:650}
+.jrv2-campaign-methodology-lead{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);line-height:1.4;margin:0;text-wrap:balance}
+.jrv2-campaign-evidence-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+.jrv2-campaign-evidence-index>div{border-block-start:1px solid var(--jrv-border);padding-block-start:12px;min-width:0}
+.jrv2-campaign-evidence-index dt{color:var(--jrv-teal-light);font-size:1.125rem;font-weight:650;line-height:1.35}
+.jrv2-campaign-evidence-index dd{color:var(--jrv-muted);font-size:.9375rem;line-height:1.6;margin:6px 0 0}
+.jrv2-campaign-methodology-copy{display:grid;gap:20px;padding-block-start:8px}
+.jrv2-campaign-methodology-detail .jrv2-campaign-analysis{grid-template-columns:minmax(0,1fr);max-width:76ch}
+.jrv2-campaign-methodology-detail .jrv2-campaign-note{max-width:76ch}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-art{justify-self:start}}
+@media(max-width:700px){.jrv2-campaign-evidence-index{grid-template-columns:minmax(0,1fr);gap:12px}.jrv2-campaign-page-nav{gap:4px;padding-block:8px}.jrv2-campaign-page-links{gap:0 16px}.jrv2-campaign-page-links .jrv2-campaign-link{font-size:.875rem}}

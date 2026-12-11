@@ -323,6 +323,12 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /data-campaign-motion-group="factors"/);
   for(const value of ['38.0%','82.8%','93.5%','25.5%']) assert.ok(section.includes(value));
   assert.match(section, /First-time purchasers are not new email subscribers/);
+  assert.match(section, /jrv2-campaign-methodology-lead">Store-wide result, not campaign-attributed revenue\.<\/p>/);
+  assert.equal((section.match(/<details className="jrv2-campaign-disclosure jrv2-campaign-methodology-detail"/g) ?? []).length,2);
+  assert.match(section, /item\.value\.toFixed\(1\) \+ '%'/);
+  const intro=section.slice(section.indexOf('<header className="jrv2-lab-layout jrv2-campaign-intro">'),section.indexOf('</header>'));
+  assert.doesNotMatch(intro, /Our team focused November/);
+  assert.match(section, /Our team focused November 2026 on one premium beef range/);
   assert.match(section, /no promo code required/);
   assert.equal((section.match(/<section className="jrv2-campaign-chapter"/g) ?? []).length,5);
   assert.equal((section.match(/data-campaign-connector>/g) ?? []).length,4);

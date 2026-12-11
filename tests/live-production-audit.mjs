@@ -133,6 +133,61 @@ try {
     });
     await context.close();
   }
+  // Candidate-only: inspect the opened campaign disclosures and controls,
+  // not only the collapsed default state. Sample actual computed contrast on
+  // solid campaign surfaces; retain the palette and do not send analytics.
+  if(candidate) for(const viewport of sizes) {
+    const {context,page,requests,errors}=await session(viewport);
+    const label=viewport.width+'px expanded campaign accessibility';
+    await check(label,async()=>{
+      assert.equal((await page.goto(origin+'/projects/black-friday-case-study',{waitUntil:'load',timeout:45000}))?.status(),200);
+      const campaign=page.locator('#black-friday-case-study');
+      const template=campaign.locator('[data-campaign-demo="template"]');
+      await template.locator('summary').click();
+      const cyber=template.getByRole('button',{name:'Cyber Monday',exact:true});
+      await cyber.waitFor({state:'visible'});
+      await cyber.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await cyber.getAttribute('aria-pressed'),'true');
+      const rollout=campaign.locator('[data-campaign-demo="rollout"]');
+      await rollout.locator('summary').click();
+      await rollout.getByRole('button',{name:'Public storefront',exact:true}).click();
+      await campaign.locator('.jrv2-campaign-daily-data summary').click();
+      for(const summary of await campaign.locator('.jrv2-campaign-methodology-detail summary').all()) await summary.click();
+      assert.equal(await campaign.locator('.jrv2-campaign-daily-data tbody tr:visible').count(),30);
+      await page.addScriptTag({content:axe.source});
+      const result=await page.evaluate(async()=>{
+        const a=await window.axe.run('#black-friday-case-study',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+        const selectors=['.jrv2-campaign-result','.jrv2-campaign-lead dd span','.jrv2-campaign-intro .jrv2-campaign-primary','.jrv2-campaign-intro .jrv2-campaign-link','.jrv2-campaign-daily-chart .jrv2-campaign-chart-note','.jrv2-campaign-methodology-detail summary','[data-campaign-demo="template"] button[aria-pressed="true"]','[data-campaign-demo="template"] button[aria-pressed="false"]'];
+        const rgb=s=>s.match(/[\d.]+/g)?.map(Number)||[];
+        const luminance=a=>a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+        const contrast=selectors.map(selector=>{
+          const el=document.querySelector(selector);
+          if(!el)return {selector,ratio:null};
+          const fg=rgb(getComputedStyle(el).color);
+          let bg=[];
+          for(let node=el;node;node=node.parentElement){
+            const style=getComputedStyle(node);
+            const colour=rgb(style.backgroundColor);
+            if(style.backgroundImage!=='none')break;
+            if(colour.length===3||(colour.length===4&&colour[3]===1)){bg=colour;break;}
+          }
+          if(fg.length<3||bg.length<3)return {selector,ratio:null};
+          const l1=luminance(fg),l2=luminance(bg);
+          return {selector,ratio:Math.round((Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)*100)/100};
+        });
+        return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),contrast,overflow:document.documentElement.scrollWidth>innerWidth+3};
+      });
+      console.log('CAMPAIGN_EXPANDED '+JSON.stringify({width:viewport.width,...result}));
+      assert.equal(result.violations.filter(v=>v.impact==='serious'||v.impact==='critical').length,0,'Expanded campaign serious/critical violations');
+      assert.ok(result.contrast.every(v=>v.ratio!==null&&v.ratio>=4.5),'Sampled solid-surface text contrast: '+JSON.stringify(result.contrast));
+      assert.equal(result.overflow,false);
+      assert.equal(requests.length,0);
+      assert.equal(errors.length,0);
+      report.interactions.push({width:viewport.width,pass:true,campaignExpanded:result});
+    });
+    await context.close();
+  }
   for (const path of candidate ? [] : [...routes,'/robots.txt','/sitemap.xml','/experience','/privacy']) {
     await check('HTTP '+path,async()=>{
       const r=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(30000)});
@@ -154,6 +209,6 @@ try {
 }
 console.log('AUDIT_RESULT '+JSON.stringify({samples:report.samples.length,interactions:report.interactions.length,http:report.http.length,failures:report.failures,axeViolations:report.samples.reduce((n,s)=>n+s.axe.violations.length,0)}));
 assert.equal(report.samples.length,sizes.length * routes.length,'Complete rendered coverage');
-assert.equal(report.interactions.length,2,'Complete interaction coverage');
+assert.equal(report.interactions.length,candidate?2+sizes.length:2,'Complete interaction coverage');
 assert.equal(report.http.length,candidate?0:10,'Complete HTTP coverage');
 assert.equal(report.failures.length,0,'Audit failures; inspect retained report');

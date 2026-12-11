@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 // offer engine, subscriber form, catalogue editor or original client UI.
 // Native disclosure controls work without JS; the original static diagrams
 // remain outside these optional demos. Hide toggle buttons until hydration.
+// Release QA checks the opened state, keyboard selection and contrast.
 type Phase = {date:string;title:string;detail:string};
 type RolloutInput = {label:string;detail:string};
 
@@ -18,7 +19,7 @@ export function CampaignTemplatePreview({ phases }: { phases:readonly Phase[] })
   return (
     <details className="jrv2-campaign-disclosure jrv2-campaign-demo" data-campaign-demo="template">
       <summary>Explore the template simulation</summary>
-      <p className="jrv2-campaign-demo-note">Illustrative composition and historical content states, not the merchant's original design.</p>
+      <p className="jrv2-campaign-demo-note">Illustrative composition and historical content states, not the merchant’s original design.</p>
       {ready && <div className="jrv2-campaign-demo-controls">
         <div role="group" aria-label="Historical campaign phase">
           {phases.map((item,index)=><button key={item.title} type="button" aria-pressed={phaseIndex===index} onClick={()=>setPhaseIndex(index)}>{item.title}</button>)}

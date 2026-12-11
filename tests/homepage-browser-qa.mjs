@@ -111,7 +111,10 @@ try {
     assert.equal(ctaLines,1,size.name+': case study CTA fits one line');
     assert.equal(await campaign.locator('[data-campaign-motion-group="periods"] [data-campaign-bar]').count(),3);
     assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
-    assert.equal(await campaign.locator('.jrv2-campaign-context-metrics > div').count(),4);
+    assert.equal(await campaign.locator('.jrv2-campaign-context > .jrv2-campaign-context-metrics > div').count(),4);
+    assert.equal(await campaign.locator('.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics > div').count(),2);
+    assert.ok(await campaign.locator('.jrv2-campaign-methodology-lead').isVisible());
+    assert.equal(await campaign.locator('.jrv2-campaign-methodology-detail:not([open])').count(),2);
     assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
     assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
     assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);

@@ -169,7 +169,13 @@ try {
       assert.equal(await rolloutDemo.locator('[data-campaign-rollout-stage]').textContent(),'Public storefront');
       await rolloutDemo.locator('summary').click();
       assert.equal(await page.getByRole('link',{name:'JRV Developer portfolio',exact:true}).count(),1);
-      assert.equal(await campaign.locator('.jrv2-campaign-context-metrics > div').count(),4);
+      assert.equal(await campaign.locator('.jrv2-campaign-context > .jrv2-campaign-context-metrics > div').count(),4);
+      assert.equal(await campaign.locator('.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics > div').count(),2);
+      const methodology=campaign.locator('.jrv2-campaign-methodology-detail').first();
+      await methodology.locator('summary').click();
+      assert.ok(await methodology.getByText(/First-time purchasers are not new email subscribers/).isVisible());
+      await methodology.locator('summary').click();
+      assert.ok(await campaign.locator('.jrv2-campaign-methodology-lead').isVisible());
       const period=campaign.locator('[data-campaign-motion-group="periods"]');
       assert.equal(await period.locator('[data-campaign-bar]').count(),3);
       assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
@@ -246,6 +252,9 @@ try {
     assert.equal((await staticPage.goto(base + '/projects/black-friday-case-study',{waitUntil:'domcontentloaded'}))?.status(),200);
     const standalone=staticPage.locator('#black-friday-case-study');
     assert.equal(await standalone.locator('figure').count(),10);
+    const methodology=standalone.locator('.jrv2-campaign-methodology-detail').first();
+    await methodology.locator('summary').click();
+    assert.ok(await methodology.getByText(/First-time purchasers are not new email subscribers/).isVisible());
     assert.equal(await standalone.locator('[data-campaign-column]').count(),30);
     await standalone.locator('.jrv2-campaign-daily-data summary').click();
     assert.equal(await standalone.locator('.jrv2-campaign-daily-data tbody tr:visible').count(),30);

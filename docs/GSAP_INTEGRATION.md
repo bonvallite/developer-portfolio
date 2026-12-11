@@ -146,3 +146,7 @@ The shared CampaignCaseStudy now has eight independently owned figures. The thre
 ### 11 December 2026 — Daily sales and form-performance motion
 
 The shared CampaignCaseStudy now includes ten independently replayed figures. Form-rate bars use the existing horizontal contract; the 30 daily indexed columns use bottom-origin scaleY with a short finite stagger and transform cleanup. Both retain final-state server markup, readable labels and native data disclosure without JavaScript. The optional template and rollout simulations use local React state, native details and buttons rather than extra motion or plugins. They are not commerce connections. Extended browser checks exercise keyboard phase selection, viewport selection, rollout steps, daily replay, preference changes and static fallback. Exact candidate CI remains pending.
+
+### 11 December 2026 — Release-readiness coverage
+
+Retain the same ten GSAP figure groups and two local-state simulations. Methodology disclosures do not own animations; their readable server content remains reachable without JavaScript. Refine percentage rendering to contiguous text and extend existing browser checks to distinguish commercial context metrics from the two email metrics, plus native methodology disclosure and expanded-state accessibility. Animation lifecycle and dependencies are unchanged. Previous candidate built successfully, but rendered SEO assertions blocked its full browser suite; revised exact-head checks remain pending.
