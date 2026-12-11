@@ -7,6 +7,8 @@ import CampaignMotion from './CampaignMotion';
 // The outer homepage section or standalone article owns the stable anchor.
 // The approved visual concept uses original illustrative artwork and device
 // drawings, never a merchant screenshot or actual product photograph.
+// 11 Dec audit: prioritise the lead result in the intro and keep measured
+// results separate from historical implementation and acquisition hypotheses.
 // 11 Dec: relative figures only, from the November reporting period reviewed.
 // Sales indices use October 2026 = 100; each contribution has its own
 // denominator. Conversion is session-based; order and AOV changes use the
@@ -33,7 +35,7 @@ const campaignShares = [
 ] as const;
 const campaignStages = [
   {date:'Early November', title:'Build anticipation', detail:'Exclusive email-subscriber offer and sign-up acquisition.'},
-  {date:'16 November', title:'Launch the range', detail:'Coordinated theme and catalogue activation, with no public promo code.'},
+  {date:'16 November', title:'Launch the range', detail:'Coordinated theme and catalogue activation, with no promo code required.'},
   {date:'17 to 26 November', title:'Sustain demand', detail:'Product education, curated selections and campaign reminders.'},
   {date:'27 to 30 November', title:'Close the campaign', detail:'Black Friday through Cyber Monday, with final-day reminders.'},
 ] as const;
@@ -60,6 +62,33 @@ const campaignRolloutInputs = [
   {label:'Theme', detail:'Prepare the curated storefront and campaign entry points.'},
 ] as const;
 
+// Disjoint windows of total sales, derived from the November report (p. 2).
+// The middle share excludes the four-day weekend; never imply attribution.
+const campaignPeriods = [
+  {label:'Before public launch', date:'1 to 15 November', value:35.5, tone:'before'},
+  {label:'Main campaign', date:'16 to 26 November', value:41.8, tone:'main'},
+  {label:'Black Friday to Cyber Monday', date:'27 to 30 November', value:22.7, tone:'weekend'},
+] as const;
+
+// Month-on-month comparisons, not an additive causal decomposition. Reuse
+// existing KPI values where possible and keep their original reporting bases.
+const campaignFactors = [
+  {label:'Sessions', value:12.3},
+  {label:'Conversion', value:Number.parseFloat(campaignGrowth[2].value)},
+  {label:'Orders', value:Number.parseFloat(campaignGrowth[4].value)},
+  {label:'Average order value', value:Number.parseFloat(campaignGrowth[3].value)},
+  {label:'Total sales', value:227.4},
+] as const;
+
+// Separate denominators from the November report (pp. 2, 3 and 5).
+// Do not infer subscriber counts, profitability or a threshold's causal lift.
+const campaignContext = [
+  {label:'Returning customers', value:'38.0%', note:'Share of November total sales'},
+  {label:'Free-shipping threshold', value:'82.8%', note:'Share of paid, non-cancelled orders in the basket analysis, after discounts and before shipping'},
+  {label:'Online Store', value:'93.5%', note:'Share of November total sales by sales channel'},
+  {label:'Contribution to the year', value:'25.5%', note:'Share of trailing 12-month total sales'},
+] as const;
+
 const campaignChapters = [
   {id:'campaign-strategy', label:'Launch strategy'},
   {id:'campaign-templates', label:'Curated templates'},
@@ -70,7 +99,7 @@ const campaignChapters = [
 
 export default function CampaignCaseStudy({ standalone = false }: { standalone?: boolean }) {
   // Maintain one H1 on the dedicated page and a valid subordinate outline
-  // inside the homepage. The shared copy and all six motion groups are identical.
+  // inside the homepage. Both placements share all eight motion groups.
   // Keep the compact header separate from the numbered semantic chapters.
   const StoryTitle = standalone ? 'h1' : 'h2';
   const ChapterTitle = standalone ? 'h2' : 'h3';
@@ -78,31 +107,36 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
 
   return (
     <CampaignMotion>
+          {/* Reading and focus order is headline, result, context/actions,
+              artwork, then the supporting scoreboard. No CSS-only reorder. */}
           <header className="jrv2-lab-layout jrv2-campaign-intro">
-            <div className="jrv2-lab-copy">
+            <div className="jrv2-lab-copy jrv2-campaign-heading">
               <span className="jrv2-campaign-kicker">November 2026 / Ecommerce strategy and engineering</span>
               <StoryTitle id="jrv2-campaign-title">Black Friday: one range, a record month</StoryTitle>
+            </div>
+            <dl className="jrv2-campaign-lead">
+              <dt className="jrv2-campaign-lead-label">Highest recorded sales month</dt>
+              <dd>
+                <strong className="jrv2-campaign-result">+227.4%</strong>
+                <span>November total sales growth versus October 2026.</span>
+                <span>3.27 times October sales across the store.</span>
+              </dd>
+            </dl>
+            <div className="jrv2-lab-copy jrv2-campaign-summary">
               <p>Our team focused November 2026 on one premium beef range rather than a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
               <div className="jrv2-campaign-actions">
-                {standalone ? <a className="jrv2-campaign-primary" href="#campaign-results">Explore the results</a> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">Read the full case study</Link>}
+                {standalone ? <a className="jrv2-campaign-primary" href="#campaign-results">Explore the results</a> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">View case study</Link>}
                 <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
               </div>
             </div>
-            {/* Crop of the owner-approved generated design concept, not a
-                merchant asset. Native dimensions reserve space; the homepage
-                loads it lazily because this section follows the projects. */}
+            {/* Owner-approved generated concept crop, not merchant artwork.
+                Native dimensions reserve space; the homepage loads it lazily. */}
             <div className="jrv2-campaign-art">
               <img src="/portfolio/campaign-hero-concept.webp" width={288} height={139} alt="" loading={standalone ? 'eager' : 'lazy'} decoding="async" />
               <span>Illustrative campaign artwork</span>
             </div>
           </header>
           <div className="jrv2-campaign-scoreboard">
-            <div className="jrv2-campaign-lead">
-              <p className="jrv2-campaign-lead-label">Highest recorded sales month</p>
-              <p className="jrv2-campaign-result">+227.4%</p>
-              <p>November total sales growth versus October 2026.</p>
-              <p>3.27 times October sales across the store.</p>
-            </div>
           <dl className="jrv2-campaign-kpis" aria-label="November performance comparisons">
             {campaignGrowth.map(metric => <div key={metric.label}>
               <dt>{metric.label}</dt>
@@ -132,6 +166,10 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               </li>)}
             </ol>
           </figure>
+          <div className="jrv2-campaign-analysis">
+            <div><DetailTitle>Commercial challenge</DetailTitle><p>Focus attention on one premium range rather than use a storewide sale. The campaign combined product education, subscriber early access and a dedicated buying journey.</p></div>
+            <div><DetailTitle>My contribution</DetailTitle><p>I supported the Shopify storefront execution, curated collection merchandising and commercial performance review described in this case study. The campaign and recorded outcome were a team effort.</p></div>
+          </div>
           </section>
           <section className="jrv2-campaign-chapter" id="campaign-templates">
             <div className="jrv2-campaign-chapter-head">
@@ -202,19 +240,16 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               rollouts schedule catalogue status, not deferred price edits.
               These static diagrams do not subscribe users or apply discounts. */}
           <div className="jrv2-campaign-template jrv2-campaign-acquisition">
-            <div className="jrv2-campaign-analysis">
+            {/* Give each explanation its own diagram and reading sequence.
+                Preserve both earlier paragraphs and both shopping paths. */}
+            <div className="jrv2-campaign-architecture-row">
+              <div className="jrv2-campaign-analysis jrv2-campaign-architecture-copy">
               <div>
                 <DetailTitle>Subscriber acquisition and early access</DetailTitle>
                 <p>Existing email subscribers received an exclusive early-access offer. New visitors could qualify through a full-page sign-up. The premium range created a reason to subscribe before the public promotion.</p>
                 <p>Sign-up redirected visitors to the campaign landing page. Dismissing it preserved the homepage route, with a campaign hero and CTA. The sign-up entry point remained part of the public campaign.</p>
               </div>
-              <div>
-                <DetailTitle>Code-free pricing with Shopify Rollouts</DetailTitle>
-                <p>For the public launch, we coordinated the campaign theme and a prepared promotional catalogue through Shopify Markets and Rollouts. The selected range displayed campaign pricing without requiring customers to enter a promo code.</p>
-                <p>Catalogue activation and the storefront launch were coordinated. This was designed to simplify purchasing while retaining the optional email sign-up route.</p>
               </div>
-            </div>
-            <div className="jrv2-campaign-charts jrv2-campaign-acquisition-diagrams">
               <figure className="jrv2-campaign-strategy jrv2-campaign-architecture" data-campaign-motion-group="access">
                 <figcaption className="jrv2-campaign-figure-head">Two paths to the campaign</figcaption>
                 <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay customer access paths">Replay</button>
@@ -232,6 +267,15 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                   <p className="jrv2-campaign-chart-note">Email registration was optional for public campaign shopping. The diagram shows paths, not measured sign-up or conversion counts.</p>
                 </div>
               </figure>
+            </div>
+            <div className="jrv2-campaign-architecture-row">
+              <div className="jrv2-campaign-analysis jrv2-campaign-architecture-copy">
+              <div>
+                <DetailTitle>Code-free pricing with Shopify Rollouts</DetailTitle>
+                <p>For the public launch, we coordinated the campaign theme and a prepared promotional catalogue through Shopify Markets and Rollouts. The selected range displayed campaign pricing without requiring customers to enter a promo code.</p>
+                <p>Catalogue activation and the storefront launch were coordinated. This was designed to simplify purchasing while retaining the optional email sign-up route.</p>
+              </div>
+              </div>
               <figure className="jrv2-campaign-strategy jrv2-campaign-architecture" data-campaign-motion-group="rollout">
                 <figcaption className="jrv2-campaign-figure-head">Coordinated pricing rollout</figcaption>
                 <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay pricing rollout">Replay</button>
@@ -283,6 +327,43 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               </ul>
             </figure>
           </div>
+          {/* Additional evidence uses verified relative figures only.
+              Period shares form a partition; growth factors do not. */}
+          <div className="jrv2-campaign-charts jrv2-campaign-extra-charts">
+            <figure className="jrv2-campaign-chart" data-campaign-motion-group="periods">
+              <figcaption className="jrv2-campaign-figure-head">Sales by campaign period</figcaption>
+              <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay campaign period chart">Replay</button>
+              <p className="jrv2-campaign-chart-note">Share of November total sales. The three date windows are non-overlapping, not campaign attribution.</p>
+              <div className="jrv2-campaign-period-track" aria-hidden="true">
+                {campaignPeriods.map(period => <span key={period.tone} className={'jrv2-campaign-period-fill is-' + period.tone} style={{width:period.value + '%'}} data-campaign-bar />)}
+              </div>
+              <ul className="jrv2-campaign-period-legend" role="list">
+                {campaignPeriods.map(period => <li key={period.tone}>
+                  <span className={'jrv2-campaign-period-key is-' + period.tone} aria-hidden="true" />
+                  <div><strong>{period.value.toFixed(1)}%</strong><span>{period.label}</span><small>{period.date}</small></div>
+                </li>)}
+              </ul>
+            </figure>
+            <figure className="jrv2-campaign-chart" data-campaign-motion-group="factors">
+              <figcaption className="jrv2-campaign-figure-head">Growth beyond traffic</figcaption>
+              <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay growth comparison">Replay</button>
+              <p className="jrv2-campaign-chart-note">November versus October. Comparable measures, not an additive breakdown of the sales increase.</p>
+              <ul className="jrv2-campaign-bars" role="list">
+                {campaignFactors.map(item => <li key={item.label}>
+                  <div><span>{item.label}</span><strong>+{item.value.toFixed(1)}%</strong></div>
+                  <span className="jrv2-campaign-track" aria-hidden="true"><span className={'jrv2-campaign-fill' + (item.label === 'Total sales' ? ' is-record' : '')} style={{width:(item.value / 250 * 100) + '%'}} data-campaign-bar /></span>
+                </li>)}
+              </ul>
+            </figure>
+          </div>
+          <div className="jrv2-campaign-context">
+            <DetailTitle>Commercial context</DetailTitle>
+            <dl className="jrv2-campaign-context-metrics">
+              {campaignContext.map(item => <div key={item.label}>
+                <dt>{item.label}</dt><dd><strong>{item.value}</strong><span>{item.note}</span></dd>
+              </div>)}
+            </dl>
+          </div>
           <div className="jrv2-campaign-analysis">
             <div><DetailTitle>Traffic and conversion</DetailTitle><p>Sessions grew 12.3% month on month, while online store conversion improved from 0.49% to 1.21%. The 16 to 30 November window converted at 1.47%.</p></div>
             <div><DetailTitle>Range focus and basket value</DetailTitle><p>Nine of the ten highest-net-sales products came from the selected range. Its top three cuts generated 42.8% of net sales. Average order value rose 29.4% on the comparable Shopify reporting basis.</p></div>
@@ -295,9 +376,13 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <p>Reporting definitions and the limits of the outcome claims.</p></div>
             </div>
           <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
+          <div className="jrv2-campaign-analysis jrv2-campaign-lessons">
+            <div><DetailTitle>Measurement boundaries</DetailTitle><p>First-time purchasers are not new email subscribers. Verified sign-up conversion, email-attributed revenue, repeat purchases and profitability are not established by these sales comparisons. The public promotion did not require a promo code; individual orders could still use codes.</p></div>
+            <div><DetailTitle>Post-campaign priorities</DetailTitle><p>The November review identified customer retention, checkout reliability, shipping-rule validation, gift economics and catalogue housekeeping as follow-up priorities. These are opportunities for subsequent work, not claims that all issues were resolved during the campaign.</p></div>
+          </div>
           </section>
           <div className="jrv2-campaign-actions jrv2-campaign-end">
-            {standalone ? <Link className="jrv2-campaign-link" href="/#black-friday-case-study">Back to homepage case study</Link> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">Explore the full case study</Link>}
+            {standalone ? <Link className="jrv2-campaign-link" href="/#black-friday-case-study">Back to homepage case study</Link> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">View case study</Link>}
             <Link className="jrv2-campaign-link" href="/ecommerce-management">Management services</Link>
           </div>
     </CampaignMotion>

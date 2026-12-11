@@ -147,7 +147,12 @@ try {
       assert.equal(await page.locator('main').count(),1);
       assert.equal(await page.getByRole('heading',{level:1,name:'Black Friday: one range, a record month'}).count(),1);
       const campaign = page.locator('#black-friday-case-study');
-      assert.equal(await campaign.locator('figure').count(),6);
+      assert.equal(await campaign.locator('figure').count(),8);
+      assert.equal(await page.getByRole('link',{name:'JRV Developer portfolio',exact:true}).count(),1);
+      assert.equal(await campaign.locator('.jrv2-campaign-context-metrics > div').count(),4);
+      const period=campaign.locator('[data-campaign-motion-group="periods"]');
+      assert.equal(await period.locator('[data-campaign-bar]').count(),3);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
       assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
       assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
       assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
@@ -156,7 +161,7 @@ try {
       assert.equal(await art.evaluate(img=>img.naturalWidth),288);
       const headerHeight=await campaign.locator('header.jrv2-campaign-intro').evaluate(el=>el.getBoundingClientRect().height);
       if(width===1366) assert.ok(headerHeight<650,'Compact standalone introductory header');
-      assert.equal(await campaign.locator('[data-campaign-bar]').count(),8);
+      assert.equal(await campaign.locator('[data-campaign-bar]').count(),16);
       assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
       assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
       assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
@@ -179,7 +184,14 @@ try {
         await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='settled');
         await replay.click();
         await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='playing');
+        await period.scrollIntoViewIfNeeded();
+        const periodReplay=period.getByRole('button',{name:'Replay campaign period chart'});
+        await periodReplay.waitFor({state:'visible'});
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="periods"]')?.getAttribute('data-campaign-motion-state')==='settled');
+        await periodReplay.click();
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="periods"]')?.getAttribute('data-campaign-motion-state')==='playing');
         await page.emulateMedia({reducedMotion:'reduce'});
+        await periodReplay.waitFor({state:'hidden'});
         await replay.waitFor({state:'hidden'});
       }else assert.equal(await sales.locator('[data-campaign-replay]').isVisible(),false);
       assert.deepEqual(errors,[]);
@@ -193,7 +205,7 @@ try {
     assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
     const campaign = staticPage.locator('#black-friday-case-study');
     assert.ok((await campaign.textContent()).includes('+227.4%'));
-    assert.equal(await campaign.locator('[data-campaign-bar]').count(),8);
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(),16);
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
     assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
     assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
@@ -204,8 +216,8 @@ try {
     assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     assert.equal((await staticPage.goto(base + '/projects/black-friday-case-study',{waitUntil:'domcontentloaded'}))?.status(),200);
     const standalone=staticPage.locator('#black-friday-case-study');
-    assert.equal(await standalone.locator('figure').count(),6);
-    assert.equal(await standalone.locator('[data-campaign-bar]').count(),8);
+    assert.equal(await standalone.locator('figure').count(),8);
+    assert.equal(await standalone.locator('[data-campaign-bar]').count(),16);
     assert.ok((await standalone.textContent()).includes('+227.4%'));
     assert.equal(await standalone.locator('[data-campaign-replay]:visible').count(),0);
     assert.equal(await standalone.locator('[data-campaign-connector]').count(),4);

@@ -138,3 +138,7 @@ The full six-group CampaignCaseStudy is server-rendered in the homepage section 
 ### 11 December 2026 — Visual mock-up connector enhancement
 
 The shared campaign figures retain the existing scoped CampaignMotion owner, finite chart and marker animations, and per-figure replay. Decorative SVG connectors in the access and pricing diagrams now animate scaleY before the markers, with deferred start values and transform cleanup. The same matchMedia context reverts them on reduced motion and unmount; no text or diagram state depends on animation. Connectors are hidden on narrow layouts where static list order communicates the paths. The illustrative hero image and device drawing remain static. No new dependency or global animation state. Exact-head browser tests pending.
+
+### 11 December 2026 — Commercial evidence charts
+
+The shared CampaignCaseStudy now has eight independently owned figures. The three disjoint period segments and five comparative growth bars reuse the existing data-campaign-bar contract. All values and labels remain in static HTML, with no new animation plugin or runtime calculation of campaign attribution. The intro has no entrance animation and its result remains immediately readable. Tests cover both routes, replay of the period figure, cancellation, no-JavaScript content and preserved original groups. Exact-head browser evidence pending.

@@ -12,6 +12,7 @@ gsap.registerPlugin(useGSAP);
  * All numerical labels, bars and journey text have a complete static SSR state.
  * Historical hero phases, subscriber paths and rollout inputs use independent
  * groups; these explain campaign architecture, not live offers or sign-up logic.
+ * Period shares and growth comparisons use the same decorative bar contract.
  * Only decorative fills, markers and connector strokes animate; never animate the metric text
  * or hide it. Observe each figure independently, once per mount. Replay is
  * local to that figure, optional, and unavailable without motion support.

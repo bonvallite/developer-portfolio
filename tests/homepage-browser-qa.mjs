@@ -93,10 +93,21 @@ try {
     // Validate the additive commercial section at all maintained widths.
     const campaign = page.locator('#black-friday-case-study');
     assert.equal(await campaign.count(), 1, size.name + ': commercial case study once');
-    const fullCase = campaign.getByRole('link',{name:'Read the full case study',exact:true});
+    const fullCase = campaign.locator('header.jrv2-campaign-intro').getByRole('link',{name:'View case study',exact:true});
     assert.equal(await fullCase.getAttribute('href'),'/projects/black-friday-case-study');
     assert.equal(await campaign.getByRole('navigation',{name:'Black Friday case study chapters'}).locator('a').count(),5);
-    assert.equal(await campaign.locator('figure').count(),6,size.name + ': all six original figures retained');
+    assert.equal(await campaign.locator('figure').count(),8,size.name + ': six original and two new figures');
+    const lead=campaign.locator('.jrv2-campaign-result');
+    assert.equal(await lead.count(),1);
+    if(size.width<=390) {
+      const [resultBox,artBox]=await Promise.all([lead.boundingBox(),campaign.locator('.jrv2-campaign-art').boundingBox()]);
+      assert.ok(resultBox && artBox && resultBox.y+resultBox.height<=artBox.y,size.name + ': primary result precedes artwork on mobile');
+    }
+    const ctaLines=await fullCase.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length;});
+    assert.equal(ctaLines,1,size.name+': case study CTA fits one line');
+    assert.equal(await campaign.locator('[data-campaign-motion-group="periods"] [data-campaign-bar]').count(),3);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
+    assert.equal(await campaign.locator('.jrv2-campaign-context-metrics > div').count(),4);
     assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
     assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
     assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
@@ -136,7 +147,7 @@ try {
       }
     }
     assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
-    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 8, size.name + ': chart bars');
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 16, size.name + ': chart bars');
     for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {
       assert.ok((await campaign.textContent()).includes(value), size.name + ': visible evidence ' + value);
     }
