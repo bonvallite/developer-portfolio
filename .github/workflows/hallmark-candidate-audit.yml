@@ -1,6 +1,6 @@
 # 4 Dec 2026: isolated, PR-only Hallmark diagnostic for the JRV candidate.
 # 11 Dec: retain the existing homepage target and audit the local-delivery case-study branch separately.
-# 11 Dec: include the commercial homepage candidate in the pinned audit.
+# 11 Dec: include both commercial homepage candidates in the pinned audit.
 # Pinned upstream checker, read-only contents, no deployment or analytics secrets.
 # A nonzero checker exit or unexecuted render is a finding, not a passing audit.
 name: Hallmark candidate audit
@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   hallmark:
-    if: (github.head_ref == 'design/hallmark-homepage-editorial-20261204' || github.head_ref == 'feature/local-delivery-engineering-case-study' || github.head_ref == 'feature/black-friday-commercial-case-study') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.head_ref == 'design/hallmark-homepage-editorial-20261204' || github.head_ref == 'feature/local-delivery-engineering-case-study' || github.head_ref == 'feature/black-friday-commercial-case-study' || github.head_ref == 'feature/black-friday-performance-story') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -56,7 +56,7 @@ jobs:
             sources=(app/cartoncloud-integration/page.tsx app/cartoncloud-integration/LocalDeliveryArchitecture.tsx app/cartoncloud-integration/LocalDeliveryMotion.tsx app/cartoncloud-integration/cartoncloud-showcase.css app/cartoncloud-integration/IntegrationLab.tsx app/cartoncloud-integration/integration-lab.css app/globals.css)
           else
             route="/"
-            sources=(app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx)
+            sources=(app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx app/components/CampaignMotion.tsx)
           fi
           node "$checker" "${sources[@]}" --genre editorial --scope page --json > artifacts/hallmark/static.json 2> artifacts/hallmark/static.stderr
           static_status=$?

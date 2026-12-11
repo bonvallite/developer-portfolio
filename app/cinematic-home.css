@@ -422,20 +422,55 @@
 @media(max-width:620px){.jrv2-theme-map-steps{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.jrv2-lab-cta:focus-visible{outline-color:Highlight}.jrv2-theme-map-steps li{border-block-start-color:CanvasText}}
 
-/* 11 Dec 2026: reuse the responsive lab grid and canonical palette.
-   Native list order provides the strategy sequence; no motion or client state.
-   Keep the strategy heading margin on the 4px spacing scale. */
+/* 11 Dec 2026: relative performance story. Full-width editorial evidence,
+   indexed and independent-share bars, and a native ordered journey. CSS is
+   the complete static final state; GSAP only transforms decorative marks.
+   Canonical JRV tokens, stable geometry and 44px local replay/service controls. */
 .jrv2-campaign{border-block-start:1px solid var(--jrv-border)}
-.jrv2-campaign .jrv2-campaign-result{color:var(--jrv-teal-light);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:680;line-height:1.2;letter-spacing:-.025em;text-wrap:balance;margin-block:1.5rem .5rem}
-.jrv2-campaign .jrv2-campaign-note{font-size:.875rem;line-height:1.65}
+.jrv2-campaign-layout{display:grid;gap:clamp(28px,4vw,56px);min-width:0}
+.jrv2-campaign-intro{align-items:center}
+.jrv2-campaign-lead{min-width:0;border-block-start:1px solid var(--jrv-border);padding-block-start:24px;color:var(--jrv-muted);line-height:1.65}
+.jrv2-campaign-lead p{margin:8px 0}
+.jrv2-campaign-lead .jrv2-campaign-lead-label{color:var(--jrv-fg);font-weight:650;font-size:1rem}
+.jrv2-campaign .jrv2-campaign-result{color:var(--jrv-teal-light);font-size:clamp(3rem,7vw,6.75rem);font-weight:680;line-height:1.03;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0}
 .jrv2-campaign-link{display:inline-flex;align-items:center;min-block-size:44px;max-inline-size:100%;color:var(--jrv-ember);font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 .jrv2-campaign-link:hover{color:var(--jrv-ember-light)}
 .jrv2-campaign-link:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
-.jrv2-campaign-strategy{min-width:0}
-.jrv2-campaign-strategy h3{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);margin:0 0 16px;text-wrap:balance}
-.jrv2-campaign-steps{margin:0;padding-inline-start:2rem;list-style:decimal}
-.jrv2-campaign-steps li{padding:16px 0 16px 8px;border-block-start:1px solid var(--jrv-border)}
-.jrv2-campaign-steps li::marker{color:var(--jrv-teal);font-weight:750}
-.jrv2-campaign-steps strong{display:block;color:var(--jrv-fg);font-size:1.0625rem;line-height:1.4;font-weight:650}
-.jrv2-campaign-steps p{margin:8px 0 0;color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;text-wrap:pretty}
-@media(forced-colors:active){.jrv2-campaign-link:focus-visible{outline-color:Highlight}.jrv2-campaign-steps li{border-block-start-color:CanvasText}}
+.jrv2-campaign-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0}
+.jrv2-campaign-kpis>div{min-width:0;border-block-start:1px solid var(--jrv-border);padding-block-start:16px}
+.jrv2-campaign-kpis dt{color:var(--jrv-fg);font-size:.9375rem;line-height:1.45}
+.jrv2-campaign-kpis dd{margin:8px 0 0;display:grid;gap:4px}
+.jrv2-campaign-kpis dd strong{font-size:clamp(1.35rem,2.4vw,2rem);color:var(--jrv-teal-light);font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.02em}
+.jrv2-campaign-kpis dd span{font-size:.875rem;color:var(--jrv-muted);line-height:1.5}
+.jrv2-campaign-charts,.jrv2-campaign-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.jrv2-campaign-chart,.jrv2-campaign-strategy{margin:0;min-width:0;border-block-start:1px solid var(--jrv-border);padding-block-start:16px;display:grid;grid-template-columns:minmax(0,1fr) 88px;column-gap:12px;align-items:start;align-content:start}
+/* Reserve the replay column even without motion, so hydration does not shift captions. */
+.jrv2-campaign-chart-note,.jrv2-campaign-bars,.jrv2-campaign-steps{grid-column:1/-1}
+.jrv2-campaign-figure-head{display:flex;align-items:center;min-block-size:44px}
+.jrv2-campaign-figure-head,.jrv2-campaign-analysis h3{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);line-height:1.3;text-wrap:balance;margin:0}
+.jrv2-campaign-chart-note,.jrv2-campaign-note{color:var(--jrv-muted);font-size:.875rem;line-height:1.65;max-width:76ch;margin:8px 0 24px}
+.jrv2-campaign-note{margin:0}
+.jrv2-campaign-replay{grid-column:2;grid-row:1;justify-self:end;min-block-size:44px;min-inline-size:44px;padding:8px 16px;color:var(--jrv-ember);border:1px solid var(--jrv-muted);background:transparent;border-radius:8px;font:inherit;font-size:.875rem;font-weight:650;cursor:pointer}
+.jrv2-campaign-replay[hidden]{display:none}
+.jrv2-campaign-replay:hover{border-color:var(--jrv-ember);color:var(--jrv-ember-light)}
+.jrv2-campaign-replay:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-bars{list-style:none;display:grid;gap:16px;margin:0;padding:0}
+.jrv2-campaign-bars li{min-width:0}
+.jrv2-campaign-bars li>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--jrv-fg);font-size:.9375rem;line-height:1.45}
+.jrv2-campaign-bars li>div span{min-width:0}
+.jrv2-campaign-bars li>div strong{flex:none;font-variant-numeric:tabular-nums}
+.jrv2-campaign-bars small{display:block;color:var(--jrv-muted);font-size:.8125rem;margin-block-start:4px;line-height:1.4}
+.jrv2-campaign-track{display:block;height:12px;background:var(--jrv-surface);margin-block-start:8px;border-radius:4px;overflow:hidden}
+.jrv2-campaign-fill{display:block;height:100%;background:var(--jrv-muted);border-radius:4px;transform-origin:left center}
+.jrv2-campaign-fill.is-record{background:var(--jrv-teal)}
+.jrv2-campaign-analysis>div{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;min-width:0}
+.jrv2-campaign-analysis p,.jrv2-campaign-steps p{color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;text-wrap:pretty;margin:8px 0 0}
+.jrv2-campaign-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:24px 0 0;padding:0}
+.jrv2-campaign-steps li{position:relative;min-width:0;display:grid;align-content:start;gap:12px}
+.jrv2-campaign-steps li:not(:last-child)::after{content:"";position:absolute;left:40px;right:-24px;top:20px;height:1px;background:var(--jrv-border);pointer-events:none}
+.jrv2-campaign-node{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--jrv-teal);color:var(--jrv-teal-light);font-weight:700;background:var(--jrv-bg);transform-origin:center}
+.jrv2-campaign-date{display:block;color:var(--jrv-muted);font-size:.8125rem;line-height:1.5;margin-bottom:4px}
+.jrv2-campaign-steps strong{display:block;color:var(--jrv-fg);font-size:1rem;line-height:1.4;font-weight:650}
+@media(max-width:1000px){.jrv2-campaign-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.jrv2-campaign-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-steps li::after{display:none}}
+@media(max-width:700px){.jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.jrv2-campaign-charts,.jrv2-campaign-analysis,.jrv2-campaign-steps{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-steps li{grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}.jrv2-campaign-steps li:not(:last-child)::after{display:block;top:40px;bottom:-24px;left:19px;right:auto;width:1px;height:auto}}
+@media(forced-colors:active){.jrv2-campaign-link:focus-visible,.jrv2-campaign-replay:focus-visible{outline-color:Highlight}.jrv2-campaign-track{border:1px solid CanvasText}.jrv2-campaign-fill{background:CanvasText;forced-color-adjust:none}.jrv2-campaign-fill.is-record{background:Highlight}.jrv2-campaign-node{border-color:CanvasText}}

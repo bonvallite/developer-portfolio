@@ -297,8 +297,9 @@ test('preview-wide indexing restriction is environment scoped', () => {
   assert.match(headers, /source: '\/:path\*'/);
 });
 
-// The commercial case study is additive and keeps its historical outcome qualified.
-test('Black Friday case study has a scoped strategy and qualified outcome', () => {
+// The expanded commercial story retains the existing anchor, project map,
+// public-safe outcome qualification, relative-only reporting and static charts.
+test('Black Friday case study has an indexed, qualified performance story', () => {
   const section = home.match(/<section[^>]+id="black-friday-case-study"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, 'Commercial case study exists');
   assert.ok(home.indexOf('id="work"') < home.indexOf('id="black-friday-case-study"'));
@@ -306,13 +307,25 @@ test('Black Friday case study has a scoped strategy and qualified outcome', () =
   assert.match(section, /aria-labelledby="jrv2-campaign-title"/);
   assert.match(section, /one premium beef range/);
   assert.match(section, /Highest recorded sales month/);
+  assert.match(section, /\+227\.4%/);
   assert.match(section, /href="\/ecommerce-management">Ecommerce management<\/Link>/);
-  assert.match(css, /\.jrv2-campaign-strategy h3\{[^}]*margin:0 0 16px/);
   assert.match(section, /Store-wide result, not campaign-attributed revenue/);
-  assert.match(section, /Client identity and commercial figures are withheld/);
-  assert.equal((section.match(/<li>/g) ?? []).length, 3);
-  assert.doesNotMatch(section, /(?:A\$|AUD\s*\d|\d+\s*%|Peter Augustus|Black Onyx|data-jrv-track|<script|<iframe)/i);
+  assert.match(section, /Client identity, absolute financial amounts and underlying report are withheld/);
+  assert.match(section, /October 2026 = 100/);
+  assert.match(section, /Separate measures; the shares overlap/);
+  assert.equal((section.match(/data-campaign-motion-group="/g) ?? []).length, 3);
+  assert.equal((section.match(/<figure[^>]*>\s*<figcaption/g) ?? []).length, 3);
+  assert.match(home, /value:'\+563\.9%'/);
+  assert.match(home, /value:'\+129\.2%'/);
+  assert.match(home, /value:'\+149\.2%'/);
+  assert.match(home, /value:'\+29\.4%'/);
+  assert.match(home, /value:'\+152\.9%'/);
+  assert.match(home, /label:'Nov 2026', value:327\.4/);
+  assert.match(home, /value:69\.1, basis:'of monthly net sales'/);
+  assert.match(home, /value:64\.5, basis:'of monthly total sales'/);
+  assert.doesNotMatch(section, /(?:A\$|AUD\s*\d|\$\s*\d|Peter Augustus|Black Onyx|data-jrv-track|<script|<iframe)/i);
   assert.match(read('app/ecommerce-management/page.tsx'), /href: "\/#black-friday-case-study"/);
   assert.match(css, /\.jrv2-campaign-link\{[^}]*min-block-size:44px/);
   assert.match(css, /\.jrv2-campaign-link:focus-visible\{[^}]*var\(--jrv-focus\)/);
+  assert.match(css, /\.jrv2-campaign-replay\{[^}]*min-block-size:44px/);
 });

@@ -94,7 +94,15 @@ try {
     const campaign = page.locator('#black-friday-case-study');
     assert.equal(await campaign.count(), 1, size.name + ': commercial case study once');
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
-    assert.equal(await campaign.locator('ol > li').count(), 3, size.name + ': campaign stages');
+    assert.equal(await campaign.locator('ol > li').count(), 4, size.name + ': campaign stages');
+    assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 8, size.name + ': chart bars');
+    for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {
+      assert.ok((await campaign.textContent()).includes(value), size.name + ': visible evidence ' + value);
+    }
+    for (const panel of await campaign.locator('figure').all()) {
+      assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': campaign figure fits viewport');
+    }
     assert.ok((await campaign.textContent()).includes('Store-wide result, not campaign-attributed revenue'));
     const campaignLink = campaign.getByRole('link', {name:'Ecommerce management', exact:true});
     assert.equal(await campaignLink.getAttribute('href'), '/ecommerce-management');

@@ -47,3 +47,19 @@ test('progressive animation adds no content hiding or visitor data channel', () 
   assert.match(guide, /GitHub Actions 45782301947/);
   assert.match(guide, /useGSAP/);
 });
+
+// The performance story has no effect on the existing hero or navigation.
+test('campaign figures have progressive, scoped and reversible GSAP motion', () => {
+  const motion = read('app/components/CampaignMotion.tsx');
+  assert.match(home, /<CampaignMotion>/);
+  assert.match(motion, /gsap\.registerPlugin\(useGSAP\)/);
+  assert.match(motion, /gsap\.matchMedia\(\)/);
+  assert.match(motion, /prefers-reduced-motion: no-preference/);
+  assert.match(motion, /immediateRender: false/);
+  assert.match(motion, /clearProps: 'transform'/);
+  assert.match(motion, /observer\?\.disconnect\(\)/);
+  assert.match(motion, /replay\.removeEventListener\('click', play\)/);
+  assert.match(motion, /return \(\) => media\.revert\(\)/);
+  assert.doesNotMatch(motion, /opacity\s*:|textContent\s*=|localStorage|fetch\(|sendBeacon|dataLayer|ScrollTrigger/);
+  assert.match(home, /hidden data-campaign-replay/);
+});

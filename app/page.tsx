@@ -11,6 +11,7 @@ import FeaturedSystemsLab from './components/FeaturedSystemsLab';
 import { storefronts } from './data/storefronts';
 import LeadComposer from './components/LeadComposer';
 import GsapHeroMotion from './components/GsapHeroMotion';
+import CampaignMotion from './components/CampaignMotion';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
 
@@ -45,8 +46,9 @@ import './components/commerce-workbench.css';
 // 5 Dec: compact first-screen introduction and meaningful short link labels
 // address the measured Hallmark fold and wrapping findings. Retain both
 // audience paths, all project links, technical evidence and consent behaviour.
-// 11 Dec 2026: a separate anonymised commercial case study records a qualified
-// store-wide monthly result, not campaign attribution. No private figures or tracking.
+// 11 Dec 2026: expand the anonymised commercial case study with relative
+// store-wide results and locally scoped motion. No absolute revenue, merchant
+// identity, private report, client source, or new tracking.
 export const metadata: Metadata = {
   title: 'Shopify Developer, Ecommerce Management & CRO',
   description: 'Shopify developer for ecommerce teams. Explore Liquid storefronts, CRO, B2B workflows, custom apps and API integration case studies.',
@@ -58,6 +60,37 @@ export const metadata: Metadata = {
     description: 'Building considered Shopify experiences, connected workflows and conversion-focused commerce systems.',
   },
 };
+
+// 11 Dec: relative figures only, from the November reporting period reviewed.
+// Sales indices use October 2026 = 100; each contribution has its own
+// denominator. Conversion is session-based; order and AOV changes use the
+// same Shopify all-orders basis in both months. Do not include raw financial
+// values, identifiers, report copies, or private merchant implementation.
+const campaignGrowth = [
+  {label:'Annual sales growth', value:'+563.9%', note:'vs November 2025'},
+  {label:'Previous record exceeded', value:'+129.2%', note:'vs September 2026'},
+  {label:'Conversion rate growth', value:'+149.2%', note:'0.49% to 1.21%'},
+  {label:'Average order value growth', value:'+29.4%', note:'vs October 2026'},
+  {label:'Order growth', value:'+152.9%', note:'vs October 2026'},
+] as const;
+const campaignIndex = [
+  {label:'Nov 2025', value:49.3},
+  {label:'Sep 2026', value:142.9},
+  {label:'Oct 2026', value:100},
+  {label:'Nov 2026', value:327.4},
+] as const;
+const campaignShares = [
+  {label:'Selected product range', value:69.1, basis:'of monthly net sales'},
+  {label:'Campaign period, 16–30 Nov', value:64.5, basis:'of monthly total sales'},
+  {label:'First-time customers', value:62.0, basis:'of monthly total sales'},
+  {label:'Black Friday to Cyber Monday', value:22.7, basis:'of monthly total sales'},
+] as const;
+const campaignStages = [
+  {date:'Early November', title:'Build anticipation', detail:'Email-first early access to one selected premium range.'},
+  {date:'16 November', title:'Launch the range', detail:'Dedicated collection, focused offer and storefront merchandising.'},
+  {date:'17–26 November', title:'Sustain demand', detail:'Product education, curated selections and campaign reminders.'},
+  {date:'27–30 November', title:'Close the campaign', detail:'Black Friday through Cyber Monday, with final-day reminders.'},
+] as const;
 
 // Open service summaries link to the existing detailed service routes.
 const services = [
@@ -209,29 +242,72 @@ export default function Home() {
       </section>
 
 
-      {/* 11 Dec 2026: additive commercial case study, separate from the four
-          engineering flagships. Keep the outcome store-wide and qualified;
-          no client identity, private figures, source or new tracking.
-          Keep the service link concise to fit the narrowest supported viewport. */}
+      {/* 11 Dec 2026: expanded commercial evidence story, separate from the
+          four engineering flagships. Indexed and percentage-only data with
+          explicit denominators; static SSR remains authoritative. Animation
+          enhances decorative chart fills and journey markers, not the values. */}
       <section className="jrv2-section jrv2-campaign" id="black-friday-case-study" aria-labelledby="jrv2-campaign-title">
-        <div className="jrv2-wrap jrv2-lab-layout">
-          <div className="jrv2-lab-copy">
-            <h2 id="jrv2-campaign-title">Black Friday: one range, a record month</h2>
-            <p>In November 2026, our team focused on one premium beef range instead of a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
-            <p className="jrv2-campaign-result">Highest recorded sales month</p>
-            <p>November ranked first for total store sales in the historical Shopify reporting period reviewed.</p>
-            <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
-            <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Client identity and commercial figures are withheld.</p>
+        <CampaignMotion>
+          <div className="jrv2-lab-layout jrv2-campaign-intro">
+            <div className="jrv2-lab-copy">
+              <h2 id="jrv2-campaign-title">Black Friday: one range, a record month</h2>
+              <p>Our team focused November 2026 on one premium beef range rather than a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
+              <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
+            </div>
+            <div className="jrv2-campaign-lead">
+              <p className="jrv2-campaign-lead-label">Highest recorded sales month</p>
+              <p className="jrv2-campaign-result">+227.4%</p>
+              <p>November total sales growth versus October 2026.</p>
+              <p>3.27 times October sales across the store.</p>
+            </div>
           </div>
-          <div className="jrv2-campaign-strategy">
-            <h3>How we launched</h3>
-            <ol className="jrv2-campaign-steps">
-              <li><strong>Early November: early access</strong><p>Build demand through email-first access to the selected range.</p></li>
-              <li><strong>16 November: public launch</strong><p>Direct shoppers to the dedicated campaign collection.</p></li>
-              <li><strong>Through 30 November: sustain demand</strong><p>Support purchase decisions with product education and final-day reminders.</p></li>
+          <dl className="jrv2-campaign-kpis" aria-label="November performance comparisons">
+            {campaignGrowth.map(metric => <div key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd><strong>{metric.value}</strong><span>{metric.note}</span></dd>
+            </div>)}
+          </dl>
+          <div className="jrv2-campaign-charts">
+            <figure className="jrv2-campaign-chart" data-campaign-motion-group="sales">
+              <figcaption className="jrv2-campaign-figure-head">Sales growth, indexed</figcaption>
+              <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay sales chart">Replay</button>
+              <p className="jrv2-campaign-chart-note">October 2026 = 100. Selected comparison months, not dollar values.</p>
+              <ul className="jrv2-campaign-bars" role="list">
+                {campaignIndex.map(item => <li key={item.label}>
+                  <div><span>{item.label}</span><strong>{item.value.toFixed(1)}</strong></div>
+                  <span className="jrv2-campaign-track" aria-hidden="true"><span className={'jrv2-campaign-fill' + (item.label === 'Nov 2026' ? ' is-record' : '')} style={{width: (item.value / 350 * 100) + '%'}} data-campaign-bar /></span>
+                </li>)}
+              </ul>
+            </figure>
+            <figure className="jrv2-campaign-chart" data-campaign-motion-group="shares">
+              <figcaption className="jrv2-campaign-figure-head">What contributed to the month</figcaption>
+              <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay contribution chart">Replay</button>
+              <p className="jrv2-campaign-chart-note">Separate measures; the shares overlap and are not parts of a single total.</p>
+              <ul className="jrv2-campaign-bars" role="list">
+                {campaignShares.map(item => <li key={item.label}>
+                  <div><span>{item.label}</span><strong>{item.value.toFixed(1)}%</strong></div>
+                  <span className="jrv2-campaign-track" aria-hidden="true"><span className="jrv2-campaign-fill is-record" style={{width: item.value + '%'}} data-campaign-bar /></span>
+                  <small>{item.basis}</small>
+                </li>)}
+              </ul>
+            </figure>
+          </div>
+          <div className="jrv2-campaign-analysis">
+            <div><h3>Traffic and conversion</h3><p>Sessions grew 12.3% month on month, while online store conversion improved from 0.49% to 1.21%. The 16–30 November window converted at 1.47%.</p></div>
+            <div><h3>Range focus and basket value</h3><p>Nine of the ten highest-net-sales products came from the selected range. Its top three cuts generated 42.8% of net sales. Average order value rose 29.4% on the comparable Shopify reporting basis.</p></div>
+          </div>
+          <figure className="jrv2-campaign-strategy" data-campaign-motion-group="journey">
+            <figcaption className="jrv2-campaign-figure-head">How we launched</figcaption>
+            <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay campaign journey">Replay</button>
+            <ol className="jrv2-campaign-steps" role="list">
+              {campaignStages.map((stage, index) => <li key={stage.title}>
+                <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
+                <div><span className="jrv2-campaign-date">{stage.date}</span><strong>{stage.title}</strong><p>{stage.detail}</p></div>
+              </li>)}
             </ol>
-          </div>
-        </div>
+          </figure>
+          <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
+        </CampaignMotion>
       </section>
 
       {/* 24 Nov 2026: additive, brand-neutral Shopify lab showcase.
