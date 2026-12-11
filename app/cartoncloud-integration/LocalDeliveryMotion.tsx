@@ -10,6 +10,7 @@ gsap.registerPlugin(useGSAP);
 // Fictional walkthrough only. React owns the selected path and bounded step;
 // GSAP draws attention to that stage, never advances operational state.
 // Server-rendered diagram children remain readable even without JavaScript.
+// Keep action labels short at 320px; the named walkthrough group supplies context.
 type Step = readonly [target: string, label: string];
 type Scenario = { name: string; steps: readonly Step[] };
 const checkout: Step = ['checkout', 'Standard shipping preserves normal editing rules.'];
@@ -137,9 +138,9 @@ export default function LocalDeliveryMotion({ mode, children }: { mode: 'routing
             if (playing) { setPlaying(false); return; }
             if (step === last) setStep(0);
             setStarted(true); setPlaying(true);
-          }}>{playing ? <Pause size={16} aria-hidden="true"/> : <Play size={16} aria-hidden="true"/>}{playing ? 'Pause walkthrough' : 'Play walkthrough'}</button>
-          <button type="button" disabled={!ready || step === 0} onClick={() => selectStep(step - 1)}><ArrowLeft size={16} aria-hidden="true"/>Previous step</button>
-          <button type="button" disabled={!ready || step === last} onClick={() => selectStep(step + 1)}>Next step<ArrowRight size={16} aria-hidden="true"/></button>
+          }}>{playing ? <Pause size={16} aria-hidden="true"/> : <Play size={16} aria-hidden="true"/>}{playing ? 'Pause' : 'Play'}</button>
+          <button type="button" disabled={!ready || step === 0} onClick={() => selectStep(step - 1)}><ArrowLeft size={16} aria-hidden="true"/>Previous</button>
+          <button type="button" disabled={!ready || step === last} onClick={() => selectStep(step + 1)}>Next<ArrowRight size={16} aria-hidden="true"/></button>
           <button type="button" disabled={!ready} onClick={() => {setPlaying(false);setStarted(false);setStep(0);}}><RotateCcw size={16} aria-hidden="true"/>Reset</button>
         </div>
         <p className="cc-local-trace-caption">{ready && reduced ? 'Reduced motion: use Previous and Next to inspect each step without animation. ' : ''}Optional walkthrough; the full diagram remains visible. No live order or request is used.</p>
