@@ -20,6 +20,8 @@ const origin = candidate ? 'http://127.0.0.1:3100' : canonicalOrigin;
 const routes = ['/', '/cartoncloud-integration', '/analytics-lab',
   '/b2b-modernisation', '/projects/spend-and-save',
   '/projects/commerce-integration-engineering'];
+// Candidate-only until the owner approves the new route for production.
+if(candidate) routes.push('/projects/black-friday-case-study');
 const sizes = [{width:1366,height:768}, {width:390,height:844}, {width:320,height:568}];
 const report = { timestamp: new Date().toISOString(), target: origin,
   engine, candidate, browser: null, samples: [], interactions: [], http: [], failures: [] };
@@ -151,7 +153,7 @@ try {
   await writeFile(output+'/report.json',JSON.stringify(report,null,2)+'\n');
 }
 console.log('AUDIT_RESULT '+JSON.stringify({samples:report.samples.length,interactions:report.interactions.length,http:report.http.length,failures:report.failures,axeViolations:report.samples.reduce((n,s)=>n+s.axe.violations.length,0)}));
-assert.equal(report.samples.length,18,'Complete rendered coverage');
+assert.equal(report.samples.length,sizes.length * routes.length,'Complete rendered coverage');
 assert.equal(report.interactions.length,2,'Complete interaction coverage');
 assert.equal(report.http.length,candidate?0:10,'Complete HTTP coverage');
 assert.equal(report.failures.length,0,'Audit failures; inspect retained report');

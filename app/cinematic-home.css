@@ -500,3 +500,29 @@
 @media(max-width:1000px){.jrv2-campaign-acquisition-diagrams{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.jrv2-campaign-flow-lanes{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.jrv2-campaign-flow-terminal{border-color:CanvasText}.jrv2-campaign-flow-terminal.is-outcome{border-color:Highlight}}
+
+/* 11 Dec 2026: shared campaign chapter architecture for the homepage and
+   standalone project page. The route imports this existing stylesheet to
+   preserve the responsive grid and all six figures without duplicate CSS.
+   Only the campaign scope gets chapter styling or additional navigation. */
+.jrv2-campaign .jrv2-lab-copy h1{font-size:clamp(36px,5vw,64px);text-wrap:balance;line-height:1.05;letter-spacing:-.045em;margin:0 0 20px;color:var(--jrv-fg);overflow-wrap:break-word}
+.jrv2-campaign-page{overflow:visible}
+.jrv2-campaign-page-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:16px}
+.jrv2-campaign-page .jrv2-campaign{padding-block-start:clamp(40px,5vw,80px)}
+.jrv2-campaign-page #jrv2-campaign-title{scroll-margin-block-start:24px}
+.jrv2-campaign-actions{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-block-start:16px}
+.jrv2-campaign-primary{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;max-inline-size:100%;padding:12px 16px;border:1px solid var(--jrv-ember);background:var(--jrv-ember);color:var(--jrv-bg);font-weight:700;line-height:1.45;text-align:center;border-radius:8px}
+.jrv2-campaign-primary:hover{background:var(--jrv-ember-light);border-color:var(--jrv-ember-light)}
+.jrv2-campaign-primary:focus-visible,.jrv2-campaign-chapter-nav a:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-chapter-nav{border-block:1px solid var(--jrv-border);padding-block:16px;min-width:0}
+.jrv2-campaign-chapter-nav p{margin:0 0 8px;color:var(--jrv-muted);font-size:.875rem;line-height:1.5}
+.jrv2-campaign-chapter-nav ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;padding:0;margin:0}
+.jrv2-campaign-chapter-nav a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--jrv-teal-light);font-weight:650;font-size:.9375rem;line-height:1.5;text-decoration:underline;text-underline-offset:.2em}
+.jrv2-campaign-chapter{display:grid;gap:24px;min-width:0;scroll-margin-block-start:120px}
+.jrv2-campaign-chapter-head{border-block-start:1px solid var(--jrv-border);padding-block-start:24px}
+.jrv2-campaign-chapter-head h2,.jrv2-campaign-chapter-head h3{font-size:clamp(1.75rem,3.4vw,3rem);font-weight:650;line-height:1.12;color:var(--jrv-fg);letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+.jrv2-campaign-chapter-head p{max-width:60ch;color:var(--jrv-muted);font-size:1rem;line-height:1.65;margin:0;text-wrap:pretty}
+.jrv2-campaign-analysis h4{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);font-variant-numeric:tabular-nums;line-height:1.3;text-wrap:balance;margin:0}
+.jrv2-campaign-end{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;margin:0}
+@media(max-width:700px){.jrv2-campaign-chapter{gap:16px;scroll-margin-block-start:96px}.jrv2-campaign-chapter-nav ul{gap:4px 16px}.jrv2-campaign-page-nav{justify-content:flex-start}.jrv2-campaign-actions{gap:8px 16px}}
+@media(forced-colors:active){.jrv2-campaign-primary{background:ButtonFace;color:ButtonText;border-color:ButtonText}.jrv2-campaign-primary:focus-visible,.jrv2-campaign-chapter-nav a:focus-visible{outline-color:Highlight}}

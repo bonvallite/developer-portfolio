@@ -35,6 +35,7 @@ const checks = [
   { path: '/analytics-lab', title: 'Shopify Analytics Lab', label: 'Python analytics lab' },
   { path: '/projects/spend-and-save', title: 'Shopify Spend & Save Rewards', label: 'Spend & Save demo' },
   { path: '/b2b-modernisation', title: 'Shopify B2B Modernisation', label: 'B2B modernisation' },
+  { path: '/projects/black-friday-case-study', title: 'Shopify Black Friday Campaign Case Study', label: 'Black Friday campaign' },
 ];
 const titles = new Set();
 const descriptions = new Set();
@@ -91,6 +92,16 @@ assert.ok(integratedHome.includes('id="websites"'),
   'Approved eleven-website gallery must remain on homepage');
 assert.equal((integratedHome.match(/class="jrv2-case-heading"/g) || []).length, 4,
   'All four original selected-work articles must remain');
+// The complete campaign remains on the homepage, and its dedicated route
+// exposes the same server-rendered figures, numbers and chapter destinations.
+const campaignPage = await readPage('/projects/black-friday-case-study');
+assert.ok(integratedHome.includes('href="/projects/black-friday-case-study"'));
+for(const html of [integratedHome,campaignPage]){
+  for(const group of ['sales','shares','journey','phases','access','rollout']) assert.ok(html.includes('data-campaign-motion-group="'+group+'"'));
+  for(const id of ['campaign-strategy','campaign-templates','campaign-acquisition','campaign-results','campaign-methodology']) assert.ok(html.includes('id="'+id+'"'));
+  for(const value of ['+227.4%','+149.2%','+29.4%','69.1%','64.5%']) assert.ok(html.includes(value));
+}
+assert.doesNotMatch(attr(findTag(campaignPage,'meta','name','robots') || '','content'),/noindex/i);
 const integratedLab = await readPage('/projects/commerce-integration-engineering');
 const engineeringRobots = attr(findTag(integratedLab, 'meta', 'name', 'robots') || '', 'content');
 assert.doesNotMatch(engineeringRobots, /noindex/i,

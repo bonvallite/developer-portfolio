@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Published engineering showcases are included in production only.
     ...(!isVercelPreview ? ['/theme-engineering'] : []),
     ...(!isVercelPreview ? ['/projects/commerce-integration-engineering'] : []),
+    // 11 Dec: the complete commercial case study has its own canonical.
+    ...(!isVercelPreview ? ['/projects/black-friday-case-study'] : []),
   ];
   return paths.map((path) => ({
     url: new URL(path, 'https://www.jrvallite.com').toString(),

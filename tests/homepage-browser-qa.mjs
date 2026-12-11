@@ -93,6 +93,10 @@ try {
     // Validate the additive commercial section at all maintained widths.
     const campaign = page.locator('#black-friday-case-study');
     assert.equal(await campaign.count(), 1, size.name + ': commercial case study once');
+    const fullCase = campaign.getByRole('link',{name:'Read the full case study',exact:true});
+    assert.equal(await fullCase.getAttribute('href'),'/projects/black-friday-case-study');
+    assert.equal(await campaign.getByRole('navigation',{name:'Black Friday case study chapters'}).locator('a').count(),5);
+    assert.equal(await campaign.locator('figure').count(),6,size.name + ': all six original figures retained');
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4, size.name + ': campaign stages');
     const phases = campaign.locator('[data-campaign-motion-group="phases"]');

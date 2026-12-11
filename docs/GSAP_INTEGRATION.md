@@ -130,3 +130,7 @@ An additional historical phase figure uses the existing CampaignMotion group con
 ### 11 December 2026 — Acquisition and rollout figures
 
 The existing CampaignMotion contract now also handles the static two-path acquisition figure and the public pricing rollout input figure. Each has a distinct replay control and decorative stage markers. The source lists are complete on the server. No new animation code, signup handling, live discount logic, tracking, dependency or scroll control. Extended browser assertions check each group, replay, cancellation, control size and no-JavaScript fallback. Exact candidate testing remains pending.
+
+### 11 December 2026 — Shared campaign story and standalone route
+
+The full six-group CampaignCaseStudy is server-rendered in the homepage section and /projects/black-friday-case-study. Each route mounts its own existing CampaignMotion owner; no behaviour, dependency, playback timing or motion preference change. The five native chapter anchors and cross-route links work without JavaScript. Extended browser tests exercise the standalone route at 320px, 390px and 1366px, replay and reduced-motion cancellation, and both routes without JavaScript. Exact-head results pending.

@@ -7,7 +7,8 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP);
 
 /**
- * Progressive enhancement for the anonymised campaign performance story.
+ * Progressive enhancement for the shared anonymised campaign performance story.
+ * Homepage and dedicated page each mount their own scoped owner; no global state.
  * All numerical labels, bars and journey text have a complete static SSR state.
  * Historical hero phases, subscriber paths and rollout inputs use independent
  * groups; these explain campaign architecture, not live offers or sign-up logic.

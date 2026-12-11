@@ -58,14 +58,25 @@ jobs:
             route="/"
             sources=(app/page.tsx app/globals.css app/cinematic-home.css app/components/CommerceWorkbench.tsx app/components/commerce-workbench.css app/components/HomeJourney.tsx app/components/CampaignMotion.tsx)
           fi
+          if [ "$GITHUB_HEAD_REF" = "feature/black-friday-performance-story" ]; then
+            sources+=(app/components/CampaignCaseStudy.tsx app/projects/black-friday-case-study/page.tsx)
+          fi
           node "$checker" "${sources[@]}" --genre editorial --scope page --json > artifacts/hallmark/static.json 2> artifacts/hallmark/static.stderr
           static_status=$?
           node "$checker" --url "http://127.0.0.1:3100$route" --genre editorial --scope page --json > artifacts/hallmark/render.json 2> artifacts/hallmark/render.stderr
           render_status=$?
+          campaign_render_status=0
+          if [ "$GITHUB_HEAD_REF" = "feature/black-friday-performance-story" ]; then
+            node "$checker" --url "http://127.0.0.1:3100/projects/black-friday-case-study" --genre editorial --scope page --json > artifacts/hallmark/campaign-render.json 2> artifacts/hallmark/campaign-render.stderr
+            campaign_render_status=$?
+          fi
           set -e
+          if [ "$GITHUB_HEAD_REF" = "feature/black-friday-performance-story" ]; then
+            node --input-type=module -e 'import {readFileSync} from "node:fs"; const report=JSON.parse(readFileSync("artifacts/hallmark/campaign-render.json","utf8")); console.log("HALLMARK_CAMPAIGN_RENDER",JSON.stringify(report.summary)); if(report.summary.render!=="ran") process.exitCode=1;'
+          fi
           node --input-type=module -e 'import {readFileSync} from "node:fs"; for (const phase of ["static","render"]) {const report=JSON.parse(readFileSync("artifacts/hallmark/"+phase+".json","utf8")); console.log("HALLMARK_"+phase.toUpperCase(),JSON.stringify(report.summary)); if(phase==="render"&&report.summary.render!=="ran") process.exitCode=1;}'
           printf 'Checker exit codes: static=%s render=%s\n' "$static_status" "$render_status"
-          test "$static_status" -eq 0 && test "$render_status" -eq 0
+          test "$static_status" -eq 0 && test "$render_status" -eq 0 && test "$campaign_render_status" -eq 0
       - name: Retain exact-head findings and rendered screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

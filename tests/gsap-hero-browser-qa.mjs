@@ -134,6 +134,50 @@ try {
     await context.close();
     console.log(preset.name + ': GSAP hero progressive enhancement passed');
   }
+  // Dedicated route reuses the complete server story; exercise its own GSAP
+  // mount and native chapter navigation, rather than infer from homepage QA.
+  for (const width of [320,390,1366]) {
+    const context = await browser.newContext({viewport:{width,height:844},reducedMotion:width === 1366 ? 'no-preference' : 'reduce'});
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror',e=>errors.push(e.message));
+      assert.equal((await page.goto(base + '/projects/black-friday-case-study',{waitUntil:'domcontentloaded'}))?.status(),200);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal(await page.locator('main').count(),1);
+      assert.equal(await page.getByRole('heading',{level:1,name:'Black Friday: one range, a record month'}).count(),1);
+      const campaign = page.locator('#black-friday-case-study');
+      assert.equal(await campaign.locator('figure').count(),6);
+      assert.equal(await campaign.locator('[data-campaign-bar]').count(),8);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="rollout"] ul > li').count(),3);
+      for (const value of ['+227.4%','+149.2%','+29.4%','69.1%','64.5%']) assert.ok((await campaign.textContent()).includes(value));
+      const nav = campaign.getByRole('navigation',{name:'Black Friday case study chapters'});
+      assert.equal(await nav.locator('a').count(),5);
+      for (const id of ['campaign-strategy','campaign-templates','campaign-acquisition','campaign-results','campaign-methodology']) {
+        assert.equal(await nav.locator('a[href="#'+id+'"]').count(),1);
+        assert.equal(await campaign.locator('#'+id).count(),1);
+      }
+      await nav.getByRole('link',{name:'Commercial results',exact:true}).click();
+      assert.equal(new URL(page.url()).hash,'#campaign-results');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+': dedicated route fits viewport');
+      const sales=campaign.locator('[data-campaign-motion-group="sales"]');
+      await sales.scrollIntoViewIfNeeded();
+      if(width===1366){
+        const replay=sales.getByRole('button',{name:'Replay sales chart'});
+        await replay.waitFor({state:'visible'});
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='settled');
+        await replay.click();
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='playing');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await replay.waitFor({state:'hidden'});
+      }else assert.equal(await sales.locator('[data-campaign-replay]').isVisible(),false);
+      assert.deepEqual(errors,[]);
+      await campaign.screenshot({path:dir + '/standalone-' + width + '.png',animations:'disabled'});
+    }finally{await context.close();}
+  }
   // No JavaScript: figures and the final-state geometry are still present.
   const staticContext = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
   try {
@@ -150,6 +194,12 @@ try {
     assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] [data-campaign-replay]').isVisible(),false);
     assert.equal(await campaign.locator('[data-campaign-replay]').first().isVisible(),false);
     assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    assert.equal((await staticPage.goto(base + '/projects/black-friday-case-study',{waitUntil:'domcontentloaded'}))?.status(),200);
+    const standalone=staticPage.locator('#black-friday-case-study');
+    assert.equal(await standalone.locator('figure').count(),6);
+    assert.equal(await standalone.locator('[data-campaign-bar]').count(),8);
+    assert.ok((await standalone.textContent()).includes('+227.4%'));
+    assert.equal(await standalone.locator('[data-campaign-replay]:visible').count(),0);
   } finally { await staticContext.close(); }
   console.log('GSAP hero browser QA PASSED');
 } finally {

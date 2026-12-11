@@ -58,6 +58,18 @@ assert.ok(engineeringSource.includes("url: 'https://www.jrvallite.com"+engineeri
 assert.ok(originalIntegrationSource.includes("canonical: '/cartoncloud-integration'"),
   'Existing CartonCloud canonical must remain unchanged');
 
+// 11 Dec: dedicated commercial story shares the homepage content, but owns
+// a distinct URL and preview indexing rule.
+const campaignPath = '/projects/black-friday-case-study';
+const campaignSource = read(toFile(campaignPath));
+assert.ok(sitemap.includes("...(!isVercelPreview ? ['" + campaignPath + "'] : [])"));
+assert.ok(campaignSource.includes("canonical: '" + campaignPath + "'"));
+assert.ok(campaignSource.includes("process.env.VERCEL_ENV === 'preview'"));
+assert.ok(campaignSource.includes("robots: { index: !isVercelPreview, follow: !isVercelPreview }"));
+assert.ok(campaignSource.includes('<CampaignCaseStudy standalone />'));
+assert.ok(homepage.includes('<CampaignCaseStudy />'));
+assert.ok(read('app/components/CampaignCaseStudy.tsx').includes('href="' + campaignPath + '"'));
+
 for (const route of routes) {
   const source = read(toFile(route));
   assert.match(source, /export const metadata/);
