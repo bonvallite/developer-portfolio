@@ -616,12 +616,9 @@
 .jrv2-campaign-architecture-copy{grid-template-columns:minmax(0,1fr);align-self:start}
 .jrv2-campaign-architecture-copy>div{border-block-start:0;padding-block-start:8px}
 .jrv2-campaign-architecture-copy p{max-width:52ch;font-size:1rem}
-.jrv2-campaign-period-track,.jrv2-campaign-period-legend{grid-column:1/-1}
-.jrv2-campaign-period-track{display:flex;height:24px;border-radius:4px;overflow:hidden;background:var(--jrv-surface)}
-.jrv2-campaign-period-fill{display:block;height:100%;transform-origin:left center}
-.jrv2-campaign-period-fill.is-before,.jrv2-campaign-period-key.is-before{background:var(--jrv-muted)}
-.jrv2-campaign-period-fill.is-main,.jrv2-campaign-period-key.is-main{background:var(--jrv-teal)}
-.jrv2-campaign-period-fill.is-weekend,.jrv2-campaign-period-key.is-weekend{background:var(--jrv-ember)}
+.jrv2-campaign-period-key.is-before{background:var(--jrv-muted)}
+.jrv2-campaign-period-key.is-main{background:var(--jrv-teal)}
+.jrv2-campaign-period-key.is-weekend{background:var(--jrv-ember)}
 .jrv2-campaign-period-legend{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
 .jrv2-campaign-period-legend li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;align-items:start}
 .jrv2-campaign-period-legend li>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
@@ -636,13 +633,13 @@
 .jrv2-campaign-context-metrics dt{color:var(--jrv-fg);font-size:.9375rem;line-height:1.5}
 .jrv2-campaign-context-metrics dd{display:grid;gap:8px;margin:4px 0 0}
 .jrv2-campaign-context-metrics dd strong{color:var(--jrv-teal-light);font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.2}
-.jrv2-campaign-context-metrics dd span{color:var(--jrv-muted);font-size:.875rem;line-height:1.6}
+.jrv2-campaign-context-metrics dd>span:not(.jrv2-campaign-track){color:var(--jrv-muted);font-size:.875rem;line-height:1.6}
 .jrv2-campaign-page .jrv2-campaign-layout{gap:clamp(32px,5vw,72px)}
 .jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:24px}
 @media(max-width:1100px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.jrv2-campaign-architecture-row{grid-template-columns:minmax(0,1fr);gap:16px}.jrv2-campaign-context-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{font-size:clamp(1.875rem,5vw,3rem)}.jrv2-campaign-intro .jrv2-campaign-lead{padding-block-start:12px;border-block-start:1px solid var(--jrv-border)}}
 @media(max-width:700px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{padding-inline-start:0}.jrv2-campaign-acquisition{gap:32px}.jrv2-campaign-context-metrics{gap:16px}.jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:0}.jrv2-campaign-period-legend li>div{grid-template-columns:minmax(0,1fr);gap:4px}.jrv2-campaign-period-legend small{grid-column:1}}
-@media(forced-colors:active){.jrv2-campaign-intro{background:Canvas}.jrv2-campaign-brand:focus-visible{outline-color:Highlight}.jrv2-campaign-period-track{border:1px solid CanvasText}.jrv2-campaign-period-fill,.jrv2-campaign-period-key{forced-color-adjust:none;background:CanvasText!important;border:1px solid Canvas}.jrv2-campaign-period-fill.is-main,.jrv2-campaign-period-key.is-main{background:Highlight!important}}
+@media(forced-colors:active){.jrv2-campaign-intro{background:Canvas}.jrv2-campaign-brand:focus-visible{outline-color:Highlight}.jrv2-campaign-period-key{border:1px solid CanvasText}}
 
 /* 11 Dec 2026: verified daily indices and email evidence, plus optional
    native disclosure demos. Keep all visual charts static-first, labels
@@ -719,3 +716,290 @@
 .jrv2-campaign-methodology-detail .jrv2-campaign-note{max-width:76ch}
 @media(max-width:850px){.jrv2-campaign-intro{grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-art{justify-self:start}}
 @media(max-width:700px){.jrv2-campaign-evidence-index{grid-template-columns:minmax(0,1fr);gap:12px}.jrv2-campaign-page-nav{gap:4px;padding-block:8px}.jrv2-campaign-page-links{gap:0 16px}.jrv2-campaign-page-links .jrv2-campaign-link{font-size:.875rem}}
+
+/* Shared campaign motion. Static geometry and labels are available before
+   hydration. GSAP temporarily paints visual cues on these same elements. */
+.jrv2-campaign .jrv2-campaign-metric {
+  display: inline-grid;
+  color: var(--jrv-teal);
+  font-size: inherit;
+  line-height: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jrv2-campaign .jrv2-campaign-metric.is-ember { color: var(--jrv-ember); }
+.jrv2-campaign .jrv2-campaign-metric::before,
+.jrv2-campaign .jrv2-campaign-metric > [data-campaign-number] {
+  grid-area: 1 / 1;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.jrv2-campaign-metric::before { content: attr(data-final); visibility: hidden; }
+.jrv2-campaign-fill { background: var(--jrv-teal); }
+.jrv2-campaign-fill.is-ember { background: var(--jrv-ember); }
+.jrv2-campaign-context-metrics .jrv2-campaign-track { margin: 0; }
+.jrv2-campaign :not(figure) > [data-campaign-replay] {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: start;
+}
+/* Reserve control space on first paint and when the motion setting changes. */
+.jrv2-campaign [data-campaign-replay][hidden],
+.jrv2-campaign [data-campaign-pause][hidden] { display: inline-flex; visibility: hidden; }
+.jrv2-campaign-intro .jrv2-campaign-lead dd {
+  grid-template-columns: minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: 4px 8px;
+}
+.jrv2-campaign-result { grid-column: 1 / -1; }
+.jrv2-campaign-intro .jrv2-campaign-lead dd > [data-campaign-replay] { align-self: center; }
+.jrv2-campaign-metric-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-block-end: 12px;
+}
+.jrv2-campaign-metric-heading :is(h3, h4) { margin: 0; }
+.jrv2-campaign-metric-heading .jrv2-campaign-replay { margin: 0; }
+
+.jrv2-campaign-calendar {
+  grid-column: 1 / -1;
+  max-inline-size: 36rem;
+  inline-size: 100%;
+  justify-self: center;
+  margin-block-start: 16px;
+}
+.jrv2-campaign-calendar > strong { display: block; margin-block-end: 8px; }
+.jrv2-campaign-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 0.7vw, 8px);
+  text-align: center;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-variant-numeric: tabular-nums;
+}
+.jrv2-campaign-calendar-grid > span:nth-child(-n+7) { color: var(--jrv-muted); }
+.jrv2-campaign-calendar-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 34px;
+  border: 1px solid var(--jrv-border);
+  border-radius: 4px;
+  background: var(--jrv-surface);
+}
+.jrv2-campaign-calendar-day:nth-child(8) { grid-column: 7; }
+.jrv2-campaign-calendar-day i {
+  position: absolute;
+  inset: auto 3px 3px;
+  block-size: 3px;
+  border-radius: 4px;
+  background: var(--jrv-calendar-colour, transparent);
+}
+.jrv2-campaign-calendar [data-calendar-phase="early"] { --jrv-calendar-colour: var(--jrv-teal-light); }
+.jrv2-campaign-calendar [data-calendar-phase="main"] { --jrv-calendar-colour: var(--jrv-teal); }
+.jrv2-campaign-calendar [data-calendar-phase="launch"],
+.jrv2-campaign-calendar [data-calendar-phase="weekend"],
+.jrv2-campaign-calendar [data-calendar-phase="final"] { --jrv-calendar-colour: var(--jrv-ember); }
+.jrv2-campaign-calendar-day:is([data-calendar-phase="launch"],[data-calendar-phase="final"]) {
+  border-color: var(--jrv-ember);
+  font-weight: 700;
+}
+.jrv2-campaign-calendar-day[data-calendar-active] { outline: 2px solid var(--jrv-focus); outline-offset: 1px; }
+.jrv2-campaign-calendar-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 126px;
+  gap: 12px;
+  align-items: end;
+  margin-block: 10px 16px;
+}
+.jrv2-campaign-calendar-status p {
+  min-block-size: 3.1em;
+  margin: 0;
+  color: var(--jrv-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.jrv2-campaign-calendar-status button {
+  grid-area: auto;
+  padding-inline: 8px;
+  justify-self: stretch;
+}
+.jrv2-campaign-calendar-status button:disabled { cursor: default; color: var(--jrv-muted); }
+.jrv2-campaign-calendar-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--jrv-fg);
+  font-size: 0.8125rem;
+}
+.jrv2-campaign-calendar-legend li { display: flex; align-items: baseline; gap: 8px; }
+.jrv2-campaign-calendar-legend i {
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 2px;
+  background: var(--jrv-calendar-colour);
+}
+
+.jrv2-campaign-schematic { grid-column: 1 / -1; min-width: 0; }
+.jrv2-campaign-phase-states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.jrv2-campaign-phase-states li,
+.jrv2-campaign-hero-preview,
+.jrv2-campaign-price {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid var(--jrv-border);
+  border-radius: 8px;
+  background: var(--jrv-surface);
+  padding: 12px;
+}
+.jrv2-campaign-phase-states p,
+.jrv2-campaign-hero-preview p,
+.jrv2-campaign-price p { margin: 0; color: var(--jrv-muted); font-size: 0.875rem; }
+.jrv2-campaign-stage-button,
+.jrv2-campaign-static-date {
+  padding: 6px;
+  line-height: 1.35;
+  min-block-size: 44px;
+  font-size: 0.875rem;
+}
+.jrv2-campaign-stage-button {
+  border: 1px solid var(--jrv-muted);
+  border-radius: 5px;
+  background: var(--jrv-bg);
+  color: var(--jrv-fg);
+  cursor: pointer;
+}
+.jrv2-campaign-stage-button[aria-pressed="true"] { border-color: var(--jrv-ember); color: var(--jrv-ember-light); }
+.jrv2-campaign-stage-button:focus-visible { outline: 3px solid var(--jrv-focus); outline-offset: 3px; }
+.jrv2-campaign-static-date { color: var(--jrv-muted); }
+.jrv2-campaign-release li:has(> button[hidden]) { min-block-size: 112px; }
+.jrv2-campaign-signal { display: block; inline-size: 100%; block-size: 20px; fill: none; stroke: var(--jrv-border); }
+.jrv2-campaign-signal [data-campaign-signal] { stroke: var(--jrv-teal); stroke-width: 2; }
+.jrv2-campaign-hero-previews { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px; }
+.jrv2-campaign-hero-preview span:first-child,
+.jrv2-campaign-price > span { color: var(--jrv-muted); font-size: 0.8125rem; }
+.jrv2-campaign-preview-cta {
+  justify-self: start;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  padding: 4px 8px;
+  color: var(--jrv-bg);
+  background: var(--jrv-ember);
+  border-radius: 4px;
+}
+.jrv2-campaign-release-demo .jrv2-campaign-rollout-inputs { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.jrv2-campaign-release-demo .jrv2-campaign-rollout-inputs li { grid-template-columns: 40px minmax(0, 1fr); }
+.jrv2-campaign-release-demo .jrv2-campaign-rollout-inputs li:not(:last-child) { position: relative; }
+.jrv2-campaign-release-demo .jrv2-campaign-rollout-inputs li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 100% auto auto 50%;
+  block-size: 7px;
+  border-inline-start: 1px solid var(--jrv-teal);
+}
+.jrv2-campaign-price { margin-block-start: 12px; }
+.jrv2-campaign-price strong { color: var(--jrv-teal); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+
+.jrv2-campaign-release {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.jrv2-campaign-release li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--jrv-border);
+  border-radius: 6px;
+}
+.jrv2-campaign-release li span { color: var(--jrv-muted); font-size: 0.8125rem; }
+.jrv2-campaign-release li::before,
+.jrv2-campaign-flow-terminal[data-campaign-step]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 3px;
+  background: var(--jrv-teal);
+  transform: scaleX(var(--jrv-campaign-cue, 1));
+  transform-origin: left;
+}
+.jrv2-campaign-flow-terminal[data-campaign-step] { position: relative; }
+.jrv2-campaign-release li:nth-child(2)::before,
+.jrv2-campaign-release li:last-child::before,
+.jrv2-campaign-flow-terminal.is-outcome[data-campaign-step]::after { background: var(--jrv-ember); }
+
+.jrv2-campaign-period-chart {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 12px;
+  align-items: center;
+  margin-block-start: 12px;
+}
+.jrv2-campaign-doughnut {
+  display: block;
+  inline-size: 100%;
+  fill: none;
+  stroke-width: 18;
+}
+.jrv2-campaign-doughnut-track { stroke: var(--jrv-surface); }
+.jrv2-campaign-doughnut .is-before { stroke: var(--jrv-teal-light); }
+.jrv2-campaign-doughnut .is-main { stroke: var(--jrv-teal); }
+.jrv2-campaign-doughnut .is-weekend { stroke: var(--jrv-ember); }
+.jrv2-campaign-doughnut-wrap {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  inline-size: min(100%, 230px);
+  justify-self: center;
+}
+.jrv2-campaign-doughnut-wrap > * { grid-area: 1 / 1; }
+.jrv2-campaign-doughnut-total {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.jrv2-campaign-doughnut-total strong { font-size: clamp(1.125rem, 2.2vw, 1.75rem); }
+.jrv2-campaign-period-legend .jrv2-campaign-period-key.is-before { background: var(--jrv-teal-light); }
+.jrv2-campaign-period-chart .jrv2-campaign-period-legend { grid-column: auto; margin: 0; }
+
+@media (max-width: 700px) {
+  .jrv2-campaign-phase-states { grid-template-columns: minmax(0, 1fr); }
+  .jrv2-campaign-release { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jrv2-campaign-period-chart { grid-template-columns: minmax(0, 1fr); }
+  .jrv2-campaign-doughnut-wrap { inline-size: min(68%, 190px); }
+}
+@media (forced-colors: active) {
+  .jrv2-campaign-fill.is-ember { background: Highlight; }
+  .jrv2-campaign-doughnut-track { stroke: GrayText; }
+  .jrv2-campaign-doughnut .is-before { stroke: CanvasText; }
+  .jrv2-campaign-doughnut .is-main,
+  .jrv2-campaign-signal [data-campaign-signal] { stroke: LinkText; }
+  .jrv2-campaign-doughnut .is-weekend { stroke: Highlight; }
+  .jrv2-campaign-stage-button:focus-visible { outline-color: Highlight; }
+  .jrv2-campaign-calendar-day[data-calendar-active] { outline-color: Highlight; }
+}

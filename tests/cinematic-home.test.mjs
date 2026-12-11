@@ -321,7 +321,7 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /value:22\.7, tone:'weekend'/);
   assert.match(section, /data-campaign-motion-group="periods"/);
   assert.match(section, /data-campaign-motion-group="factors"/);
-  for(const value of ['38.0%','82.8%','93.5%','25.5%']) assert.ok(section.includes(value));
+  for(const value of ['value:38.0','value:82.8','value:93.5','value:25.5']) assert.ok(section.includes(value));
   assert.match(section, /First-time purchasers are not new email subscribers/);
   assert.match(section, /jrv2-campaign-methodology-lead">Store-wide result, not campaign-attributed revenue\.<\/p>/);
   assert.equal((section.match(/<details className="jrv2-campaign-disclosure jrv2-campaign-methodology-detail"/g) ?? []).length,2);
@@ -331,7 +331,7 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /Our team focused November 2026 on one premium beef range/);
   assert.match(section, /no promo code required/);
   assert.equal((section.match(/<section className="jrv2-campaign-chapter"/g) ?? []).length,5);
-  assert.equal((section.match(/data-campaign-connector>/g) ?? []).length,4);
+  assert.equal((section.match(/data-campaign-connector>/g) ?? []).length,2);
   assert.match(section, /src="\/portfolio\/campaign-hero-concept\.webp" width=\{288\} height=\{139\} alt=""/);
   assert.ok(existsSync(new URL('../public/portfolio/campaign-hero-concept.webp',import.meta.url)));
   assert.match(section, /Illustrative responsive layouts/);
@@ -354,7 +354,7 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /Client identity, absolute financial amounts and underlying report are withheld/);
   assert.match(section, /October 2026 = 100/);
   assert.match(section, /Separate measures; the shares overlap/);
-  assert.equal((section.match(/data-campaign-motion-group="/g) ?? []).length, 10);
+  assert.equal((section.match(/data-campaign-motion-group="/g) ?? []).length, 16);
   assert.equal((section.match(/<figure[^>]*>\s*<figcaption/g) ?? []).length, 10);
   const index=section.match(/const campaignDailyIndex = \[([\d,]+)\] as const/)?.[1]?.split(',').map(Number);
   assert.equal(index?.length,30);
@@ -367,7 +367,7 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /Repeat views and submissions are possible/);
   assert.match(section, /value:5\.3/);
   assert.match(section, /value:4\.7/);
-  assert.match(section, /Combined submission rate: 4\.8%/);
+  assert.match(section, /label:'Combined submission rate',value:4\.8/);
   assert.match(section, /<CampaignTemplatePreview phases=\{campaignHeroPhases\} \/>/);
   assert.match(section, /<CampaignRolloutPreview inputs=\{campaignRolloutInputs\} \/>/);
   const examples=read('app/components/CampaignExamples.tsx');
@@ -410,5 +410,5 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(css, /\.jrv2-campaign-replay\{[^}]*min-block-size:44px/);
   assert.match(css, /\.jrv2-campaign-note\{max-width:60ch;margin:0\}/);
   assert.match(css, /\.jrv2-campaign-figure-head,\.jrv2-campaign-analysis h3\{[^}]*font-variant-numeric:tabular-nums/);
-  assert.match(section, /The 16 to 30 November window converted at 1\.47%/);
+  assert.match(section, /The 16 to 30 November window converted at <CampaignMetric value="1\.47%"/);
 });
