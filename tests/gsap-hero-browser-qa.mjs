@@ -72,26 +72,37 @@ try {
       'GSAP clears temporary transform after animation or never adds it for reduced motion');
     assert.ok(!state.leadTransform || state.leadTransform === 'none', 'lead transform clears');
     assert.ok(!state.skipTransform || state.skipTransform === 'none', 'skip target remains stationary');
-    // Each chart animates only decorative marks; verify replay, settling,
-    // reduced-motion cancellation and complete numerical labels.
+    // Each chart and diagram animates only decorative marks; verify replay,
+    // settling, reduced-motion cancellation and complete static evidence.
     const campaign = page.locator('#black-friday-case-study');
     const sales = campaign.locator('[data-campaign-motion-group="sales"]');
     const replay = sales.getByRole('button', {name:'Replay sales chart'});
+    const phases = campaign.locator('[data-campaign-motion-group="phases"]');
+    const phaseReplay = phases.getByRole('button',{name:'Replay hero phases'});
     await sales.scrollIntoViewIfNeeded();
     if (preset.motion === 'no-preference') {
       await replay.waitFor({state:'visible'});
       await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state') === 'settled');
       await replay.click();
       await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state') === 'playing');
+      await phases.scrollIntoViewIfNeeded();
+      await phaseReplay.waitFor({state:'visible'});
+      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'settled');
+      await phaseReplay.click();
+      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'playing');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await replay.waitFor({state:'hidden'});
+      await phaseReplay.waitFor({state:'hidden'});
     } else {
       assert.equal(await sales.locator('[data-campaign-replay]').isVisible(), false);
+      assert.equal(await phases.locator('[data-campaign-replay]').isVisible(), false);
     }
     await page.waitForFunction(() => Array.from(document.querySelectorAll('#black-friday-case-study [data-campaign-bar], #black-friday-case-study [data-campaign-node]')).every(el => getComputedStyle(el).transform === 'none'));
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.ok((await campaign.textContent()).includes('327.4'));
-    assert.equal(await campaign.locator('ol > li').count(), 4);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4);
+    assert.equal(await phases.locator('ol > li').count(), 3);
+    await phases.screenshot({path:dir + '/' + preset.name + '-campaign-phases.png',animations:'disabled'});
     await sales.screenshot({path:dir + '/' + preset.name + '-campaign-sales.png',animations:'disabled'});
     // Runtime preference changes must leave the hero readable and stationary.
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -112,7 +123,9 @@ try {
     const campaign = staticPage.locator('#black-friday-case-study');
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.equal(await campaign.locator('[data-campaign-bar]').count(),8);
-    assert.equal(await campaign.locator('ol > li').count(),4);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] [data-campaign-replay]').isVisible(),false);
     assert.equal(await campaign.locator('[data-campaign-replay]').first().isVisible(),false);
     assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
   } finally { await staticContext.close(); }

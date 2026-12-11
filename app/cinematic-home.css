@@ -475,3 +475,11 @@
 @media(max-width:1000px){.jrv2-campaign-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.jrv2-campaign-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-steps li::after{display:none}}
 @media(max-width:700px){.jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.jrv2-campaign-charts,.jrv2-campaign-analysis,.jrv2-campaign-steps{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-steps li{grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}.jrv2-campaign-steps li:not(:last-child)::after{display:block;top:40px;bottom:-24px;left:19px;right:auto;width:1px;height:auto}}
 @media(forced-colors:active){.jrv2-campaign-link:focus-visible,.jrv2-campaign-replay:focus-visible{outline-color:Highlight}.jrv2-campaign-track{border:1px solid CanvasText}.jrv2-campaign-fill{background:CanvasText;forced-color-adjust:none}.jrv2-campaign-fill.is-record{background:Highlight}.jrv2-campaign-node{border-color:CanvasText}}
+
+/* 11 Dec 2026: curated template engineering and historical hero-phase
+   diagram. Reuse the existing editorial rows, static ordered stage markers
+   and local replay. Three columns on wider screens, vertical reading order
+   on narrow screens; no new tokens or simulated live campaign controls. */
+.jrv2-campaign-template{display:grid;gap:24px;min-width:0}
+.jrv2-campaign-phases .jrv2-campaign-steps{grid-template-columns:repeat(3,minmax(0,1fr));margin-block-start:0}
+@media(max-width:700px){.jrv2-campaign-phases .jrv2-campaign-steps{grid-template-columns:minmax(0,1fr)}}

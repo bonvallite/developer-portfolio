@@ -94,7 +94,18 @@ try {
     const campaign = page.locator('#black-friday-case-study');
     assert.equal(await campaign.count(), 1, size.name + ': commercial case study once');
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
-    assert.equal(await campaign.locator('ol > li').count(), 4, size.name + ': campaign stages');
+    assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4, size.name + ': campaign stages');
+    const phases = campaign.locator('[data-campaign-motion-group="phases"]');
+    assert.equal(await phases.locator('ol > li').count(), 3, size.name + ': scheduled hero states');
+    assert.equal(await campaign.getByRole('heading', {name:'Curated campaign templates'}).count(),1);
+    assert.ok((await phases.textContent()).includes('Brisbane time'));
+    assert.ok((await phases.textContent()).includes('Cyber Monday'));
+    if (size.width > 390) {
+      const phaseReplay = phases.getByRole('button',{name:'Replay hero phases'});
+      await phaseReplay.waitFor({state:'visible'});
+      const phaseTarget = await phaseReplay.boundingBox();
+      assert.ok(phaseTarget && phaseTarget.height >= 44 && phaseTarget.width >= 44, size.name + ': phase replay target');
+    }
     assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
     assert.equal(await campaign.locator('[data-campaign-bar]').count(), 8, size.name + ': chart bars');
     for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {

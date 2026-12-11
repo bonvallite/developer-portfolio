@@ -92,6 +92,15 @@ const campaignStages = [
   {date:'27 to 30 November', title:'Close the campaign', detail:'Black Friday through Cyber Monday, with final-day reminders.'},
 ] as const;
 
+// Public-safe summary of the curated hero's configured content windows.
+// These are historical Brisbane-local date labels, not a live scheduler or
+// discount engine. No original merchant Liquid, artwork or admin identifiers.
+const campaignHeroPhases = [
+  {date:'16 to 26 November', title:'Main campaign', detail:'Range offer and product education.'},
+  {date:'27 to 29 November', title:'Black Friday weekend', detail:'Weekend-specific headline and shopping CTA.'},
+  {date:'30 November', title:'Cyber Monday', detail:'Final-day message and urgency CTA.'},
+] as const;
+
 // Open service summaries link to the existing detailed service routes.
 const services = [
   { title: 'Shopify development', summary: 'Reusable Liquid sections, merchant-editable templates, responsive product and collection pages, and maintainable theme systems.', href: '/shopify-developer', link: 'Explore development' },
@@ -245,7 +254,9 @@ export default function Home() {
       {/* 11 Dec 2026: expanded commercial evidence story, separate from the
           four engineering flagships. Indexed and percentage-only data with
           explicit denominators; static SSR remains authoritative. Animation
-          enhances decorative chart fills and journey markers, not the values. */}
+          enhances decorative chart fills and journey markers, not the values.
+          Curated template engineering is described separately from commercial
+          outcomes; the historic hero states are explanatory, not live offers. */}
       <section className="jrv2-section jrv2-campaign" id="black-friday-case-study" aria-labelledby="jrv2-campaign-title">
         <CampaignMotion>
           <div className="jrv2-lab-layout jrv2-campaign-intro">
@@ -306,6 +317,32 @@ export default function Home() {
               </li>)}
             </ol>
           </figure>
+          {/* Curated collection template: independently written description of
+              the hero architecture and documented phase configuration only.
+              Do not embed private theme assets, Liquid, admin links or offer codes. */}
+          <div className="jrv2-campaign-template">
+            <div className="jrv2-campaign-analysis">
+              <div>
+                <h3>Curated campaign templates</h3>
+                <p>A dedicated Shopify collection template focused the shopping journey on the selected range. A reusable Liquid hero used merchant-editable artwork and phase blocks, with shared product education across the campaign.</p>
+              </div>
+              <div>
+                <h3>Responsive hero design</h3>
+                <p>Figma-guided desktop and mobile layouts used responsive image variants, WebP fallback artwork and prioritised hero loading. The configured phase windows changed the headline, subheading and shopping CTA without rebuilding the template.</p>
+              </div>
+            </div>
+            <figure className="jrv2-campaign-strategy jrv2-campaign-phases" data-campaign-motion-group="phases">
+              <figcaption className="jrv2-campaign-figure-head">Scheduled hero states</figcaption>
+              <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay hero phases">Replay</button>
+              <p className="jrv2-campaign-chart-note">One reusable hero, three configured content windows in Brisbane time. A default phase is available outside the scheduled windows.</p>
+              <ol className="jrv2-campaign-steps" role="list">
+                {campaignHeroPhases.map((phase, index) => <li key={phase.title}>
+                  <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
+                  <div><span className="jrv2-campaign-date">{phase.date}</span><strong>{phase.title}</strong><p>{phase.detail}</p></div>
+                </li>)}
+              </ol>
+            </figure>
+          </div>
           <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
         </CampaignMotion>
       </section>
