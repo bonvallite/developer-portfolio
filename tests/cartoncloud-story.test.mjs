@@ -72,3 +72,67 @@ test('public illustrations do not connect to merchant systems or introduce media
   assert.match(routeCss, /max-width:490px/);
   assert.doesNotMatch(studioCss + routeCss, /https?:\/\/|url\(/);
 });
+
+
+// 11 Dec: independently authored local-delivery architecture, no live requests.
+test('local delivery chapter preserves Shopify constraints, evidence and separate responsibilities', () => {
+  const architecture = read('app/cartoncloud-integration/LocalDeliveryArchitecture.tsx');
+  const chapter = page.split('id="local-delivery-engineering"')[1].split('<span className="overline">05 / EVIDENCE & QA')[0];
+  assert.match(page, /href="#local-delivery-engineering"/);
+  assert.match(chapter, /native Local Delivery cannot be edited/);
+  assert.match(chapter, /Add order line item action/);
+  assert.match(chapter, /standard shipping/);
+  assert.match(chapter, /neither converts the order nor depends on gift automation completion/);
+  assert.match(chapter, /still require end-to-end validation/);
+  assert.match(chapter, /<LocalDeliveryArchitecture\/>/);
+  assert.match(architecture, /Choose one path based on the current destination/);
+  assert.match(architecture, /Exclude from carrier routing/);
+  assert.match(architecture, /CartonCloud consignment/);
+  assert.match(architecture, /Acceptance into the queue is not proof of a completed write/);
+  assert.match(architecture, /At-least-once delivery is not exactly-once/);
+  assert.match(architecture, /Customer notification receipt is a separate acceptance check/);
+  assert.match(architecture, /<ol className="cc-local-state-flow" role="list"/);
+  assert.match(architecture, /<ol className="cc-local-stages" role="list"/);
+  assert.doesNotMatch(architecture, /['"]use client['"]|fetch\(|XMLHttpRequest|sendBeacon|localStorage|https?:\/\//);
+  assert.doesNotMatch(chapter + architecture, /\.workers\.dev|\.myshopify\.com|gid:\/\/shopify\/[A-Za-z]+\/\d+|PA_REQUEST_/i);
+  const localCss = routeCss.slice(routeCss.indexOf('/* 11 Dec 2026: local-delivery'));
+  assert.doesNotMatch(localCss, /#[0-9a-f]{3,8}\b|transition:\s*all|@keyframes/i);
+  assert.match(localCss, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(localCss, /max-width:760px/);
+  assert.match(localCss, /cc-local-branches::before\{display:none\}/);
+  assert.match(localCss, /cc-local-jump:focus-visible/);
+});
+
+
+test('local delivery walkthrough uses scoped GSAP without hiding the underlying server diagram', () => {
+  const architecture = read('app/cartoncloud-integration/LocalDeliveryArchitecture.tsx');
+  const motion = read('app/cartoncloud-integration/LocalDeliveryMotion.tsx');
+  assert.match(architecture, /<LocalDeliveryMotion mode="routing">/);
+  assert.match(architecture, /<LocalDeliveryMotion mode="milestones">/);
+  assert.match(motion, /^'use client';/);
+  assert.match(motion, /gsap\.registerPlugin\(useGSAP\)/);
+  assert.match(motion, /gsap\.timeline/);
+  assert.match(motion, /gsap\.matchMedia\(\)/);
+  assert.match(motion, /prefers-reduced-motion: no-preference/);
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(motion, /revertOnUpdate: true/);
+  assert.match(motion, /media\.revert\(\)/);
+  assert.match(motion, /window\.clearTimeout\(timer\)/);
+  assert.match(motion, /preference\.removeEventListener\('change', sync\)/);
+  assert.match(motion, /Math\.min\(index \+ 1, last\)/);
+  assert.match(motion, /if \(step >= last\)/);
+  assert.match(motion, /aria-live=\{playing \? 'off' : 'polite'\}/);
+  assert.match(motion, /disabled=\{!ready \|\| reduced\}/);
+  assert.match(motion, /Address cannot be verified/);
+  assert.match(motion, /Neither delivery path is claimed/);
+  assert.match(motion, /No new delivery event is represented/);
+  assert.match(motion, /No successful write is represented/);
+  assert.doesNotMatch(motion, /fetch\(|XMLHttpRequest|sendBeacon|localStorage|ScrollTrigger|ScrollSmoother|opacity:\s*0|visibility:\s*'hidden'|https?:\/\//);
+  const targets = new Set([...architecture.matchAll(/data-local-stage="([^"]+)"/g)].map(match => match[1]));
+  for (const [prefix, count] of [['local', 4], ['carrier', 4], ['milestone', 5]]) {
+    for (let index = 0; index < count; index++) targets.add(prefix + '-' + index);
+  }
+  for (const match of motion.matchAll(/\['([a-z-]+\d*)', '/g)) {
+    assert.ok(targets.has(match[1]), 'Walkthrough stage has a server-rendered node: ' + match[1]);
+  }
+});
