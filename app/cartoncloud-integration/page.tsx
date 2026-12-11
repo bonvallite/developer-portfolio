@@ -92,7 +92,7 @@ export default function CartonCloudIntegrationCaseStudy() {
             <a href="#event-studio">Explore the interactive event studio <ArrowRight size={17} aria-hidden="true"/></a>
           </div>
           <p className="disclaimer">Illustrative architecture only. The event studio does not reproduce production payloads, secrets, client order identifiers, or a live Worker trace.</p>
-          <a href="#local-delivery-engineering" className="cc-local-jump">Read the local delivery engineering follow-up</a>
+          <a href="#local-delivery-engineering" className="cc-local-jump">Local delivery case study</a>
         </div>
       </section>
 
@@ -118,9 +118,9 @@ export default function CartonCloudIntegrationCaseStudy() {
         <p className="cc-local-copy text-[var(--jrv-muted)] leading-8">I retained standard shipping and separated checkout from physical delivery classification. This preserves normal Shopify editing rules while adding a distinct local routing, estimate and staff-controlled lifecycle. Delayed classification neither converts the order nor depends on gift automation completion.</p>
         <p className="cc-local-copy text-[var(--jrv-muted)] leading-8 mt-4">The trade-off is additional integration ownership: prevent local carrier consignments, monitor queues and validate customer updates. Native Local Delivery remains appropriate when post-checkout amendments are unnecessary.</p>
         <LocalDeliveryArchitecture/>
-        <div className="border-t border-[var(--jrv-border)] mt-8 pt-6">
+        <div className="cc-local-evidence border-t border-[var(--jrv-border)] mt-8 pt-6">
           <h3 className="text-2xl mb-3">Evidence and remaining acceptance tests</h3>
-          <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">The operator reported deploying the queue and activating both staff workflows. Read-only Shopify API inspection corroborated the local classification, provider and estimated delivery fields on a sample of live orders while their standard shipping method was retained. The exact classification timing, actual post-checkout edit test, authenticated milestone execution, absence of carrier consignments and customer email receipt still require end-to-end validation. No measured time saving or revenue uplift is claimed.</p>
+          <p className="text-[var(--jrv-muted)] leading-8 max-w-4xl">Read-only Shopify API inspection corroborated local classification, provider and delivery estimates on sampled orders retaining standard shipping. The operator reported deployment and activation of both workflows. Exact classification timing, live editing, carrier exclusion, authenticated milestone writes and email receipt still require end-to-end validation. No measured time saving or revenue uplift is claimed.</p>
           <p className="disclaimer">Public-safe account of the engineering decisions. Production implementation, service-area rules, credentials, workflow exports and customer records remain private.</p>
         </div>
       </section>
