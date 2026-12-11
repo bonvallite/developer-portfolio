@@ -74,8 +74,8 @@ jobs:
         run: node tests/case-study-browser-qa.mjs
       - name: Cinematic homepage layout, privacy and conversion QA
         run: node tests/homepage-browser-qa.mjs
-      # GSAP v3 loads only on the homepage. Exercise real rendered headings,
-      # no-reduced-motion animation cleanup and reduced-motion static fallback.
+      # Exercise the homepage and shared commercial case-study route: real
+      # headings, animation replay, cleanup and reduced-motion/static fallback.
       - name: GSAP homepage reduced-motion browser QA
         run: node tests/gsap-hero-browser-qa.mjs
       # Explicit system-diagram playback: shipping replay, Shopify event flow,

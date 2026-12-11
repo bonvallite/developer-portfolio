@@ -72,6 +72,57 @@ try {
       'GSAP clears temporary transform after animation or never adds it for reduced motion');
     assert.ok(!state.leadTransform || state.leadTransform === 'none', 'lead transform clears');
     assert.ok(!state.skipTransform || state.skipTransform === 'none', 'skip target remains stationary');
+    // Each chart and diagram animates only decorative marks; verify replay,
+    // settling, reduced-motion cancellation and complete static evidence.
+    const campaign = page.locator('#black-friday-case-study');
+    const sales = campaign.locator('[data-campaign-motion-group="sales"]');
+    const replay = sales.getByRole('button', {name:'Replay sales chart'});
+    const phases = campaign.locator('[data-campaign-motion-group="phases"]');
+    const phaseReplay = phases.getByRole('button',{name:'Replay hero phases'});
+    const access = campaign.locator('[data-campaign-motion-group="access"]');
+    const rollout = campaign.locator('[data-campaign-motion-group="rollout"]');
+    const accessReplay = access.getByRole('button',{name:'Replay customer access paths'});
+    const rolloutReplay = rollout.getByRole('button',{name:'Replay pricing rollout'});
+    await sales.scrollIntoViewIfNeeded();
+    if (preset.motion === 'no-preference') {
+      await replay.waitFor({state:'visible'});
+      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state') === 'settled');
+      await replay.click();
+      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state') === 'playing');
+      await phases.scrollIntoViewIfNeeded();
+      await phaseReplay.waitFor({state:'visible'});
+      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'settled');
+      await phaseReplay.click();
+      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'playing');
+      for (const [panel,control,group] of [[access,accessReplay,'access'],[rollout,rolloutReplay,'rollout']]) {
+        await panel.scrollIntoViewIfNeeded();
+        await control.waitFor({state:'visible'});
+        await page.waitForFunction(key => document.querySelector('[data-campaign-motion-group="' + key + '"]')?.getAttribute('data-campaign-motion-state') === 'settled',group);
+        await control.click();
+        await page.waitForFunction(key => document.querySelector('[data-campaign-motion-group="' + key + '"]')?.getAttribute('data-campaign-motion-state') === 'playing',group);
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await accessReplay.waitFor({state:'hidden'});
+      await rolloutReplay.waitFor({state:'hidden'});
+      await replay.waitFor({state:'hidden'});
+      await phaseReplay.waitFor({state:'hidden'});
+    } else {
+      assert.equal(await sales.locator('[data-campaign-replay]').isVisible(), false);
+      assert.equal(await phases.locator('[data-campaign-replay]').isVisible(), false);
+      assert.equal(await access.locator('[data-campaign-replay]').isVisible(), false);
+      assert.equal(await rollout.locator('[data-campaign-replay]').isVisible(), false);
+    }
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('#black-friday-case-study [data-campaign-bar], #black-friday-case-study [data-campaign-node]')).every(el => getComputedStyle(el).transform === 'none'));
+    assert.ok((await campaign.textContent()).includes('+227.4%'));
+    assert.ok((await campaign.textContent()).includes('327.4'));
+    assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4);
+    assert.equal(await phases.locator('ol > li').count(), 3);
+    assert.equal(await access.locator('ul > li').count(),2);
+    assert.equal(await rollout.locator('ul > li').count(),3);
+    await access.screenshot({path:dir + '/' + preset.name + '-campaign-access.png',animations:'disabled'});
+    await rollout.screenshot({path:dir + '/' + preset.name + '-campaign-rollout.png',animations:'disabled'});
+    await phases.screenshot({path:dir + '/' + preset.name + '-campaign-phases.png',animations:'disabled'});
+    await sales.screenshot({path:dir + '/' + preset.name + '-campaign-sales.png',animations:'disabled'});
     // Runtime preference changes must leave the hero readable and stationary.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() =>
@@ -83,6 +134,139 @@ try {
     await context.close();
     console.log(preset.name + ': GSAP hero progressive enhancement passed');
   }
+  // Dedicated route reuses the complete server story; exercise its own GSAP
+  // mount and native chapter navigation, rather than infer from homepage QA.
+  for (const width of [320,390,1366]) {
+    const context = await browser.newContext({viewport:{width,height:844},reducedMotion:width === 1366 ? 'no-preference' : 'reduce'});
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror',e=>errors.push(e.message));
+      assert.equal((await page.goto(base + '/projects/black-friday-case-study',{waitUntil:'domcontentloaded'}))?.status(),200);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal(await page.locator('main').count(),1);
+      assert.equal(await page.getByRole('heading',{level:1,name:'Black Friday: one range, a record month'}).count(),1);
+      const campaign = page.locator('#black-friday-case-study');
+      assert.equal(await campaign.locator('figure').count(),10);
+      assert.equal(await campaign.locator('[data-campaign-column]').count(),30);
+      const template=campaign.locator('[data-campaign-demo="template"]');
+      await template.locator('summary').click();
+      const cyber=template.getByRole('button',{name:'Cyber Monday',exact:true});
+      await cyber.waitFor({state:'visible'});
+      await cyber.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await cyber.getAttribute('aria-pressed'),'true');
+      assert.equal(await template.locator('[data-campaign-phase-title]').textContent(),'Cyber Monday');
+      await template.getByRole('button',{name:'Mobile',exact:true}).click();
+      assert.equal(await template.locator('.jrv2-campaign-demo-device').getAttribute('data-viewport'),'mobile');
+      assert.ok(await template.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await template.locator('summary').click();
+      const rolloutDemo=campaign.locator('[data-campaign-demo="rollout"]');
+      await rolloutDemo.locator('summary').click();
+      const publicStage=rolloutDemo.getByRole('button',{name:'Public storefront',exact:true});
+      await publicStage.waitFor({state:'visible'});
+      await publicStage.click();
+      assert.equal(await rolloutDemo.locator('[data-campaign-rollout-stage]').textContent(),'Public storefront');
+      await rolloutDemo.locator('summary').click();
+      assert.equal(await page.getByRole('link',{name:'JRV Developer portfolio',exact:true}).count(),1);
+      assert.equal(await campaign.locator('.jrv2-campaign-context > .jrv2-campaign-context-metrics > div').count(),4);
+      assert.equal(await campaign.locator('.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics > div').count(),2);
+      const methodology=campaign.locator('.jrv2-campaign-methodology-detail').first();
+      await methodology.locator('summary').click();
+      assert.ok(await methodology.getByText(/First-time purchasers are not new email subscribers/).isVisible());
+      await methodology.locator('summary').click();
+      assert.ok(await campaign.locator('.jrv2-campaign-methodology-lead').isVisible());
+      const period=campaign.locator('[data-campaign-motion-group="periods"]');
+      assert.equal(await period.locator('[data-campaign-bar]').count(),3);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
+      assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
+      assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
+      assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
+      const art=campaign.locator('.jrv2-campaign-art img');
+      await art.evaluate(img=>img.decode());
+      assert.equal(await art.evaluate(img=>img.naturalWidth),288);
+      const headerHeight=await campaign.locator('header.jrv2-campaign-intro').evaluate(el=>el.getBoundingClientRect().height);
+      if(width===1366) assert.ok(headerHeight<650,'Compact standalone introductory header');
+      assert.equal(await campaign.locator('[data-campaign-bar]').count(),18);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
+      assert.equal(await campaign.locator('[data-campaign-motion-group="rollout"] ul > li').count(),3);
+      for (const value of ['+227.4%','+149.2%','+29.4%','69.1%','64.5%']) assert.ok((await campaign.textContent()).includes(value));
+      const nav = campaign.getByRole('navigation',{name:'Black Friday case study chapters'});
+      assert.equal(await nav.locator('a').count(),5);
+      for (const id of ['campaign-strategy','campaign-templates','campaign-acquisition','campaign-results','campaign-methodology']) {
+        assert.equal(await nav.locator('a[href="#'+id+'"]').count(),1);
+        assert.equal(await campaign.locator('#'+id).count(),1);
+      }
+      await nav.getByRole('link',{name:'Commercial results',exact:true}).click();
+      assert.equal(new URL(page.url()).hash,'#campaign-results');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+': dedicated route fits viewport');
+      const sales=campaign.locator('[data-campaign-motion-group="sales"]');
+      await sales.scrollIntoViewIfNeeded();
+      if(width===1366){
+        const replay=sales.getByRole('button',{name:'Replay sales chart'});
+        await replay.waitFor({state:'visible'});
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='settled');
+        await replay.click();
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='playing');
+        await period.scrollIntoViewIfNeeded();
+        const periodReplay=period.getByRole('button',{name:'Replay campaign period chart'});
+        await periodReplay.waitFor({state:'visible'});
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="periods"]')?.getAttribute('data-campaign-motion-state')==='settled');
+        await periodReplay.click();
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="periods"]')?.getAttribute('data-campaign-motion-state')==='playing');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await periodReplay.waitFor({state:'hidden'});
+        await replay.waitFor({state:'hidden'});
+        const daily=campaign.locator('[data-campaign-motion-group="daily"]');
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        const dailyReplay=daily.getByRole('button',{name:'Replay daily sales chart'});
+        await dailyReplay.waitFor({state:'visible'});
+        await dailyReplay.click();
+        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="daily"]')?.getAttribute('data-campaign-motion-state')==='playing');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await dailyReplay.waitFor({state:'hidden'});
+        await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-campaign-column]')).every(el=>getComputedStyle(el).transform==='none'));
+      }else assert.equal(await sales.locator('[data-campaign-replay]').isVisible(),false);
+      assert.deepEqual(errors,[]);
+      await campaign.screenshot({path:dir + '/standalone-' + width + '.png',animations:'disabled'});
+    }finally{await context.close();}
+  }
+  // No JavaScript: figures and the final-state geometry are still present.
+  const staticContext = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try {
+    const staticPage = await staticContext.newPage();
+    assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
+    const campaign = staticPage.locator('#black-friday-case-study');
+    assert.ok((await campaign.textContent()).includes('+227.4%'));
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(),18);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="rollout"] ul > li').count(),3);
+    for (const key of ['access','rollout']) assert.equal(await campaign.locator('[data-campaign-motion-group="' + key + '"] [data-campaign-replay]').isVisible(),false);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] [data-campaign-replay]').isVisible(),false);
+    assert.equal(await campaign.locator('[data-campaign-replay]').first().isVisible(),false);
+    assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    assert.equal((await staticPage.goto(base + '/projects/black-friday-case-study',{waitUntil:'domcontentloaded'}))?.status(),200);
+    const standalone=staticPage.locator('#black-friday-case-study');
+    assert.equal(await standalone.locator('figure').count(),10);
+    const methodology=standalone.locator('.jrv2-campaign-methodology-detail').first();
+    await methodology.locator('summary').click();
+    assert.ok(await methodology.getByText(/First-time purchasers are not new email subscribers/).isVisible());
+    assert.equal(await standalone.locator('[data-campaign-column]').count(),30);
+    await standalone.locator('.jrv2-campaign-daily-data summary').click();
+    assert.equal(await standalone.locator('.jrv2-campaign-daily-data tbody tr:visible').count(),30);
+    await standalone.locator('[data-campaign-demo="template"] summary').click();
+    assert.equal(await standalone.locator('[data-campaign-demo="template"] button').count(),0);
+    assert.equal(await standalone.locator('[data-campaign-phase-title]').textContent(),'Main campaign');
+    assert.equal(await standalone.locator('[data-campaign-bar]').count(),18);
+    assert.ok((await standalone.textContent()).includes('+227.4%'));
+    assert.equal(await standalone.locator('[data-campaign-replay]:visible').count(),0);
+    assert.equal(await standalone.locator('[data-campaign-connector]').count(),4);
+    assert.ok(await standalone.locator('[data-campaign-connector]').evaluateAll(elements=>elements.every(el=>getComputedStyle(el).transform==='none')));
+  } finally { await staticContext.close(); }
   console.log('GSAP hero browser QA PASSED');
 } finally {
   await browser.close();

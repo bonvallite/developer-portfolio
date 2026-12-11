@@ -422,20 +422,300 @@
 @media(max-width:620px){.jrv2-theme-map-steps{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.jrv2-lab-cta:focus-visible{outline-color:Highlight}.jrv2-theme-map-steps li{border-block-start-color:CanvasText}}
 
-/* 11 Dec 2026: reuse the responsive lab grid and canonical palette.
-   Native list order provides the strategy sequence; no motion or client state.
-   Keep the strategy heading margin on the 4px spacing scale. */
+/* 11 Dec 2026: relative performance story. Full-width editorial evidence,
+   indexed and independent-share bars, and a native ordered journey. CSS is
+   the complete static final state; GSAP only transforms decorative marks.
+   Canonical JRV tokens, stable geometry and 44px local replay/service controls. */
 .jrv2-campaign{border-block-start:1px solid var(--jrv-border)}
-.jrv2-campaign .jrv2-campaign-result{color:var(--jrv-teal-light);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:680;line-height:1.2;letter-spacing:-.025em;text-wrap:balance;margin-block:1.5rem .5rem}
-.jrv2-campaign .jrv2-campaign-note{font-size:.875rem;line-height:1.65}
+.jrv2-campaign-layout{display:grid;gap:clamp(28px,4vw,56px);min-width:0}
+.jrv2-campaign-intro{align-items:center}
+.jrv2-campaign-lead{min-width:0;border-block-start:1px solid var(--jrv-border);padding-block-start:24px;color:var(--jrv-muted);line-height:1.65}
+.jrv2-campaign-lead p{margin:8px 0}
+.jrv2-campaign-lead .jrv2-campaign-lead-label{color:var(--jrv-fg);font-weight:650;font-size:1rem}
+.jrv2-campaign .jrv2-campaign-result{color:var(--jrv-teal-light);font-size:clamp(3rem,7vw,6.75rem);font-weight:680;line-height:1.03;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0}
 .jrv2-campaign-link{display:inline-flex;align-items:center;min-block-size:44px;max-inline-size:100%;color:var(--jrv-ember);font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 .jrv2-campaign-link:hover{color:var(--jrv-ember-light)}
 .jrv2-campaign-link:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
-.jrv2-campaign-strategy{min-width:0}
-.jrv2-campaign-strategy h3{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);margin:0 0 16px;text-wrap:balance}
-.jrv2-campaign-steps{margin:0;padding-inline-start:2rem;list-style:decimal}
-.jrv2-campaign-steps li{padding:16px 0 16px 8px;border-block-start:1px solid var(--jrv-border)}
-.jrv2-campaign-steps li::marker{color:var(--jrv-teal);font-weight:750}
-.jrv2-campaign-steps strong{display:block;color:var(--jrv-fg);font-size:1.0625rem;line-height:1.4;font-weight:650}
-.jrv2-campaign-steps p{margin:8px 0 0;color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;text-wrap:pretty}
-@media(forced-colors:active){.jrv2-campaign-link:focus-visible{outline-color:Highlight}.jrv2-campaign-steps li{border-block-start-color:CanvasText}}
+.jrv2-campaign-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0}
+.jrv2-campaign-kpis>div{min-width:0;border-block-start:1px solid var(--jrv-border);padding-block-start:16px}
+.jrv2-campaign-kpis dt{color:var(--jrv-fg);font-size:.9375rem;line-height:1.45}
+.jrv2-campaign-kpis dd{margin:8px 0 0;display:grid;gap:4px}
+.jrv2-campaign-kpis dd strong{font-size:clamp(1.35rem,2.4vw,2rem);color:var(--jrv-teal-light);font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.02em}
+.jrv2-campaign-kpis dd span{font-size:.875rem;color:var(--jrv-muted);line-height:1.5}
+.jrv2-campaign-charts,.jrv2-campaign-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.jrv2-campaign-chart,.jrv2-campaign-strategy{margin:0;min-width:0;border-block-start:1px solid var(--jrv-border);padding-block-start:16px;display:grid;grid-template-columns:minmax(0,1fr) 88px;column-gap:12px;align-items:start;align-content:start}
+/* Reserve the replay column even without motion, so hydration does not shift captions. */
+.jrv2-campaign-chart-note,.jrv2-campaign-bars,.jrv2-campaign-steps{grid-column:1/-1}
+.jrv2-campaign-figure-head{display:flex;align-items:center;min-block-size:44px}
+.jrv2-campaign-figure-head,.jrv2-campaign-analysis h3{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);font-variant-numeric:tabular-nums;line-height:1.3;text-wrap:balance;margin:0}
+.jrv2-campaign-chart-note,.jrv2-campaign-note{color:var(--jrv-muted);font-size:.875rem;line-height:1.65;max-width:76ch;margin:8px 0 24px}
+/* Keep the longer methodology note at a narrower editorial measure. */
+.jrv2-campaign-note{max-width:60ch;margin:0}
+.jrv2-campaign-replay{grid-column:2;grid-row:1;justify-self:end;min-block-size:44px;min-inline-size:44px;padding:8px 16px;color:var(--jrv-ember);border:1px solid var(--jrv-muted);background:transparent;border-radius:8px;font:inherit;font-size:.875rem;font-weight:650;cursor:pointer}
+.jrv2-campaign-replay[hidden]{display:none}
+.jrv2-campaign-replay:hover{border-color:var(--jrv-ember);color:var(--jrv-ember-light)}
+.jrv2-campaign-replay:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-bars{list-style:none;display:grid;gap:16px;margin:0;padding:0}
+.jrv2-campaign-bars li{min-width:0}
+.jrv2-campaign-bars li>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--jrv-fg);font-size:.9375rem;line-height:1.45}
+.jrv2-campaign-bars li>div span{min-width:0}
+.jrv2-campaign-bars li>div strong{flex:none;font-variant-numeric:tabular-nums}
+.jrv2-campaign-bars small{display:block;color:var(--jrv-muted);font-size:.8125rem;margin-block-start:4px;line-height:1.4}
+.jrv2-campaign-track{display:block;height:12px;background:var(--jrv-surface);margin-block-start:8px;border-radius:4px;overflow:hidden}
+.jrv2-campaign-fill{display:block;height:100%;background:var(--jrv-muted);border-radius:4px;transform-origin:left center}
+.jrv2-campaign-fill.is-record{background:var(--jrv-teal)}
+.jrv2-campaign-analysis>div{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;min-width:0}
+.jrv2-campaign-analysis p,.jrv2-campaign-steps p{color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;text-wrap:pretty;margin:8px 0 0}
+.jrv2-campaign-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:24px 0 0;padding:0}
+.jrv2-campaign-steps li{position:relative;min-width:0;display:grid;align-content:start;gap:12px}
+.jrv2-campaign-steps li:not(:last-child)::after{content:"";position:absolute;left:40px;right:-24px;top:20px;height:1px;background:var(--jrv-border);pointer-events:none}
+.jrv2-campaign-node{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--jrv-teal);color:var(--jrv-teal-light);font-weight:700;background:var(--jrv-bg);transform-origin:center}
+.jrv2-campaign-date{display:block;color:var(--jrv-muted);font-size:.8125rem;line-height:1.5;margin-bottom:4px}
+.jrv2-campaign-steps strong{display:block;color:var(--jrv-fg);font-size:1rem;line-height:1.4;font-weight:650}
+@media(max-width:1000px){.jrv2-campaign-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.jrv2-campaign-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-steps li::after{display:none}}
+@media(max-width:700px){.jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.jrv2-campaign-charts,.jrv2-campaign-analysis,.jrv2-campaign-steps{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-steps li{grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}.jrv2-campaign-steps li:not(:last-child)::after{display:block;top:40px;bottom:-24px;left:19px;right:auto;width:1px;height:auto}}
+@media(forced-colors:active){.jrv2-campaign-link:focus-visible,.jrv2-campaign-replay:focus-visible{outline-color:Highlight}.jrv2-campaign-track{border:1px solid CanvasText}.jrv2-campaign-fill{background:CanvasText;forced-color-adjust:none}.jrv2-campaign-fill.is-record{background:Highlight}.jrv2-campaign-node{border-color:CanvasText}}
+
+/* 11 Dec 2026: curated template engineering and historical hero-phase
+   diagram. Reuse the existing editorial rows, static ordered stage markers
+   and local replay. Three columns on wider screens, vertical reading order
+   on narrow screens; no new tokens or simulated live campaign controls. */
+.jrv2-campaign-template{display:grid;gap:24px;min-width:0}
+.jrv2-campaign-phases .jrv2-campaign-steps{grid-template-columns:repeat(3,minmax(0,1fr));margin-block-start:0}
+@media(max-width:700px){.jrv2-campaign-phases .jrv2-campaign-steps{grid-template-columns:minmax(0,1fr)}}
+
+/* 11 Dec 2026: historical subscriber acquisition and public rollout paths.
+   Parallel lanes preserve both choices; catalogue/theme inputs converge on
+   the scheduled activation. The lists remain readable without motion or
+   generated connectors. No real sign-up form, pricing controls or new tokens. */
+.jrv2-campaign-flow{grid-column:1/-1;display:grid;gap:16px;min-width:0}
+.jrv2-campaign-flow-terminal{position:relative;margin:0;padding:12px 16px;border:1px solid var(--jrv-border);font-size:1rem;font-weight:650;color:var(--jrv-fg);line-height:1.5;text-align:center}
+.jrv2-campaign-flow-terminal.is-outcome{border-color:var(--jrv-teal);color:var(--jrv-teal-light)}
+.jrv2-campaign-flow-lanes,.jrv2-campaign-rollout-inputs{display:grid;gap:16px;margin:0;padding:0;list-style:none;min-width:0}
+.jrv2-campaign-flow-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;border-block-start:1px solid var(--jrv-border);padding-block-start:12px;min-width:0}
+.jrv2-campaign-flow li strong{font-size:1rem;color:var(--jrv-fg);line-height:1.4}
+.jrv2-campaign-flow li p{color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;margin:8px 0 0;text-wrap:pretty}
+.jrv2-campaign-flow .jrv2-campaign-chart-note{margin:0;max-width:60ch}
+@media(max-width:1000px){.jrv2-campaign-acquisition-diagrams{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.jrv2-campaign-flow-lanes{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.jrv2-campaign-flow-terminal{border-color:CanvasText}.jrv2-campaign-flow-terminal.is-outcome{border-color:Highlight}}
+
+/* 11 Dec 2026: shared campaign chapter architecture for the homepage and
+   standalone project page. The route imports this existing stylesheet to
+   preserve the responsive grid and all six figures without duplicate CSS.
+   Only the campaign scope gets chapter styling or additional navigation. */
+.jrv2-campaign .jrv2-lab-copy h1{font-size:clamp(36px,5vw,64px);text-wrap:balance;line-height:1.05;letter-spacing:-.045em;margin:0 0 20px;color:var(--jrv-fg);overflow-wrap:break-word}
+.jrv2-campaign-page{overflow:visible}
+.jrv2-campaign-page-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:16px}
+.jrv2-campaign-page .jrv2-campaign{padding-block-start:clamp(40px,5vw,80px)}
+.jrv2-campaign-page #jrv2-campaign-title{scroll-margin-block-start:24px}
+.jrv2-campaign-actions{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-block-start:16px}
+.jrv2-campaign-primary{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;max-inline-size:100%;padding:12px 16px;border:1px solid var(--jrv-ember);background:var(--jrv-ember);color:var(--jrv-bg);font-weight:700;line-height:1.45;text-align:center;border-radius:8px}
+.jrv2-campaign-primary:hover{background:var(--jrv-ember-light);border-color:var(--jrv-ember-light)}
+.jrv2-campaign-primary:focus-visible,.jrv2-campaign-chapter-nav a:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-chapter-nav{border-block:1px solid var(--jrv-border);padding-block:16px;min-width:0}
+.jrv2-campaign-chapter-nav p{margin:0 0 8px;color:var(--jrv-muted);font-size:.875rem;line-height:1.5}
+.jrv2-campaign-chapter-nav ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;padding:0;margin:0}
+.jrv2-campaign-chapter-nav a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--jrv-teal-light);font-weight:650;font-size:.9375rem;line-height:1.5;text-decoration:underline;text-underline-offset:.2em}
+.jrv2-campaign-chapter{display:grid;gap:24px;min-width:0;scroll-margin-block-start:120px}
+.jrv2-campaign-chapter-head{border-block-start:1px solid var(--jrv-border);padding-block-start:24px}
+.jrv2-campaign-chapter-head h2,.jrv2-campaign-chapter-head h3{font-size:clamp(1.75rem,3.4vw,3rem);font-weight:650;line-height:1.12;color:var(--jrv-fg);letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+.jrv2-campaign-chapter-head p{max-width:60ch;color:var(--jrv-muted);font-size:1rem;line-height:1.65;margin:0;text-wrap:pretty}
+.jrv2-campaign-analysis h4{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);font-variant-numeric:tabular-nums;line-height:1.3;text-wrap:balance;margin:0}
+.jrv2-campaign-end{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;margin:0}
+@media(max-width:700px){.jrv2-campaign-chapter{gap:16px;scroll-margin-block-start:96px}.jrv2-campaign-chapter-nav ul{gap:4px 16px}.jrv2-campaign-page-nav{justify-content:flex-start}.jrv2-campaign-actions{gap:8px 16px}}
+@media(forced-colors:active){.jrv2-campaign-primary{background:ButtonFace;color:ButtonText;border-color:ButtonText}.jrv2-campaign-primary:focus-visible,.jrv2-campaign-chapter-nav a:focus-visible{outline-color:Highlight}}
+
+/* 11 Dec 2026: owner-approved Black Friday mock-up. Keep the story's compact
+   introductory header distinct from its five semantic chapters. Only the
+   shared commercial component uses these refinements. Original concept art
+   and the device illustration are decorative or explicitly labelled, not
+   merchant images. Six diagram groups, visible values and canonical tokens
+   remain unchanged; connector animation never owns layout or navigation. */
+.jrv2-campaign-layout{gap:clamp(32px,4vw,56px)}
+.jrv2-campaign-intro{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(16px,3vw,40px);border:1px solid var(--jrv-border);border-radius:12px;background:linear-gradient(120deg,var(--jrv-surface),var(--jrv-bg))}
+.jrv2-campaign-intro .jrv2-lab-copy h1,.jrv2-campaign-intro .jrv2-lab-copy h2{font-size:clamp(2rem,4.2vw,4.25rem);margin:12px 0 16px;line-height:1.08;letter-spacing:-.04em}
+.jrv2-campaign-kicker{display:block;color:var(--jrv-teal-light);font-weight:650;font-size:.8125rem;line-height:1.5}
+.jrv2-campaign-intro .jrv2-lab-copy p{margin:0;max-width:60ch;text-wrap:pretty}
+.jrv2-campaign-art{display:grid;gap:8px;min-width:0;justify-self:center;width:min(100%,360px)}
+.jrv2-campaign-art img{display:block;width:100%;height:auto;aspect-ratio:288/139;object-fit:cover;border-radius:8px;border:1px solid var(--jrv-border)}
+.jrv2-campaign-art span,.jrv2-campaign-device-art span{font-size:.8125rem;line-height:1.5;color:var(--jrv-muted)}
+.jrv2-campaign-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr);align-items:stretch;gap:24px;border-block:1px solid var(--jrv-border);padding-block:20px}
+.jrv2-campaign-scoreboard .jrv2-campaign-lead{border:0;padding:0}
+.jrv2-campaign-scoreboard .jrv2-campaign-result{font-size:clamp(2.75rem,4.1vw,4.75rem);color:var(--jrv-teal)}
+.jrv2-campaign-scoreboard .jrv2-campaign-lead p{margin:4px 0;font-size:.9375rem}
+.jrv2-campaign-scoreboard .jrv2-campaign-lead .jrv2-campaign-result{font-size:clamp(2.75rem,4.1vw,4.75rem)}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis{gap:12px;align-items:stretch}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{border-block-start:0;border-inline-start:1px solid var(--jrv-border);padding:8px 0 8px 12px;display:flex;flex-direction:column;justify-content:center}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis dd strong{font-size:clamp(1.25rem,1.75vw,1.75rem);color:var(--jrv-teal)}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis dt{font-size:.875rem}
+.jrv2-campaign-chapter-nav{padding-block:12px}
+.jrv2-campaign-chapter-nav a{gap:8px;text-decoration:none}
+.jrv2-campaign-chapter-nav a span{font-variant-numeric:tabular-nums;color:var(--jrv-teal);font-weight:750}
+.jrv2-campaign-chapter-nav a:hover{text-decoration:underline}
+.jrv2-campaign-chapter-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:16px}
+.jrv2-campaign-chapter-number{color:var(--jrv-teal);font-size:clamp(1.75rem,3.4vw,3rem);font-weight:700;line-height:1.12;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.jrv2-campaign-chapter-head h2,.jrv2-campaign-chapter-head h3{margin-block-end:8px}
+.jrv2-campaign-chart,.jrv2-campaign-strategy{border:1px solid var(--jrv-border);border-radius:12px;padding:16px;background:var(--jrv-bg);grid-template-columns:minmax(0,1fr) 80px}
+.jrv2-campaign-replay{padding-inline:12px}
+.jrv2-campaign-track{height:12px;border-radius:4px;background:var(--jrv-surface)}
+.jrv2-campaign-steps{gap:24px;margin-block-start:16px}
+.jrv2-campaign-steps li{border:1px solid var(--jrv-border);border-radius:8px;padding:12px;background:var(--jrv-surface)}
+.jrv2-campaign-steps li:not(:last-child)::after{top:50%;left:auto;right:-24px;width:24px;height:1px;background:var(--jrv-teal)}
+.jrv2-campaign-template-overview{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:24px;align-items:center}
+.jrv2-campaign-device-art{display:grid;gap:8px;min-width:0;justify-items:center}
+.jrv2-campaign-device-art svg{display:block;width:min(100%,360px);height:auto;overflow:visible}
+.jrv2-device-shell{fill:var(--jrv-surface);stroke:var(--jrv-muted);stroke-width:2}
+.jrv2-device-screen{fill:var(--jrv-bg)}
+.jrv2-device-line{fill:none;stroke:var(--jrv-border);stroke-width:2;stroke-linecap:round}
+.jrv2-device-hero{fill:var(--jrv-surface);stroke:var(--jrv-teal);stroke-width:1}
+.jrv2-device-detail{fill:none;stroke:var(--jrv-teal-light);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jrv2-device-card{fill:var(--jrv-surface);stroke:var(--jrv-border);stroke-width:1}
+.jrv2-campaign-flow{gap:8px}
+.jrv2-campaign-flow-terminal{border-radius:8px;background:var(--jrv-surface)}
+.jrv2-campaign-flow-terminal.is-outcome{background:var(--jrv-surface);border-color:var(--jrv-teal)}
+.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface);padding:12px}
+.jrv2-campaign-flow-lanes li{grid-template-columns:minmax(0,1fr);gap:8px}
+.jrv2-campaign-rollout-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jrv2-campaign-rollout-inputs li{grid-template-columns:minmax(0,1fr);gap:8px}
+.jrv2-campaign-connector{display:block;width:100%;height:20px;color:var(--jrv-teal);fill:none;stroke:currentColor;stroke-width:1.5;transform-origin:center}
+.jrv2-campaign-flow .jrv2-campaign-chart-note{margin-block-start:8px}
+.jrv2-campaign-page-nav{border-block-end:1px solid var(--jrv-border)}
+.jrv2-campaign-brand{display:inline-flex;align-items:center;gap:12px;min-block-size:44px;color:var(--jrv-fg)}
+.jrv2-campaign-brand strong{font-size:1.5rem;letter-spacing:-.04em}
+.jrv2-campaign-brand strong span{color:var(--jrv-teal)}
+.jrv2-campaign-brand>span{font-size:.875rem;color:var(--jrv-muted)}
+.jrv2-campaign-page-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.jrv2-campaign-page .jrv2-campaign{border-block-start:0;padding-block-start:24px}
+@media(max-width:1100px){.jrv2-campaign-scoreboard{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-template-overview{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-device-art{justify-items:start}}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-art{justify-self:start}.jrv2-campaign-rollout-inputs li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.jrv2-campaign-intro{gap:16px;padding:16px}.jrv2-campaign-scoreboard{gap:16px}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{border-inline-start:0;border-block-start:1px solid var(--jrv-border);padding:12px 0}.jrv2-campaign-chapter-head{gap:12px}.jrv2-campaign-chapter-nav ul{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.jrv2-campaign-chapter-nav li+li{border-block-start:1px solid var(--jrv-border)}.jrv2-campaign-chapter-nav a{width:100%}.jrv2-campaign-chart,.jrv2-campaign-strategy{padding:12px}.jrv2-campaign-steps li:not(:last-child)::after{top:auto;bottom:-24px;left:31px;right:auto;width:1px;height:24px}.jrv2-campaign-rollout-inputs{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-rollout-inputs li,.jrv2-campaign-flow-lanes li{grid-template-columns:40px minmax(0,1fr)}.jrv2-campaign-connector-branch{display:none}.jrv2-campaign-page-links{gap:4px 16px}}
+@media(forced-colors:active){.jrv2-campaign-intro,.jrv2-campaign-chart,.jrv2-campaign-strategy,.jrv2-campaign-steps li,.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{border-color:CanvasText;background:Canvas}.jrv2-campaign-connector{color:CanvasText}.jrv2-campaign-node,.jrv2-device-shell,.jrv2-device-hero,.jrv2-device-card{stroke:CanvasText}.jrv2-campaign-steps li:not(:last-child)::after{background:CanvasText}}
+
+/* 11 Dec 2026: audit follow-up. Keep the primary sales result adjacent to the
+   title in DOM and visual order, then the five supporting KPIs. Use a solid
+   surface for readable contrast. Each acquisition explanation owns one
+   diagram. Two new charts reuse the finite, static-first bar contract; only
+   the three disjoint date windows form a whole. No new palette tokens. */
+.jrv2-campaign-intro{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"heading result" "summary artwork";align-items:center;background:var(--jrv-surface);gap:24px 40px}
+.jrv2-campaign-heading{grid-area:heading;min-width:0}
+.jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{margin:8px 0 0}
+.jrv2-campaign-intro .jrv2-campaign-lead{grid-area:result;border:0;padding:0;margin:0;min-width:0}
+.jrv2-campaign-intro .jrv2-campaign-lead dt{font-size:.9375rem;color:var(--jrv-fg);line-height:1.5}
+.jrv2-campaign-intro .jrv2-campaign-lead dd{display:grid;gap:4px;margin:4px 0 0;color:var(--jrv-muted);font-size:.9375rem;line-height:1.5}
+.jrv2-campaign-intro .jrv2-campaign-result{display:block;margin:0;color:var(--jrv-teal-light);font-size:clamp(2.75rem,5.3vw,5.75rem);line-height:1.02}
+.jrv2-campaign-summary{grid-area:summary;min-width:0}
+.jrv2-campaign-intro .jrv2-campaign-art{grid-area:artwork;justify-self:start;width:min(100%,360px)}
+.jrv2-campaign-scoreboard{grid-template-columns:minmax(0,1fr);padding-block:16px}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div:first-child{border-inline-start:0;padding-inline-start:0}
+.jrv2-campaign-brand:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-acquisition{gap:48px}
+.jrv2-campaign-architecture-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:32px;align-items:center;min-width:0}
+.jrv2-campaign-architecture-copy{grid-template-columns:minmax(0,1fr);align-self:start}
+.jrv2-campaign-architecture-copy>div{border-block-start:0;padding-block-start:8px}
+.jrv2-campaign-architecture-copy p{max-width:52ch;font-size:1rem}
+.jrv2-campaign-period-track,.jrv2-campaign-period-legend{grid-column:1/-1}
+.jrv2-campaign-period-track{display:flex;height:24px;border-radius:4px;overflow:hidden;background:var(--jrv-surface)}
+.jrv2-campaign-period-fill{display:block;height:100%;transform-origin:left center}
+.jrv2-campaign-period-fill.is-before,.jrv2-campaign-period-key.is-before{background:var(--jrv-muted)}
+.jrv2-campaign-period-fill.is-main,.jrv2-campaign-period-key.is-main{background:var(--jrv-teal)}
+.jrv2-campaign-period-fill.is-weekend,.jrv2-campaign-period-key.is-weekend{background:var(--jrv-ember)}
+.jrv2-campaign-period-legend{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.jrv2-campaign-period-legend li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;align-items:start}
+.jrv2-campaign-period-legend li>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.jrv2-campaign-period-key{display:block;width:12px;height:12px;margin-block-start:6px;border-radius:2px}
+.jrv2-campaign-period-legend strong{font-variant-numeric:tabular-nums;color:var(--jrv-fg);font-size:1.125rem}
+.jrv2-campaign-period-legend span{font-size:.9375rem;line-height:1.45;color:var(--jrv-fg)}
+.jrv2-campaign-period-legend small{grid-column:2;color:var(--jrv-muted);font-size:.8125rem;line-height:1.5}
+.jrv2-campaign-context{border-block:1px solid var(--jrv-border);padding-block:24px;min-width:0}
+.jrv2-campaign-context h3,.jrv2-campaign-context h4{margin:0 0 16px;font-size:1.375rem;line-height:1.3}
+.jrv2-campaign-context-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
+.jrv2-campaign-context-metrics>div{min-width:0}
+.jrv2-campaign-context-metrics dt{color:var(--jrv-fg);font-size:.9375rem;line-height:1.5}
+.jrv2-campaign-context-metrics dd{display:grid;gap:8px;margin:4px 0 0}
+.jrv2-campaign-context-metrics dd strong{color:var(--jrv-teal-light);font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.2}
+.jrv2-campaign-context-metrics dd span{color:var(--jrv-muted);font-size:.875rem;line-height:1.6}
+.jrv2-campaign-page .jrv2-campaign-layout{gap:clamp(32px,5vw,72px)}
+.jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:24px}
+@media(max-width:1100px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.jrv2-campaign-architecture-row{grid-template-columns:minmax(0,1fr);gap:16px}.jrv2-campaign-context-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{font-size:clamp(1.875rem,5vw,3rem)}.jrv2-campaign-intro .jrv2-campaign-lead{padding-block-start:12px;border-block-start:1px solid var(--jrv-border)}}
+@media(max-width:700px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{padding-inline-start:0}.jrv2-campaign-acquisition{gap:32px}.jrv2-campaign-context-metrics{gap:16px}.jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:0}.jrv2-campaign-period-legend li>div{grid-template-columns:minmax(0,1fr);gap:4px}.jrv2-campaign-period-legend small{grid-column:1}}
+@media(forced-colors:active){.jrv2-campaign-intro{background:Canvas}.jrv2-campaign-brand:focus-visible{outline-color:Highlight}.jrv2-campaign-period-track{border:1px solid CanvasText}.jrv2-campaign-period-fill,.jrv2-campaign-period-key{forced-color-adjust:none;background:CanvasText!important;border:1px solid Canvas}.jrv2-campaign-period-fill.is-main,.jrv2-campaign-period-key.is-main{background:Highlight!important}}
+
+/* 11 Dec 2026: verified daily indices and email evidence, plus optional
+   native disclosure demos. Keep all visual charts static-first, labels
+   readable and controls keyboard-accessible. The original eight figures
+   and design tokens remain intact. No interactive control contacts a shop. */
+.jrv2-campaign-acquisition-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start;min-width:0}
+.jrv2-campaign-evidence-note{grid-column:1/-1;color:var(--jrv-muted);font-size:.875rem;line-height:1.6;margin:16px 0 0;max-width:60ch}
+.jrv2-campaign-email-evidence{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;min-width:0}
+.jrv2-campaign-email-evidence h3,.jrv2-campaign-email-evidence h4{font-size:1.25rem;line-height:1.3;margin:0 0 12px;color:var(--jrv-fg)}
+.jrv2-campaign-email-evidence p{font-size:.9375rem;line-height:1.6;color:var(--jrv-muted);margin:0 0 16px;max-width:60ch}
+.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-block-end:16px;gap:16px}
+.jrv2-campaign-daily-plot,.jrv2-campaign-daily-axis,.jrv2-campaign-daily-key,.jrv2-campaign-milestones,.jrv2-campaign-daily-data{grid-column:1/-1;min-width:0}
+.jrv2-campaign-daily-plot{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:end;gap:clamp(2px,.5vw,8px);height:clamp(112px,22vw,256px);border-block-end:1px solid var(--jrv-border);padding-block-start:8px}
+.jrv2-campaign-daily-slot{display:flex;align-items:flex-end;height:100%;min-width:0}
+.jrv2-campaign-daily-column{display:block;width:100%;transform-origin:center bottom;border-radius:2px 2px 0 0;background:var(--jrv-muted)}
+.jrv2-campaign-daily-slot.is-main .jrv2-campaign-daily-column{background:var(--jrv-teal)}
+.jrv2-campaign-daily-slot.is-weekend .jrv2-campaign-daily-column{background:var(--jrv-ember)}
+.jrv2-campaign-daily-axis{display:flex;justify-content:space-between;gap:8px;color:var(--jrv-muted);font-size:.8125rem;line-height:1.5;margin-block-start:8px}
+.jrv2-campaign-daily-key{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:16px 0 0;padding:0;color:var(--jrv-muted);font-size:.875rem}
+.jrv2-campaign-daily-key li{display:flex;align-items:center;gap:8px}
+.jrv2-campaign-daily-key .jrv2-campaign-period-key{margin:0;flex:none}
+.jrv2-campaign-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.jrv2-campaign-milestones>div{border-block-start:1px solid var(--jrv-border);padding-block-start:12px}
+.jrv2-campaign-milestones dt{font-size:.875rem;color:var(--jrv-muted);line-height:1.5}
+.jrv2-campaign-milestones dd{margin:4px 0 0;font-size:1.5rem;color:var(--jrv-teal-light);font-weight:700;font-variant-numeric:tabular-nums}
+.jrv2-campaign-disclosure{border:1px solid var(--jrv-border);border-radius:8px;padding:0 16px;min-width:0;background:var(--jrv-bg)}
+.jrv2-campaign-disclosure summary{cursor:pointer;min-block-size:44px;padding-block:12px;font-size:.9375rem;font-weight:650;line-height:1.5;color:var(--jrv-fg)}
+.jrv2-campaign-disclosure summary:focus-visible,.jrv2-campaign-demo-controls button:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-disclosure[open]{padding-block-end:16px}
+.jrv2-campaign-daily-data{margin-block-start:16px}
+.jrv2-campaign-daily-data table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums;line-height:1.5;table-layout:auto}
+.jrv2-campaign-daily-data caption{text-align:start;color:var(--jrv-muted);padding-block:8px 12px}
+.jrv2-campaign-daily-data th,.jrv2-campaign-daily-data td{text-align:start;padding:8px 4px;border-block-end:1px solid var(--jrv-border);overflow-wrap:anywhere}
+.jrv2-campaign-daily-data tbody th{font-weight:500}
+.jrv2-campaign-demo-note{color:var(--jrv-muted);line-height:1.6;font-size:.875rem;max-width:60ch;margin:0 0 16px}
+.jrv2-campaign-demo-controls{display:grid;gap:8px;margin-block-end:16px}
+.jrv2-campaign-demo-controls div[role="group"],.jrv2-campaign-demo-controls[role="group"]{display:flex;flex-wrap:wrap;gap:8px}
+.jrv2-campaign-demo-controls button{background:var(--jrv-surface);border:1px solid var(--jrv-muted);color:var(--jrv-fg);border-radius:6px;min-block-size:44px;max-width:100%;font:inherit;font-size:.875rem;line-height:1.45;padding:8px 12px;cursor:pointer;white-space:normal}
+.jrv2-campaign-demo-controls button[aria-pressed="true"]{background:var(--jrv-ember);color:var(--jrv-bg);border-color:var(--jrv-ember);font-weight:700}
+.jrv2-campaign-demo-device{border:1px solid var(--jrv-border);border-radius:8px;max-width:100%;width:100%;margin-inline:auto;overflow:hidden;background:var(--jrv-surface)}
+.jrv2-campaign-demo-device[data-viewport="mobile"]{max-width:320px}
+.jrv2-campaign-demo-browser{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px;border-block-end:1px solid var(--jrv-border);font-size:.8125rem;color:var(--jrv-muted)}
+.jrv2-campaign-demo-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;padding:16px}
+.jrv2-campaign-demo-hero svg{width:100%;height:auto;display:block}
+.jrv2-campaign-demo-hero strong,.jrv2-campaign-demo-stage strong{display:block;color:var(--jrv-fg);font-size:1.25rem;line-height:1.25;margin-block:8px}
+.jrv2-campaign-demo-hero p,.jrv2-campaign-demo-stage p{font-size:.9375rem;color:var(--jrv-muted);line-height:1.6;margin:8px 0}
+.jrv2-campaign-demo-hero div>span,.jrv2-campaign-demo-stage>span{font-size:.8125rem;color:var(--jrv-teal-light)}
+.jrv2-campaign-demo-hero .jrv2-campaign-demo-cta{display:inline-block;color:var(--jrv-bg);background:var(--jrv-ember);border-radius:4px;padding:8px;margin-block-start:8px}
+.jrv2-campaign-demo-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 16px}
+.jrv2-campaign-demo-products span{padding:12px 8px;border:1px solid var(--jrv-border);color:var(--jrv-muted);font-size:.8125rem;text-align:center;line-height:1.4}
+.jrv2-campaign-demo-device[data-viewport="mobile"] .jrv2-campaign-demo-hero{grid-template-columns:minmax(0,1fr)}
+.jrv2-campaign-demo-stage{padding:16px;border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface)}
+@media(max-width:850px){.jrv2-campaign-acquisition-evidence{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.jrv2-campaign-demo-hero{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-milestones{gap:8px}.jrv2-campaign-disclosure{padding-inline:12px}.jrv2-campaign-milestones dt{font-size:.8125rem}}
+@media(forced-colors:active){.jrv2-campaign-daily-column{forced-color-adjust:none;background:CanvasText!important}.jrv2-campaign-daily-slot.is-weekend .jrv2-campaign-daily-column{background:Highlight!important}.jrv2-campaign-demo-controls button[aria-pressed="true"]{border:2px solid Highlight;color:Highlight}.jrv2-campaign-disclosure summary:focus-visible,.jrv2-campaign-demo-controls button:focus-visible{outline-color:Highlight}}
+
+/* 11 Dec 2026: rendered release review. Keep the result and actions near the
+   heading, align the illustrative artwork alongside the complete desktop
+   intro, and preserve detailed methodology in native disclosures. The
+   attribution caveat is visible even when all disclosures are closed. */
+.jrv2-campaign-intro{grid-template-areas:"heading artwork" "result artwork" "summary artwork";align-items:center;gap:16px 40px}
+.jrv2-campaign-intro .jrv2-campaign-art{align-self:center;justify-self:center}
+.jrv2-campaign-intro .jrv2-campaign-summary .jrv2-campaign-actions{margin-block-start:0}
+.jrv2-campaign-strategy-context{display:grid;gap:8px;max-width:76ch}
+.jrv2-campaign-strategy-context p{margin:0;color:var(--jrv-muted);line-height:1.65;font-size:1rem;text-wrap:pretty}
+.jrv2-campaign-strategy-context p:last-child{color:var(--jrv-teal-light);font-weight:650}
+.jrv2-campaign-methodology-lead{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);line-height:1.4;margin:0;text-wrap:balance}
+.jrv2-campaign-evidence-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+.jrv2-campaign-evidence-index>div{border-block-start:1px solid var(--jrv-border);padding-block-start:12px;min-width:0}
+.jrv2-campaign-evidence-index dt{color:var(--jrv-teal-light);font-size:1.125rem;font-weight:650;line-height:1.35}
+.jrv2-campaign-evidence-index dd{color:var(--jrv-muted);font-size:.9375rem;line-height:1.6;margin:6px 0 0}
+.jrv2-campaign-methodology-copy{display:grid;gap:20px;padding-block-start:8px}
+.jrv2-campaign-methodology-detail .jrv2-campaign-analysis{grid-template-columns:minmax(0,1fr);max-width:76ch}
+.jrv2-campaign-methodology-detail .jrv2-campaign-note{max-width:76ch}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-art{justify-self:start}}
+@media(max-width:700px){.jrv2-campaign-evidence-index{grid-template-columns:minmax(0,1fr);gap:12px}.jrv2-campaign-page-nav{gap:4px;padding-block:8px}.jrv2-campaign-page-links{gap:0 16px}.jrv2-campaign-page-links .jrv2-campaign-link{font-size:.875rem}}

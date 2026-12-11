@@ -118,3 +118,35 @@ Source and browser coverage is added to the existing CartonCloud suites. Exact-h
 ### 11 December 2026 — Local Delivery rendered QA follow-up
 
 At `4a52443`, portfolio validation 48677494523 passed 274 Node tests, 16 Python tests, safety/SEO checks and the production build. Existing GSAP hero and project diagram browser suites passed; the new CartonCloud interaction suite stopped at a `:focus-visible` assertion after pointer interaction and programmatic focus. Correct the test to use genuine Tab navigation and retain its focus assertion. Shorten action labels and strengthen select borders after reviewing Hallmark capture 16468953914 (run 48677494496). The new browser assertions cover real keyboard focus, reduced-motion transform cleanup, computed select boundary contrast and 320px control fit. No motion timing, plugin, scenario or operational changes. Revalidation pending.
+
+## 11 December 2026 — Black Friday performance story candidate
+
+Extend the previously published commercial section with two accessible, relative-data charts and a semantic launch journey. The small CampaignMotion client wrapper accepts complete server-rendered children. Existing pinned GSAP and React hook animate only chart-fill scaleX and decorative stage-marker scale, with deferred start values, finite easing and per-figure replay. IntersectionObserver triggers each figure once; local listeners and observers are disposed on preference changes and unmount. matchMedia reverts animations and restores static marks. Reduced motion and no JavaScript retain all values and stages, without replay controls. No text count-up, scroll hijack, new plugin, tracking, dependency or merchant data connection. Existing homepage hero behaviour is untouched. Added regression checks for 320px to desktop layout, replay, runtime preference cancellation, transform cleanup and no-JavaScript data. Exact-head build, browser and Hallmark verification pending. See [GSAP React](https://github.com/greensock/react) and [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/).
+
+### 11 December 2026 — Curated hero-phase diagram
+
+An additional historical phase figure uses the existing CampaignMotion group contract and decorative stage-marker animation, with its own Replay hero phases control. The three content windows are static explanatory date labels, not executable date-selection logic or a live promotion. No animation-controller behavioural change, new plugin, dependency, hidden data or tracking. Extended browser checks cover phase replay, runtime reduced-motion cancellation, 44px controls, narrow layouts and no-JavaScript visibility. Exact-head CI pending. See [GSAP React](https://github.com/greensock/react).
+
+### 11 December 2026 — Acquisition and rollout figures
+
+The existing CampaignMotion contract now also handles the static two-path acquisition figure and the public pricing rollout input figure. Each has a distinct replay control and decorative stage markers. The source lists are complete on the server. No new animation code, signup handling, live discount logic, tracking, dependency or scroll control. Extended browser assertions check each group, replay, cancellation, control size and no-JavaScript fallback. Exact candidate testing remains pending.
+
+### 11 December 2026 — Shared campaign story and standalone route
+
+The full six-group CampaignCaseStudy is server-rendered in the homepage section and /projects/black-friday-case-study. Each route mounts its own existing CampaignMotion owner; no behaviour, dependency, playback timing or motion preference change. The five native chapter anchors and cross-route links work without JavaScript. Extended browser tests exercise the standalone route at 320px, 390px and 1366px, replay and reduced-motion cancellation, and both routes without JavaScript. Exact-head results pending.
+
+### 11 December 2026 — Visual mock-up connector enhancement
+
+The shared campaign figures retain the existing scoped CampaignMotion owner, finite chart and marker animations, and per-figure replay. Decorative SVG connectors in the access and pricing diagrams now animate scaleY before the markers, with deferred start values and transform cleanup. The same matchMedia context reverts them on reduced motion and unmount; no text or diagram state depends on animation. Connectors are hidden on narrow layouts where static list order communicates the paths. The illustrative hero image and device drawing remain static. No new dependency or global animation state. Exact-head browser tests pending.
+
+### 11 December 2026 — Commercial evidence charts
+
+The shared CampaignCaseStudy now has eight independently owned figures. The three disjoint period segments and five comparative growth bars reuse the existing data-campaign-bar contract. All values and labels remain in static HTML, with no new animation plugin or runtime calculation of campaign attribution. The intro has no entrance animation and its result remains immediately readable. Tests cover both routes, replay of the period figure, cancellation, no-JavaScript content and preserved original groups. Exact-head browser evidence pending.
+
+### 11 December 2026 — Daily sales and form-performance motion
+
+The shared CampaignCaseStudy now includes ten independently replayed figures. Form-rate bars use the existing horizontal contract; the 30 daily indexed columns use bottom-origin scaleY with a short finite stagger and transform cleanup. Both retain final-state server markup, readable labels and native data disclosure without JavaScript. The optional template and rollout simulations use local React state, native details and buttons rather than extra motion or plugins. They are not commerce connections. Extended browser checks exercise keyboard phase selection, viewport selection, rollout steps, daily replay, preference changes and static fallback. Exact candidate CI remains pending.
+
+### 11 December 2026 — Release-readiness coverage
+
+Retain the same ten GSAP figure groups and two local-state simulations. Methodology disclosures do not own animations; their readable server content remains reachable without JavaScript. Refine percentage rendering to contiguous text and extend existing browser checks to distinguish commercial context metrics from the two email metrics, plus native methodology disclosure and expanded-state accessibility. Animation lifecycle and dependencies are unchanged. Previous candidate built successfully, but rendered SEO assertions blocked its full browser suite; revised exact-head checks remain pending.

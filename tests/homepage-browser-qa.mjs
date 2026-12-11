@@ -93,8 +93,74 @@ try {
     // Validate the additive commercial section at all maintained widths.
     const campaign = page.locator('#black-friday-case-study');
     assert.equal(await campaign.count(), 1, size.name + ': commercial case study once');
+    const fullCase = campaign.locator('header.jrv2-campaign-intro').getByRole('link',{name:'View case study',exact:true});
+    assert.equal(await fullCase.getAttribute('href'),'/projects/black-friday-case-study');
+    assert.equal(await campaign.getByRole('navigation',{name:'Black Friday case study chapters'}).locator('a').count(),5);
+    assert.equal(await campaign.locator('figure').count(),10,size.name + ': all ten figures');
+    assert.equal(await campaign.locator('[data-campaign-column]').count(),30,size.name + ': indexed days');
+    assert.equal(await campaign.locator('[data-campaign-motion-group="form-rates"] [data-campaign-bar]').count(),2);
+    assert.equal(await campaign.locator('[data-campaign-demo]').count(),2);
+    assert.equal(await campaign.locator('.jrv2-campaign-daily-data tbody tr').count(),30);
+    const lead=campaign.locator('.jrv2-campaign-result');
+    assert.equal(await lead.count(),1);
+    if(size.width<=390) {
+      const [resultBox,artBox]=await Promise.all([lead.boundingBox(),campaign.locator('.jrv2-campaign-art').boundingBox()]);
+      assert.ok(resultBox && artBox && resultBox.y+resultBox.height<=artBox.y,size.name + ': primary result precedes artwork on mobile');
+    }
+    const ctaLines=await fullCase.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length;});
+    assert.equal(ctaLines,1,size.name+': case study CTA fits one line');
+    assert.equal(await campaign.locator('[data-campaign-motion-group="periods"] [data-campaign-bar]').count(),3);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
+    assert.equal(await campaign.locator('.jrv2-campaign-context > .jrv2-campaign-context-metrics > div').count(),4);
+    assert.equal(await campaign.locator('.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics > div').count(),2);
+    assert.ok(await campaign.locator('.jrv2-campaign-methodology-lead').isVisible());
+    assert.equal(await campaign.locator('.jrv2-campaign-methodology-detail:not([open])').count(),2);
+    assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
+    assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
+    assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
+    const heroArt = campaign.locator('.jrv2-campaign-art img');
+    await heroArt.scrollIntoViewIfNeeded();
+    await heroArt.evaluate(img=>img.decode());
+    assert.equal(await heroArt.evaluate(img=>img.naturalWidth),288);
+    assert.ok(await heroArt.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.clientWidth+1));
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
-    assert.equal(await campaign.locator('ol > li').count(), 3, size.name + ': campaign stages');
+    assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4, size.name + ': campaign stages');
+    const phases = campaign.locator('[data-campaign-motion-group="phases"]');
+    assert.equal(await phases.locator('ol > li').count(), 3, size.name + ': scheduled hero states');
+    assert.equal(await campaign.getByRole('heading', {name:'Curated campaign templates'}).count(),1);
+    assert.ok((await phases.textContent()).includes('Brisbane time'));
+    assert.ok((await phases.textContent()).includes('Cyber Monday'));
+    if (size.width > 390) {
+      const phaseReplay = phases.getByRole('button',{name:'Replay hero phases'});
+      await phaseReplay.waitFor({state:'visible'});
+      const phaseTarget = await phaseReplay.boundingBox();
+      assert.ok(phaseTarget && phaseTarget.height >= 44 && phaseTarget.width >= 44, size.name + ': phase replay target');
+    }
+    const access = campaign.locator('[data-campaign-motion-group="access"]');
+    const rollout = campaign.locator('[data-campaign-motion-group="rollout"]');
+    assert.equal(await access.locator('ul > li').count(), 2, size.name + ': both access paths');
+    assert.equal(await rollout.locator('ul > li').count(), 3, size.name + ': three rollout inputs');
+    assert.ok((await access.textContent()).includes('Email registration was optional'));
+    assert.ok((await rollout.textContent()).includes('Code-free public campaign pricing'));
+    assert.equal(await campaign.locator('form,input').count(),0, size.name + ': no live sign-up controls');
+    for (const panel of [access,rollout]) {
+      if (size.width > 390) {
+        const control = panel.getByRole('button',{name:/Replay/});
+        await control.waitFor({state:'visible'});
+        const target = await control.boundingBox();
+        assert.ok(target && target.height >= 44 && target.width >= 44, size.name + ': architecture replay target');
+      } else {
+        assert.equal(await panel.locator('[data-campaign-replay]').isVisible(),false);
+      }
+    }
+    assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 18, size.name + ': horizontal chart bars');
+    for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {
+      assert.ok((await campaign.textContent()).includes(value), size.name + ': visible evidence ' + value);
+    }
+    for (const panel of await campaign.locator('figure').all()) {
+      assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': campaign figure fits viewport');
+    }
     assert.ok((await campaign.textContent()).includes('Store-wide result, not campaign-attributed revenue'));
     const campaignLink = campaign.getByRole('link', {name:'Ecommerce management', exact:true});
     assert.equal(await campaignLink.getAttribute('href'), '/ecommerce-management');

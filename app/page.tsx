@@ -11,6 +11,7 @@ import FeaturedSystemsLab from './components/FeaturedSystemsLab';
 import { storefronts } from './data/storefronts';
 import LeadComposer from './components/LeadComposer';
 import GsapHeroMotion from './components/GsapHeroMotion';
+import CampaignCaseStudy from './components/CampaignCaseStudy';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
 
@@ -45,8 +46,9 @@ import './components/commerce-workbench.css';
 // 5 Dec: compact first-screen introduction and meaningful short link labels
 // address the measured Hallmark fold and wrapping findings. Retain both
 // audience paths, all project links, technical evidence and consent behaviour.
-// 11 Dec 2026: a separate anonymised commercial case study records a qualified
-// store-wide monthly result, not campaign attribution. No private figures or tracking.
+// 11 Dec 2026: share the complete anonymised campaign story with its own
+// dedicated project route. Keep the homepage anchor and all existing projects.
+// No absolute revenue, merchant identity, private report, source or tracking.
 export const metadata: Metadata = {
   title: 'Shopify Developer, Ecommerce Management & CRO',
   description: 'Shopify developer for ecommerce teams. Explore Liquid storefronts, CRO, B2B workflows, custom apps and API integration case studies.',
@@ -209,29 +211,11 @@ export default function Home() {
       </section>
 
 
-      {/* 11 Dec 2026: additive commercial case study, separate from the four
-          engineering flagships. Keep the outcome store-wide and qualified;
-          no client identity, private figures, source or new tracking.
-          Keep the service link concise to fit the narrowest supported viewport. */}
+      {/* 11 Dec: retain the complete commercial showcase at its original anchor.
+          The dedicated case study uses this same server-rendered source, with
+          all six figures, methodology and correct contextual heading levels. */}
       <section className="jrv2-section jrv2-campaign" id="black-friday-case-study" aria-labelledby="jrv2-campaign-title">
-        <div className="jrv2-wrap jrv2-lab-layout">
-          <div className="jrv2-lab-copy">
-            <h2 id="jrv2-campaign-title">Black Friday: one range, a record month</h2>
-            <p>In November 2026, our team focused on one premium beef range instead of a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
-            <p className="jrv2-campaign-result">Highest recorded sales month</p>
-            <p>November ranked first for total store sales in the historical Shopify reporting period reviewed.</p>
-            <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
-            <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Client identity and commercial figures are withheld.</p>
-          </div>
-          <div className="jrv2-campaign-strategy">
-            <h3>How we launched</h3>
-            <ol className="jrv2-campaign-steps">
-              <li><strong>Early November: early access</strong><p>Build demand through email-first access to the selected range.</p></li>
-              <li><strong>16 November: public launch</strong><p>Direct shoppers to the dedicated campaign collection.</p></li>
-              <li><strong>Through 30 November: sustain demand</strong><p>Support purchase decisions with product education and final-day reminders.</p></li>
-            </ol>
-          </div>
-        </div>
+        <CampaignCaseStudy />
       </section>
 
       {/* 24 Nov 2026: additive, brand-neutral Shopify lab showcase.

@@ -16,6 +16,8 @@ const routes = [
   { name: 'b2b', path: '/b2b-modernisation' },
   { name: 'spend-save', path: '/projects/spend-and-save' },
   { name: 'logistics-studio', path: '/projects/commerce-integration-engineering' },
+  // Candidate's dedicated campaign route uses the same synthetic conditions.
+  { name: 'campaign', path: '/projects/black-friday-case-study' },
 ];
 const viewports = [
   { name: 'desktop', width: 1366, height: 768 },
