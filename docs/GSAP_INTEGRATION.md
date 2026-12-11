@@ -150,3 +150,7 @@ The shared CampaignCaseStudy now includes ten independently replayed figures. Fo
 ### 11 December 2026 — Release-readiness coverage
 
 Retain the same ten GSAP figure groups and two local-state simulations. Methodology disclosures do not own animations; their readable server content remains reachable without JavaScript. Refine percentage rendering to contiguous text and extend existing browser checks to distinguish commercial context metrics from the two email metrics, plus native methodology disclosure and expanded-state accessibility. Animation lifecycle and dependencies are unchanged. Previous candidate built successfully, but rendered SEO assertions blocked its full browser suite; revised exact-head checks remain pending.
+
+### Approved next campaign motion revision (11 December 2026)
+
+[Campaign animation specification](CAMPAIGN_ANIMATION_SPEC.md) authorises a future scoped count-up and diagram enhancement with accessible static final values. Existing production motion remains unchanged until implementation and QA. The earlier decorative-only rule describes the current implementation, not the approved future revision.

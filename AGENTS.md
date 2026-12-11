@@ -13,3 +13,7 @@ For every portfolio UI, visual, CSS, diagram, component styling, favicon, or bra
 Other work follows [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Peter Augustus Shopify theme changes instead follow the private `pa-theme-changelog`, exact theme ID, source documentation, and private GitHub backup process.
 
 Use Australian English.
+
+## Approved campaign animation references
+
+Before changing the Black Friday case study, read [the approved animation specification](docs/CAMPAIGN_ANIMATION_SPEC.md), the design system, GSAP guide, source comments and changelog. Preserve the approved storyboard, metrics, timings, colour roles and both routes. Record deviations and validation; do not substitute generic motion.
