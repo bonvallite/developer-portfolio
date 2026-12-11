@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CampaignMotion from './CampaignMotion';
-import { CampaignBar, CampaignCalendar, CampaignDoughnut, CampaignHeroWireframe, CampaignMetric, CampaignReplay } from './CampaignVisuals';
+import { CampaignBar, CampaignCalendar, CampaignDoughnut, CampaignMetric, CampaignReplay } from './CampaignVisuals';
+import { CampaignHeroSchematic, CampaignReleaseSchematic, CampaignSignal } from './CampaignSchematics';
 import { CampaignTemplatePreview, CampaignRolloutPreview } from './CampaignExamples';
 
 // 11 December 2026: one server-rendered source for the full homepage section
@@ -48,9 +49,9 @@ const campaignStages = [
 // These are historical Brisbane-local date labels, not a live scheduler or
 // discount engine. No original merchant Liquid, artwork or admin identifiers.
 const campaignHeroPhases = [
-  {date:'16 to 26 November', title:'Main campaign', detail:'Range offer and product education.'},
-  {date:'27 to 29 November', title:'Black Friday weekend', detail:'Weekend-specific headline and shopping CTA.'},
-  {date:'30 November', title:'Cyber Monday', detail:'Final-day message and urgency CTA.'},
+  {date:'16 to 26 November', title:'Main campaign', detail:'Range offer and product education.', headline:'Explore the featured range', action:'Shop the range'},
+  {date:'27 to 29 November', title:'Black Friday weekend', detail:'Weekend-specific headline and shopping CTA.', headline:'The Black Friday weekend', action:'Explore the range'},
+  {date:'30 November', title:'Cyber Monday', detail:'Final-day message and urgency CTA.', headline:'Last day of the campaign', action:'Shop the final day'},
 ] as const;
 
 // Historical acquisition paths and rollout inputs, described by the owner.
@@ -109,6 +110,7 @@ const campaignDailyIndex = [94,50,10,12,16,19,21,0,69,35,47,13,20,17,58,62,28,42
 const campaignFormRates = [
   {label:'Early access',value:5.3},
   {label:'Public campaign',value:4.7},
+  {label:'Combined submission rate',value:4.8},
 ] as const;
 
 const campaignChapters = [
@@ -250,14 +252,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <figcaption className="jrv2-campaign-figure-head">Scheduled hero states</figcaption>
               <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay hero phases">Replay</button>
               <p className="jrv2-campaign-chart-note">One reusable hero, three configured content windows in Brisbane time. A default phase is available outside the scheduled windows.</p>
-              <p className="jrv2-campaign-flow-terminal jrv2-campaign-phase-selector" data-campaign-step>Brisbane date selects the hero state</p>
-              <ol className="jrv2-campaign-steps jrv2-campaign-phase-states" role="list">
-                {campaignHeroPhases.map(phase => <li key={phase.title}>
-                  <div><span className="jrv2-campaign-date">{phase.date}</span><strong>{phase.title}</strong><p>{phase.detail}</p></div>
-                  <CampaignHeroWireframe />
-                </li>)}
-              </ol>
-              <p className="jrv2-campaign-flow-terminal is-outcome jrv2-campaign-phase-output" data-campaign-step>One responsive hero serves the selected headline, subheading and CTA</p>
+              <CampaignHeroSchematic phases={campaignHeroPhases} />
             </figure>
             <CampaignTemplatePreview phases={campaignHeroPhases} />
           </div>
@@ -313,21 +308,18 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <figcaption className="jrv2-campaign-figure-head">Coordinated pricing rollout</figcaption>
                 <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay pricing rollout">Replay</button>
                 <div className="jrv2-campaign-flow">
-                  <ol className="jrv2-campaign-release" role="list" aria-label="Campaign release timeframe">
-                    <li data-campaign-step><span>Before 16 November</span><strong>Prepare theme and catalogue</strong></li>
-                    <li data-campaign-step><span>16 November</span><strong>Public launch</strong></li>
-                    <li data-campaign-step><span>16 to 30 November</span><strong>Public campaign window</strong></li>
-                  </ol>
+                  <CampaignReleaseSchematic>
                   <ul className="jrv2-campaign-rollout-inputs" role="list">
                     {campaignRolloutInputs.map((input,index) => <li key={input.label}>
                       <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
                       <div><strong>{input.label}</strong><p>{input.detail}</p></div>
                     </li>)}
                   </ul>
-                  <svg className="jrv2-campaign-connector jrv2-campaign-connector-branch" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M16.7 0V8H83.3V0 M50 0V16" vectorEffect="non-scaling-stroke" /></svg>
+                  <CampaignSignal path="M50 0V20" />
                   <p className="jrv2-campaign-flow-terminal" data-campaign-step>Scheduled Shopify Rollout</p>
-                  <svg className="jrv2-campaign-connector jrv2-campaign-connector-down" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M50 0V16" vectorEffect="non-scaling-stroke" /></svg>
+                  <CampaignSignal path="M50 0V20" />
                   <p className="jrv2-campaign-flow-terminal is-outcome" data-campaign-step>Code-free public campaign pricing</p>
+                  </CampaignReleaseSchematic>
                   <p className="jrv2-campaign-chart-note">Prepared catalogue status and theme changes are coordinated; email-subscriber eligibility is a separate mechanism.</p>
                 </div>
               </figure>
@@ -337,14 +329,14 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <figure className="jrv2-campaign-chart" data-campaign-motion-group="form-rates">
                 <figcaption className="jrv2-campaign-figure-head">Campaign sign-up form performance</figcaption>
                 <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay form performance">Replay</button>
-                <p className="jrv2-campaign-chart-note">Klaviyo form submissions divided by form views, across desktop and mobile campaign forms. Chart scale: 0 to 10%.</p>
+                <p className="jrv2-campaign-chart-note">Klaviyo form submissions divided by form views, across desktop and mobile campaign forms. Chart scale: 0 to 100%.</p>
                 <ul className="jrv2-campaign-bars" role="list">
                   {campaignFormRates.map(item => <li key={item.label}>
                     <div><span>{item.label}</span><strong><CampaignMetric value={item.value.toFixed(1) + '%'} /></strong></div>
-                    <CampaignBar value={item.value} max={10} />
+                    <CampaignBar value={item.value} ember={item.label === 'Combined submission rate'} />
                   </li>)}
                 </ul>
-                <p className="jrv2-campaign-evidence-note">Combined submission rate: <CampaignMetric value="4.8%" ember />. Repeat views and submissions are possible; this is not a unique-subscriber count.</p>
+                <p className="jrv2-campaign-evidence-note">Repeat views and submissions are possible; this is not a unique-subscriber count.</p>
               </figure>
               <div className="jrv2-campaign-email-evidence" data-campaign-motion-group="email">
                 <div className="jrv2-campaign-metric-heading">
@@ -439,7 +431,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <ul className="jrv2-campaign-period-legend" role="list">
                 {campaignPeriods.map(period => <li key={period.tone}>
                   <span className={'jrv2-campaign-period-key is-' + period.tone} aria-hidden="true" />
-                  <div><strong><CampaignMetric value={period.value.toFixed(1) + '%'} ember={period.tone === 'weekend'} /></strong><span>{period.label}</span><small>{period.date}</small></div>
+                  <div><strong><CampaignMetric value={period.value.toFixed(1) + '%'} ember={period.tone === 'weekend'} period /></strong><span>{period.label}</span><small>{period.date}</small></div>
                 </li>)}
               </ul>
               </div>

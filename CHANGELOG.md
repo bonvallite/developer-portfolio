@@ -12,11 +12,11 @@
 
 ## 11 December 2026 — Black Friday case study animation enhancements
 
-The homepage and `/projects/black-friday-case-study` share count-ups, the animated November calendar, the Brisbane-date hero-state diagram, the pricing release timeframe and flow, comparative bars and the three-period sales doughnut. Each group plays once on viewport entry and has keyboard-accessible replay. Verified values, reporting bases, native disclosures and the two local simulations remain available with reduced motion or without JavaScript. Existing dependencies and consent protections are preserved.
+The homepage and `/projects/black-friday-case-study` share count-ups, the animated November calendar, the Brisbane-date hero-state diagram, the pricing release timeframe and flow, comparative bars and the three-period sales doughnut. Each group plays once on viewport entry and has keyboard-accessible replay. Follow the approved storyboard in `docs/CAMPAIGN_ANIMATION_SPEC.md`, including the 6.6-second calendar with Pause and Resume, the selectable desktop/mobile hero states, the four release stages and fictional pricing index, the 2.2-second headline and doughnut, and the 1.8-second evidence counters and bar fills. Verified values, reporting bases, native disclosures and the two local simulations remain available with reduced motion or without JavaScript. Existing dependencies and consent protections are preserved.
 
-- **Implementation** in `app/components/CampaignCaseStudy.tsx`, `CampaignVisuals.tsx`, `CampaignMotion.tsx` and `app/cinematic-home.css`.
+- **Implementation** in `app/components/CampaignCaseStudy.tsx`, `CampaignVisuals.tsx`, `CampaignSchematics.tsx`, `CampaignMotion.tsx` and `app/cinematic-home.css`.
 - **Documentation** in `docs/JRV_DESIGN_SYSTEM.md` and `docs/GSAP_INTEGRATION.md`.
-- **Validation** in the cinematic-home and GSAP source tests, homepage and GSAP browser suites, and the production browser audit. Local source and rendered SEO checks, safety scan, 276 Node tests, 16 Python tests, TypeScript and the production build passed. Browser, exact-head CI, preview and production verification are tracked on the release pull request. Previous production source is `b6a32cf`.
+- **Validation** in the cinematic-home and GSAP source tests, homepage and GSAP browser suites, and the production browser audit. The original candidate passed local source and rendered SEO checks, safety scan, 276 Node tests, 16 Python tests, TypeScript and the production build. Validation of the integrated storyboard, exact-head CI, Vercel preview and production verification are tracked on PR #130. Production recovery reference before this change is the approved documentation revision `bc0f1fd`, which has the same application source as `b6a32cf`.
 
 
 ## 2026-12-11 — Verified campaign trajectory, acquisition evidence and explanatory simulations (PR #129 candidate)

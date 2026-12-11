@@ -61,7 +61,7 @@ test('campaign figures have progressive, scoped and reversible GSAP motion', () 
   assert.match(motion, /immediateRender: false/);
   assert.match(motion, /clearProps: 'transform'/);
   assert.match(motion, /observer\?\.disconnect\(\)/);
-  assert.match(motion, /replay\.removeEventListener\('click', play\)/);
+  assert.match(motion, /replay\.removeEventListener\('click', replayGroup\)/);
   assert.match(motion, /return \(\) => media\.revert\(\)/);
   assert.doesNotMatch(motion, /localStorage|fetch\(|sendBeacon|dataLayer|ScrollTrigger/);
   const visuals = read('app/components/CampaignVisuals.tsx');

@@ -98,7 +98,7 @@ try {
     assert.equal(await campaign.getByRole('navigation',{name:'Black Friday case study chapters'}).locator('a').count(),5);
     assert.equal(await campaign.locator('figure').count(),10,size.name + ': all ten figures');
     assert.equal(await campaign.locator('[data-campaign-column]').count(),30,size.name + ': indexed days');
-    assert.equal(await campaign.locator('[data-campaign-motion-group="form-rates"] [data-campaign-bar]').count(),2);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="form-rates"] [data-campaign-bar]').count(),3);
     assert.equal(await campaign.locator('[data-campaign-demo]').count(),2);
     assert.equal(await campaign.locator('.jrv2-campaign-daily-data tbody tr').count(),30);
     const lead=campaign.locator('.jrv2-campaign-result');
@@ -117,7 +117,7 @@ try {
     assert.equal(await campaign.locator('.jrv2-campaign-methodology-detail:not([open])').count(),2);
     assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
     assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
-    assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
+    assert.equal(await campaign.locator('[data-campaign-connector]').count(),2);
     const heroArt = campaign.locator('.jrv2-campaign-art img');
     await heroArt.scrollIntoViewIfNeeded();
     await heroArt.evaluate(img=>img.decode());
@@ -154,7 +154,7 @@ try {
       }
     }
     assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
-    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 21, size.name + ': horizontal chart bars');
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 22, size.name + ': horizontal chart bars');
     for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {
       assert.ok((await campaign.textContent()).includes(value), size.name + ': visible evidence ' + value);
     }

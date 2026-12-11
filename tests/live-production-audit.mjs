@@ -139,6 +139,15 @@ try {
     await check(label,async()=>{
       assert.equal((await page.goto(origin+'/projects/black-friday-case-study',{waitUntil:'load',timeout:45000}))?.status(),200);
       const campaign=page.locator('#black-friday-case-study');
+      // The diagram remains selectable with reduced motion; both device
+      // previews receive one phase and the price remains a fictional index.
+      const phase=campaign.locator('[data-campaign-motion-group="phases"]');
+      await phase.getByRole('button',{name:'30 November',exact:true}).click();
+      assert.equal(await phase.locator('[data-campaign-preview]').getByText('Last day of the campaign').count(),2);
+      const release=campaign.locator('[data-campaign-motion-group="rollout"]');
+      await release.getByRole('button',{name:'Show stage: Public launch',exact:true}).click();
+      assert.equal(await release.locator('[data-campaign-price-readout]').textContent(),'75');
+      assert.equal(await campaign.locator('[data-campaign-replay]:visible').count(),0);
       const template=campaign.locator('[data-campaign-demo="template"]');
       await template.locator('summary').click();
       const cyber=template.getByRole('button',{name:'Cyber Monday',exact:true});
@@ -155,7 +164,7 @@ try {
       await page.addScriptTag({content:axe.source});
       const result=await page.evaluate(async()=>{
         const a=await window.axe.run('#black-friday-case-study',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
-        const selectors=['.jrv2-campaign-result','.jrv2-campaign-lead dd span','.jrv2-campaign-intro .jrv2-campaign-primary','.jrv2-campaign-intro .jrv2-campaign-link','.jrv2-campaign-daily-chart .jrv2-campaign-chart-note','.jrv2-campaign-methodology-detail summary','[data-campaign-demo="template"] button[aria-pressed="true"]','[data-campaign-demo="template"] button[aria-pressed="false"]'];
+        const selectors=['.jrv2-campaign-result [data-campaign-number]','.jrv2-campaign-lead dd>span','.jrv2-campaign-context dd [data-campaign-number]','.jrv2-campaign-intro .jrv2-campaign-primary','.jrv2-campaign-intro .jrv2-campaign-link','.jrv2-campaign-daily-chart .jrv2-campaign-chart-note','.jrv2-campaign-methodology-detail summary','[data-campaign-demo="template"] button[aria-pressed="true"]','[data-campaign-demo="template"] button[aria-pressed="false"]'];
         const rgb=s=>s.match(/[\d.]+/g)?.map(Number)||[];
         const luminance=a=>a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
         const contrast=selectors.map(selector=>{
