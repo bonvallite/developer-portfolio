@@ -296,3 +296,23 @@ test('preview-wide indexing restriction is environment scoped', () => {
   assert.ok(headers.includes("? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]"));
   assert.match(headers, /source: '\/:path\*'/);
 });
+
+// The commercial case study is additive and keeps its historical outcome qualified.
+test('Black Friday case study has a scoped strategy and qualified outcome', () => {
+  const section = home.match(/<section[^>]+id="black-friday-case-study"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, 'Commercial case study exists');
+  assert.ok(home.indexOf('id="work"') < home.indexOf('id="black-friday-case-study"'));
+  assert.ok(home.indexOf('id="black-friday-case-study"') < home.indexOf('aria-labelledby="jrv2-lab-title"'));
+  assert.match(section, /aria-labelledby="jrv2-campaign-title"/);
+  assert.match(section, /one premium beef range/);
+  assert.match(section, /Highest recorded sales month/);
+  assert.match(section, /href="\/ecommerce-management">Ecommerce management<\/Link>/);
+  assert.match(css, /\.jrv2-campaign-strategy h3\{[^}]*margin:0 0 16px/);
+  assert.match(section, /Store-wide result, not campaign-attributed revenue/);
+  assert.match(section, /Client identity and commercial figures are withheld/);
+  assert.equal((section.match(/<li>/g) ?? []).length, 3);
+  assert.doesNotMatch(section, /(?:A\$|AUD\s*\d|\d+\s*%|Peter Augustus|Black Onyx|data-jrv-track|<script|<iframe)/i);
+  assert.match(read('app/ecommerce-management/page.tsx'), /href: "\/#black-friday-case-study"/);
+  assert.match(css, /\.jrv2-campaign-link\{[^}]*min-block-size:44px/);
+  assert.match(css, /\.jrv2-campaign-link:focus-visible\{[^}]*var\(--jrv-focus\)/);
+});
