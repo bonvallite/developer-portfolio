@@ -249,7 +249,7 @@ try {
       const final = '+227.4%';
       const expectedColour = 'rgb(242, 140, 82)';
       const replay = lead.getByRole('button', { name: 'Replay headline sales growth' });
-      await replay.scrollIntoViewIfNeeded();
+      await lead.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await awaitState('lead', 'settled');
       await replay.focus();
       await page.keyboard.press('Tab');
@@ -287,7 +287,9 @@ try {
       ]) {
         const panel = group(key);
         const control = panel.getByRole('button', { name: /^Replay/ });
-        await control.scrollIntoViewIfNeeded();
+        // Centre the panel, since an already-visible button can sit inside
+        // the observer's excluded bottom margin and never trigger autoplay.
+        await panel.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await awaitState(key, 'settled');
         await control.click();
         await awaitState(key, 'playing');
