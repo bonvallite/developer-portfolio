@@ -148,6 +148,14 @@ try {
       assert.equal(await page.getByRole('heading',{level:1,name:'Black Friday: one range, a record month'}).count(),1);
       const campaign = page.locator('#black-friday-case-study');
       assert.equal(await campaign.locator('figure').count(),6);
+      assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
+      assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
+      assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
+      const art=campaign.locator('.jrv2-campaign-art img');
+      await art.evaluate(img=>img.decode());
+      assert.equal(await art.evaluate(img=>img.naturalWidth),288);
+      const headerHeight=await campaign.locator('header.jrv2-campaign-intro').evaluate(el=>el.getBoundingClientRect().height);
+      if(width===1366) assert.ok(headerHeight<650,'Compact standalone introductory header');
       assert.equal(await campaign.locator('[data-campaign-bar]').count(),8);
       assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
       assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
@@ -200,6 +208,8 @@ try {
     assert.equal(await standalone.locator('[data-campaign-bar]').count(),8);
     assert.ok((await standalone.textContent()).includes('+227.4%'));
     assert.equal(await standalone.locator('[data-campaign-replay]:visible').count(),0);
+    assert.equal(await standalone.locator('[data-campaign-connector]').count(),4);
+    assert.ok(await standalone.locator('[data-campaign-connector]').evaluateAll(elements=>elements.every(el=>getComputedStyle(el).transform==='none')));
   } finally { await staticContext.close(); }
   console.log('GSAP hero browser QA PASSED');
 } finally {

@@ -97,6 +97,14 @@ try {
     assert.equal(await fullCase.getAttribute('href'),'/projects/black-friday-case-study');
     assert.equal(await campaign.getByRole('navigation',{name:'Black Friday case study chapters'}).locator('a').count(),5);
     assert.equal(await campaign.locator('figure').count(),6,size.name + ': all six original figures retained');
+    assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
+    assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
+    assert.equal(await campaign.locator('[data-campaign-connector]').count(),4);
+    const heroArt = campaign.locator('.jrv2-campaign-art img');
+    await heroArt.scrollIntoViewIfNeeded();
+    await heroArt.evaluate(img=>img.decode());
+    assert.equal(await heroArt.evaluate(img=>img.naturalWidth),288);
+    assert.ok(await heroArt.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.clientWidth+1));
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4, size.name + ': campaign stages');
     const phases = campaign.locator('[data-campaign-motion-group="phases"]');

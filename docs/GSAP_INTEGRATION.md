@@ -134,3 +134,7 @@ The existing CampaignMotion contract now also handles the static two-path acquis
 ### 11 December 2026 — Shared campaign story and standalone route
 
 The full six-group CampaignCaseStudy is server-rendered in the homepage section and /projects/black-friday-case-study. Each route mounts its own existing CampaignMotion owner; no behaviour, dependency, playback timing or motion preference change. The five native chapter anchors and cross-route links work without JavaScript. Extended browser tests exercise the standalone route at 320px, 390px and 1366px, replay and reduced-motion cancellation, and both routes without JavaScript. Exact-head results pending.
+
+### 11 December 2026 — Visual mock-up connector enhancement
+
+The shared campaign figures retain the existing scoped CampaignMotion owner, finite chart and marker animations, and per-figure replay. Decorative SVG connectors in the access and pricing diagrams now animate scaleY before the markers, with deferred start values and transform cleanup. The same matchMedia context reverts them on reduced motion and unmount; no text or diagram state depends on animation. Connectors are hidden on narrow layouts where static list order communicates the paths. The illustrative hero image and device drawing remain static. No new dependency or global animation state. Exact-head browser tests pending.

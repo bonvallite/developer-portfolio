@@ -526,3 +526,69 @@
 .jrv2-campaign-end{border-block-start:1px solid var(--jrv-border);padding-block-start:16px;margin:0}
 @media(max-width:700px){.jrv2-campaign-chapter{gap:16px;scroll-margin-block-start:96px}.jrv2-campaign-chapter-nav ul{gap:4px 16px}.jrv2-campaign-page-nav{justify-content:flex-start}.jrv2-campaign-actions{gap:8px 16px}}
 @media(forced-colors:active){.jrv2-campaign-primary{background:ButtonFace;color:ButtonText;border-color:ButtonText}.jrv2-campaign-primary:focus-visible,.jrv2-campaign-chapter-nav a:focus-visible{outline-color:Highlight}}
+
+/* 11 Dec 2026: owner-approved Black Friday mock-up. Keep the story's compact
+   introductory header distinct from its five semantic chapters. Only the
+   shared commercial component uses these refinements. Original concept art
+   and the device illustration are decorative or explicitly labelled, not
+   merchant images. Six diagram groups, visible values and canonical tokens
+   remain unchanged; connector animation never owns layout or navigation. */
+.jrv2-campaign-layout{gap:clamp(32px,4vw,56px)}
+.jrv2-campaign-intro{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(16px,3vw,40px);border:1px solid var(--jrv-border);border-radius:12px;background:linear-gradient(120deg,var(--jrv-surface),var(--jrv-bg))}
+.jrv2-campaign-intro .jrv2-lab-copy h1,.jrv2-campaign-intro .jrv2-lab-copy h2{font-size:clamp(2rem,4.2vw,4.25rem);margin:12px 0 16px;line-height:1.08;letter-spacing:-.04em}
+.jrv2-campaign-kicker{display:block;color:var(--jrv-teal-light);font-weight:650;font-size:.8125rem;line-height:1.5}
+.jrv2-campaign-intro .jrv2-lab-copy p{margin:0;max-width:60ch;text-wrap:pretty}
+.jrv2-campaign-art{display:grid;gap:8px;min-width:0;justify-self:center;width:min(100%,360px)}
+.jrv2-campaign-art img{display:block;width:100%;height:auto;aspect-ratio:288/139;object-fit:cover;border-radius:8px;border:1px solid var(--jrv-border)}
+.jrv2-campaign-art span,.jrv2-campaign-device-art span{font-size:.8125rem;line-height:1.5;color:var(--jrv-muted)}
+.jrv2-campaign-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr);align-items:stretch;gap:24px;border-block:1px solid var(--jrv-border);padding-block:20px}
+.jrv2-campaign-scoreboard .jrv2-campaign-lead{border:0;padding:0}
+.jrv2-campaign-scoreboard .jrv2-campaign-result{font-size:clamp(2.75rem,4.1vw,4.75rem);color:var(--jrv-teal)}
+.jrv2-campaign-scoreboard .jrv2-campaign-lead p{margin:4px 0;font-size:.9375rem}
+.jrv2-campaign-scoreboard .jrv2-campaign-lead .jrv2-campaign-result{font-size:clamp(2.75rem,4.1vw,4.75rem)}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis{gap:12px;align-items:stretch}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{border-block-start:0;border-inline-start:1px solid var(--jrv-border);padding:8px 0 8px 12px;display:flex;flex-direction:column;justify-content:center}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis dd strong{font-size:clamp(1.25rem,1.75vw,1.75rem);color:var(--jrv-teal)}
+.jrv2-campaign-scoreboard .jrv2-campaign-kpis dt{font-size:.875rem}
+.jrv2-campaign-chapter-nav{padding-block:12px}
+.jrv2-campaign-chapter-nav a{gap:8px;text-decoration:none}
+.jrv2-campaign-chapter-nav a span{font-variant-numeric:tabular-nums;color:var(--jrv-teal);font-weight:750}
+.jrv2-campaign-chapter-nav a:hover{text-decoration:underline}
+.jrv2-campaign-chapter-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:16px}
+.jrv2-campaign-chapter-number{color:var(--jrv-teal);font-size:clamp(1.75rem,3.4vw,3rem);font-weight:700;line-height:1.12;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.jrv2-campaign-chapter-head h2,.jrv2-campaign-chapter-head h3{margin-block-end:8px}
+.jrv2-campaign-chart,.jrv2-campaign-strategy{border:1px solid var(--jrv-border);border-radius:12px;padding:16px;background:var(--jrv-bg);grid-template-columns:minmax(0,1fr) 80px}
+.jrv2-campaign-replay{padding-inline:12px}
+.jrv2-campaign-track{height:12px;border-radius:4px;background:var(--jrv-surface)}
+.jrv2-campaign-steps{gap:24px;margin-block-start:16px}
+.jrv2-campaign-steps li{border:1px solid var(--jrv-border);border-radius:8px;padding:12px;background:var(--jrv-surface)}
+.jrv2-campaign-steps li:not(:last-child)::after{top:50%;left:auto;right:-24px;width:24px;height:1px;background:var(--jrv-teal)}
+.jrv2-campaign-template-overview{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:24px;align-items:center}
+.jrv2-campaign-device-art{display:grid;gap:8px;min-width:0;justify-items:center}
+.jrv2-campaign-device-art svg{display:block;width:min(100%,360px);height:auto;overflow:visible}
+.jrv2-device-shell{fill:var(--jrv-surface);stroke:var(--jrv-muted);stroke-width:2}
+.jrv2-device-screen{fill:var(--jrv-bg)}
+.jrv2-device-line{fill:none;stroke:var(--jrv-border);stroke-width:2;stroke-linecap:round}
+.jrv2-device-hero{fill:var(--jrv-surface);stroke:var(--jrv-teal);stroke-width:1}
+.jrv2-device-detail{fill:none;stroke:var(--jrv-teal-light);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jrv2-device-card{fill:var(--jrv-surface);stroke:var(--jrv-border);stroke-width:1}
+.jrv2-campaign-flow{gap:8px}
+.jrv2-campaign-flow-terminal{border-radius:8px;background:var(--jrv-surface)}
+.jrv2-campaign-flow-terminal.is-outcome{background:var(--jrv-surface);border-color:var(--jrv-teal)}
+.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface);padding:12px}
+.jrv2-campaign-flow-lanes li{grid-template-columns:minmax(0,1fr);gap:8px}
+.jrv2-campaign-rollout-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jrv2-campaign-rollout-inputs li{grid-template-columns:minmax(0,1fr);gap:8px}
+.jrv2-campaign-connector{display:block;width:100%;height:20px;color:var(--jrv-teal);fill:none;stroke:currentColor;stroke-width:1.5;transform-origin:center}
+.jrv2-campaign-flow .jrv2-campaign-chart-note{margin-block-start:8px}
+.jrv2-campaign-page-nav{border-block-end:1px solid var(--jrv-border)}
+.jrv2-campaign-brand{display:inline-flex;align-items:center;gap:12px;min-block-size:44px;color:var(--jrv-fg)}
+.jrv2-campaign-brand strong{font-size:1.5rem;letter-spacing:-.04em}
+.jrv2-campaign-brand strong span{color:var(--jrv-teal)}
+.jrv2-campaign-brand>span{font-size:.875rem;color:var(--jrv-muted)}
+.jrv2-campaign-page-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.jrv2-campaign-page .jrv2-campaign{border-block-start:0;padding-block-start:24px}
+@media(max-width:1100px){.jrv2-campaign-scoreboard{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-template-overview{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-device-art{justify-items:start}}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-art{justify-self:start}.jrv2-campaign-rollout-inputs li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.jrv2-campaign-intro{gap:16px;padding:16px}.jrv2-campaign-scoreboard{gap:16px}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{border-inline-start:0;border-block-start:1px solid var(--jrv-border);padding:12px 0}.jrv2-campaign-chapter-head{gap:12px}.jrv2-campaign-chapter-nav ul{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.jrv2-campaign-chapter-nav li+li{border-block-start:1px solid var(--jrv-border)}.jrv2-campaign-chapter-nav a{width:100%}.jrv2-campaign-chart,.jrv2-campaign-strategy{padding:12px}.jrv2-campaign-steps li:not(:last-child)::after{top:auto;bottom:-24px;left:31px;right:auto;width:1px;height:24px}.jrv2-campaign-rollout-inputs{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-rollout-inputs li,.jrv2-campaign-flow-lanes li{grid-template-columns:40px minmax(0,1fr)}.jrv2-campaign-connector-branch{display:none}.jrv2-campaign-page-links{gap:4px 16px}}
+@media(forced-colors:active){.jrv2-campaign-intro,.jrv2-campaign-chart,.jrv2-campaign-strategy,.jrv2-campaign-steps li,.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{border-color:CanvasText;background:Canvas}.jrv2-campaign-connector{color:CanvasText}.jrv2-campaign-node,.jrv2-device-shell,.jrv2-device-hero,.jrv2-device-card{stroke:CanvasText}.jrv2-campaign-steps li:not(:last-child)::after{background:CanvasText}}

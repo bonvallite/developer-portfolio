@@ -12,7 +12,7 @@ gsap.registerPlugin(useGSAP);
  * All numerical labels, bars and journey text have a complete static SSR state.
  * Historical hero phases, subscriber paths and rollout inputs use independent
  * groups; these explain campaign architecture, not live offers or sign-up logic.
- * Only decorative fills and markers animate; never animate the metric text
+ * Only decorative fills, markers and connector strokes animate; never animate the metric text
  * or hide it. Observe each figure independently, once per mount. Replay is
  * local to that figure, optional, and unavailable without motion support.
  * The media context owns timelines; its cleanup removes observers/listeners
@@ -34,6 +34,7 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
         if (!key || !replay) continue;
         const bars = group.querySelectorAll<HTMLElement>('[data-campaign-bar]');
         const nodes = group.querySelectorAll<HTMLElement>('[data-campaign-node]');
+        const connectors = group.querySelectorAll<SVGElement>('[data-campaign-connector]');
         const timeline = gsap.timeline({
           paused: true,
           onComplete: () => { group.dataset.campaignMotionState = 'settled'; },
@@ -41,6 +42,11 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
         // Defer start values until play. No layout, width or text mutations.
         if (bars.length) timeline.fromTo(bars, { scaleX: 0.16 }, {
           scaleX: 1, duration: 0.68, ease: 'power2.out', stagger: 0.09,
+          immediateRender: false, clearProps: 'transform',
+        });
+        // Connectors are decorative and retain their full shape without JS.
+        if (connectors.length) timeline.fromTo(connectors, { scaleY: 0.35 }, {
+          scaleY: 1, duration: 0.32, ease: 'power2.out', stagger: 0.08,
           immediateRender: false, clearProps: 'transform',
         });
         if (nodes.length) timeline.fromTo(nodes, { scale: 0.75 }, {

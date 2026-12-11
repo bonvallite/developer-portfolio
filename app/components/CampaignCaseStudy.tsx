@@ -4,7 +4,9 @@ import CampaignMotion from './CampaignMotion';
 // 11 December 2026: one server-rendered source for the full homepage section
 // and the dedicated case study. Keep all historical evidence and diagrams
 // together; only heading levels and cross-route navigation vary by context.
-// The outer section owns the stable homepage anchor in both placements.
+// The outer homepage section or standalone article owns the stable anchor.
+// The approved visual concept uses original illustrative artwork and device
+// drawings, never a merchant screenshot or actual product photograph.
 // 11 Dec: relative figures only, from the November reporting period reviewed.
 // Sales indices use October 2026 = 100; each contribution has its own
 // denominator. Conversion is session-based; order and AOV changes use the
@@ -69,44 +71,56 @@ const campaignChapters = [
 export default function CampaignCaseStudy({ standalone = false }: { standalone?: boolean }) {
   // Maintain one H1 on the dedicated page and a valid subordinate outline
   // inside the homepage. The shared copy and all six motion groups are identical.
+  // Keep the compact header separate from the numbered semantic chapters.
   const StoryTitle = standalone ? 'h1' : 'h2';
   const ChapterTitle = standalone ? 'h2' : 'h3';
   const DetailTitle = standalone ? 'h3' : 'h4';
 
   return (
     <CampaignMotion>
-          <div className="jrv2-lab-layout jrv2-campaign-intro">
+          <header className="jrv2-lab-layout jrv2-campaign-intro">
             <div className="jrv2-lab-copy">
+              <span className="jrv2-campaign-kicker">November 2026 / Ecommerce strategy and engineering</span>
               <StoryTitle id="jrv2-campaign-title">Black Friday: one range, a record month</StoryTitle>
               <p>Our team focused November 2026 on one premium beef range rather than a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
               <div className="jrv2-campaign-actions">
-                {!standalone && <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">Read the full case study</Link>}
+                {standalone ? <a className="jrv2-campaign-primary" href="#campaign-results">Explore the results</a> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">Read the full case study</Link>}
                 <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
               </div>
             </div>
+            {/* Crop of the owner-approved generated design concept, not a
+                merchant asset. Native dimensions reserve space; the homepage
+                loads it lazily because this section follows the projects. */}
+            <div className="jrv2-campaign-art">
+              <img src="/portfolio/campaign-hero-concept.webp" width={288} height={139} alt="" loading={standalone ? 'eager' : 'lazy'} decoding="async" />
+              <span>Illustrative campaign artwork</span>
+            </div>
+          </header>
+          <div className="jrv2-campaign-scoreboard">
             <div className="jrv2-campaign-lead">
               <p className="jrv2-campaign-lead-label">Highest recorded sales month</p>
               <p className="jrv2-campaign-result">+227.4%</p>
               <p>November total sales growth versus October 2026.</p>
               <p>3.27 times October sales across the store.</p>
             </div>
-          </div>
           <dl className="jrv2-campaign-kpis" aria-label="November performance comparisons">
             {campaignGrowth.map(metric => <div key={metric.label}>
               <dt>{metric.label}</dt>
               <dd><strong>{metric.value}</strong><span>{metric.note}</span></dd>
             </div>)}
           </dl>
+          </div>
           <nav className="jrv2-campaign-chapter-nav" aria-label="Black Friday case study chapters">
             <p>Explore the case study</p>
             <ul role="list">
-              {campaignChapters.map(chapter => <li key={chapter.id}><a href={'#' + chapter.id}>{chapter.label}</a></li>)}
+              {campaignChapters.map((chapter,index) => <li key={chapter.id}><a href={'#' + chapter.id}><span aria-hidden="true">{String(index + 1).padStart(2,'0')}</span>{chapter.label}</a></li>)}
             </ul>
           </nav>
-          <div className="jrv2-campaign-chapter" id="campaign-strategy">
+          <section className="jrv2-campaign-chapter" id="campaign-strategy">
             <div className="jrv2-campaign-chapter-head">
-              <ChapterTitle>Launch strategy</ChapterTitle>
-              <p>A single-range promotion, from early access to Cyber Monday.</p>
+              <span className="jrv2-campaign-chapter-number" aria-hidden="true">01</span>
+              <div><ChapterTitle>Launch strategy</ChapterTitle>
+                <p>A single-range promotion, from early access to Cyber Monday.</p></div>
             </div>
           <figure className="jrv2-campaign-strategy" data-campaign-motion-group="journey">
             <figcaption className="jrv2-campaign-figure-head">How we launched</figcaption>
@@ -118,16 +132,41 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               </li>)}
             </ol>
           </figure>
-          </div>
-          <div className="jrv2-campaign-chapter" id="campaign-templates">
+          </section>
+          <section className="jrv2-campaign-chapter" id="campaign-templates">
             <div className="jrv2-campaign-chapter-head">
-              <ChapterTitle>Curated templates</ChapterTitle>
-              <p>A purpose-built collection and a reusable, responsive campaign hero.</p>
+              <span className="jrv2-campaign-chapter-number" aria-hidden="true">02</span>
+              <div><ChapterTitle>Curated templates</ChapterTitle>
+                <p>A purpose-built collection and a reusable, responsive campaign hero.</p></div>
             </div>
           {/* Curated collection template: independently written description of
               the hero architecture and documented phase configuration only.
               Do not embed private theme assets, Liquid, admin links or offer codes. */}
           <div className="jrv2-campaign-template">
+            {/* Original simplified device illustration. It communicates
+                responsive composition without reproducing a client design. */}
+            <div className="jrv2-campaign-template-overview">
+              <div className="jrv2-campaign-device-art">
+                <svg viewBox="0 0 360 205" role="img" aria-label="Illustration of a desktop and mobile collection template">
+                  <rect className="jrv2-device-shell" x="14" y="14" width="276" height="160" rx="8" />
+                  <rect className="jrv2-device-screen" x="22" y="25" width="260" height="137" rx="4" />
+                  <path className="jrv2-device-line" d="M23 46H281 M38 35H82 M219 35H268" />
+                  <rect className="jrv2-device-hero" x="32" y="55" width="240" height="62" rx="4" />
+                  <path className="jrv2-device-detail" d="M43 73H124 M43 84H100 M43 96H79 M165 106L194 74 216 95 230 82 257 106Z" />
+                  <rect className="jrv2-device-card" x="32" y="125" width="74" height="25" rx="3" />
+                  <rect className="jrv2-device-card" x="115" y="125" width="74" height="25" rx="3" />
+                  <rect className="jrv2-device-card" x="198" y="125" width="74" height="25" rx="3" />
+                  <path className="jrv2-device-shell" d="M4 174H300L285 184H19Z" />
+                  <rect className="jrv2-device-shell" x="265" y="64" width="85" height="137" rx="10" />
+                  <rect className="jrv2-device-screen" x="271" y="73" width="73" height="119" rx="5" />
+                  <path className="jrv2-device-line" d="M277 85H303 M327 85H338" />
+                  <rect className="jrv2-device-hero" x="277" y="95" width="61" height="42" rx="3" />
+                  <path className="jrv2-device-detail" d="M282 105H313 M282 114H302 M282 129L295 119 305 128 318 116 333 129Z" />
+                  <rect className="jrv2-device-card" x="277" y="145" width="29" height="34" rx="3" />
+                  <rect className="jrv2-device-card" x="309" y="145" width="29" height="34" rx="3" />
+                </svg>
+                <span>Illustrative responsive layouts</span>
+              </div>
             <div className="jrv2-campaign-analysis">
               <div>
                 <DetailTitle>Curated campaign templates</DetailTitle>
@@ -137,6 +176,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <DetailTitle>Responsive hero design</DetailTitle>
                 <p>Figma-guided desktop and mobile layouts used responsive image variants, WebP fallback artwork and prioritised hero loading. The configured phase windows changed the headline, subheading and shopping CTA without rebuilding the template.</p>
               </div>
+            </div>
             </div>
             <figure className="jrv2-campaign-strategy jrv2-campaign-phases" data-campaign-motion-group="phases">
               <figcaption className="jrv2-campaign-figure-head">Scheduled hero states</figcaption>
@@ -150,11 +190,12 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               </ol>
             </figure>
           </div>
-          </div>
-          <div className="jrv2-campaign-chapter" id="campaign-acquisition">
+          </section>
+          <section className="jrv2-campaign-chapter" id="campaign-acquisition">
             <div className="jrv2-campaign-chapter-head">
-              <ChapterTitle>Acquisition and pricing</ChapterTitle>
-              <p>Optional registration, two shopping paths and coordinated public pricing.</p>
+              <span className="jrv2-campaign-chapter-number" aria-hidden="true">03</span>
+              <div><ChapterTitle>Acquisition and pricing</ChapterTitle>
+                <p>Optional registration, two shopping paths and coordinated public pricing.</p></div>
             </div>
           {/* Owner-described acquisition and public pricing strategy. The
               subscriber offer is distinct from the rollout audience. Native
@@ -179,12 +220,14 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay customer access paths">Replay</button>
                 <div className="jrv2-campaign-flow">
                   <p className="jrv2-campaign-flow-terminal">Full-page email sign-up</p>
+                  <svg className="jrv2-campaign-connector jrv2-campaign-connector-branch" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M50 0V5H25V16 M50 5H75V16" vectorEffect="non-scaling-stroke" /></svg>
                   <ul className="jrv2-campaign-flow-lanes" role="list">
                     {campaignAccessPaths.map((path,index) => <li key={path.label}>
                       <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index === 0 ? 'A' : 'B'}</span>
                       <div><span className="jrv2-campaign-date">{path.label}</span><strong>{path.title}</strong><p>{path.detail}</p></div>
                     </li>)}
                   </ul>
+                  <svg className="jrv2-campaign-connector jrv2-campaign-connector-branch" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M25 0V8H75V0 M50 8V16" vectorEffect="non-scaling-stroke" /></svg>
                   <p className="jrv2-campaign-flow-terminal is-outcome">Curated campaign landing page</p>
                   <p className="jrv2-campaign-chart-note">Email registration was optional for public campaign shopping. The diagram shows paths, not measured sign-up or conversion counts.</p>
                 </div>
@@ -199,18 +242,21 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                       <div><strong>{input.label}</strong><p>{input.detail}</p></div>
                     </li>)}
                   </ul>
+                  <svg className="jrv2-campaign-connector jrv2-campaign-connector-branch" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M16.7 0V8H83.3V0 M50 0V16" vectorEffect="non-scaling-stroke" /></svg>
                   <p className="jrv2-campaign-flow-terminal">Scheduled Shopify Rollout</p>
+                  <svg className="jrv2-campaign-connector jrv2-campaign-connector-down" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M50 0V16" vectorEffect="non-scaling-stroke" /></svg>
                   <p className="jrv2-campaign-flow-terminal is-outcome">Code-free public campaign pricing</p>
                   <p className="jrv2-campaign-chart-note">Prepared catalogue status and theme changes are coordinated; email-subscriber eligibility is a separate mechanism.</p>
                 </div>
               </figure>
             </div>
           </div>
-          </div>
-          <div className="jrv2-campaign-chapter" id="campaign-results">
+          </section>
+          <section className="jrv2-campaign-chapter" id="campaign-results">
             <div className="jrv2-campaign-chapter-head">
-              <ChapterTitle>Commercial results</ChapterTitle>
-              <p>Compare store-wide sales, contribution, traffic, conversion and basket value.</p>
+              <span className="jrv2-campaign-chapter-number" aria-hidden="true">04</span>
+              <div><ChapterTitle>Commercial results</ChapterTitle>
+                <p>Compare store-wide sales, contribution, traffic, conversion and basket value.</p></div>
             </div>
           <div className="jrv2-campaign-charts">
             <figure className="jrv2-campaign-chart" data-campaign-motion-group="sales">
@@ -241,17 +287,18 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
             <div><DetailTitle>Traffic and conversion</DetailTitle><p>Sessions grew 12.3% month on month, while online store conversion improved from 0.49% to 1.21%. The 16 to 30 November window converted at 1.47%.</p></div>
             <div><DetailTitle>Range focus and basket value</DetailTitle><p>Nine of the ten highest-net-sales products came from the selected range. Its top three cuts generated 42.8% of net sales. Average order value rose 29.4% on the comparable Shopify reporting basis.</p></div>
           </div>
-          </div>
-          <div className="jrv2-campaign-chapter" id="campaign-methodology">
+          </section>
+          <section className="jrv2-campaign-chapter" id="campaign-methodology">
             <div className="jrv2-campaign-chapter-head">
-              <ChapterTitle>Evidence and methodology</ChapterTitle>
-              <p>Reporting definitions and the limits of the outcome claims.</p>
+              <span className="jrv2-campaign-chapter-number" aria-hidden="true">05</span>
+              <div><ChapterTitle>Evidence and methodology</ChapterTitle>
+                <p>Reporting definitions and the limits of the outcome claims.</p></div>
             </div>
           <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
-          </div>
+          </section>
           <div className="jrv2-campaign-actions jrv2-campaign-end">
             {standalone ? <Link className="jrv2-campaign-link" href="/#black-friday-case-study">Back to homepage case study</Link> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">Explore the full case study</Link>}
-            <Link className="jrv2-campaign-link" href="/ecommerce-management">Explore ecommerce management</Link>
+            <Link className="jrv2-campaign-link" href="/ecommerce-management">Management services</Link>
           </div>
     </CampaignMotion>
   );

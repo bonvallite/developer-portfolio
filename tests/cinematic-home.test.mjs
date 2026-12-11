@@ -309,6 +309,15 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /const StoryTitle = standalone \? 'h1' : 'h2'/);
   assert.match(section, /const ChapterTitle = standalone \? 'h2' : 'h3'/);
   assert.match(section, /const DetailTitle = standalone \? 'h3' : 'h4'/);
+  assert.match(section, /<header className="jrv2-lab-layout jrv2-campaign-intro">/);
+  assert.match(route, /<article className="jrv2-section jrv2-campaign"/);
+  assert.equal((section.match(/<section className="jrv2-campaign-chapter"/g) ?? []).length,5);
+  assert.equal((section.match(/data-campaign-connector>/g) ?? []).length,4);
+  assert.match(section, /src="\/portfolio\/campaign-hero-concept\.webp" width=\{288\} height=\{139\} alt=""/);
+  assert.ok(existsSync(new URL('../public/portfolio/campaign-hero-concept.webp',import.meta.url)));
+  assert.match(section, /Illustrative responsive layouts/);
+  assert.match(css, /\.jrv2-campaign-scoreboard\{/);
+  assert.match(css, /\.jrv2-campaign-connector\{/);
   assert.match(section, /href="\/projects\/black-friday-case-study"/);
   assert.match(section, /href="\/#black-friday-case-study"/);
   for (const id of ['campaign-strategy','campaign-templates','campaign-acquisition','campaign-results','campaign-methodology']) {
