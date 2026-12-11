@@ -109,7 +109,7 @@ try {
     }
     const ctaLines=await fullCase.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length;});
     assert.equal(ctaLines,1,size.name+': case study CTA fits one line');
-    assert.equal(await campaign.locator('[data-campaign-motion-group="periods"] [data-campaign-bar]').count(),3);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="periods"] [data-campaign-arc]').count(),3);
     assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
     assert.equal(await campaign.locator('.jrv2-campaign-context > .jrv2-campaign-context-metrics > div').count(),4);
     assert.equal(await campaign.locator('.jrv2-campaign-email-evidence .jrv2-campaign-context-metrics > div').count(),2);
@@ -154,7 +154,7 @@ try {
       }
     }
     assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
-    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 18, size.name + ': horizontal chart bars');
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(), 21, size.name + ': horizontal chart bars');
     for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {
       assert.ok((await campaign.textContent()).includes(value), size.name + ': visible evidence ' + value);
     }

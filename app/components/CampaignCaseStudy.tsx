@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CampaignMotion from './CampaignMotion';
+import { CampaignBar, CampaignCalendar, CampaignDoughnut, CampaignHeroWireframe, CampaignMetric, CampaignReplay } from './CampaignVisuals';
 import { CampaignTemplatePreview, CampaignRolloutPreview } from './CampaignExamples';
 
 // 11 December 2026: one server-rendered source for the full homepage section
@@ -85,11 +86,15 @@ const campaignFactors = [
 
 // Separate denominators from the November report (pp. 2, 3 and 5).
 // Do not infer subscriber counts, profitability or a threshold's causal lift.
+const campaignEmailRates = [
+  {label:'Open rate', value:34.1, note:'Unique opens per delivered message, weighted across sends'},
+  {label:'Click rate', value:1.4, note:'Unique clicks per delivered message, weighted across sends'},
+] as const;
 const campaignContext = [
-  {label:'Returning customers', value:'38.0%', note:'Share of November total sales'},
-  {label:'Free-shipping threshold', value:'82.8%', note:'Share of paid, non-cancelled orders in the basket analysis, after discounts and before shipping'},
-  {label:'Online Store', value:'93.5%', note:'Share of November total sales by sales channel'},
-  {label:'Contribution to the year', value:'25.5%', note:'Share of trailing 12-month total sales'},
+  {label:'Returning customers', value:38.0, note:'Share of November total sales'},
+  {label:'Free-shipping threshold', value:82.8, note:'Share of paid, non-cancelled orders in the basket analysis, after discounts and before shipping'},
+  {label:'Online Store', value:93.5, note:'Share of November total sales by sales channel'},
+  {label:'Contribution to the year', value:25.5, note:'Share of trailing 12-month total sales'},
 ] as const;
 
 // Verified Shopify daily total sales, 1 to 30 November, Brisbane time.
@@ -116,7 +121,7 @@ const campaignChapters = [
 
 export default function CampaignCaseStudy({ standalone = false }: { standalone?: boolean }) {
   // Maintain one H1 on the dedicated page and a valid subordinate outline
-  // inside the homepage. Both placements share all ten motion groups.
+  // inside the homepage. Both placements share the same motion groups.
   // Keep the compact header separate from the numbered semantic chapters.
   const StoryTitle = standalone ? 'h1' : 'h2';
   const ChapterTitle = standalone ? 'h2' : 'h3';
@@ -132,11 +137,12 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <span className="jrv2-campaign-kicker">November 2026 / Ecommerce strategy and engineering</span>
               <StoryTitle id="jrv2-campaign-title">Black Friday: one range, a record month</StoryTitle>
             </div>
-            <dl className="jrv2-campaign-lead">
+            <dl className="jrv2-campaign-lead" data-campaign-motion-group="lead">
               <dt className="jrv2-campaign-lead-label">Highest recorded sales month</dt>
               <dd>
-                <strong className="jrv2-campaign-result">+227.4%</strong>
+                <strong className="jrv2-campaign-result"><CampaignMetric value="+227.4%" ember /></strong>
                 <span>November total sales growth versus October 2026.</span>
+                <CampaignReplay label="Replay headline sales growth" />
               </dd>
             </dl>
             <div className="jrv2-lab-copy jrv2-campaign-summary">
@@ -152,11 +158,13 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <span>Illustrative campaign artwork</span>
             </div>
           </header>
-          <div className="jrv2-campaign-scoreboard">
+          <div className="jrv2-campaign-scoreboard" data-campaign-motion-group="scoreboard">
+          <CampaignReplay label="Replay November performance comparisons" />
           <dl className="jrv2-campaign-kpis" aria-label="November performance comparisons">
             {campaignGrowth.map(metric => <div key={metric.label}>
               <dt>{metric.label}</dt>
-              <dd><strong>{metric.value}</strong><span>{metric.note}</span></dd>
+              <dd><strong><CampaignMetric value={metric.value} /></strong>
+                <span>{metric.label === 'Conversion rate growth' ? <><CampaignMetric value="0.49%" /> to <CampaignMetric value="1.21%" ember /></> : metric.note}</span></dd>
             </div>)}
           </dl>
           </div>
@@ -172,13 +180,15 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <div><ChapterTitle>Launch strategy</ChapterTitle>
                 <p>A single-range promotion, from early access to Cyber Monday.</p></div>
             </div>
-          <div className="jrv2-campaign-strategy-context">
+          <div className="jrv2-campaign-strategy-context" data-campaign-motion-group="strategy-result">
             <p>Our team focused November 2026 on one premium beef range rather than a storewide sale. I supported Shopify campaign execution, collection merchandising and performance review.</p>
-            <p>3.27 times October sales across the store.</p>
+            <p><CampaignMetric value="3.27" ember /> times October sales across the store.</p>
+            <CampaignReplay label="Replay October sales comparison" />
           </div>
           <figure className="jrv2-campaign-strategy" data-campaign-motion-group="journey">
             <figcaption className="jrv2-campaign-figure-head">How we launched</figcaption>
             <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay campaign journey">Replay</button>
+            <CampaignCalendar />
             <ol className="jrv2-campaign-steps" role="list">
               {campaignStages.map((stage, index) => <li key={stage.title}>
                 <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
@@ -240,12 +250,14 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <figcaption className="jrv2-campaign-figure-head">Scheduled hero states</figcaption>
               <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay hero phases">Replay</button>
               <p className="jrv2-campaign-chart-note">One reusable hero, three configured content windows in Brisbane time. A default phase is available outside the scheduled windows.</p>
-              <ol className="jrv2-campaign-steps" role="list">
-                {campaignHeroPhases.map((phase, index) => <li key={phase.title}>
-                  <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
+              <p className="jrv2-campaign-flow-terminal jrv2-campaign-phase-selector" data-campaign-step>Brisbane date selects the hero state</p>
+              <ol className="jrv2-campaign-steps jrv2-campaign-phase-states" role="list">
+                {campaignHeroPhases.map(phase => <li key={phase.title}>
                   <div><span className="jrv2-campaign-date">{phase.date}</span><strong>{phase.title}</strong><p>{phase.detail}</p></div>
+                  <CampaignHeroWireframe />
                 </li>)}
               </ol>
+              <p className="jrv2-campaign-flow-terminal is-outcome jrv2-campaign-phase-output" data-campaign-step>One responsive hero serves the selected headline, subheading and CTA</p>
             </figure>
             <CampaignTemplatePreview phases={campaignHeroPhases} />
           </div>
@@ -301,6 +313,11 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <figcaption className="jrv2-campaign-figure-head">Coordinated pricing rollout</figcaption>
                 <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay pricing rollout">Replay</button>
                 <div className="jrv2-campaign-flow">
+                  <ol className="jrv2-campaign-release" role="list" aria-label="Campaign release timeframe">
+                    <li data-campaign-step><span>Before 16 November</span><strong>Prepare theme and catalogue</strong></li>
+                    <li data-campaign-step><span>16 November</span><strong>Public launch</strong></li>
+                    <li data-campaign-step><span>16 to 30 November</span><strong>Public campaign window</strong></li>
+                  </ol>
                   <ul className="jrv2-campaign-rollout-inputs" role="list">
                     {campaignRolloutInputs.map((input,index) => <li key={input.label}>
                       <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
@@ -308,9 +325,9 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                     </li>)}
                   </ul>
                   <svg className="jrv2-campaign-connector jrv2-campaign-connector-branch" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M16.7 0V8H83.3V0 M50 0V16" vectorEffect="non-scaling-stroke" /></svg>
-                  <p className="jrv2-campaign-flow-terminal">Scheduled Shopify Rollout</p>
+                  <p className="jrv2-campaign-flow-terminal" data-campaign-step>Scheduled Shopify Rollout</p>
                   <svg className="jrv2-campaign-connector jrv2-campaign-connector-down" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-campaign-connector><path d="M50 0V16" vectorEffect="non-scaling-stroke" /></svg>
-                  <p className="jrv2-campaign-flow-terminal is-outcome">Code-free public campaign pricing</p>
+                  <p className="jrv2-campaign-flow-terminal is-outcome" data-campaign-step>Code-free public campaign pricing</p>
                   <p className="jrv2-campaign-chart-note">Prepared catalogue status and theme changes are coordinated; email-subscriber eligibility is a separate mechanism.</p>
                 </div>
               </figure>
@@ -323,18 +340,23 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 <p className="jrv2-campaign-chart-note">Klaviyo form submissions divided by form views, across desktop and mobile campaign forms. Chart scale: 0 to 10%.</p>
                 <ul className="jrv2-campaign-bars" role="list">
                   {campaignFormRates.map(item => <li key={item.label}>
-                    <div><span>{item.label}</span><strong>{item.value.toFixed(1) + '%'}</strong></div>
-                    <span className="jrv2-campaign-track" aria-hidden="true"><span className="jrv2-campaign-fill is-record" style={{width:(item.value / 10 * 100) + '%'}} data-campaign-bar /></span>
+                    <div><span>{item.label}</span><strong><CampaignMetric value={item.value.toFixed(1) + '%'} /></strong></div>
+                    <CampaignBar value={item.value} max={10} />
                   </li>)}
                 </ul>
-                <p className="jrv2-campaign-evidence-note">Combined submission rate: 4.8%. Repeat views and submissions are possible; this is not a unique-subscriber count.</p>
+                <p className="jrv2-campaign-evidence-note">Combined submission rate: <CampaignMetric value="4.8%" ember />. Repeat views and submissions are possible; this is not a unique-subscriber count.</p>
               </figure>
-              <div className="jrv2-campaign-email-evidence">
-                <DetailTitle>Email campaign evidence</DetailTitle>
+              <div className="jrv2-campaign-email-evidence" data-campaign-motion-group="email">
+                <div className="jrv2-campaign-metric-heading">
+                  <DetailTitle>Email campaign evidence</DetailTitle>
+                  <CampaignReplay label="Replay email campaign evidence" />
+                </div>
                 <p>Matching campaign emails included early access, non-opener retargeting, product education, launch announcements and final-day reminders. The reviewed sends averaged the following delivery-weighted rates.</p>
                 <dl className="jrv2-campaign-context-metrics">
-                  <div><dt>Open rate</dt><dd><strong>34.1%</strong><span>Unique opens per delivered message, weighted across sends</span></dd></div>
-                  <div><dt>Click rate</dt><dd><strong>1.4%</strong><span>Unique clicks per delivered message, weighted across sends</span></dd></div>
+                  {campaignEmailRates.map(item => <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd><strong><CampaignMetric value={item.value.toFixed(1) + '%'} /></strong><CampaignBar value={item.value} /><span>{item.note}</span></dd>
+                  </div>)}
                 </dl>
                 <p>These measures describe engagement, not incremental sales or distinct people reached across the campaign.</p>
               </div>
@@ -351,11 +373,11 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
             <figure className="jrv2-campaign-chart" data-campaign-motion-group="sales">
               <figcaption className="jrv2-campaign-figure-head">Sales growth, indexed</figcaption>
               <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay sales chart">Replay</button>
-              <p className="jrv2-campaign-chart-note">October 2026 = 100. Selected comparison months, not dollar values.</p>
+              <p className="jrv2-campaign-chart-note">October 2026 = 100. Selected comparison months, not dollar values. Chart scale: 0 to 350.</p>
               <ul className="jrv2-campaign-bars" role="list">
                 {campaignIndex.map(item => <li key={item.label}>
-                  <div><span>{item.label}</span><strong>{item.value.toFixed(1)}</strong></div>
-                  <span className="jrv2-campaign-track" aria-hidden="true"><span className={'jrv2-campaign-fill' + (item.label === 'Nov 2026' ? ' is-record' : '')} style={{width: (item.value / 350 * 100) + '%'}} data-campaign-bar /></span>
+                  <div><span>{item.label}</span><strong><CampaignMetric value={item.value.toFixed(1)} ember={item.label === 'Nov 2026'} /></strong></div>
+                  <CampaignBar value={item.value} max={350} ember={item.label === 'Nov 2026'} />
                 </li>)}
               </ul>
             </figure>
@@ -365,8 +387,8 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <p className="jrv2-campaign-chart-note">Separate measures; the shares overlap and are not parts of a single total.</p>
               <ul className="jrv2-campaign-bars" role="list">
                 {campaignShares.map(item => <li key={item.label}>
-                  <div><span>{item.label}</span><strong>{item.value.toFixed(1) + '%'}</strong></div>
-                  <span className="jrv2-campaign-track" aria-hidden="true"><span className="jrv2-campaign-fill is-record" style={{width: item.value + '%'}} data-campaign-bar /></span>
+                  <div><span>{item.label}</span><strong><CampaignMetric value={item.value.toFixed(1) + '%'} /></strong></div>
+                  <CampaignBar value={item.value} />
                   <small>{item.basis}</small>
                 </li>)}
               </ul>
@@ -390,9 +412,9 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <li><span className="jrv2-campaign-period-key is-weekend" aria-hidden="true"/>27 to 30 Nov: final weekend</li>
             </ul>
             <dl className="jrv2-campaign-milestones">
-              <div><dt>Public launch / 16 Nov</dt><dd>62</dd></div>
-              <div><dt>Black Friday / 27 Nov</dt><dd>68</dd></div>
-              <div><dt>Cyber Monday / 30 Nov</dt><dd>100</dd></div>
+              <div><dt>Public launch / 16 Nov</dt><dd><CampaignMetric value="62" /></dd></div>
+              <div><dt>Black Friday / 27 Nov</dt><dd><CampaignMetric value="68" /></dd></div>
+              <div><dt>Cyber Monday / 30 Nov</dt><dd><CampaignMetric value="100" ember /></dd></div>
             </dl>
             <details className="jrv2-campaign-disclosure jrv2-campaign-daily-data">
               <summary>View all 30 daily index values</summary>
@@ -412,39 +434,44 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
               <figcaption className="jrv2-campaign-figure-head">Sales by campaign period</figcaption>
               <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay campaign period chart">Replay</button>
               <p className="jrv2-campaign-chart-note">Share of November total sales. The three date windows are non-overlapping, not campaign attribution.</p>
-              <div className="jrv2-campaign-period-track" aria-hidden="true">
-                {campaignPeriods.map(period => <span key={period.tone} className={'jrv2-campaign-period-fill is-' + period.tone} style={{width:period.value + '%'}} data-campaign-bar />)}
-              </div>
+              <div className="jrv2-campaign-period-chart">
+              <CampaignDoughnut periods={campaignPeriods} />
               <ul className="jrv2-campaign-period-legend" role="list">
                 {campaignPeriods.map(period => <li key={period.tone}>
                   <span className={'jrv2-campaign-period-key is-' + period.tone} aria-hidden="true" />
-                  <div><strong>{period.value.toFixed(1) + '%'}</strong><span>{period.label}</span><small>{period.date}</small></div>
+                  <div><strong><CampaignMetric value={period.value.toFixed(1) + '%'} ember={period.tone === 'weekend'} /></strong><span>{period.label}</span><small>{period.date}</small></div>
                 </li>)}
               </ul>
+              </div>
             </figure>
             <figure className="jrv2-campaign-chart" data-campaign-motion-group="factors">
               <figcaption className="jrv2-campaign-figure-head">Growth beyond traffic</figcaption>
               <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay growth comparison">Replay</button>
-              <p className="jrv2-campaign-chart-note">November versus October. Comparable measures, not an additive breakdown of the sales increase.</p>
+              <p className="jrv2-campaign-chart-note">November versus October. Comparable measures, not an additive breakdown of the sales increase. Chart scale: 0 to 250%.</p>
               <ul className="jrv2-campaign-bars" role="list">
                 {campaignFactors.map(item => <li key={item.label}>
-                  <div><span>{item.label}</span><strong>{'+' + item.value.toFixed(1) + '%'}</strong></div>
-                  <span className="jrv2-campaign-track" aria-hidden="true"><span className={'jrv2-campaign-fill' + (item.label === 'Total sales' ? ' is-record' : '')} style={{width:(item.value / 250 * 100) + '%'}} data-campaign-bar /></span>
+                  <div><span>{item.label}</span><strong><CampaignMetric value={'+' + item.value.toFixed(1) + '%'} ember={item.label === 'Total sales'} /></strong></div>
+                  <CampaignBar value={item.value} max={250} ember={item.label === 'Total sales'} />
                 </li>)}
               </ul>
             </figure>
           </div>
-          <div className="jrv2-campaign-context">
-            <DetailTitle>Commercial context</DetailTitle>
+          <div className="jrv2-campaign-context" data-campaign-motion-group="context">
+            <div className="jrv2-campaign-metric-heading">
+              <DetailTitle>Commercial context</DetailTitle>
+              <CampaignReplay label="Replay commercial context" />
+            </div>
             <dl className="jrv2-campaign-context-metrics">
               {campaignContext.map(item => <div key={item.label}>
-                <dt>{item.label}</dt><dd><strong>{item.value}</strong><span>{item.note}</span></dd>
+                <dt>{item.label}</dt>
+                <dd><strong><CampaignMetric value={item.value.toFixed(1) + '%'} ember={item.label === 'Contribution to the year'} /></strong><CampaignBar value={item.value} ember={item.label === 'Contribution to the year'} /><span>{item.note}</span></dd>
               </div>)}
             </dl>
           </div>
-          <div className="jrv2-campaign-analysis">
-            <div><DetailTitle>Traffic and conversion</DetailTitle><p>Sessions grew 12.3% month on month, while online store conversion improved from 0.49% to 1.21%. The 16 to 30 November window converted at 1.47%.</p></div>
-            <div><DetailTitle>Range focus and basket value</DetailTitle><p>Nine of the ten highest-net-sales products came from the selected range. Its top three cuts generated 42.8% of net sales. Average order value rose 29.4% on the comparable Shopify reporting basis.</p></div>
+          <div className="jrv2-campaign-analysis" data-campaign-motion-group="analysis">
+            <div><DetailTitle>Traffic and conversion</DetailTitle><p>Sessions grew <CampaignMetric value="12.3%" /> month on month, while online store conversion improved from <CampaignMetric value="0.49%" /> to <CampaignMetric value="1.21%" />. The 16 to 30 November window converted at <CampaignMetric value="1.47%" ember />.</p></div>
+            <div><DetailTitle>Range focus and basket value</DetailTitle><p>Nine of the ten highest-net-sales products came from the selected range. Its top three cuts generated <CampaignMetric value="42.8%" /> of net sales. Average order value rose <CampaignMetric value="29.4%" ember /> on the comparable Shopify reporting basis.</p></div>
+            <CampaignReplay label="Replay traffic and basket results" />
           </div>
           </section>
           <section className="jrv2-campaign-chapter" id="campaign-methodology">

@@ -177,7 +177,7 @@ try {
       await methodology.locator('summary').click();
       assert.ok(await campaign.locator('.jrv2-campaign-methodology-lead').isVisible());
       const period=campaign.locator('[data-campaign-motion-group="periods"]');
-      assert.equal(await period.locator('[data-campaign-bar]').count(),3);
+      assert.equal(await period.locator('[data-campaign-arc]').count(),3);
       assert.equal(await campaign.locator('[data-campaign-motion-group="factors"] [data-campaign-bar]').count(),5);
       assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
       assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
@@ -187,7 +187,7 @@ try {
       assert.equal(await art.evaluate(img=>img.naturalWidth),288);
       const headerHeight=await campaign.locator('header.jrv2-campaign-intro').evaluate(el=>el.getBoundingClientRect().height);
       if(width===1366) assert.ok(headerHeight<650,'Compact standalone introductory header');
-      assert.equal(await campaign.locator('[data-campaign-bar]').count(),18);
+      assert.equal(await campaign.locator('[data-campaign-bar]').count(),21);
       assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
       assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
       assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
@@ -233,6 +233,90 @@ try {
       await campaign.screenshot({path:dir + '/standalone-' + width + '.png',animations:'disabled'});
     }finally{await context.close();}
   }
+  // Exercise the new marks in motion on both placements, including real
+  // keyboard replay, exact settled geometry and mid-flight preference changes.
+  for (const [path, width] of [['/', 390], ['/projects/black-friday-case-study', 1366]]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
+    try {
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+      const campaign = page.locator('#black-friday-case-study');
+      const group = key => campaign.locator('[data-campaign-motion-group="' + key + '"]');
+      const awaitState = (key, state) => group(key).locator('xpath=self::*[@data-campaign-motion-state="' + state + '"]').waitFor();
+      const lead = group('lead');
+      const number = lead.locator('[data-campaign-number]');
+      const final = '+227.4%';
+      const expectedColour = 'rgb(242, 140, 82)';
+      const replay = lead.getByRole('button', { name: 'Replay headline sales growth' });
+      await replay.scrollIntoViewIfNeeded();
+      await awaitState('lead', 'settled');
+      await replay.focus();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      assert.ok(await replay.evaluate(button => button.matches(':focus-visible')));
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => {
+        const number = document.querySelector('[data-campaign-motion-group="lead"] [data-campaign-number]');
+        const value = Number.parseFloat(number.textContent);
+        return value >= 0 && value < 227.4 && number.style.color !== '';
+      });
+      assert.match(await lead.ariaSnapshot(), /\+227\.4%/);
+      await awaitState('lead', 'settled');
+      assert.equal(await number.textContent(), final);
+      assert.equal(await number.evaluate(el => getComputedStyle(el).color), expectedColour);
+      // Restoring the viewport does not repeat an already played group.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await replay.scrollIntoViewIfNeeded();
+      assert.equal(await lead.getAttribute('data-campaign-motion-state'), 'settled');
+
+      const calendar = group('journey');
+      assert.equal(await calendar.locator('[data-campaign-calendar-mark]').count(), 30);
+      assert.deepEqual(await calendar.locator('[data-campaign-calendar-mark="launch"] + span').allTextContents(), ['16']);
+      assert.deepEqual(await calendar.locator('[data-campaign-calendar-mark="weekend"] + span').allTextContents(), ['27','28','29','30']);
+      for (const [key, mark] of [
+        ['journey', '[data-campaign-calendar-mark]'],
+        ['phases', '[data-campaign-wireframe]'],
+        ['rollout', '.jrv2-campaign-release [data-campaign-step]'],
+        ['form-rates', '[data-campaign-bar]'],
+        ['email', '[data-campaign-bar]'],
+        ['sales', '[data-campaign-bar]'],
+        ['shares', '[data-campaign-bar]'],
+        ['context', '[data-campaign-bar]'],
+        ['periods', '[data-campaign-arc]'],
+      ]) {
+        const panel = group(key);
+        const control = panel.getByRole('button', { name: /^Replay/ });
+        await control.scrollIntoViewIfNeeded();
+        await awaitState(key, 'settled');
+        await control.click();
+        await awaitState(key, 'playing');
+        await page.waitForFunction(({key, mark}) => {
+          const element = document.querySelector('[data-campaign-motion-group="' + key + '"] ' + mark);
+          if (key === 'periods') return element.getAttribute('stroke-dasharray') !== '35.5 100';
+          return element.style.transform || element.style.getPropertyValue('--jrv-campaign-cue');
+        }, { key, mark });
+        await awaitState(key, 'settled');
+        assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), key + ': fits viewport');
+        if (['journey', 'phases', 'rollout', 'periods', 'email'].includes(key)) {
+          await panel.screenshot({path: dir + '/campaign-' + width + '-' + key + '.png', animations: 'disabled'});
+        }
+      }
+      const period = group('periods');
+      const arcs = period.locator('[data-campaign-arc]');
+      const lengths = await arcs.evaluateAll(elements => elements.map(el => el.getAttribute('stroke-dasharray')));
+      assert.deepEqual(lengths, ['35.5 100', '41.8 100', '22.7 100']);
+      await period.getByRole('button', { name: 'Replay campaign period chart' }).click();
+      await awaitState('periods', 'playing');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await period.locator('[data-campaign-replay]').waitFor({ state: 'hidden' });
+      assert.deepEqual(await arcs.evaluateAll(elements => elements.map(el => el.getAttribute('stroke-dasharray'))), lengths);
+      assert.equal(await campaign.locator('[data-campaign-replay]:visible').count(), 0);
+      assert.equal(await campaign.locator('[data-campaign-number]').evaluateAll(elements =>
+        elements.every(el => el.textContent === el.dataset.campaignNumber && !el.style.color)), true);
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  }
   // No JavaScript: figures and the final-state geometry are still present.
   const staticContext = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
   try {
@@ -240,7 +324,7 @@ try {
     assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
     const campaign = staticPage.locator('#black-friday-case-study');
     assert.ok((await campaign.textContent()).includes('+227.4%'));
-    assert.equal(await campaign.locator('[data-campaign-bar]').count(),18);
+    assert.equal(await campaign.locator('[data-campaign-bar]').count(),21);
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
     assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
     assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
@@ -261,7 +345,7 @@ try {
     await standalone.locator('[data-campaign-demo="template"] summary').click();
     assert.equal(await standalone.locator('[data-campaign-demo="template"] button').count(),0);
     assert.equal(await standalone.locator('[data-campaign-phase-title]').textContent(),'Main campaign');
-    assert.equal(await standalone.locator('[data-campaign-bar]').count(),18);
+    assert.equal(await standalone.locator('[data-campaign-bar]').count(),21);
     assert.ok((await standalone.textContent()).includes('+227.4%'));
     assert.equal(await standalone.locator('[data-campaign-replay]:visible').count(),0);
     assert.equal(await standalone.locator('[data-campaign-connector]').count(),4);
