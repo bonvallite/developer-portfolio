@@ -483,3 +483,20 @@
 .jrv2-campaign-template{display:grid;gap:24px;min-width:0}
 .jrv2-campaign-phases .jrv2-campaign-steps{grid-template-columns:repeat(3,minmax(0,1fr));margin-block-start:0}
 @media(max-width:700px){.jrv2-campaign-phases .jrv2-campaign-steps{grid-template-columns:minmax(0,1fr)}}
+
+/* 11 Dec 2026: historical subscriber acquisition and public rollout paths.
+   Parallel lanes preserve both choices; catalogue/theme inputs converge on
+   the scheduled activation. The lists remain readable without motion or
+   generated connectors. No real sign-up form, pricing controls or new tokens. */
+.jrv2-campaign-flow{grid-column:1/-1;display:grid;gap:16px;min-width:0}
+.jrv2-campaign-flow-terminal{position:relative;margin:0;padding:12px 16px;border:1px solid var(--jrv-border);font-size:1rem;font-weight:650;color:var(--jrv-fg);line-height:1.5;text-align:center}
+.jrv2-campaign-flow-terminal.is-outcome{border-color:var(--jrv-teal);color:var(--jrv-teal-light)}
+.jrv2-campaign-flow-lanes,.jrv2-campaign-rollout-inputs{display:grid;gap:16px;margin:0;padding:0;list-style:none;min-width:0}
+.jrv2-campaign-flow-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;border-block-start:1px solid var(--jrv-border);padding-block-start:12px;min-width:0}
+.jrv2-campaign-flow li strong{font-size:1rem;color:var(--jrv-fg);line-height:1.4}
+.jrv2-campaign-flow li p{color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;margin:8px 0 0;text-wrap:pretty}
+.jrv2-campaign-flow .jrv2-campaign-chart-note{margin:0;max-width:60ch}
+@media(max-width:1000px){.jrv2-campaign-acquisition-diagrams{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.jrv2-campaign-flow-lanes{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.jrv2-campaign-flow-terminal{border-color:CanvasText}.jrv2-campaign-flow-terminal.is-outcome{border-color:Highlight}}

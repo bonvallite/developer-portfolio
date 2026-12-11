@@ -86,8 +86,8 @@ const campaignShares = [
   {label:'Black Friday to Cyber Monday', value:22.7, basis:'of monthly total sales'},
 ] as const;
 const campaignStages = [
-  {date:'Early November', title:'Build anticipation', detail:'Email-first early access to one selected premium range.'},
-  {date:'16 November', title:'Launch the range', detail:'Dedicated collection, focused offer and storefront merchandising.'},
+  {date:'Early November', title:'Build anticipation', detail:'Exclusive email-subscriber offer and sign-up acquisition.'},
+  {date:'16 November', title:'Launch the range', detail:'Coordinated theme and catalogue activation, with no public promo code.'},
   {date:'17 to 26 November', title:'Sustain demand', detail:'Product education, curated selections and campaign reminders.'},
   {date:'27 to 30 November', title:'Close the campaign', detail:'Black Friday through Cyber Monday, with final-day reminders.'},
 ] as const;
@@ -99,6 +99,19 @@ const campaignHeroPhases = [
   {date:'16 to 26 November', title:'Main campaign', detail:'Range offer and product education.'},
   {date:'27 to 29 November', title:'Black Friday weekend', detail:'Weekend-specific headline and shopping CTA.'},
   {date:'30 November', title:'Cyber Monday', detail:'Final-day message and urgency CTA.'},
+] as const;
+
+// Historical acquisition paths and rollout inputs, described by the owner.
+// Keep marketing email opt-in separate from rollout eligibility. These are
+// explanatory routes, not live forms, access controls, pricing rules or offers.
+const campaignAccessPaths = [
+  {label:'Sign up', title:'Email subscriber', detail:'Qualify for the early-access incentive; redirect to the campaign page after registration.'},
+  {label:'Dismiss', title:'Homepage visitor', detail:'Continue browsing; reach the campaign from the homepage hero and shopping CTA.'},
+] as const;
+const campaignRolloutInputs = [
+  {label:'Markets', detail:'Define the relevant market context.'},
+  {label:'Catalogues', detail:'Prepare the selected range’s promotional prices.'},
+  {label:'Theme', detail:'Prepare the curated storefront and campaign entry points.'},
 ] as const;
 
 // Open service summaries link to the existing detailed service routes.
@@ -342,6 +355,56 @@ export default function Home() {
                 </li>)}
               </ol>
             </figure>
+          </div>
+          {/* Owner-described acquisition and public pricing strategy. The
+              subscriber offer is distinct from the rollout audience. Native
+              rollouts schedule catalogue status, not deferred price edits.
+              These static diagrams do not subscribe users or apply discounts. */}
+          <div className="jrv2-campaign-template jrv2-campaign-acquisition">
+            <div className="jrv2-campaign-analysis">
+              <div>
+                <h3>Subscriber acquisition and early access</h3>
+                <p>Existing email subscribers received an exclusive early-access offer. New visitors could qualify through a full-page sign-up. The premium range created a reason to subscribe before the public promotion.</p>
+                <p>Sign-up redirected visitors to the campaign landing page. Dismissing it preserved the homepage route, with a campaign hero and CTA. The sign-up entry point remained part of the public campaign.</p>
+              </div>
+              <div>
+                <h3>Code-free pricing with Shopify Rollouts</h3>
+                <p>For the public launch, we coordinated the campaign theme and a prepared promotional catalogue through Shopify Markets and Rollouts. The selected range displayed campaign pricing without requiring customers to enter a promo code.</p>
+                <p>Catalogue activation and the storefront launch were coordinated. This was designed to simplify purchasing while retaining the optional email sign-up route.</p>
+              </div>
+            </div>
+            <div className="jrv2-campaign-charts jrv2-campaign-acquisition-diagrams">
+              <figure className="jrv2-campaign-strategy jrv2-campaign-architecture" data-campaign-motion-group="access">
+                <figcaption className="jrv2-campaign-figure-head">Two paths to the campaign</figcaption>
+                <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay customer access paths">Replay</button>
+                <div className="jrv2-campaign-flow">
+                  <p className="jrv2-campaign-flow-terminal">Full-page email sign-up</p>
+                  <ul className="jrv2-campaign-flow-lanes" role="list">
+                    {campaignAccessPaths.map((path,index) => <li key={path.label}>
+                      <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index === 0 ? 'A' : 'B'}</span>
+                      <div><span className="jrv2-campaign-date">{path.label}</span><strong>{path.title}</strong><p>{path.detail}</p></div>
+                    </li>)}
+                  </ul>
+                  <p className="jrv2-campaign-flow-terminal is-outcome">Curated campaign landing page</p>
+                  <p className="jrv2-campaign-chart-note">Email registration was optional for public campaign shopping. The diagram shows paths, not measured sign-up or conversion counts.</p>
+                </div>
+              </figure>
+              <figure className="jrv2-campaign-strategy jrv2-campaign-architecture" data-campaign-motion-group="rollout">
+                <figcaption className="jrv2-campaign-figure-head">Coordinated pricing rollout</figcaption>
+                <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label="Replay pricing rollout">Replay</button>
+                <div className="jrv2-campaign-flow">
+                  <ul className="jrv2-campaign-rollout-inputs" role="list">
+                    {campaignRolloutInputs.map((input,index) => <li key={input.label}>
+                      <span className="jrv2-campaign-node" aria-hidden="true" data-campaign-node>{index + 1}</span>
+                      <div><strong>{input.label}</strong><p>{input.detail}</p></div>
+                    </li>)}
+                  </ul>
+                  <p className="jrv2-campaign-flow-terminal">Scheduled Shopify Rollout</p>
+                  <p className="jrv2-campaign-flow-terminal is-outcome">Code-free public campaign pricing</p>
+                  <p className="jrv2-campaign-chart-note">Prepared catalogue status and theme changes are coordinated; email-subscriber eligibility is a separate mechanism.</p>
+                </div>
+              </figure>
+            </div>
           </div>
           <p className="jrv2-campaign-note">Store-wide result, not campaign-attributed revenue. Source: anonymised November 2026 performance reporting and Shopify Analytics, Australia/Brisbane. Monthly growth comparisons use comparable Shopify total-sales, all-orders and average-order-value reporting; conversion is session-based. Client identity, absolute financial amounts and underlying report are withheld.</p>
         </CampaignMotion>

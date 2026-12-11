@@ -106,6 +106,23 @@ try {
       const phaseTarget = await phaseReplay.boundingBox();
       assert.ok(phaseTarget && phaseTarget.height >= 44 && phaseTarget.width >= 44, size.name + ': phase replay target');
     }
+    const access = campaign.locator('[data-campaign-motion-group="access"]');
+    const rollout = campaign.locator('[data-campaign-motion-group="rollout"]');
+    assert.equal(await access.locator('ul > li').count(), 2, size.name + ': both access paths');
+    assert.equal(await rollout.locator('ul > li').count(), 3, size.name + ': three rollout inputs');
+    assert.ok((await access.textContent()).includes('Email registration was optional'));
+    assert.ok((await rollout.textContent()).includes('Code-free public campaign pricing'));
+    assert.equal(await campaign.locator('form,input').count(),0, size.name + ': no live sign-up controls');
+    for (const panel of [access,rollout]) {
+      if (size.width > 390) {
+        const control = panel.getByRole('button',{name:/Replay/});
+        await control.waitFor({state:'visible'});
+        const target = await control.boundingBox();
+        assert.ok(target && target.height >= 44 && target.width >= 44, size.name + ': architecture replay target');
+      } else {
+        assert.equal(await panel.locator('[data-campaign-replay]').isVisible(),false);
+      }
+    }
     assert.equal(await campaign.locator('.jrv2-campaign-kpis > div').count(), 5, size.name + ': comparison metrics');
     assert.equal(await campaign.locator('[data-campaign-bar]').count(), 8, size.name + ': chart bars');
     for (const value of ['+227.4%', '+149.2%', '+29.4%', '69.1%', '64.5%']) {

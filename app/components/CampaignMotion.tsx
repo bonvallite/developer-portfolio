@@ -9,8 +9,8 @@ gsap.registerPlugin(useGSAP);
 /**
  * Progressive enhancement for the anonymised campaign performance story.
  * All numerical labels, bars and journey text have a complete static SSR state.
- * The historical hero-phase diagram is one additional independently replayed
- * group; it illustrates the configured schedule, not a running offer engine.
+ * Historical hero phases, subscriber paths and rollout inputs use independent
+ * groups; these explain campaign architecture, not live offers or sign-up logic.
  * Only decorative fills and markers animate; never animate the metric text
  * or hide it. Observe each figure independently, once per mount. Replay is
  * local to that figure, optional, and unavailable without motion support.

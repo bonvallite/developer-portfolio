@@ -126,3 +126,7 @@ Extend the previously published commercial section with two accessible, relative
 ### 11 December 2026 — Curated hero-phase diagram
 
 An additional historical phase figure uses the existing CampaignMotion group contract and decorative stage-marker animation, with its own Replay hero phases control. The three content windows are static explanatory date labels, not executable date-selection logic or a live promotion. No animation-controller behavioural change, new plugin, dependency, hidden data or tracking. Extended browser checks cover phase replay, runtime reduced-motion cancellation, 44px controls, narrow layouts and no-JavaScript visibility. Exact-head CI pending. See [GSAP React](https://github.com/greensock/react).
+
+### 11 December 2026 — Acquisition and rollout figures
+
+The existing CampaignMotion contract now also handles the static two-path acquisition figure and the public pricing rollout input figure. Each has a distinct replay control and decorative stage markers. The source lists are complete on the server. No new animation code, signup handling, live discount logic, tracking, dependency or scroll control. Extended browser assertions check each group, replay, cancellation, control size and no-JavaScript fallback. Exact candidate testing remains pending.

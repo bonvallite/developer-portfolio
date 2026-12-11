@@ -79,6 +79,10 @@ try {
     const replay = sales.getByRole('button', {name:'Replay sales chart'});
     const phases = campaign.locator('[data-campaign-motion-group="phases"]');
     const phaseReplay = phases.getByRole('button',{name:'Replay hero phases'});
+    const access = campaign.locator('[data-campaign-motion-group="access"]');
+    const rollout = campaign.locator('[data-campaign-motion-group="rollout"]');
+    const accessReplay = access.getByRole('button',{name:'Replay customer access paths'});
+    const rolloutReplay = rollout.getByRole('button',{name:'Replay pricing rollout'});
     await sales.scrollIntoViewIfNeeded();
     if (preset.motion === 'no-preference') {
       await replay.waitFor({state:'visible'});
@@ -90,18 +94,33 @@ try {
       await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'settled');
       await phaseReplay.click();
       await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'playing');
+      for (const [panel,control,group] of [[access,accessReplay,'access'],[rollout,rolloutReplay,'rollout']]) {
+        await panel.scrollIntoViewIfNeeded();
+        await control.waitFor({state:'visible'});
+        await page.waitForFunction(key => document.querySelector('[data-campaign-motion-group="' + key + '"]')?.getAttribute('data-campaign-motion-state') === 'settled',group);
+        await control.click();
+        await page.waitForFunction(key => document.querySelector('[data-campaign-motion-group="' + key + '"]')?.getAttribute('data-campaign-motion-state') === 'playing',group);
+      }
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      await accessReplay.waitFor({state:'hidden'});
+      await rolloutReplay.waitFor({state:'hidden'});
       await replay.waitFor({state:'hidden'});
       await phaseReplay.waitFor({state:'hidden'});
     } else {
       assert.equal(await sales.locator('[data-campaign-replay]').isVisible(), false);
       assert.equal(await phases.locator('[data-campaign-replay]').isVisible(), false);
+      assert.equal(await access.locator('[data-campaign-replay]').isVisible(), false);
+      assert.equal(await rollout.locator('[data-campaign-replay]').isVisible(), false);
     }
     await page.waitForFunction(() => Array.from(document.querySelectorAll('#black-friday-case-study [data-campaign-bar], #black-friday-case-study [data-campaign-node]')).every(el => getComputedStyle(el).transform === 'none'));
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.ok((await campaign.textContent()).includes('327.4'));
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4);
     assert.equal(await phases.locator('ol > li').count(), 3);
+    assert.equal(await access.locator('ul > li').count(),2);
+    assert.equal(await rollout.locator('ul > li').count(),3);
+    await access.screenshot({path:dir + '/' + preset.name + '-campaign-access.png',animations:'disabled'});
+    await rollout.screenshot({path:dir + '/' + preset.name + '-campaign-rollout.png',animations:'disabled'});
     await phases.screenshot({path:dir + '/' + preset.name + '-campaign-phases.png',animations:'disabled'});
     await sales.screenshot({path:dir + '/' + preset.name + '-campaign-sales.png',animations:'disabled'});
     // Runtime preference changes must leave the hero readable and stationary.
@@ -125,6 +144,9 @@ try {
     assert.equal(await campaign.locator('[data-campaign-bar]').count(),8);
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(),4);
     assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] ol > li').count(),3);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="access"] ul > li').count(),2);
+    assert.equal(await campaign.locator('[data-campaign-motion-group="rollout"] ul > li').count(),3);
+    for (const key of ['access','rollout']) assert.equal(await campaign.locator('[data-campaign-motion-group="' + key + '"] [data-campaign-replay]').isVisible(),false);
     assert.equal(await campaign.locator('[data-campaign-motion-group="phases"] [data-campaign-replay]').isVisible(),false);
     assert.equal(await campaign.locator('[data-campaign-replay]').first().isVisible(),false);
     assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
