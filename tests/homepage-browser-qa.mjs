@@ -90,6 +90,18 @@ try {
     assert.equal(await page.locator('h1').count(), 1, 'One homepage H1');
     assert.equal(await page.locator('.jrv2-case').count(), 4, 'Four case-study stories');
 
+    // Validate the additive commercial section at all maintained widths.
+    const campaign = page.locator('#black-friday-case-study');
+    assert.equal(await campaign.count(), 1, size.name + ': commercial case study once');
+    assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
+    assert.equal(await campaign.locator('ol > li').count(), 3, size.name + ': campaign stages');
+    assert.ok((await campaign.textContent()).includes('Store-wide result, not campaign-attributed revenue'));
+    const campaignLink = campaign.getByRole('link', {name:'Explore ecommerce management'});
+    assert.equal(await campaignLink.getAttribute('href'), '/ecommerce-management');
+    const campaignRect = await campaignLink.boundingBox();
+    assert.ok(campaignRect && campaignRect.height >= 44, size.name + ': campaign target');
+    assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': campaign fits viewport');
+
     // Separate flagship: don't replace the original CartonCloud case study
     // or the newer published storefront gallery to add the app-development lab.
     const systems = page.locator('#systems-lab');

@@ -71,7 +71,10 @@ const content: ServiceContent = {
     }
   ],
   // Add relevant published technical evidence without replacing existing examples.
+  // The commercial story describes a qualified store-wide outcome, not
+  // campaign-attributed revenue or private merchant figures.
   "evidence": [
+    { title: "Focused Black Friday campaign", description: "A single-range promotion, Shopify execution and a record monthly store-wide outcome.", href: "/#black-friday-case-study" },
     {"title":"Merchant-managed theme architecture","description":"Explore how editable campaign settings and reusable templates support routine merchandising updates.","href":"/theme-engineering"},
     {
       "title": "Professional experience",

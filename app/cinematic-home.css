@@ -421,3 +421,20 @@
 @media(max-width:850px){.jrv2-lab-layout,.jrv2-theme-intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.jrv2-theme-map-steps{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.jrv2-lab-cta:focus-visible{outline-color:Highlight}.jrv2-theme-map-steps li{border-block-start-color:CanvasText}}
+
+/* 11 Dec 2026: reuse the responsive lab grid and canonical palette.
+   Native list order provides the strategy sequence; no motion or client state. */
+.jrv2-campaign{border-block-start:1px solid var(--jrv-border)}
+.jrv2-campaign .jrv2-campaign-result{color:var(--jrv-teal-light);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:680;line-height:1.2;letter-spacing:-.025em;text-wrap:balance;margin-block:1.5rem .5rem}
+.jrv2-campaign .jrv2-campaign-note{font-size:.875rem;line-height:1.65}
+.jrv2-campaign-link{display:inline-flex;align-items:center;min-block-size:44px;max-inline-size:100%;color:var(--jrv-ember);font-weight:700;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.jrv2-campaign-link:hover{color:var(--jrv-ember-light)}
+.jrv2-campaign-link:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:4px}
+.jrv2-campaign-strategy{min-width:0}
+.jrv2-campaign-strategy h3{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:650;color:var(--jrv-fg);margin:0 0 18px;text-wrap:balance}
+.jrv2-campaign-steps{margin:0;padding-inline-start:2rem;list-style:decimal}
+.jrv2-campaign-steps li{padding:16px 0 16px 8px;border-block-start:1px solid var(--jrv-border)}
+.jrv2-campaign-steps li::marker{color:var(--jrv-teal);font-weight:750}
+.jrv2-campaign-steps strong{display:block;color:var(--jrv-fg);font-size:1.0625rem;line-height:1.4;font-weight:650}
+.jrv2-campaign-steps p{margin:8px 0 0;color:var(--jrv-muted);font-size:.9375rem;line-height:1.65;text-wrap:pretty}
+@media(forced-colors:active){.jrv2-campaign-link:focus-visible{outline-color:Highlight}.jrv2-campaign-steps li{border-block-start-color:CanvasText}}
