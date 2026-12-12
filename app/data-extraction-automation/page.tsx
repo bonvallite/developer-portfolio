@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import InteractiveLab from './interactive-lab';
 import VisualDemo from './visual-demo';
+import ExtractionCoverage from './ExtractionCoverage';
 
 // Public-safe, static editorial case study. No live APIs, credentials, customer
 // records, raw client exports or verified business-performance claims.
@@ -103,6 +104,7 @@ export default function DataExtractionAutomationPage() {
     {/* The source diagram and reporting dashboard below are interactive fictional fixtures.
         Keep this demonstration distinct from the verified source-code review above. */}
     <VisualDemo />
+    <div className="case-shell case-section"><ExtractionCoverage /></div>
     <div className="case-shell"><InteractiveLab /></div>
     <section className="case-shell case-section" id="outputs">
       <p className="case-kicker">04 / DELIVERABLES AND DECISIONS</p>

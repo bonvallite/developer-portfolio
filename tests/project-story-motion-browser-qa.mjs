@@ -115,6 +115,49 @@ async function checkCartDiagnosis(width) {
   } finally { await page.close(); }
 }
 
+async function checkExtractionCoverage(width) {
+  const page = await browser.newPage({ viewport:{width,height:820}, hasTouch:width === 390 });
+  try {
+    await page.goto(base + '/data-extraction-automation#extraction-coverage', { waitUntil:'domcontentloaded' });
+    const demo = page.locator('#extraction-coverage');
+    const story = demo.locator('[data-project-story="extraction-coverage"]');
+    const state = value => story.and(page.locator('[data-project-story-state="'+value+'"]'));
+    const missing = demo.getByRole('checkbox', { name:'Simulate a missing Search Console chunk' });
+    const replay = demo.getByRole('button', { name:'Replay extraction coverage' });
+
+    await state('settled').waitFor();
+    assert.equal(await missing.isChecked(),true);
+    assert.ok(await demo.getByText('Offset 200', { exact:true }).isVisible());
+    assert.ok(await demo.getByText('240 of 240 rows', { exact:true }).isVisible());
+    const gap = demo.locator('.extraction-coverage-steps [data-story-emphasis]');
+    assert.ok(await gap.getByText('1–30 May', { exact:true }).isVisible());
+    assert.ok(await gap.getByText('Missing', { exact:true }).isVisible());
+    assert.ok(await demo.getByText(/Search Console 2 of 3 chunks/).isVisible());
+    await demo.screenshot({ path:output+'/extraction-coverage-'+width+'.png' });
+
+    if (width === 390) await missing.tap();
+    else { await missing.focus(); await page.keyboard.press('Space'); }
+    await state('playing').waitFor();
+    assert.equal(await missing.isChecked(),false);
+    assert.equal(await gap.count(),0);
+    assert.ok(await demo.getByRole('heading',{name:'Complete extraction'}).isVisible());
+    assert.ok(await demo.getByText(/Search Console 3 of 3 chunks/).isVisible());
+    await state('settled').waitFor();
+    await replay.click();
+    await state('playing').waitFor();
+    assert.equal(await missing.isChecked(),false);
+    await page.emulateMedia({ reducedMotion:'reduce' });
+    await replay.waitFor({ state:'hidden' });
+    assert.equal(await story.getAttribute('data-project-story-state'),null);
+    assert.ok(await story.locator('[data-project-story-cue]').evaluateAll(cues =>
+      cues.length === 7 && cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
+    await missing.check();
+    assert.ok(await demo.getByRole('heading',{name:'Partial extraction'}).isVisible());
+    assert.equal(await story.getAttribute('data-project-story-state'),null);
+    console.log(width+'px extraction coverage: missing and complete manifests, replay and reduced motion passed');
+  } finally { await page.close(); }
+}
+
 try {
   // Exercise both responsive layouts without running 22 browsers at once.
   for(const width of [390,1366]) {
@@ -122,7 +165,7 @@ try {
       await Promise.all(examples.slice(index,index+3).map(example=>checkStory(example,width)));
     }
   }
-  await Promise.all([390,1366].map(checkCartDiagnosis));
+  await Promise.all([390,1366].flatMap(width => [checkCartDiagnosis(width),checkExtractionCoverage(width)]));
   const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:740}});
   try {
     const page=await staticContext.newPage();
@@ -139,6 +182,12 @@ try {
     assert.ok(await cartDiagnosis.getByRole('heading',{name:'Fix and verify'}).isVisible());
     assert.ok(await cartDiagnosis.getByRole('button',{name:'Missing GA4 event'}).isDisabled());
     assert.equal(await cartDiagnosis.locator('.jrv-story-replay').isVisible(),false);
+    await page.goto(base+'/data-extraction-automation#extraction-coverage',{waitUntil:'domcontentloaded'});
+    const extraction = page.locator('#extraction-coverage');
+    assert.ok(await extraction.getByRole('heading',{name:'Partial extraction'}).isVisible());
+    assert.ok(await extraction.getByText(/Search Console 2 of 3 chunks/).isVisible());
+    assert.ok(await extraction.getByRole('checkbox').isDisabled());
+    assert.equal(await extraction.locator('.jrv-story-replay').isVisible(),false);
   } finally { await staticContext.close(); }
   console.log('Project story motion browser QA PASSED');
 } finally { await browser.close(); }

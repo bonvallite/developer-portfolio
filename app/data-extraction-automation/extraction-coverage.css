@@ -1,0 +1,124 @@
+.extraction-coverage {
+  scroll-margin-block-start: 6rem;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--jrv-border);
+  border-radius: 14px;
+  background: var(--jrv-surface);
+  color: var(--jrv-fg);
+}
+
+.extraction-coverage h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.4vw, 38px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.extraction-coverage p {
+  margin: 6px 0 0;
+  color: var(--jrv-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.extraction-coverage-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  inline-size: fit-content;
+  margin-block: 8px 14px;
+  cursor: pointer;
+}
+
+.extraction-coverage-option input {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--jrv-teal);
+}
+
+.extraction-coverage-option:has(input:focus-visible) {
+  outline: 3px solid var(--jrv-focus);
+  outline-offset: 3px;
+}
+
+.extraction-coverage-lanes, .extraction-coverage-steps {
+  display: grid;
+  gap: 12px;
+}
+
+.extraction-coverage-lanes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.extraction-coverage-lanes > section, .extraction-coverage-manifest {
+  padding: 14px;
+  border: 1px solid var(--jrv-border);
+  border-radius: 9px;
+  background: var(--jrv-bg);
+}
+
+.extraction-coverage h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.extraction-coverage-lanes h3 svg, .extraction-coverage-manifest-label svg {
+  flex: none;
+  color: var(--jrv-teal);
+}
+
+.extraction-coverage-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extraction-coverage-steps li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 1px solid var(--jrv-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.extraction-coverage-steps small {
+  color: var(--jrv-muted);
+}
+
+.extraction-coverage-manifest {
+  margin-block-start: 12px;
+}
+
+.extraction-coverage-manifest-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.extraction-coverage [data-story-emphasis] {
+  border-color: var(--jrv-ember);
+}
+
+.extraction-coverage [data-story-emphasis] .extraction-coverage-manifest-label svg,
+.extraction-coverage-gap {
+  color: var(--jrv-ember-light);
+}
+
+@media (max-width: 850px) {
+  .extraction-coverage-lanes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 450px) {
+  .extraction-coverage-steps { grid-template-columns: minmax(0, 1fr); }
+}

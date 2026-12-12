@@ -335,3 +335,7 @@ Draw Electric Teal accent rules from the featured quote through the supporting q
 ### 12 December 2026 — Conversion Audit cart diagnosis candidate
 
 Show the same shopper action with two distinct evidence trails. Use labelled status text alongside the Teal path and Ember stopping point. Keep the fix and verification steps visible throughout, with a stacked trace on mobile and native controls for scenario selection and replay.
+
+### 12 December 2026 — Data Extraction Automation coverage candidate
+
+Pair the GA4 offset trace with the Search Console date trace so each extraction unit can be read independently. Use Ember and a visible Missing label for the unresolved date span. Repeat the coverage status in the handover manifest and stack the traces on narrow screens.

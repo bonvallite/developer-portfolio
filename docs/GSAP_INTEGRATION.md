@@ -207,3 +207,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Conversion Audit cart diagnosis preview
 
 `CartDiagnosis` uses the shared `StoryMotion` controller with 320 ms between reached stages. The broken-cart path stops at Shopify and the missing-event path reaches GA4. Selection updates the evidence and fix immediately. Replay only restarts the accent and connectors, which run vertically on mobile. Reduced motion restores the complete selected trace. The server-rendered broken-cart example remains readable without JavaScript. Both examples are fictional and use local state without cart writes or analytics events.
+
+## 12 December 2026 — Data Extraction Automation coverage preview
+
+`ExtractionCoverage` uses the shared `StoryMotion` viewport, selection and replay controller. The three GA4 page cues, three Search Console date cues and manifest cue start 250 ms apart. The simulated missing window receives an Ember accent, while the later returned window remains in the trace. Toggling the checkbox updates coverage immediately and replay preserves that selection. Reduced motion restores the static cues and the default partial handover is server-rendered. This fixture makes no provider requests.

@@ -1,3 +1,8 @@
+## 12 December 2026 — Data Extraction Automation coverage preview
+
+- Trace fictional GA4 row offsets and Search Console date windows into a handover manifest that flags a missing chunk and identifies the range to retry.
+- Replay the selected coverage example and immediately show its static evidence under reduced motion.
+
 ## 12 December 2026 — Conversion Audit cart diagnosis preview
 
 - Compare a fictional broken Add to Cart and a missing GA4 event. Trace the shopper action, Shopify result and analytics evidence, then show the fix and how to verify it.
