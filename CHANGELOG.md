@@ -1,3 +1,7 @@
+## 12 December 2026 — Homepage Black Friday result preview
+
+- Put the record November result above Selected engineering projects. Pair the shared sales figure with its October comparison, a short description of JR’s contribution and a link to the case study.
+
 ## 12 December 2026 — Web3Forms delivery correction
 
 - Send project enquiries directly from the browser using Web3Forms’ supported submission method. Keep the public form identifier in deployment configuration, retain the branded fallback email and confirm success only after provider acceptance.

@@ -347,3 +347,7 @@ Place the three market settings beside their previous and current values above t
 ### 12 December 2026 — Merchant enquiry and booking candidate
 
 Use Ember for the project enquiry action and a secondary control for the 15-minute Calendly event. Share native form labels, validation, error feedback, and 44px targets across the homepage and service pages. Keep the fixed hiring email on Experience and Résumé. Vercel previews label the form as a simulation. Set `JRV_WEB3FORMS_ACCESS_KEY` in the production environment. Web3Forms uses that public form identifier in browser submissions. Keep its value outside source control and omit it in previews. Booking uses the published 15-minute event by default. An optional `JRV_BOOKING_URL` overrides it. The project form forwards only the listed fields and makes no analytics calls. See [Web3Forms submission guidance](https://docs.web3forms.com/getting-started/troubleshooting#403-this-method-is-not-allowed).
+
+### 12 December 2026 — Homepage Black Friday result candidate
+
+Place the compact case-study result above Selected engineering projects. Use a static Ember metric with its comparison period and store-wide basis adjacent, a short description of JR’s contribution to the team campaign, and a Teal case-study link. Stack the result and explanation on mobile and use the same figure in the full case study.

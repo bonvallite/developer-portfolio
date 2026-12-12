@@ -14,7 +14,7 @@ import ProjectEnquiryForm from './components/ProjectEnquiryForm';
 import BookCall from './components/BookCall';
 import { getProjectContact } from '../lib/project-contact';
 import GsapHeroMotion from './components/GsapHeroMotion';
-import CampaignCaseStudy from './components/CampaignCaseStudy';
+import CampaignCaseStudy, { novemberSalesGrowth } from './components/CampaignCaseStudy';
 import HomeClientReviews from './components/HomeClientReviews';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
@@ -190,6 +190,20 @@ export default function Home() {
       </section>
 
       <div className="jrv2-capability-strip" aria-label="Core skills and technologies"><div className="jrv2-wrap"><span>Shopify & Liquid</span><span>JavaScript</span><span>API engineering</span><span>B2B commerce</span><span>Technical SEO</span><span>Conversion optimisation</span></div></div>
+
+      {/* Surface the shared report figure early with its store-wide comparison and team context. */}
+      <section className="jrv2-campaign-proof" id="black-friday-result" aria-labelledby="jrv2-campaign-proof-title">
+        <div className="jrv2-wrap jrv2-campaign-proof-inner">
+          <div>
+            <h2 id="jrv2-campaign-proof-title">Black Friday in a record November</h2>
+            <p className="jrv2-campaign-proof-result"><strong>{novemberSalesGrowth}</strong> <span>Store-wide Shopify sales in November 2026 vs October</span></p>
+          </div>
+          <div>
+            <p>I supported Shopify storefront execution and collection merchandising for a team campaign focused on one product range.</p>
+            <Link href="/projects/black-friday-case-study" className="jrv2-campaign-proof-link">Read the Black Friday case study <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
 
       <section className="jrv2-section jrv2-work" id="work" aria-labelledby="jrv2-work-title">
         <div className="jrv2-wrap">
