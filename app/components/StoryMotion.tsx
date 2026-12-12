@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { RotateCcw } from 'lucide-react';
+import './story-motion.css';
 
 gsap.registerPlugin(useGSAP);
 
@@ -12,15 +13,18 @@ type Props = {
   replayLabel: string;
   children: ReactNode;
   simultaneous?: boolean;
-  selection?: number;
+  selection?: number | string;
+  surface?: 'homepage' | 'project';
 };
 
-/** Animate only the decorative cues in an otherwise complete homepage story. */
-export default function HomeStoryMotion({ story, replayLabel, children, simultaneous, selection }: Props) {
+/** Animate only the decorative cues in an otherwise complete story. */
+export default function StoryMotion({ story, replayLabel, children, simultaneous, selection, surface = 'homepage' }: Props) {
   const scope = useRef<HTMLDivElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
   const played = useRef(false);
   const previousSelection = useRef(selection);
+  const project = surface === 'project';
+  const state = project ? 'data-project-story-state' : 'data-home-story-state';
 
   useGSAP(() => {
     const panel = scope.current;
@@ -31,14 +35,14 @@ export default function HomeStoryMotion({ story, replayLabel, children, simultan
 
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const cues = panel.querySelectorAll('[data-home-story-cue]');
+      const cues = panel.querySelectorAll(project ? '[data-project-story-cue]' : '[data-home-story-cue]');
       if (!cues.length) return;
 
       // The cues start from their static state until the viewport or a user
       // action triggers playback. Copy, labels and focus targets stay put.
       const timeline = gsap.timeline({
         paused: true,
-        onComplete: () => { panel.dataset.homeStoryState = 'settled'; },
+        onComplete: () => { panel.setAttribute(state, 'settled'); },
       });
       const packet = panel.querySelector<HTMLElement>('[data-home-story-packet]');
       const interval = packet ? 0.4 : simultaneous ? 0 : 0.19;
@@ -81,7 +85,7 @@ export default function HomeStoryMotion({ story, replayLabel, children, simultan
       const play = () => {
         observer?.disconnect();
         played.current = true;
-        panel.dataset.homeStoryState = 'playing';
+        panel.setAttribute(state, 'playing');
         if (packet) timeline.invalidate();
         timeline.restart();
       };
@@ -101,16 +105,20 @@ export default function HomeStoryMotion({ story, replayLabel, children, simultan
         observer?.disconnect();
         button.removeEventListener('click', play);
         button.hidden = true;
-        delete panel.dataset.homeStoryState;
+        panel.removeAttribute(state);
       };
     });
 
     return () => media.revert();
-  }, { scope, dependencies: [selection], revertOnUpdate: true });
+  }, { scope, dependencies: [selection, project, simultaneous, state], revertOnUpdate: true });
 
-  return <div ref={scope} className="jrv2-home-story" data-home-story={story}>
+  return <div ref={scope}
+    id={project ? 'project-story-' + story : undefined}
+    className={project ? 'jrv-project-story' : 'jrv2-home-story'}
+    data-home-story={project ? undefined : story}
+    data-project-story={project ? story : undefined}>
     {children}
-    <button ref={replay} type="button" className="jrv2-home-story-replay" aria-label={replayLabel} hidden>
+    <button ref={replay} type="button" className={project ? 'jrv-story-replay' : 'jrv-story-replay jrv2-home-story-replay'} aria-label={replayLabel} hidden>
       <RotateCcw size={16} aria-hidden="true"/> Replay
     </button>
   </div>;

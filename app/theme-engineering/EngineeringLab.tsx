@@ -2,6 +2,9 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import HeroSimulator from './HeroSimulator';
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
+import { SlidersHorizontal, FileJson, Code2, Layers3, Paintbrush } from 'lucide-react';
 import CodeExplorer from './CodeExplorer';
 import VisualEngineering from './VisualEngineering';
 import FeatureLab from './FeatureLab';
@@ -10,12 +13,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const layers = [
- ['Schema','Defines merchant-editable controls','section and block schemas'],
- ['JSON','Persists instances, values and ordering','templates/index.json'],
- ['Liquid','Renders HTML and business logic','sections/collection-showcase.liquid'],
- ['Blocks','Reusable cards with independent settings','blocks/_collection-card.liquid'],
- ['CSS + JS','Responsive layout and interactions','assets/collection-showcase.*'],
-];
+ ['Schema','Defines merchant-editable controls','section and block schemas',SlidersHorizontal],
+ ['JSON','Persists instances, values and ordering','templates/index.json',FileJson],
+ ['Liquid','Renders HTML and business logic','sections/collection-showcase.liquid',Code2],
+ ['Blocks','Reusable cards with independent settings','blocks/_collection-card.liquid',Layers3],
+ ['CSS + JS','Responsive layout and interactions','assets/collection-showcase.*',Paintbrush],
+] as const;
 const steps = ['Audit requirements and existing theme','Create a development theme and rollback point','Build Liquid sections and nested blocks','Expose schema settings and presets','Integrate templates and responsive assets','Test accessibility, performance and editor behaviour','Document, approve and release'];
 const initial = ['Essentials','Accessories','New arrivals','Seasonal edits'];
 export default function EngineeringLab(){
@@ -31,7 +34,6 @@ export default function EngineeringLab(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   gsap.from('[data-intro]',{y:16,stagger:.12,duration:.65,ease:'power2.out'});
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el=>gsap.from(el,{y:22,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
-  gsap.from('[data-wire]',{scaleX:0,transformOrigin:'left',duration:1,stagger:.12,scrollTrigger:{trigger:'[data-architecture]',start:'top 85%',once:true}});
  },{scope:root});
  useGSAP(()=>{
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -40,7 +42,21 @@ export default function EngineeringLab(){
  const config={type:'collection-showcase',settings:{heading,columns,gap,colour_scheme:dark?'dark':'light'},blocks:Object.fromEntries(cards.map((title,i)=>['card_'+i,{type:'_collection-card',settings:{title}}])),block_order:cards.map((_,i)=>'card_'+i)};
  return <div ref={root} className="te-lab">
  <header className="te-hero"><a href="/">← Portfolio</a><p data-intro className="te-kicker">JRV / SHOPIFY THEME ENGINEERING</p><h1 data-intro>Custom Shopify storefronts.<br/>Built to evolve.</h1><p data-intro>I build reusable Shopify sections, custom templates and nested blocks so your marketing team can manage content independently while your storefront remains maintainable.</p><div data-intro className="te-hero-actions"><a className="te-primary" href="#hero-simulator">Explore the hero simulator</a><a href="/#contact">Discuss your Shopify project</a></div><div className="te-proof" data-intro>{["Reusable architecture","Merchant-controlled content","Documented releases"].map(v=><span key={v}>{v}</span>)}</div></header><nav className="te-nav" aria-label="Engineering showcase sections">{[['Architecture','#merchant-architecture'],['Hero simulator','#hero-simulator'],['Code explorer','#code-explorer'],['Reusable design','#visual-engineering'],['Advanced features','#feature-lab'],['Actual reference source','#reference-source']].map(([label,url])=><a key={url} href={url}>{label}</a>)}</nav>
- <section data-architecture><h2>How I build Shopify</h2><p>Schema defines the controls. JSON saves their values. Liquid renders them.</p><div className="te-grid">{layers.map(([name,desc,file],i)=><button key={name} aria-pressed={active===i} onClick={()=>setActive(i)} data-reveal><strong>{name}</strong><span>{desc}</span><small>{file}</small><i data-wire/></button>)}</div><p aria-live="polite"><strong>{layers[active][0]}:</strong> {layers[active][1]}</p></section>
+ <section data-architecture>
+  <h2>How I build Shopify</h2>
+  <p>Schema defines the controls. JSON saves their values. Liquid renders them.</p>
+  <StoryMotion surface="project" story="theme-layers" replayLabel="Replay Shopify theme layers" simultaneous>
+   <div className="te-grid">
+    {layers.map(([name,desc,file,Icon],i) => <button type="button" key={name} className="jrv-project-story-step"
+      aria-pressed={active===i} onClick={()=>setActive(i)}>
+      <ProjectStoryCue/>
+      <strong><Icon size={19} className="jrv-project-story-icon" aria-hidden="true"/>{name}</strong>
+      <span>{desc}</span><small>{file}</small>
+    </button>)}
+   </div>
+  </StoryMotion>
+  <p aria-live="polite"><strong>{layers[active][0]}:</strong> {layers[active][1]}</p>
+ </section>
  <section><h2>From requirement to release</h2><ol>{steps.map(step=><li data-reveal key={step}>{step}</li>)}</ol></section>
  <section id="editor"><h2>Try a reusable section</h2><p>Illustrative theme editor, using fictional content and local state. No Shopify connection.</p><div className="te-editor"><aside><label>Heading<input value={heading} onChange={e=>setHeading(e.target.value)}/></label><label>Columns<select value={columns} onChange={e=>setColumns(Number(e.target.value))}>{[2,3,4].map(n=><option key={n}>{n}</option>)}</select></label><label>Gap: {gap}px<input type="range" min="4" max="32" value={gap} onChange={e=>setGap(Number(e.target.value))}/></label><label><input type="checkbox" checked={dark} onChange={e=>setDark(e.target.checked)}/> Dark colour scheme</label>{cards.map((card,i)=><label key={i}>Block {i+1}<input value={card} onChange={e=>setCards(old=>old.map((v,j)=>i===j?e.target.value:v))}/><button disabled={i===0} onClick={()=>setCards(old=>{const next=[...old];[next[i-1],next[i]]=[next[i],next[i-1]];return next;})}>Move up</button><button onClick={()=>setCards(old=>old.filter((_,j)=>j!==i))}>Remove</button></label>)}<button disabled={cards.length>=8} onClick={()=>setCards(old=>[...old,'New collection'])}>Add block</button></aside><div className={'te-preview '+(dark?'te-dark':'')}><h3>{heading}</h3><div className="te-cards" style={{gridTemplateColumns:'repeat('+columns+',minmax(0,1fr))',gap}}>{cards.map((card,i)=><article data-card key={i}><div className="te-art" aria-hidden="true"/><strong>{card}</strong><span>Collection preview</span></article>)}</div></div></div><h3>Saved configuration (illustrative)</h3><pre>{JSON.stringify(config,null,2)}</pre></section>
  {/* Public-safe architecture narrative: original examples, not employer theme source. */}

@@ -101,6 +101,9 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+12 December 2026 — Project-page motion preview. Reuse the homepage accent and Replay control across the storefront, rewards, analytics, data pipeline, B2B, CartonCloud, communications, theme, Markets, cold-chain shipping and conversion audit case studies. Use Electric Teal for technical cues and Ember for decisions and outcomes where the diagram already distinguishes them. Pair stable Lucide icons with visible labels. Sequential cues follow documented reading order, related responsibilities draw together, and selection-driven diagrams keep the visitor’s current context. The Black Friday storyboard retains its own controller.
+
+
 12 December 2026 — Homepage story motion preview. Use Electric Teal signals to show the storefront journey and systems flow, with Ember for the purchase milestone and the Worker and notification cues. Bring related theme roles into view together. The project approach highlights the activities of the currently selected step. Use small decorative Lucide icons beside the storefront stage and project activity labels. Replay pairs the same rotational arrow with visible text. Preserve readable labels and a visible static diagram while reserving space for the keyboard-operable Replay control. Keep motion scoped to explanatory illustrations and restore the complete state when reduced motion is selected.
 
 

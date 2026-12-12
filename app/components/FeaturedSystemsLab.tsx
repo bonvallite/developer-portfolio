@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Bell, Cloud, Database, ShieldCheck, ShoppingBag, Truck, Workflow } from 'lucide-react';
-import HomeStoryMotion from './HomeStoryMotion';
+import StoryMotion from './StoryMotion';
 import './featured-systems-lab.css';
 
 /**
@@ -47,7 +47,7 @@ export default function FeaturedSystemsLab() {
           </div>
           {/* The decorative packet follows the order event through write-back.
               Replay stays outside the labelled architecture image. */}
-          <HomeStoryMotion story="systems" replayLabel="Replay systems event flow">
+          <StoryMotion story="systems" replayLabel="Replay systems event flow">
             <div className="jrv2-flagship-visual" role="img"
               aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to CartonCloud, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
               <div className="jrv2-flagship-windowbar">
@@ -86,7 +86,7 @@ export default function FeaturedSystemsLab() {
                 <span>AUTHENTICATED API WRITE-BACK</span><span>PUBLIC-SAFE DEMO</span>
               </div>
             </div>
-          </HomeStoryMotion>
+          </StoryMotion>
         </div>
       </div>
     </section>

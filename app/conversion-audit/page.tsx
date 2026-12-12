@@ -1,3 +1,6 @@
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
+import { Compass, PackageSearch, CreditCard, ChartNoAxesCombined, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import CaseStudyContext from '../components/CaseStudyContext';
 import type { Metadata } from 'next';
@@ -10,14 +13,15 @@ export const metadata: Metadata = { title: "Shopify Conversion Funnel Audit & CR
 // Public narrative only: summarise the owner's audit and later reported QA without
 // client metrics or private source. GA4 hypotheses and revenue uplift remain open.
 // The static PDF is a redacted public edition, not the original internal audit.
+const journeyIcons = [Compass, PackageSearch, CreditCard, ChartNoAxesCombined, ShoppingBag];
 const journey = [
-  ['Landing page', 'Match the visitor’s intent and delivery eligibility.'],
-  ['Product discovery', 'Check mobile visibility, product cards, and offer clarity.'],
-  ['Add to cart', 'Verify the cart action succeeds and measurement reflects it.'],
-  ['Minicart', 'Check reward messaging, quantity changes, and cart updates.'],
-  ['Checkout', 'Validate shipping for subscriptions and one-time purchases.'],
-  ['Purchase', 'Reconcile completion signals and monitor post-release results.'],
-];
+  ['Landing page', 'Match the visitor’s intent and delivery eligibility.', Compass],
+  ['Product discovery', 'Check mobile visibility, product cards, and offer clarity.', PackageSearch],
+  ['Add to cart', 'Verify the cart action succeeds and measurement reflects it.', ShoppingCart],
+  ['Minicart', 'Check reward messaging, quantity changes, and cart updates.', ShoppingBag],
+  ['Checkout', 'Validate shipping for subscriptions and one-time purchases.', CreditCard],
+  ['Purchase', 'Reconcile completion signals and monitor post-release results.', ChartNoAxesCombined],
+] as const;
 
 const phases = [
   { title: 'Map the purchase journey', detail: 'Review homepage and campaign entry points, collection discovery, product detail pages, basket behaviour and checkout hand-off. Document where calls to action do not match user intent.' },
@@ -45,9 +49,18 @@ export default function ConversionAuditCaseStudy() {
     </section>
     <section id="journey" className="section container" style={{paddingTop:30}} aria-labelledby="journey-title">
       <div className="section-head"><div><span className="overline">THE BUYING JOURNEY</span><h2 id="journey-title">From landing to purchase<span className="dot">.</span></h2></div></div>
-      <ol className="quality-grid" style={{listStyle:'none',padding:0}}>{journey.map(([title,detail],i)=><li key={title} style={{borderTop:'1px solid #73614c',padding:'22px 0'}}><span className="overline">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{detail}</p></li>)}</ol>
-      <p className="disclaimer">This maps the audit scope. It is not a chart of measured drop-off rates.</p>
+      <StoryMotion surface="project" story="conversion-audit" replayLabel="Replay conversion audit journey">
+        <ol className="quality-grid" style={{listStyle:'none',padding:0}}>
+          {journey.map(([title,detail,Icon],index) => <li key={title} className="jrv-project-story-step" style={{borderTop:'1px solid #73614c',padding:'22px 0'}}>
+            <ProjectStoryCue/>
+            <span className="overline">{String(index+1).padStart(2,'0')}</span>
+            <h3><Icon size={19} className="jrv-project-story-icon" aria-hidden="true"/>{title}</h3>
+            <p>{detail}</p>
+          </li>)}
+        </ol>
+      </StoryMotion>
     </section>
+
     <section className="section container" aria-labelledby="evidence-title">
       <div className="section-head"><div><span className="overline">EVIDENCE AND DIAGNOSIS</span><h2 id="evidence-title">Different tools, clearer questions<span className="dot">.</span></h2></div></div>
       <div className="quality-grid">

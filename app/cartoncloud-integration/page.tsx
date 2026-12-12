@@ -1,3 +1,5 @@
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
 import Link from 'next/link';
 import CaseStudyContext from '../components/CaseStudyContext';
 import IntegrationLab from './IntegrationLab';
@@ -70,22 +72,24 @@ export default function CartonCloudIntegrationCaseStudy() {
           <span className="overline">02 / WHAT I BUILT</span>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mt-5 mb-4">The app. The integration. The delivery data.</h2>
           <p className="max-w-3xl text-[#aeb0b8] leading-8 mb-10">Two distinct development contributions working as one system. The app orchestrates the operations; the custom integration handles communication and data mapping between Shopify and CartonCloud.</p>
-          <div className="cc-contributions" aria-label="The two development contributions">
-            <article>
-              <div className="cc-contribution-index"><span>01 / SERVERLESS APPLICATION</span><Cloud size={28} aria-hidden="true"/></div>
-              <h3>I built the application layer.</h3>
-              <p>The custom Cloudflare Worker coordinates the authorised request lifecycle, webhook handling, delivery-date logic, and Shopify order update paths.</p>
-              <div className="cc-contribution-terms"><span>Authentication</span><span>Routing</span><span>Diagnostics</span></div>
-              <p className="cc-contribution-boundary">Application design and selective testing are documented. This is not a claim that every live shipment has been validated.</p>
-            </article>
-            <article>
-              <div className="cc-contribution-index"><span>02 / API INTEGRATION</span><Truck size={28} aria-hidden="true"/></div>
-              <h3>I built the integration paths.</h3>
-              <p>The Shopify–CartonCloud connection maps authorised fulfilment context to consignments and translates logistics updates into Shopify-facing data.</p>
-              <div className="cc-contribution-terms"><span>REST + webhooks</span><span>Event mapping</span><span>Order metafields</span></div>
-              <p className="cc-contribution-boundary">Verified API reads are not proof of universal tracking or delivery-date synchronisation.</p>
-            </article>
-          </div>
+          <StoryMotion surface="project" story="cartoncloud-contributions" replayLabel="Replay application and integration roles" simultaneous>
+            <div className="cc-contributions" aria-label="The two development contributions">
+              <article className="jrv-project-story-step"><ProjectStoryCue/>
+                <div className="cc-contribution-index"><span>01 / SERVERLESS APPLICATION</span><Cloud size={28} aria-hidden="true"/></div>
+                <h3>I built the application layer.</h3>
+                <p>The custom Cloudflare Worker coordinates the authorised request lifecycle, webhook handling, delivery-date logic, and Shopify order update paths.</p>
+                <div className="cc-contribution-terms"><span>Authentication</span><span>Routing</span><span>Diagnostics</span></div>
+                <p className="cc-contribution-boundary">Application design and selective testing are documented. This is not a claim that every live shipment has been validated.</p>
+              </article>
+              <article className="jrv-project-story-step"><ProjectStoryCue/>
+                <div className="cc-contribution-index"><span>02 / API INTEGRATION</span><Truck size={28} aria-hidden="true"/></div>
+                <h3>I built the integration paths.</h3>
+                <p>The Shopify–CartonCloud connection maps authorised fulfilment context to consignments and translates logistics updates into Shopify-facing data.</p>
+                <div className="cc-contribution-terms"><span>REST + webhooks</span><span>Event mapping</span><span>Order metafields</span></div>
+                <p className="cc-contribution-boundary">Verified API reads are not proof of universal tracking or delivery-date synchronisation.</p>
+              </article>
+            </div>
+          </StoryMotion>
           <div className="cc-explore-prompt">
             <span>LEARN BY EXPLORING THE SYSTEM</span>
             <p>Instead of a static diagram, step through a simulated event, reject an invalid webhook, or investigate a failed Shopify write.</p>

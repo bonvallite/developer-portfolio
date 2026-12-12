@@ -1,3 +1,5 @@
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
 import Link from 'next/link';
 import CaseStudyContext from '../components/CaseStudyContext';
 import Image from 'next/image';
@@ -52,7 +54,9 @@ export default function EveCurlsMarketsCaseStudy() {
     <section className="container section markets-case-section">
       <span className="overline">02 / THE SOLUTION</span><h2>Six market settings. One manageable Shopify architecture.</h2>
       <p className="markets-case-intro">My work centred on making the experience adaptable by location while keeping market management, storefront engineering and merchandising in one Shopify ecosystem. The approach uses country or regional market rules with inherited defaults and deliberate overrides across six related configuration areas, rather than duplicating every component and operational process.</p>
-      <div className="markets-layer-grid">{layers.map(layer=><article key={layer.title}><layer.icon size={28} strokeWidth={1.6}/><h3>{layer.title}</h3><p>{layer.body}</p></article>)}</div>
+      <StoryMotion surface="project" story="market-settings" replayLabel="Replay Shopify Market settings" simultaneous>
+        <div className="markets-layer-grid">{layers.map(layer=><article key={layer.title} className="jrv-project-story-step"><ProjectStoryCue/><layer.icon size={28} strokeWidth={1.6} aria-hidden="true"/><h3>{layer.title}</h3><p>{layer.body}</p></article>)}</div>
+      </StoryMotion>
       <div className="markets-architecture-note"><Waypoints size={26}/><p><strong>Implementation distinction:</strong> Markets inherit defaults until a specific setting is overridden. Shopify publishes one online-store theme at a time; per-market theme and checkout/account customisations require Advanced or Plus, and global colours, typography and Liquid templates are not independently editable for each market. Region-specific checkout block customisations can be Plus-only. All market configurations shown in this case study are illustrative, not a disclosure of the Eve Curls admin.</p></div>
     </section>
     <section className="container section markets-case-section" id="interactive-market-demo">

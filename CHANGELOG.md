@@ -1,3 +1,9 @@
+## 12 December 2026 — Project case study motion preview
+
+- Extend the shared viewport and replay pattern to eleven project case studies. Add labelled Lucide accents where the diagram benefits, with a complete static view and runtime reduced-motion support.
+- Sequence existing customer journeys, data handover and diagnosis diagrams. Related architecture roles draw together. B2B and customer communication cues reflect the selected demonstration state.
+- Validate mobile and desktop replay, static rendering, responsive figures and consent boundaries in the project-motion browser check. Preview for owner review.
+
 ## 12 December 2026 — Homepage hero copy motion preview
 
 - Sequence the experience label and two headline phrases in the scoped GSAP entrance. Preserve the existing lead movement, hero copy, type scale and focus anchors.
