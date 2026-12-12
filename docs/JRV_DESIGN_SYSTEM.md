@@ -72,6 +72,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 **12 December 2026 project naming.** Project descriptions use the anonymised business type for the premium beef work and Carrier System for the integration. Keep the named beef storefront and its branded captures in the homepage website gallery. The Carrier System case study retains its diagram and interaction patterns at the neutral canonical URL.
 
+**12 December 2026 Analytics Lab preview.** Keep the Shopify and GA4 inputs in two aligned columns, with Teal source bars that share a scale. Separate source definitions and possible causes from the Ember result, with an explicit subtraction label and a signed number and percentage. Keep the figures readable throughout playback, and retain the same comparison with reduced motion or without JavaScript.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |

@@ -193,8 +193,6 @@
 .al-chart-interpretation p{font-size:12px;color:#b8cfd1;line-height:1.65;margin:6px 0 0}
 .al-page .al-download{background:#f28c52;color:#0b1c23;border-color:#f28c52;font-weight:770}
 .al-page .al-download:hover{background:#ffb484}
-.al-page .al-reconcile label,.al-page .al-gap{background:#142f38;border-color:#406a70}
-.al-page .al-gap{border-color:#df926e;background:#302c2e}
 .al-lessons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .al-lessons-grid article{border:1px solid #3f686c;background:#142d35;border-radius:12px;padding:25px}
 .al-lessons-grid article:nth-child(2){border-color:#8f715f}

@@ -81,9 +81,53 @@ try {
     assert.equal(await page.locator('.al-chart-row').count(), 4, 'Four fictional acquisition channels');
     await page.getByText('Do not confuse channel attribution with causation.').waitFor();
 
-    await page.getByLabel('Shopify orders').fill('300');
-    await page.getByLabel('GA4 purchases').fill('240');
-    await page.getByText('20% of Shopify orders').waitFor();
+    const reconciliation = page.locator('#project-story-purchase-reconciliation');
+    const shopify = reconciliation.getByLabel('Shopify orders');
+    const ga4 = reconciliation.getByLabel('GA4 purchases');
+    const gap = reconciliation.locator('.al-gap');
+    const replay = reconciliation.getByRole('button', { name: 'Replay purchase comparison' });
+    await reconciliation.scrollIntoViewIfNeeded();
+    assert.equal(await shopify.inputValue(), '240');
+    assert.equal(await ga4.inputValue(), '210');
+    assert.ok(await gap.getByText('12.5% of Shopify orders').isVisible());
+    assert.ok(await reconciliation.getByRole('heading', { name: 'Why the totals can differ' }).isVisible());
+    const [shopifyBox, ga4Box] = await Promise.all([shopify.boundingBox(), ga4.boundingBox()]);
+    assert.ok(shopifyBox && ga4Box && shopifyBox.x + shopifyBox.width <= ga4Box.x
+      && Math.abs(shopifyBox.y - ga4Box.y) < 2, viewport.name + ': totals are side by side');
+    if (viewport.name === 'mobile') {
+      assert.equal(await replay.isVisible(), false);
+      assert.equal(await reconciliation.getAttribute('data-project-story-state'), null);
+    } else {
+      await reconciliation.and(page.locator('[data-project-story-state="settled"]')).waitFor();
+      assert.ok((await replay.boundingBox()).height >= 44);
+    }
+
+    await shopify.fill('300');
+    await ga4.fill('240');
+    await gap.getByText('20% of Shopify orders').waitFor();
+    await ga4.fill('300');
+    await gap.getByText('0% of Shopify orders').waitFor();
+    await ga4.fill('400');
+    await gap.getByText('-33.3% of Shopify orders').waitFor();
+    assert.deepEqual(await reconciliation.locator('.al-reconcile-track span').evaluateAll(elements =>
+      elements.map(el => el.style.getPropertyValue('--al-total-share'))), ['0.75', '1']);
+
+    if (viewport.name !== 'mobile') {
+      await replay.press('Enter');
+      await page.waitForFunction(() => {
+        const elements = document.querySelectorAll('#project-story-purchase-reconciliation [data-project-story-cue]');
+        const progress = element => Number(element.style.getPropertyValue('--jrv-story-progress'));
+        return progress(elements[0]) > 0 && progress(elements[2]) === 0;
+      });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await replay.waitFor({ state: 'hidden' });
+      assert.ok(await reconciliation.locator('[data-project-story-cue]').evaluateAll(elements =>
+        elements.every(el => !el.style.getPropertyValue('--jrv-story-progress'))));
+      assert.equal(await shopify.inputValue(), '300');
+      assert.equal(await ga4.inputValue(), '400');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await replay.waitFor({ state: 'visible' });
+    }
 
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: /Download synthetic CSV/ }).click();
@@ -153,6 +197,17 @@ try {
     console.log('Analytics studio ' + viewport.name + ' (' + viewport.width + 'x' + viewport.height + '): PASSED');
     await context.close();
   }
+  const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
+  try {
+    const page = await staticContext.newPage();
+    await page.goto(base + '/analytics-lab#purchase-reconciliation', { waitUntil: 'load' });
+    const story = page.locator('#project-story-purchase-reconciliation');
+    assert.equal(await story.getByLabel('Shopify orders').inputValue(), '240');
+    assert.equal(await story.getByLabel('GA4 purchases').inputValue(), '210');
+    assert.ok(await story.getByText('12.5% of Shopify orders').isVisible());
+    assert.equal(await story.locator('.jrv-story-replay').isVisible(), false);
+    assert.ok(await story.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  } finally { await staticContext.close(); }
   console.log('Python analytics engineering studio browser QA PASSED');
 } finally {
   await browser.close();
