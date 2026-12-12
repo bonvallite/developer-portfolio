@@ -197,7 +197,7 @@ export default function Home() {
       <section className="jrv2-campaign-proof" id="black-friday-result" aria-labelledby="jrv2-campaign-proof-title">
         <div className="jrv2-wrap jrv2-campaign-proof-inner">
           <div>
-            <h2 id="jrv2-campaign-proof-title"><span>+{Math.round(novemberSalesGrowth)}%</span> sales in November</h2>
+            <h2 id="jrv2-campaign-proof-title"><span>+{Math.round(Number.parseFloat(novemberSalesGrowth))}%</span> sales in November</h2>
             <p>Store-wide Shopify sales, November 2026 vs October 2026.</p>
           </div>
           <div>

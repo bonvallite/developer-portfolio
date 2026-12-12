@@ -19,7 +19,7 @@ import { CampaignTemplatePreview, CampaignRolloutPreview } from './CampaignExamp
 // denominator. Conversion is session-based; order and AOV changes use the
 // same Shopify all-orders basis in both months. Do not include raw financial
 // values, identifiers, report copies, or private merchant implementation.
-export const novemberSalesGrowth = 227.4;
+export const novemberSalesGrowth = '+227.4%';
 
 const campaignGrowth = [
   {label:'Annual sales growth', value:'+563.9%', note:'vs November 2025'},
@@ -144,7 +144,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
             <dl className="jrv2-campaign-lead" data-campaign-motion-group="lead">
               <dt className="jrv2-campaign-lead-label">Highest recorded sales month</dt>
               <dd>
-                <strong className="jrv2-campaign-result"><CampaignMetric value={`+${novemberSalesGrowth}%`} ember /></strong>
+                <strong className="jrv2-campaign-result"><CampaignMetric value={novemberSalesGrowth} ember /></strong>
                 <span>November total sales growth versus October 2026.</span>
                 <CampaignReplay label="Replay headline sales growth" />
               </dd>
