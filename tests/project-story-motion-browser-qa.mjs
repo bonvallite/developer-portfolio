@@ -158,6 +158,53 @@ async function checkExtractionCoverage(width) {
   } finally { await page.close(); }
 }
 
+async function checkMarketFlip(width) {
+  const page = await browser.newPage({ viewport:{width,height:820}, hasTouch:width === 390 });
+  try {
+    await page.goto(base + '/eve-curls#interactive-market-demo', { waitUntil:'domcontentloaded' });
+    const demo = page.locator('.markets-demo');
+    const comparison = demo.locator('.markets-changes');
+    const selector = demo.getByRole('combobox', { name:'Preview a market' });
+    const replay = demo.getByRole('button', { name:'Replay market changes' });
+    const markers = comparison.locator('[data-market-flip-marker]');
+    const moving = () => page.waitForFunction(() =>
+      [...document.querySelectorAll('[data-market-flip-marker]')].some(el=>el.style.transform));
+
+    assert.equal(await selector.inputValue(),'gb');
+    assert.equal(await comparison.count(),0);
+    const switzerland = demo.getByRole('button', { name:'Switzerland' });
+    if (width === 390) await switzerland.tap();
+    else { await switzerland.focus(); await page.keyboard.press('Enter'); }
+    await moving();
+    assert.equal(await selector.inputValue(),'ch');
+    assert.equal(await switzerland.getAttribute('aria-pressed'),'true');
+    assert.equal(await markers.count(),3);
+    assert.ok(await comparison.getByRole('heading',{name:'United Kingdom → Switzerland'}).isVisible());
+    assert.ok(await demo.locator('.markets-checkout-preview').getByText('Kasse',{exact:true}).isVisible());
+    assert.ok(await demo.locator('.markets-products-heading').getByText('Swiss sample catalogue',{exact:true}).isVisible());
+    await replay.click();
+    await moving();
+    assert.equal(await selector.inputValue(),'ch');
+
+    await selector.selectOption('nl');
+    await selector.selectOption('fr');
+    await moving();
+    assert.equal(await markers.count(),2);
+    assert.ok(await comparison.getByText('Unchanged',{exact:true}).isVisible());
+    assert.equal(await comparison.locator('.markets-change-unchanged').textContent(),'UnchangedEUR');
+    assert.ok(await demo.locator('.markets-checkout-preview').getByText('Paiement',{exact:true}).isVisible());
+    await page.emulateMedia({ reducedMotion:'reduce' });
+    await replay.waitFor({ state:'hidden' });
+    assert.ok(await markers.evaluateAll(els=>els.every(el=>!el.style.transform)));
+    await selector.selectOption('es');
+    assert.ok(await comparison.getByRole('heading',{name:'France → Spain'}).isVisible());
+    assert.equal(await selector.inputValue(),'es');
+    assert.ok(await markers.evaluateAll(els=>els.every(el=>!el.style.transform)));
+    assert.equal(await replay.isVisible(),false);
+    console.log(width+'px market changes: Flip, shared currency, replay and reduced motion passed');
+  } finally { await page.close(); }
+}
+
 try {
   // Exercise both responsive layouts without running 22 browsers at once.
   for(const width of [390,1366]) {
@@ -165,7 +212,7 @@ try {
       await Promise.all(examples.slice(index,index+3).map(example=>checkStory(example,width)));
     }
   }
-  await Promise.all([390,1366].flatMap(width => [checkCartDiagnosis(width),checkExtractionCoverage(width)]));
+  await Promise.all([390,1366].flatMap(width => [checkCartDiagnosis(width),checkExtractionCoverage(width),checkMarketFlip(width)]));
   const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:740}});
   try {
     const page=await staticContext.newPage();
@@ -188,6 +235,9 @@ try {
     assert.ok(await extraction.getByText(/Search Console 2 of 3 chunks/).isVisible());
     assert.ok(await extraction.getByRole('checkbox').isDisabled());
     assert.equal(await extraction.locator('.jrv-story-replay').isVisible(),false);
+    await page.goto(base+'/eve-curls#interactive-market-demo',{waitUntil:'domcontentloaded'});
+    assert.ok(await page.locator('.markets-products-heading').getByText('UK sample catalogue',{exact:true}).isVisible());
+    assert.equal(await page.locator('.markets-changes').count(),0);
   } finally { await staticContext.close(); }
   console.log('Project story motion browser QA PASSED');
 } finally { await browser.close(); }

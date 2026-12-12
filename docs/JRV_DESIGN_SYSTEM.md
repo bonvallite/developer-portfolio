@@ -339,3 +339,7 @@ Show the same shopper action with two distinct evidence trails. Use labelled sta
 ### 12 December 2026 — Data Extraction Automation coverage candidate
 
 Pair the GA4 offset trace with the Search Console date trace so each extraction unit can be read independently. Use Ember and a visible Missing label for the unresolved date span. Repeat the coverage status in the handover manifest and stack the traces on narrow screens.
+
+### 12 December 2026 — Eve Curls market change candidate
+
+Place the three market settings beside their previous and current values above the simulated storefront. Move the Electric Teal highlight only for settings that change and label the shared currency when it stays the same. Stack the comparison cards on phones and keep the existing market controls in place.
