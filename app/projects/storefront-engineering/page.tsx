@@ -251,7 +251,7 @@ export default function StorefrontEngineering(){
         </div>
         <p className="se-skills-note">These are engineering capabilities demonstrated through original examples, not claims of client endorsement or measured commercial uplift.</p>
       </section>
-      <section className="se-section se-conclusion"><span className="se-eyebrow">10 / WHAT THIS DEMONSTRATES</span><h2>Design fidelity meets engineering discipline.</h2><p>Reusable blocks, theme compatibility, responsive interactions and clear operational boundaries create a more maintainable storefront. The next engineering checks are keyboard access, performance budgets, delivery-rule parity and regression coverage; none is presented here as a completed live-store certification.</p><div className="se-actions"><Link href="/#contact">Discuss a Shopify project <ArrowRight size={18}/></Link><Link href="/?intent=hiring#contact">Hiring or collaboration <Code2 size={18}/></Link></div></section>
+      <section className="se-section se-conclusion"><span className="se-eyebrow">10 / WHAT THIS DEMONSTRATES</span><h2>Design fidelity meets engineering discipline.</h2><p>Reusable blocks, theme compatibility, responsive interactions and clear operational boundaries create a more maintainable storefront. The next engineering checks are keyboard access, performance budgets, delivery-rule parity and regression coverage; none is presented here as a completed live-store certification.</p><div className="se-actions"><Link href="/#contact">Discuss a Shopify project <ArrowRight size={18}/></Link><Link href="/experience#hiring-contact">Hiring or collaboration <Code2 size={18}/></Link></div></section>
     </div>
   </main>;
 }

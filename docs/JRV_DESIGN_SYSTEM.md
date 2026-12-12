@@ -343,3 +343,7 @@ Pair the GA4 offset trace with the Search Console date trace so each extraction 
 ### 12 December 2026 — Eve Curls market change candidate
 
 Place the three market settings beside their previous and current values above the simulated storefront. Move the Electric Teal highlight only for settings that change and label the shared currency when it stays the same. Stack the comparison cards on phones and keep the existing market controls in place.
+
+### 12 December 2026 — Merchant enquiry and booking candidate
+
+Use Ember for the project enquiry action and a secondary control for the 15-minute Calendly event. Share native form labels, validation, error feedback, and 44px targets across the homepage and service pages. Keep the fixed hiring email on Experience and Résumé. Vercel previews label the form as a simulation. Set `JRV_WEB3FORMS_ACCESS_KEY` as a server-only production environment variable for Web3Forms delivery. Booking uses the published 15-minute event by default. An optional `JRV_BOOKING_URL` overrides it. The project form forwards only the listed fields and makes no analytics calls.

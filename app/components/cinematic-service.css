@@ -4,7 +4,7 @@
    4 Dec: native process figure and open editorial summaries, no simulated
    chrome, remote assets or tracking. Keep native FAQs and contact actions.
    23 November: project/hiring decisions remain distinct in the hero and
-   responsive closing cards; fixed mailto prompts require no new form. */
+   responsive service layouts and contact spacing. */
 .jrv-svc{background:var(--jrv-bg);color:var(--jrv-fg);min-height:100vh}
 .jrv-svc .container{max-width:1480px;width:min(100% - 72px,1480px);padding-inline:0}
 .jrv-svc .overline,.jrv-svc-category{color:var(--jrv-teal);letter-spacing:0;font-size:13px;font-weight:650;line-height:1.5;margin:0}
@@ -51,18 +51,8 @@
 .jrv-svc .service-card-grid>a:hover{color:var(--jrv-fg)}
 .jrv-svc .service-bottom-cta{margin-block:42px 64px;padding-block:48px;background:transparent;border-block-start:1px solid var(--jrv-border)}
 .jrv-svc .service-bottom-cta h2{font-size:clamp(38px,4vw,63px);letter-spacing:-2px;line-height:1.08;margin:0 0 16px}
-.jrv-svc .service-bottom-cta p{color:var(--jrv-muted);font-size:15px;line-height:1.7}
+.jrv-svc .service-bottom-cta > p{color:var(--jrv-muted);font-size:15px;line-height:1.7}
 .jrv-svc .service-bottom-cta .button{min-height:54px}
-.jrv-svc .jrv-svc-contact-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px}
-.jrv-svc .jrv-svc-contact-routes article{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding-block-start:22px;background:transparent;border-block-start:1px solid var(--jrv-border)}
-.jrv-svc .jrv-svc-contact-routes article .jrv-svc-contact-label{color:var(--jrv-teal);font-size:14px;margin:0}
-.jrv-svc .jrv-svc-contact-routes article h3{font-size:clamp(23px,2.6vw,32px);line-height:1.18;letter-spacing:-.04em;margin:16px 0 12px;color:var(--jrv-fg)}
-.jrv-svc .jrv-svc-contact-routes article p{font-size:14px;line-height:1.75;margin:0 0 24px;color:var(--jrv-muted);max-width:450px}
-.jrv-svc .jrv-svc-contact-routes article .button{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:normal;text-align:center;border-radius:8px;max-inline-size:100%;overflow-wrap:anywhere}
-.jrv-svc .jrv-svc-contact-routes article .button.secondary{border:1px solid var(--jrv-teal);background:transparent;color:var(--jrv-teal-light)}
-.jrv-svc .jrv-svc-contact-routes article .button.secondary:hover{background:#17313b}
-.jrv-svc .jrv-svc-contact-routes article .jrv-svc-evidence-link{margin-top:12px}
-.jrv-svc .service-bottom-cta .jrv-svc-contact-note{font-size:12px;color:var(--jrv-muted);line-height:1.7;margin-top:22px;margin-bottom:0}
 .jrv-svc .service-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:32px;padding-bottom:42px;max-width:1480px}
 /* Shared focus token for all four service routes; keep native outline
    geometry and let forced-colours users retain their system highlight. */
@@ -77,7 +67,7 @@
 
 /* Separate hiring and merchant contact cards stack before mobile CTA labels
    become cramped; no new motion is introduced for reduced-motion visitors. */
-@media(max-width:720px){.jrv-svc .jrv-svc-contact-routes{grid-template-columns:1fr}.jrv-svc .jrv-svc-contact-routes article .button{width:100%;min-height:48px}.jrv-svc .service-hero .jrv-svc-evidence-link{width:100%;justify-content:flex-start}}
+@media(max-width:720px){.jrv-svc .service-hero .jrv-svc-evidence-link{width:100%;justify-content:flex-start}}
 
 /* Privacy controls now live after the page in normal flow; no fixed-pill clearance is needed. */
 

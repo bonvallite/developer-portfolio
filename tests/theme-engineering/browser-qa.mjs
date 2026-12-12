@@ -87,15 +87,9 @@ try {
   }
   await page.goto(base+'/');
   await page.locator('#theme-engineering-feature a[href="/theme-engineering"]').waitFor();
-  const lead=page.locator('.jrv2-lead');
-  const brief=lead.locator('textarea');
-  await brief.fill('Synthetic project QA');
-  await lead.getByRole('button',{name:'I am hiring'}).click();
-  assert.equal(await brief.inputValue(),'');
-  await brief.fill('Synthetic role QA');
-  await lead.getByRole('button',{name:'I have a Shopify project'}).click();
-  assert.equal(await brief.inputValue(),'Synthetic project QA');
-  assert.ok(!(await lead.getByRole('link',{name:'Open email draft'}).getAttribute('href')).includes('Synthetic'));
+  const lead=page.getByRole('form',{name:'Shopify project enquiry'});
+  assert.ok(await lead.getByLabel('What do you need help with?').isVisible());
+  assert.ok((await lead.getByRole('link',{name:'Open email draft'}).getAttribute('href')).startsWith('mailto:'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Homepage overflow '+width);
   assert.deepEqual(errors,[]);
   await page.close();

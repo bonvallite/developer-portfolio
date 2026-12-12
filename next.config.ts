@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/JRV-Resume.pdf', destination: '/resume', permanent: true },
+      { source: '/', has: [{ type: 'query', key: 'intent', value: 'hiring' }], destination: '/experience#hiring-contact', permanent: false },
       // Move the indexed case study to the anonymised route and retain old bookmarks.
       { source: '/cartoncloud-integration', destination: '/carrier-system-integration', permanent: true },
     ];

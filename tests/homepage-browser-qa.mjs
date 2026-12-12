@@ -487,15 +487,11 @@ try {
     assert.equal(await journeyTabs.nth(2).getAttribute('aria-pressed'), 'true');
     assert.equal(await journeyLiveRegions.first().textContent(), 'Build for the real world.');
 
-    await page.getByRole('button', { name: 'I am hiring' }).click();
-    await page.locator('#jrv2-project-brief').fill('Fictional browser QA test only.');
-    const emailHref = await page.getByRole('link', { name: /Open email draft/ }).getAttribute('href');
-    assert.ok(emailHref?.startsWith('mailto:hello@jrvallite.com?'), 'No third-party lead form');
-    // Optional text is intentionally absent from the DOM href so automatic
-    // vendor link-click listeners cannot read a visitor's typed brief there.
-    assert.equal(emailHref?.includes('Fictional%20browser%20QA%20test%20only.'), false,
-      'Visitor-entered brief must not appear in the mailto anchor href');
-    assert.ok(emailHref?.includes('Company%3A'), 'Static role enquiry template remains available');
+    const enquiry = page.getByRole('form', { name: 'Shopify project enquiry' });
+    const emailHref = await enquiry.getByRole('link', { name: 'Open email draft' }).getAttribute('href');
+    assert.equal(emailHref, 'mailto:hello@jrvallite.com?subject=Shopify%20project%20enquiry');
+    assert.equal(await enquiry.locator('textarea[required]').count(), 1);
+    assert.equal(await enquiry.getByRole('button', { name: 'Send project enquiry' }).count(), 1);
 
     if (size.width <= 1340) {
       const menu = page.locator('.jrv2-mobile-menu');
@@ -518,7 +514,7 @@ try {
 
     // Measure the actual field border against its adjacent surface, not
     // just the palette values in source. Retain text/keyboard accessibility.
-    const fieldContrast = await page.locator('#jrv2-project-brief').evaluate(el => {
+    const fieldContrast = await page.locator('#enquiry-message').evaluate(el => {
       const luminance = value => {
         const channels = value.match(/[\d.]+/g).slice(0,3).map(Number).map(x => {
           const n=x/255; return n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4;
@@ -526,11 +522,11 @@ try {
         return channels[0]*0.2126+channels[1]*0.7152+channels[2]*0.0722;
       };
       const border=luminance(getComputedStyle(el).borderTopColor);
-      const surface=luminance(getComputedStyle(el.closest('.jrv2-lead-form')).backgroundColor);
+      const surface=luminance(getComputedStyle(el.closest('.project-enquiry')).backgroundColor);
       return (Math.max(border,surface)+0.05)/(Math.min(border,surface)+0.05);
     });
     assert.ok(fieldContrast>=3,size.name+': contact field border is at least 3:1 against surrounding surface');
-    for (const control of await page.locator('.jrv2-lab-cta,.jrv2-lead-choice,.jrv2-lead-actions .jrv2-cta').all()) {
+    for (const control of await page.locator('.jrv2-lab-cta,.project-enquiry-submit').all()) {
       const geometry=await control.evaluate(el=>{
         const rects=[];
         for(const node of el.childNodes) {
@@ -548,8 +544,6 @@ try {
 
     // Keep user-facing screenshots at their initial interactive state.
     await page.locator('.jrv2-journey-tab').first().click();
-    await page.getByRole('button', { name: 'I have a Shopify project' }).click();
-    await page.locator('#jrv2-project-brief').fill('');
     // The prior interaction checks scroll to the contact section. Reset the
     // viewport before a full-page capture so sticky navigation is rendered at
     // the page top, not superimposed over contact content in the artefact.
@@ -574,7 +568,7 @@ try {
         assert.equal(await page.locator('.service-hero h1').count(), 1, route + ': H1');
         assert.equal(await page.locator('.jrv-quick-dock').count(), 0, route + ': no competing floating CTA');
         const serviceHref = await page.locator('.service-hero .button.primary').getAttribute('href');
-        assert.ok(serviceHref?.startsWith('mailto:hello@jrvallite.com?'), route + ': direct enquiry');
+        assert.equal(serviceHref, '#contact', route + ': local enquiry form');
         assert.ok(await page.locator('#examples .service-card-grid a').count() >= 1, route + ': project evidence');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3), false, route + ': horizontal overflow');
         assert.deepEqual(trackingRequests, [], route + ': no requests after rejection');

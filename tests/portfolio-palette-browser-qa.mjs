@@ -100,7 +100,7 @@ try {
         if (item.primary?.startsWith('.jrv-svc')) {
           assert.equal(await page.locator('.jrv-svc-process li').count(), 3, item.path + ': native process stages');
           assert.equal(await page.locator('.jrv-svc-art-heading,.jrv-svc-art-footer').count(), 0);
-          for (const link of await page.locator('.service-header .button,.service-back,.service-card-grid a,.jrv-svc-contact-routes .button').all()) {
+          for (const link of await page.locator('.service-header .button,.service-back,.service-card-grid a,.project-enquiry-submit').all()) {
             const rect = await link.boundingBox();
             assert.ok(rect && rect.height >= 44, item.path + ': 44px service target');
           }

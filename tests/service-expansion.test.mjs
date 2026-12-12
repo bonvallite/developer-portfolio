@@ -24,8 +24,8 @@ test('shared renderer keeps native keyboard-accessible FAQ and scoped headings',
   }
   assert.match(source, /<details key=\{item\.question\}><summary>\{item\.question\}<\/summary>/);
   assert.match(source, /content\.questions\?\.length/);
-  assert.match(source, /data-jrv-intent="hiring"/);
-  assert.match(source, /data-jrv-intent="project"/);
+  assert.match(source, /<BookCall/);
+  assert.match(source, /<ProjectEnquiryForm/);
   assert.match(source, /application\/ld\+json/);
 });
 test('FAQ has visible keyboard focus and canonical palette tokens', () => {

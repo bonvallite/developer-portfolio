@@ -10,7 +10,9 @@ import CommerceWorkbench from './components/CommerceWorkbench';
 import StorefrontShowcase from './experience/StorefrontShowcase';
 import FeaturedSystemsLab from './components/FeaturedSystemsLab';
 import { storefronts } from './data/storefronts';
-import LeadComposer from './components/LeadComposer';
+import ProjectEnquiryForm from './components/ProjectEnquiryForm';
+import BookCall from './components/BookCall';
+import { getProjectContact } from '../lib/project-contact';
 import GsapHeroMotion from './components/GsapHeroMotion';
 import CampaignCaseStudy from './components/CampaignCaseStudy';
 import HomeClientReviews from './components/HomeClientReviews';
@@ -131,6 +133,7 @@ const schema = JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 export default function Home() {
+  const { booking, delivery, preview } = getProjectContact();
   return <div className="jrv2-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
     <a href="#jrv2-intro" className="jrv2-skip">Skip to main content</a>
@@ -142,7 +145,7 @@ export default function Home() {
           <a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a>
           <Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link>
         </nav>
-        <a href="#contact" className="jrv2-header-cta">Start a conversation <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <BookCall href={booking} className="jrv2-header-cta jrv-booking" />
         <details className="jrv2-mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a><Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link><a href="#contact">Get in touch</a></nav></details>
       </div>
     </header>
@@ -360,7 +363,7 @@ export default function Home() {
 
       <section className="jrv2-contact-section" id="contact" aria-labelledby="jrv2-contact-title"><div className="jrv2-wrap">
         <div className="jrv2-contact-heading"><h2 id="jrv2-contact-title">Your next move</h2><p>From targeted Shopify improvements to bigger commerce systems, start with a practical conversation.</p></div>
-        <LeadComposer />
+        <ProjectEnquiryForm source="homepage" enabled={!!delivery} preview={preview} />
       </div></section>
     </main>
     <footer className="jrv2-footer"><div className="jrv2-wrap">

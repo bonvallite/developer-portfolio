@@ -1,0 +1,32 @@
+.project-enquiry{max-inline-size:780px;padding:clamp(16px,4vw,32px);border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-surface);color:var(--jrv-fg);text-align:start}
+.jrv2-contact-section .project-enquiry{margin-inline:auto}
+.project-enquiry fieldset{display:grid;gap:14px;min-inline-size:0;margin:16px 0 0;padding:0;border:0}
+.project-enquiry-legend{margin-block-end:12px;font-size:1.05rem;font-weight:700}
+.project-enquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project-enquiry label{display:block;margin-block-end:5px;font-weight:650}
+.project-enquiry :is(label span,.project-enquiry-note){color:var(--jrv-muted);font-size:.9rem}
+.project-enquiry :is(input,textarea){display:block;inline-size:100%;min-block-size:44px;padding:10px 12px;border:1px solid var(--jrv-muted);border-radius:5px;background:var(--jrv-bg);color:var(--jrv-fg);font:inherit}
+.project-enquiry textarea{resize:vertical}
+.project-enquiry :is(input,textarea)[aria-invalid=true]{border-color:var(--jrv-ember)}
+.project-enquiry :is(input,textarea,button,a):focus-visible,.project-enquiry [role=status]:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+.project-enquiry a{color:var(--jrv-teal-light);text-decoration:underline;text-underline-offset:3px}
+.project-enquiry-submit{justify-self:start;min-block-size:44px;padding:10px 16px;border:1px solid var(--jrv-ember);border-radius:5px;background:var(--jrv-ember);color:var(--jrv-bg);font:inherit;font-weight:750;cursor:pointer}
+.project-enquiry-submit:disabled,.jrv-booking:disabled{border-color:var(--jrv-border);background:var(--jrv-bg);color:var(--jrv-muted);cursor:default}
+.project-enquiry-note,.project-enquiry-error,.project-enquiry-status{margin:8px 0 0;line-height:1.55}
+.project-enquiry-error{color:var(--jrv-ember-light)}
+.project-enquiry-status{color:var(--jrv-teal-light)}
+.project-enquiry [role=status]:empty{margin:0}
+.service-bottom-cta#contact,#hiring-contact{scroll-margin-block-start:96px}
+@media(max-width:560px){.project-enquiry-fields{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:1340px){
+  .jrv2-header-inner:has(.jrv-booking){position:relative}
+  .jrv2-header-cta.jrv-booking{display:inline-flex;min-inline-size:0;margin-inline-start:auto;white-space:normal;text-align:center}
+  .jrv2-header .jrv2-mobile-menu{position:static;flex:none;margin-inline-start:0}
+  .jrv2-header .jrv2-mobile-menu nav{inset-inline-end:0;max-inline-size:100%}
+}
+@media(max-width:420px){
+  .jrv2-header-cta.jrv-booking{gap:5px;padding-inline:7px;font-size:11px;letter-spacing:0}
+  .jrv2-header-cta.jrv-booking svg{display:none}
+  .jrv2-header-inner:has(.jrv-booking){gap:6px}
+}
