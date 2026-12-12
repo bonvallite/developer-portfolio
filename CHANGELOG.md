@@ -1,3 +1,7 @@
+## 12 December 2026 — Homepage review motion preview
+
+- Animate the lead quote accent, supporting review rules and performance feedback in reading order when the section enters the viewport. Add local replay and retain a complete static view with reduced motion or no JavaScript.
+
 ## 12 December 2026 — Homepage client reviews preview
 
 - Add five dated client review excerpts as readable homepage text. Lead with Alan A’s Shopify recommendation.

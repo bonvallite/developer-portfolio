@@ -383,27 +383,36 @@ try {
   }
   // Homepage story cues replay independently and keep all copy visible.
   for (const width of [390, 1366]) {
-    const context = await browser.newContext({ viewport: { width, height: 768 }, reducedMotion: 'no-preference' });
+    const context = await browser.newContext({ viewport: { width, height: 768 }, hasTouch: width === 390, reducedMotion: 'no-preference' });
     try {
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-      for (const key of ['storefront', 'theme', 'systems', 'approach']) {
+      for (const key of ['storefront', 'theme', 'systems', 'approach', 'reviews']) {
         const story = page.locator('[data-home-story="' + key + '"]');
         const control = story.getByRole('button', { name: /^Replay/ });
         await story.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
         assert.ok((await control.boundingBox()).height >= 44);
         assert.equal(await control.locator('svg[aria-hidden="true"]').count(), 1);
-        await control.focus();
-        await page.keyboard.press('Enter');
+        if (key === 'reviews' && width === 390) {
+          await control.tap();
+        } else {
+          await control.focus();
+          await page.keyboard.press('Enter');
+        }
         await story.and(page.locator('[data-home-story-state="playing"]')).waitFor();
         await page.waitForFunction(key => {
           const cue = document.querySelector('[data-home-story="' + key + '"] [data-home-story-cue]');
           const progress = Number(cue.style.getPropertyValue('--jrv-story-progress'));
           return progress > 0 && progress < 1;
         }, key);
+        if (key === 'reviews') {
+          assert.equal(await story.locator('[data-home-story-cue]').count(), 6);
+          assert.equal(await story.locator('blockquote:visible').count(), 5);
+          assert.equal(await story.locator('.jrv2-reviews-manager li:visible').count(), 5);
+        }
         if (key === 'systems') {
           await page.waitForFunction(() => {
             const packet = document.querySelector('[data-home-story-packet]');
@@ -426,11 +435,16 @@ try {
       await approach.and(page.locator('[data-home-story-state="playing"]')).waitFor();
       assert.equal(await design.getAttribute('aria-pressed'), 'true');
       assert.ok(await approach.getByText('System map').isVisible());
+      const reviews = page.locator('[data-home-story="reviews"]');
+      await reviews.getByRole('button', { name: 'Replay review highlights' }).click();
+      await reviews.and(page.locator('[data-home-story-state="playing"]')).waitFor();
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await approach.getByRole('button', { name: /^Replay/ }).waitFor({ state: 'hidden' });
       assert.equal(await page.locator('.jrv2-home-story-replay:visible').count(), 0);
       assert.ok(await page.locator('[data-home-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
+      assert.equal(await reviews.getAttribute('data-home-story-state'), null);
+      assert.equal(await reviews.locator('blockquote:visible').count(), 5);
       await page.getByRole('button', { name: /03 Engineer/ }).click();
       assert.ok(await approach.getByText('Responsive QA').isVisible());
       assert.equal(await approach.getAttribute('data-home-story-state'), null);
@@ -482,8 +496,10 @@ try {
     assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
     assert.equal(await staticPage.locator('[data-hero-phrase]:visible').count(), 3);
     assert.equal(await staticPage.locator('.jrv2-hero-replay').isVisible(), false);
-    assert.equal(await staticPage.locator('[data-home-story]').count(), 4);
+    assert.equal(await staticPage.locator('[data-home-story]').count(), 5);
     assert.equal(await staticPage.locator('.jrv2-home-story-replay:visible').count(), 0);
+    assert.equal(await staticPage.locator('#testimonials blockquote:visible').count(), 5);
+    assert.equal(await staticPage.locator('#testimonials .jrv2-reviews-manager li:visible').count(), 5);
     assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-theme-map li').count(), 3);
     assert.equal(await staticPage.getByRole('img', { name: /^Conceptual event flow/ }).count(), 1);

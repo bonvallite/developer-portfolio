@@ -327,3 +327,7 @@ See [CAMPAIGN_ANIMATION_SPEC.md](CAMPAIGN_ANIMATION_SPEC.md) for approved visual
 ### 12 December 2026 — Homepage client reviews candidate
 
 Use a prominent Electric Teal accent and a canonical surface for the lead client quote. Keep supporting excerpts and their dates in a responsive grid that stacks in reading order on narrow screens. Use native blockquotes and captions for attribution. Place JR’s reflection on performance reviews and technical contributions below the client quotes. Identify JR as the author of the reflection and use separate reviewer headings with native bulleted lists. The text renders on the server and requires no animation or scripts.
+
+### 12 December 2026 — Homepage review motion candidate
+
+Draw Electric Teal accent rules from the featured quote through the supporting quotes to the performance feedback. Keep text, dates and decorative quote icon in place. Use the shared replay control near the heading, with a static finish for reduced motion and no JavaScript.

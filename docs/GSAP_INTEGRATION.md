@@ -199,3 +199,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Carrier callback comparison preview
 
 `CallbackComparison` uses `StoryMotion` with 400 ms between reached stages. A valid fictional callback reaches the simulated Shopify write. The proposed duplicate guard stops at the event ID check, and the rejected callback stops at signature verification. Unreached stages never contribute a cue. Replay preserves the selected result, while reduced motion presents the same path without playback. The original manual callback walkthrough retains its evidence about repeat events.
+
+## 12 December 2026 — Homepage review motion preview
+
+`HomeClientReviews` uses the shared `StoryMotion` viewport and replay controller. Six decorative rules scale across the featured quote, the four supporting reviews and the performance feedback. Each cue lasts 460 ms, with 160 ms between starts. The native replay button restarts the sequence. Reduced motion interrupts playback and restores the completed accents. The quote text, dates, bullets and headings remain server-rendered and stationary throughout. See [Chrome motion guidance](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md).
