@@ -19,5 +19,14 @@
 .service-bottom-cta#contact,#hiring-contact{scroll-margin-block-start:96px}
 @media(max-width:560px){.project-enquiry-fields{grid-template-columns:minmax(0,1fr)}}
 
-@media(max-width:1340px){.jrv2-header-cta.jrv-booking{display:inline-flex;margin-inline-start:auto}.jrv2-header .jrv2-mobile-menu{margin-inline-start:0}}
-@media(max-width:420px){.jrv2-header-cta.jrv-booking{gap:5px;padding-inline:7px;font-size:11px;letter-spacing:0}.jrv2-header-cta.jrv-booking svg{display:none}.jrv2-header-inner:has(.jrv-booking){gap:6px}}
+@media(max-width:1340px){
+  .jrv2-header-inner:has(.jrv-booking){position:relative}
+  .jrv2-header-cta.jrv-booking{display:inline-flex;min-inline-size:0;margin-inline-start:auto;white-space:normal;text-align:center}
+  .jrv2-header .jrv2-mobile-menu{position:static;flex:none;margin-inline-start:0}
+  .jrv2-header .jrv2-mobile-menu nav{inset-inline-end:0;max-inline-size:100%}
+}
+@media(max-width:420px){
+  .jrv2-header-cta.jrv-booking{gap:5px;padding-inline:7px;font-size:11px;letter-spacing:0}
+  .jrv2-header-cta.jrv-booking svg{display:none}
+  .jrv2-header-inner:has(.jrv-booking){gap:6px}
+}
