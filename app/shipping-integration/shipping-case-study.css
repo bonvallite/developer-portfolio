@@ -56,6 +56,32 @@
 .shipping-story-steps li>span{font-size:29px;color:var(--jrv-ember);font-weight:800;line-height:1}
 .shipping-story-steps h3{margin:0}
 .shipping-story-steps p{font-size:14px;line-height:1.65;margin:10px 0 0}
+/* The outcome and checks are readable throughout the trace. The shared
+   timeline draws only the cue at each visited eligibility check. */
+.shipping-rate-demo{scroll-margin-block-start:5rem;margin-bottom:24px;padding:clamp(14px,3vw,28px);border:1px solid var(--jrv-border);border-radius:16px;background:var(--jrv-surface)}
+.shipping-rate-demo>#shipping-rate-demo-note{margin:8px 0 18px;font-size:14px}
+.shipping-rate-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 16px;margin-bottom:16px}
+.shipping-rate-controls label{grid-column:1/-1;color:var(--jrv-fg);font-size:14px;font-weight:700}
+.shipping-rate-controls select{width:100%;min-width:0;min-height:44px;border:1px solid var(--jrv-muted);border-radius:7px;background:var(--jrv-bg);color:var(--jrv-fg);color-scheme:dark;padding:7px 10px;font:inherit;font-size:14px}
+.shipping-rate-controls select:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+.shipping-rate-cart{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:0}
+.shipping-rate-cart dt,.shipping-rate-outcome dt{color:var(--jrv-muted);font-size:12px}
+.shipping-rate-cart dd,.shipping-rate-outcome dd{margin:0;color:var(--jrv-fg);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.shipping-rate-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.shipping-rate-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shipping-rate-steps li:only-child{grid-column:1/-1}
+.shipping-rate-steps li,.shipping-rate-outcome{padding:14px;min-width:0;background:var(--jrv-bg);border:1px solid var(--jrv-border);border-radius:9px}
+.shipping-rate-steps li[data-story-emphasis],.shipping-rate-outcome{border-color:var(--jrv-ember)}
+.shipping-rate-step-label{display:flex;align-items:center;gap:6px;color:var(--jrv-muted);font-size:12px}
+.shipping-rate-step-label .jrv-project-story-icon{margin:0}
+.shipping-rate-steps h4,.shipping-rate-outcome h4{margin:7px 0 0;color:var(--jrv-fg);font-size:15px;line-height:1.35}
+.shipping-rate-steps p,.shipping-rate-outcome p{margin:6px 0 0;font-size:13px;line-height:1.55}
+.shipping-rate-outcome strong{display:block;margin-top:6px;color:var(--jrv-ember);font-size:clamp(22px,3vw,34px);line-height:1.14;font-variant-numeric:tabular-nums}
+.shipping-rate-outcome dl{display:grid;gap:4px;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--jrv-border)}
+.shipping-rate-outcome dl div{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+@media(max-width:900px){.shipping-rate-layout{grid-template-columns:1fr}}
+@media(max-width:620px){.shipping-rate-controls,.shipping-rate-steps{grid-template-columns:1fr}}
+@media(forced-colors:active){.shipping-rate-controls select:focus-visible{outline-color:Highlight}}
 .shipping-story-scenarios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .shipping-story-scenarios article{border-top:2px solid var(--jrv-teal);background:var(--jrv-surface);padding:23px;border-radius:0 0 13px 13px;min-width:0}
 .shipping-story-scenarios article>svg{color:var(--jrv-ember)}

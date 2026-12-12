@@ -1,3 +1,8 @@
+## 12 December 2026 — Shipping sample-cart trace preview
+
+- Add six fictional carts to the Shipping Integration case study. Follow delivery-zone, cart-type and rate checks to a labelled deciding rule and an illustrative checkout rate or unavailable outcome.
+- Use the shared GSAP replay and reduced-motion pattern for the visited checks. Keep the original architecture, validation matrix and sampled-order evidence.
+
 ## 12 December 2026 — Analytics Lab purchase comparison preview
 
 - Show editable Shopify and GA4 totals on a shared scale. Explain how orders and purchase events can differ and highlight the signed difference as a number and as a share of Shopify orders.

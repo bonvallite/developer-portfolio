@@ -187,3 +187,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Analytics Lab purchase comparison preview
 
 `PurchaseReconciliation` uses the shared `StoryMotion` timeline with 420 ms between the source bars, explanation accent and gap highlight. Both bars use the larger input as their scale maximum and share one GSAP cue. The original Shopify-minus-GA4 calculation and Shopify percentage update directly from the inputs. Replay only runs the decorative cues. Reduced motion reverts the cues, hides replay, and keeps all inputs, definitions and outputs available. See [Chrome motion guidance](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md).
+
+## 12 December 2026 — Shipping sample-cart trace preview
+
+`ShippingRateTrace` computes a local fictional rate or an unavailable outcome from the selected cart. The shared `StoryMotion` timeline plays the visited checks with 400 ms between cues. Unsupported zones end at the zone check. The final cue identifies the deciding rule, with no later checks animated. Selecting a cart updates the result immediately and plays its cues with full motion enabled. Replay retains the selection, and reduced motion leaves the selector and result usable. The default trace is server-rendered. The separate architecture illustration keeps its existing ScrollTrigger controller.
