@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
-  ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  Code2, Layers3, MoveUpRight, ShieldCheck, Sparkles, Workflow,
+  ArrowRight, ArrowUpRight, BriefcaseBusiness, Code2, Compass, Layers3,
+  MoveUpRight, Search, ShieldCheck, ShoppingBag, Sparkles, Workflow,
 } from 'lucide-react';
 import HomeJourney from './components/HomeJourney';
 import HomeStoryMotion from './components/HomeStoryMotion';
@@ -237,10 +237,10 @@ export default function Home() {
             <figure className="jrv2-lab-journey">
               <figcaption>Example customer journey</figcaption>
               <ol className="jrv2-lab-journey-steps">
-                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Discover</strong><p>Editorial homepages and campaigns introduce the range.</p></li>
-                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Explore</strong><p>Collection navigation and delivery guidance help customers find suitable products.</p></li>
-                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Evaluate</strong><p>Product education, variants and responsive controls support a decision.</p></li>
-                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Purchase</strong><p>The cart leads to Shopify-managed checkout in a real implementation.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong><Compass size={19} className="jrv2-home-story-icon" aria-hidden="true"/>Discover</strong><p>Editorial homepages and campaigns introduce the range.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong><Layers3 size={19} className="jrv2-home-story-icon" aria-hidden="true"/>Explore</strong><p>Collection navigation and delivery guidance help customers find suitable products.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong><Search size={19} className="jrv2-home-story-icon" aria-hidden="true"/>Evaluate</strong><p>Product education, variants and responsive controls support a decision.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong><ShoppingBag size={19} className="jrv2-home-story-icon" aria-hidden="true"/>Purchase</strong><p>The cart leads to Shopify-managed checkout in a real implementation.</p></li>
               </ol>
             </figure>
           </HomeStoryMotion>

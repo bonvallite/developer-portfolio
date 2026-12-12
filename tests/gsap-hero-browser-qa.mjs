@@ -364,6 +364,7 @@ try {
         await story.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
         assert.ok((await control.boundingBox()).height >= 44);
+        assert.equal(await control.locator('svg[aria-hidden="true"]').count(), 1);
         await control.focus();
         await page.keyboard.press('Enter');
         await story.and(page.locator('[data-home-story-state="playing"]')).waitFor();
@@ -375,6 +376,8 @@ try {
         await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
         await story.screenshot({ path: dir + '/homepage-story-' + key + '-' + width + '.png' });
       }
+      assert.equal(await page.locator('.jrv2-lab-journey-steps .jrv2-home-story-icon[aria-hidden="true"]').count(), 4);
+      assert.equal(await page.locator('.jrv2-mini-visual-items .jrv2-home-story-icon[aria-hidden="true"]').count(), 3);
       const approach = page.locator('[data-home-story="approach"]');
       const design = page.getByRole('button', { name: /02 Design/ });
       await design.click();

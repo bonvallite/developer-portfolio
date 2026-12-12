@@ -1,7 +1,7 @@
-## 12 December 2026 — Homepage story motion preview
+## 12 December 2026 — Homepage story motion and icons
 
 - Add viewport playback and local replay to the storefront journey, conceptual theme roles, systems event flow and selected project approach activities. Keep the existing labelled diagrams and content visible in the server rendering. Replace the systems loop with a finite signal, and make runtime reduced motion restore static cues.
-- Update the JRV Design System and GSAP integration guide. Extend browser coverage for keyboard replay, static rendering, mobile and desktop, and live motion preference changes. Preview candidate for owner review.
+- Update the JRV Design System and GSAP integration guide. Extend browser coverage for keyboard replay, static rendering, mobile and desktop, and live motion preference changes. The owner approved the homepage preview and requested contextual Lucide icons for the storefront stages, project activities and Replay controls. The final release candidate and validation are recorded on PR #131.
 
 ## 2026-12-11 — Approved campaign animation specification
 

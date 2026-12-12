@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { RotateCcw } from 'lucide-react';
 
 gsap.registerPlugin(useGSAP);
 
@@ -80,6 +81,8 @@ export default function HomeStoryMotion({ story, replayLabel, children, simultan
 
   return <div ref={scope} className="jrv2-home-story" data-home-story={story}>
     {children}
-    <button ref={replay} type="button" className="jrv2-home-story-replay" aria-label={replayLabel} hidden>Replay</button>
+    <button ref={replay} type="button" className="jrv2-home-story-replay" aria-label={replayLabel} hidden>
+      <RotateCcw size={16} aria-hidden="true"/> Replay
+    </button>
   </div>;
 }
