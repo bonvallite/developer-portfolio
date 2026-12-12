@@ -111,6 +111,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+12 December 2026 — Portfolio portrait and availability preview. Place the owner-supplied studio portrait, name and availability together after the primary actions on the homepage and Experience page. Use a fixed-size face crop with the canonical border and reserve its space in the layout. Keep the profile visible in the initial HTML.
+
 12 December 2026 — Project-page motion preview. Reuse the homepage accent and Replay control across the storefront, rewards, analytics, data pipeline, B2B, CartonCloud, communications, theme, Markets, cold-chain shipping and conversion audit case studies. Use Electric Teal for technical cues and Ember for decisions and outcomes where the diagram already distinguishes them. Pair stable Lucide icons with visible labels. Sequential cues follow documented reading order, related responsibilities draw together, and selection-driven diagrams keep the visitor’s current context. The Black Friday storyboard retains its own controller.
 
 

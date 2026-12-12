@@ -16,6 +16,7 @@ import { getProjectContact } from '../lib/project-contact';
 import GsapHeroMotion from './components/GsapHeroMotion';
 import CampaignCaseStudy from './components/CampaignCaseStudy';
 import HomeClientReviews from './components/HomeClientReviews';
+import PortfolioIdentity from './components/PortfolioIdentity';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
 
@@ -166,6 +167,7 @@ export default function Home() {
             </h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, spanning Liquid storefronts, B2B, custom apps and fulfilment automation.</p>
             <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
+            <PortfolioIdentity />
             {/* Choose a visitor goal immediately, without competing lead forms.
                 Project enquiries use the existing consent-safe homepage contact;
                 hiring teams can inspect public experience and case evidence. */}
