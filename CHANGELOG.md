@@ -1,3 +1,8 @@
+## 12 December 2026 — Analytics Lab purchase comparison preview
+
+- Show editable Shopify and GA4 totals on a shared scale. Explain how orders and purchase events can differ and highlight the signed difference as a number and as a share of Shopify orders.
+- Sequence the source bars, explanation accent and gap highlight once on viewport entry. Keep keyboard replay, runtime reduced-motion cancellation and a complete static view.
+
 ## 12 December 2026 — Anonymised project identities
 
 - Describe the premium beef projects as work for a Wagyu and Angus company. Keep the named storefront and its images in the homepage website gallery.

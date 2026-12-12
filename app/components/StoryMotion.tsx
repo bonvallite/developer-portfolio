@@ -13,12 +13,13 @@ type Props = {
   replayLabel: string;
   children: ReactNode;
   simultaneous?: boolean;
+  stepDelay?: number;
   selection?: number | string;
   surface?: 'homepage' | 'project';
 };
 
 /** Animate only the decorative cues in an otherwise complete story. */
-export default function StoryMotion({ story, replayLabel, children, simultaneous, selection, surface = 'homepage' }: Props) {
+export default function StoryMotion({ story, replayLabel, children, simultaneous, stepDelay = 0.19, selection, surface = 'homepage' }: Props) {
   const scope = useRef<HTMLDivElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
   const played = useRef(false);
@@ -45,7 +46,7 @@ export default function StoryMotion({ story, replayLabel, children, simultaneous
         onComplete: () => { panel.setAttribute(state, 'settled'); },
       });
       const packet = panel.querySelector<HTMLElement>('[data-home-story-packet]');
-      const interval = packet ? 0.4 : simultaneous ? 0 : 0.19;
+      const interval = packet ? 0.4 : simultaneous ? 0 : stepDelay;
       timeline.set(cues, { '--jrv-story-progress': 0, immediateRender: false });
       timeline.to(cues, {
         '--jrv-story-progress': 1,
@@ -110,7 +111,7 @@ export default function StoryMotion({ story, replayLabel, children, simultaneous
     });
 
     return () => media.revert();
-  }, { scope, dependencies: [selection, project, simultaneous, state], revertOnUpdate: true });
+  }, { scope, dependencies: [selection, project, simultaneous, stepDelay, state], revertOnUpdate: true });
 
   return <div ref={scope}
     id={project ? 'project-story-' + story : undefined}

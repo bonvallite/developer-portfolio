@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const page = read('app/analytics-lab/page.tsx');
+const comparison = read('app/analytics-lab/PurchaseReconciliation.tsx');
 const studio = read('app/analytics-lab/AnalyticsPipelineStudio.tsx');
 const css = read('app/analytics-lab/analytics-studio.css');
 const archive = read('public/case-studies/ecommerce-analytics/sanitised-python-source-archive.md');
@@ -21,8 +22,9 @@ test('Python lab connects a technical inspector to the existing interactive dash
   assert.match(page, /setView\('funnel'\)/);
   assert.match(page, /setView\('channels'\)/);
   assert.match(page, /getRewardProgress|const funnel=/);
-  assert.match(page, /Shopify orders/);
-  assert.match(page, /GA4 purchases/);
+  assert.match(page, /<PurchaseReconciliation \/>/);
+  assert.match(comparison, /Shopify orders/);
+  assert.match(comparison, /GA4 purchases/);
   assert.match(page, /Download synthetic CSV/);
   assert.match(page, /Compare events, not people/);
   assert.match(page, /not unique-user, time-ordered conversions/);

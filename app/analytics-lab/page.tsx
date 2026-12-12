@@ -5,7 +5,7 @@
  * GA4/GSC source is published separately as a 17-file sanitised archive;
  * the new inspector uses adapted excerpts, never executed in the browser.
  * The redesigned hero and studio are visual-only; existing dashboard maths,
- * CSV download, reconciliation limits, metadata and privacy stay unchanged.
+ * CSV download, reconciliation maths, metadata and privacy stay unchanged.
  * The final enquiry panel uses fixed mailto links and internal navigation only:
  * no form submission, personal message capture or new tracking is introduced.
  */
@@ -18,16 +18,13 @@ import {ArrowLeft,ArrowRight,BarChart3,FileDown,ShieldCheck,Code2,CheckCircle2} 
 import './analytics-lab.css';
 import './analytics-studio.css';
 import AnalyticsPipelineStudio from './AnalyticsPipelineStudio';
+import PurchaseReconciliation from './PurchaseReconciliation';
 
 const funnel=[{name:'Product views',count:12000},{name:'Add to cart',count:1800},{name:'Begin checkout',count:640},{name:'Purchases',count:210}];
 const channels=[{name:'Organic Search',sessions:4000,purchases:80},{name:'Paid Search',sessions:3100,purchases:42},{name:'Direct',sessions:2200,purchases:62},{name:'Email',sessions:700,purchases:26}];
 const format=(n:number)=>new Intl.NumberFormat('en-AU',{maximumFractionDigits:1}).format(n);
 export default function AnalyticsLab(){
  const [view,setView]=useState<'funnel'|'channels'>('funnel');
- const [shopify,setShopify]=useState(240);
- const [ga4,setGa4]=useState(210);
- const gap=shopify-ga4;
- const percent=shopify>0?gap/shopify*100:0;
  const csv='source,sessions,purchases,conversion_rate_percent\n'+channels.map(c=>[c.name,c.sessions,c.purchases,(c.purchases/c.sessions*100).toFixed(2)].join(',')).join('\n')+'\n';
  const download=()=>{const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='jrv-synthetic-acquisition.csv';a.click();URL.revokeObjectURL(url)};
  return <main className="al-page">
@@ -79,7 +76,12 @@ export default function AnalyticsLab(){
     </div>
     <button className="al-download" type="button" onClick={download}><FileDown size={17} aria-hidden="true"/> Download synthetic CSV</button>
    </section>
-   <section className="al-section"><span className="al-kicker">03 / DATA QUALITY</span><h2>Reconcile different purchase counts.</h2><p className="al-muted">Change the fictional counts to explore the reporting gap. GA4 and Shopify may differ because of consent, attribution, timing, event delivery and measurement definitions. This calculator does not diagnose the cause.</p><div className="al-reconcile"><label>Shopify orders <input type="number" min="1" max="100000" value={shopify} onChange={e=>setShopify(Math.max(1,Math.min(100000,Number(e.target.value)||1)))}/></label><label>GA4 purchases <input type="number" min="0" max="100000" value={ga4} onChange={e=>setGa4(Math.max(0,Math.min(100000,Number(e.target.value)||0)))}/></label><div className="al-gap" aria-live="polite"><small>SHOPIFY MINUS GA4</small><strong>{format(gap)}</strong><span>{format(percent)}% of Shopify orders</span></div></div><p className="al-muted">Compare like-for-like date ranges, currencies, purchase event definitions and time zones before interpreting the difference.</p></section>
+   <section id="purchase-reconciliation" className="al-section" aria-labelledby="al-reconciliation-title">
+     <span className="al-kicker">03 / DATA QUALITY</span>
+     <h2 id="al-reconciliation-title">Reconcile different purchase counts.</h2>
+     <p className="al-muted">Edit either fictional total to see the reporting gap change.</p>
+     <PurchaseReconciliation />
+   </section>
    <section className="al-section al-lessons">
      <span className="al-kicker">04 / WHAT THE ENGINEERING ENABLES</span>
      <h2>From extraction to commercial questions.</h2>
