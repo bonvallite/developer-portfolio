@@ -109,7 +109,7 @@ When changing the icon, preserve the approved design, revalidate PNG chunk check
 
 The [Beyond the Code](./app/page.tsx) homepage section introduces my self-reported volunteering with DEVCON, community outreach programmes, and medical missions, alongside running from fun runs to longer-distance events. These are personal interests rather than claimed professional accreditations or measured sporting results.
 
-**Image publication:** All six owner-supplied original photographs have now been added to this repository as EXIF-stripped, optimised JPEGs under [`public/photos/`](./public/photos/) and are presented using Next.js `Image` components. The homepage features the laptop portrait, the About section uses the seated studio portrait, the Experience page shows the working portrait, and the personal section shows two running photos plus the medal. The original uploaded files are retained outside the public repository; no AI-generated substitutes or expiring external-image URLs are used. Source-specific alt text, image dimensions, responsive sizes and lazy loading are included; the homepage hero photo is prioritised.
+**Image publication:** The homepage and Experience page use the owner-supplied studio portrait beside the owner’s name and availability. The EXIF-stripped JPEG is served locally through Next.js Image. Original uploads are retained outside the public repository.
 
 ## Engineering focus
 

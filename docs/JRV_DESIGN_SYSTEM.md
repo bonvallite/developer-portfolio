@@ -111,6 +111,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+12 December 2026 — Portfolio portrait and availability preview. Place the owner-supplied studio portrait, name and availability together after the primary actions on the homepage and Experience page. Use a fixed-size face crop with the canonical border and reserve its space in the layout. Keep the profile visible in the initial HTML.
+
 12 December 2026 — Project-page motion preview. Reuse the homepage accent and Replay control across the storefront, rewards, analytics, data pipeline, B2B, CartonCloud, communications, theme, Markets, cold-chain shipping and conversion audit case studies. Use Electric Teal for technical cues and Ember for decisions and outcomes where the diagram already distinguishes them. Pair stable Lucide icons with visible labels. Sequential cues follow documented reading order, related responsibilities draw together, and selection-driven diagrams keep the visitor’s current context. The Black Friday storyboard retains its own controller.
 
 
@@ -350,4 +352,4 @@ Use Ember for the project enquiry action and a secondary control for the 15-minu
 
 ### 12 December 2026 — Homepage Black Friday result candidate
 
-Place the compact case-study result above Selected engineering projects. Use a static Ember metric with its comparison period and store-wide basis adjacent, a short description of JR’s contribution to the team campaign, and a Teal case-study link. Stack the result and explanation on mobile and use the same figure in the full case study.
+Place the compact case-study result above Selected engineering projects. Use a static Ember metric in the heading with the store-wide comparison adjacent, one sentence on how the team ran the campaign, and a Teal case-study link. Stack the result and explanation on mobile. Round the headline from the shared figure and retain its decimal precision in the full case study. Use bounded fluid type to keep the result readable at small sizes and when zoomed. [Modern Web Guidance on responsive design](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/css/responsive-design.md)

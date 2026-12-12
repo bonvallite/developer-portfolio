@@ -1,6 +1,10 @@
 ## 12 December 2026 — Homepage Black Friday result preview
 
-- Put the record November result above Selected engineering projects. Pair the shared sales figure with its October comparison, a short description of JR’s contribution and a link to the case study.
+- Headline the homepage proof point with +227% sales in November. Identify the store-wide October comparison, summarise the single-range Black Friday launch and link to the case study with the precise +227.4% figure.
+
+## 12 December 2026 — Portfolio portrait and availability preview
+
+- Show the owner’s studio portrait and Australian-hours availability on the homepage and Experience page. The portrait uses one shared responsive crop and is served from the portfolio.
 
 ## 12 December 2026 — Web3Forms delivery correction
 

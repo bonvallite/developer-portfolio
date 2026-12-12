@@ -16,6 +16,7 @@ import { getProjectContact } from '../lib/project-contact';
 import GsapHeroMotion from './components/GsapHeroMotion';
 import CampaignCaseStudy, { novemberSalesGrowth } from './components/CampaignCaseStudy';
 import HomeClientReviews from './components/HomeClientReviews';
+import PortfolioIdentity from './components/PortfolioIdentity';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
 
@@ -166,6 +167,7 @@ export default function Home() {
             </h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, spanning Liquid storefronts, B2B, custom apps and fulfilment automation.</p>
             <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
+            <PortfolioIdentity />
             {/* Choose a visitor goal immediately, without competing lead forms.
                 Project enquiries use the existing consent-safe homepage contact;
                 hiring teams can inspect public experience and case evidence. */}
@@ -191,15 +193,15 @@ export default function Home() {
 
       <div className="jrv2-capability-strip" aria-label="Core skills and technologies"><div className="jrv2-wrap"><span>Shopify & Liquid</span><span>JavaScript</span><span>API engineering</span><span>B2B commerce</span><span>Technical SEO</span><span>Conversion optimisation</span></div></div>
 
-      {/* Surface the shared report figure early with its store-wide comparison and team context. */}
+      {/* Round only the homepage headline. Keep the store-wide comparison and the link to full evidence alongside it. */}
       <section className="jrv2-campaign-proof" id="black-friday-result" aria-labelledby="jrv2-campaign-proof-title">
         <div className="jrv2-wrap jrv2-campaign-proof-inner">
           <div>
-            <h2 id="jrv2-campaign-proof-title">Black Friday in a record November</h2>
-            <p className="jrv2-campaign-proof-result"><strong>{novemberSalesGrowth}</strong> <span>Store-wide Shopify sales in November 2026 vs October</span></p>
+            <h2 id="jrv2-campaign-proof-title"><span>+{Math.round(novemberSalesGrowth)}%</span> sales in November</h2>
+            <p>Store-wide Shopify sales, November 2026 vs October 2026.</p>
           </div>
           <div>
-            <p>I supported Shopify storefront execution and collection merchandising for a team campaign focused on one product range.</p>
+            <p>For Black Friday, we focused on one premium range and launched a curated Shopify collection with campaign pricing applied automatically.</p>
             <Link href="/projects/black-friday-case-study" className="jrv2-campaign-proof-link">Read the Black Friday case study <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
