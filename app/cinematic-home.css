@@ -1003,3 +1003,21 @@
   .jrv2-campaign-stage-button:focus-visible { outline-color: Highlight; }
   .jrv2-campaign-calendar-day[data-calendar-active] { outline-color: Highlight; }
 }
+
+/* Homepage story playback follows the meaning of each diagram. The accent
+   marks are decorative and display their complete state on first paint. */
+.jrv2-home-story{min-width:0;align-self:center}
+.jrv2-home-story-replay{display:flex;align-items:center;gap:7px;width:fit-content;min-block-size:44px;min-inline-size:44px;margin:12px 0 0 auto;padding:8px 14px;border:1px solid var(--jrv-muted);border-radius:6px;background:var(--jrv-bg);color:var(--jrv-fg);font:inherit;font-size:.875rem;font-weight:650;cursor:pointer}
+.jrv2-home-story-replay[hidden]{display:flex;visibility:hidden}
+.jrv2-home-story-replay:hover{border-color:var(--jrv-teal);color:var(--jrv-teal-light)}
+.jrv2-home-story-replay:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+/* Icons reinforce the adjacent text and stay fixed while the accent draws. */
+.jrv2-lab-journey-steps strong,.jrv2-mini-visual-items li{display:flex;align-items:center;gap:9px}
+.jrv2-home-story-icon{color:var(--jrv-teal);flex:none}
+.jrv2-lab-journey-steps li:last-child .jrv2-home-story-icon{color:var(--jrv-ember)}
+.jrv2-home-story-cue{position:absolute;display:block;inset-block-start:0;inset-inline-start:0;width:min(24%,5rem);height:2px;background:var(--jrv-teal);transform:scaleX(var(--jrv-story-progress,1));transform-origin:left;pointer-events:none}
+.jrv2-lab-journey-steps li,.jrv2-theme-map-steps li,.jrv2-mini-visual-items li{position:relative}
+.jrv2-lab-journey-steps li:last-child .jrv2-home-story-cue{background:var(--jrv-ember)}
+.jrv2-theme-map-steps li{border-block-start-color:var(--jrv-border)}
+.jrv2-theme-map-steps .jrv2-home-story-cue{width:100%}
+@media(forced-colors:active){.jrv2-home-story-replay:focus-visible{outline-color:Highlight}.jrv2-home-story-cue{background:Highlight;forced-color-adjust:none}}

@@ -187,7 +187,7 @@ test('homepage studio and approach preserve real interactions without fake windo
   assert.match(studio, /Local logic, fictional data/);
   assert.match(studio, /Interactive concept, not a live store/);
   assert.match(journey, /<figure className="jrv2-journey-visual">/);
-  assert.match(journey, /active\.labels\.map\(label => <li key=\{label\}>\{label\}<\/li>\)/);
+  assert.match(journey, /active\.activities\.map\(\(\[label, Icon\]\) => <li key=\{label\}>/);
   assert.doesNotMatch(studioCss, /transition:\s*(?:width|height)\b/);
   assert.doesNotMatch(studioCss.replace(/--[\w-]+:\s*#[0-9a-f]+\s*;/gi, ''), /#[0-9a-f]{3,8}\b/i);
 });

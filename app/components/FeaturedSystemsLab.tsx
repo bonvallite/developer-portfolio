@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Cloud, Database, ShieldCheck, ShoppingBag, Truck, Workflow } from 'lucide-react';
+import HomeStoryMotion from './HomeStoryMotion';
 import './featured-systems-lab.css';
 
 /**
@@ -44,43 +45,46 @@ export default function FeaturedSystemsLab() {
               Fictional demonstration data. No customer records, secrets or live provider calls.
             </p>
           </div>
-          <div className="jrv2-flagship-visual" role="img"
-            aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to CartonCloud, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
-            <div className="jrv2-flagship-windowbar">
-              <span className="jrv2-flagship-dots" aria-hidden="true"><i/><i/><i/></span>
-              <strong>JRV / SYSTEMS ARCHITECTURE</strong><small>SIMULATED</small>
-            </div>
-            <div className="jrv2-flagship-diagram">
-              <div className="jrv2-flagship-flow">
-                <div className="jrv2-flagship-node">
-                  <ShoppingBag size={24} aria-hidden="true"/><strong>Shopify</strong>
-                  <small>Order + fulfilment events</small>
+          {/* Keep replay outside the labelled architecture image. */}
+          <HomeStoryMotion story="systems" replayLabel="Replay systems event flow">
+            <div className="jrv2-flagship-visual" role="img"
+              aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to CartonCloud, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
+              <div className="jrv2-flagship-windowbar">
+                <span className="jrv2-flagship-dots" aria-hidden="true"><i/><i/><i/></span>
+                <strong>JRV / SYSTEMS ARCHITECTURE</strong><small>SIMULATED</small>
+              </div>
+              <div className="jrv2-flagship-diagram">
+                <div className="jrv2-flagship-flow">
+                  <div className="jrv2-flagship-node"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
+                    <ShoppingBag size={24} aria-hidden="true"/><strong>Shopify</strong>
+                    <small>Order + fulfilment events</small>
+                  </div>
+                  <div className="jrv2-flagship-wire"><span>WEBHOOK</span><i data-home-story-cue aria-hidden="true"/></div>
+                  <div className="jrv2-flagship-node jrv2-flagship-node-core"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
+                    <Cloud size={27} aria-hidden="true"/><strong>Cloudflare Worker</strong>
+                    <small>Custom app backend</small>
+                    <span className="jrv2-flagship-node-kv"><Database size={13} aria-hidden="true"/> KV · OAuth</span>
+                  </div>
+                  <div className="jrv2-flagship-wire"><span>REST</span><i data-home-story-cue aria-hidden="true"/></div>
+                  <div className="jrv2-flagship-node"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
+                    <Truck size={24} aria-hidden="true"/><strong>CartonCloud</strong>
+                    <small>Carrier + tracking updates</small>
+                  </div>
                 </div>
-                <div className="jrv2-flagship-wire"><span>WEBHOOK</span><i/></div>
-                <div className="jrv2-flagship-node jrv2-flagship-node-core">
-                  <Cloud size={27} aria-hidden="true"/><strong>Cloudflare Worker</strong>
-                  <small>Custom app backend</small>
-                  <span className="jrv2-flagship-node-kv"><Database size={13} aria-hidden="true"/> KV · OAuth</span>
+                <div className="jrv2-flagship-return"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
+                  <Workflow size={18} aria-hidden="true"/>
+                  <span>Tracking callback → Worker → Shopify Admin API → tracking, events &amp; order metafields</span>
                 </div>
-                <div className="jrv2-flagship-wire"><span>REST</span><i/></div>
-                <div className="jrv2-flagship-node">
-                  <Truck size={24} aria-hidden="true"/><strong>CartonCloud</strong>
-                  <small>Carrier + tracking updates</small>
+                <div className="jrv2-flagship-notify"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
+                  <span className="jrv2-flagship-dot" aria-hidden="true"/>
+                  SHOPIFY NATIVE NOTIFICATION MAY BE REQUESTED
                 </div>
               </div>
-              <div className="jrv2-flagship-return">
-                <Workflow size={18} aria-hidden="true"/>
-                <span>Tracking callback → Worker → Shopify Admin API → tracking, events &amp; order metafields</span>
-              </div>
-              <div className="jrv2-flagship-notify">
-                <span className="jrv2-flagship-dot" aria-hidden="true"/>
-                SHOPIFY NATIVE NOTIFICATION MAY BE REQUESTED
+              <div className="jrv2-flagship-windowfoot">
+                <span>AUTHENTICATED API WRITE-BACK</span><span>PUBLIC-SAFE DEMO</span>
               </div>
             </div>
-            <div className="jrv2-flagship-windowfoot">
-              <span>AUTHENTICATED API WRITE-BACK</span><span>PUBLIC-SAFE DEMO</span>
-            </div>
-          </div>
+          </HomeStoryMotion>
         </div>
       </div>
     </section>
