@@ -211,3 +211,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Data Extraction Automation coverage preview
 
 `ExtractionCoverage` uses the shared `StoryMotion` viewport, selection and replay controller. The three GA4 page cues, three Search Console date cues and manifest cue start 250 ms apart. The simulated missing window receives an Ember accent, while the later returned window remains in the trace. Toggling the checkbox updates coverage immediately and replay preserves that selection. Reduced motion restores the static cues and the default partial handover is server-rendered. This fixture makes no provider requests.
+
+## 12 December 2026 — Eve Curls market change preview
+
+`MarketPreview` owns the current and previous markets. `MarketChangeMotion` loads Flip after the first switch for visitors with full motion enabled. It measures each highlight in the previous column and restores the current layout before painting. Changed values move their highlights over 500 ms with a 90 ms stagger. Replay measures the same comparison at the current viewport width and keeps the selected market. A shared currency has no moving highlight. Reduced-motion changes finish active transforms, hide replay and keep the comparison available. All catalogue, price, and checkout values remain fictional.

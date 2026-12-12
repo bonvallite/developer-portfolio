@@ -3,6 +3,7 @@
 // customer information, currency rates, or private Shopify catalogues.
 import { useState } from 'react';
 import { ArrowUpRight, Globe2, Languages, Coins, PackageSearch, PanelsTopLeft, BadgePercent, CreditCard } from 'lucide-react';
+import MarketChangeMotion from './MarketChangeMotion';
 
 type MarketCode = 'gb' | 'ch' | 'nl' | 'it' | 'fr' | 'es';
 type Market = {
@@ -46,19 +47,29 @@ const exampleDiscountedPrice = (price: number, percent: number) =>
   Math.round(price * (100 - percent)) / 100;
 
 export default function MarketPreview() {
-  const [selected, setSelected] = useState<MarketCode>('gb');
+  const [{ selected, previous }, setSelection] = useState<{ selected: MarketCode; previous: MarketCode | null }>({ selected:'gb', previous:null });
   const market = markets.find(m => m.code === selected) ?? markets[0];
+  const previousMarket = markets.find(m => m.code === previous);
+  const selectMarket = (next: MarketCode) => setSelection(current =>
+    current.selected === next ? current : { selected:next, previous:current.selected });
   return <div className="markets-demo">
     <div className="markets-demo-toolbar">
       <div><span className="overline">INTERACTIVE / FICTITIOUS STOREFRONT</span><h3>Change market. See the entire experience adapt.</h3></div>
       <div className="markets-market-control"><label htmlFor="market-country">Preview a market</label>
-      <select id="market-country" value={selected} onChange={e=>setSelected(e.target.value as MarketCode)}>
+      <select id="market-country" value={selected} onChange={e=>selectMarket(e.target.value as MarketCode)}>
         {markets.map(m=><option value={m.code} key={m.code}>{m.flag} {m.country}</option>)}
       </select></div>
     </div>
     <div className="markets-selector" role="group" aria-label="Choose a sample regional market">
-      {markets.map(m=><button type="button" aria-pressed={selected===m.code} className={selected===m.code?'is-active':''} onClick={()=>setSelected(m.code)} key={m.code}><span aria-hidden="true">{m.flag}</span>{m.country}</button>)}
+      {markets.map(m=><button type="button" aria-pressed={selected===m.code} className={selected===m.code?'is-active':''} onClick={()=>selectMarket(m.code)} key={m.code}><span aria-hidden="true">{m.flag}</span>{m.country}</button>)}
     </div>
+    {previousMarket && (
+      <MarketChangeMotion previousMarket={previousMarket.country} currentMarket={market.country} fields={[
+        { label:'Catalogue', previous:previousMarket.catalogue, current:market.catalogue },
+        { label:'Currency', previous:previousMarket.currency, current:market.currency },
+        { label:'Checkout label', previous:previousMarket.checkoutLabel, current:market.checkoutLabel },
+      ]} />
+    )}
     <div className="markets-preview-layout">
       <section className="markets-browser" aria-label={'Fictional storefront preview for '+market.country}>
         <div className="markets-browser-bar"><span className="markets-browser-dots" aria-hidden="true">● ● ●</span><span title="Example address, not a live website">{market.route}</span><Globe2 size={17}/></div>

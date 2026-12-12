@@ -1,3 +1,8 @@
+## 12 December 2026 — Eve Curls market change preview
+
+- Compare the previous and current market’s catalogue, currency and checkout label when a visitor switches markets. Show when two markets share the same currency.
+- Use GSAP Flip to move the highlight to each changed value. Replay preserves the current market, and reduced motion shows the comparison immediately.
+
 ## 12 December 2026 — Data Extraction Automation coverage preview
 
 - Trace fictional GA4 row offsets and Search Console date windows into a handover manifest that flags a missing chunk and identifies the range to retry.
