@@ -3,7 +3,7 @@
  * 23 Nov 2026: Published customer-communication teaching demo (PR #100).
  * The inspected Worker calculates ETA on orders/create and writes typed
  * custom.* order METAFIELDS through the app-authorised Admin GraphQL API.
- * Fulfilment and CartonCloud tracking arrive later through a separate path.
+ * Fulfilment and carrier system tracking arrive later through a separate path.
  * The five-minute delay is merchant-reported store configuration; the merchant
  * clarifies Shopify sends email when present and falls back to SMS only when
  * no email address is available but a mobile number is. Do not model SMS as

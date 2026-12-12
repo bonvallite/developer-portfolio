@@ -156,7 +156,7 @@ test('four flagship engineering project styles retain the same JRV brand family'
   const projects = [
     'app/projects/spend-and-save/spend-save-visual.css',
     'app/analytics-lab/analytics-studio.css',
-    'app/cartoncloud-integration/cartoncloud-showcase.css',
+    'app/carrier-system-integration/carrier-system-showcase.css',
     'app/b2b-modernisation/b2b-showcase.css',
   ];
   for (const path of projects) {

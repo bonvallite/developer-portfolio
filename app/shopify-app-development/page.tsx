@@ -74,9 +74,9 @@ const content: ServiceContent = {
   "evidence": [
     {"title":"Commerce integration engineering lab","description":"Explore original demonstrations of event-driven architecture and operational integration patterns.","href":"/projects/commerce-integration-engineering"},
     {
-      "title": "Shopify–CartonCloud integration",
+      "title": "Shopify-to-carrier integration",
       "description": "Case study documenting a custom delivery application, serverless Worker, and fulfilment tracking integration.",
-      "href": "/cartoncloud-integration"
+      "href": "/carrier-system-integration"
     },
     {
       "title": "Delivery calculator demonstration",

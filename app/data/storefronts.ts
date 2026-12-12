@@ -29,7 +29,7 @@ export const storefronts: ReadonlyArray<StorefrontReference> = [
   ['Tronus Footwear', 'https://tronusfootwear.com/'],
 ];
 
-// Peter Augustus also has a dedicated custom-homepage review on /experience.
+// The premium beef homepage review on /experience is anonymised.
 // Its other ten references remain in the existing secondary gallery there.
 // The homepage includes all eleven so none is missing from the portfolio.
 export const secondaryStorefronts = storefronts.slice(1);

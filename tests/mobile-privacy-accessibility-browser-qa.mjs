@@ -138,7 +138,7 @@ try {
     assert.deepEqual(optionalRequests, [], size.name + ': no optional trackers across the hiring route');
     // The long-case-study project dock remains available while reading but
     // hides when the footer is reached, so no contact overlay blocks settings.
-    await page.goto(base + '/cartoncloud-integration', { waitUntil: 'domcontentloaded' });
+    await page.goto(base + '/carrier-system-integration', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => window.scrollTo(0, 1400));
     await page.locator('.jrv-quick-dock').waitFor({ state: 'visible' });
     await page.locator('.jrv-consent-settings').scrollIntoViewIfNeeded();

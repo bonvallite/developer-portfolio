@@ -22,7 +22,7 @@ const localStages = [
 
 const carrierStages = [
   { title: 'Preserve existing shipping path', detail: 'Keep the existing carrier integration for eligible orders.' },
-  { title: 'CartonCloud consignment', detail: 'Submit eligible fulfilment to the logistics provider.' },
+  { title: 'Carrier system consignment', detail: 'Submit eligible fulfilment to the logistics provider.' },
   { title: 'Receive carrier events', detail: 'Map tracking and delivery events to Shopify.' },
   { title: 'Shopify status and estimates', detail: 'Update order status and delivery estimates.' },
 ];

@@ -34,7 +34,7 @@ The published v1.15 release extends the foundation with **four existing diagrams
 | --- | --- | --- |
 | `/shipping-integration` | Three responsibility cards -> rate-decision arrows -> customer-facing outcome, once on scroll, plus a **Replay the rate decision** button | Explains how subscription, delivery-zone and Shopify checkout rules contribute to one final charge; it is not a live rate calculation |
 | `/projects/commerce-integration-engineering` | Selected network node, event rail and inspector whenever a step changes, plus optional **Play flow / Pause flow** | Follows one of three fictional order/fulfilment/tracking paths and identifies which boundary is active |
-| `/cartoncloud-integration` | Selected trace step and inspector, plus optional **Play trace / Pause trace** | A rejected signature or failed Shopify write explicitly stops progression; never plays through an invented success |
+| `/carrier-system-integration` | Selected trace step and inspector, plus optional **Play trace / Pause trace** | A rejected signature or failed Shopify write explicitly stops progression; never plays through an invented success |
 | `/projects/spend-and-save` | The manually selected configuration/storefront/Flow/confirmation layer and its explanatory code | Shows which subsystem owns the responsibility; does not change subtotal, rewards, committed edits or notifications |
 
 ### Source ownership and cleanup
@@ -121,7 +121,7 @@ Two page-local `LocalDeliveryMotion.tsx` client wrappers enhance the existing se
 
 Use the existing `gsap@3.15.1` and `@gsap/react@2.1.2` pins. `useGSAP`, `gsap.matchMedia()`, `revertOnUpdate` and cleanup of the local marker, preference listener and playback timer isolate motion from all other case studies. The static figures and semantic lists remain available without client JavaScript; controls are initially disabled until hydration. Reduced-motion visitors retain manual selection and state feedback without transforms or playback; a preference change stops playback and does not restart it automatically. No new plugin, scroll hijack, content hiding or dependencies. Official reference: [GSAP React](https://github.com/greensock/react), [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/).
 
-Source and browser coverage is added to the existing CartonCloud suites. Exact-head CI, responsive rendering, keyboard, runtime preference cancellation, failure paths and transform cleanup remain acceptance checks. Previous PR #127 run 48676557767 failed on two stale documentation assertions, and run 48676557863 reported Hallmark static 621 FAIL / 368 REFLEX / 23 WARN and rendered 1 FAIL / 11 REFLEX / 4 WARN. Those diagnostics apply to the earlier candidate, not this revision. No audit waiver or production release.
+Source and browser coverage is added to the existing carrier system suites. Exact-head CI, responsive rendering, keyboard, runtime preference cancellation, failure paths and transform cleanup remain acceptance checks. Previous PR #127 run 48676557767 failed on two stale documentation assertions, and run 48676557863 reported Hallmark static 621 FAIL / 368 REFLEX / 23 WARN and rendered 1 FAIL / 11 REFLEX / 4 WARN. Those diagnostics apply to the earlier candidate, not this revision. No audit waiver or production release.
 
 ### 11 December 2026 — Local Delivery rendered QA follow-up
 

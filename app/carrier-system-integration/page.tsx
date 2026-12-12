@@ -4,22 +4,22 @@ import Link from 'next/link';
 import CaseStudyContext from '../components/CaseStudyContext';
 import IntegrationLab from './IntegrationLab';
 import LocalDeliveryArchitecture from './LocalDeliveryArchitecture';
-import './cartoncloud-showcase.css';
+import './carrier-system-showcase.css';
 import type { Metadata } from 'next';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock3,
   Cloud, Database, GitBranch, ShieldCheck, Truck, Workflow, AlertTriangle
 } from 'lucide-react';
 
-// 21 Nov crawl: keep CartonCloud, Shopify and delivery-app intent within
+// 21 Nov crawl: keep carrier system, Shopify and delivery-app intent within
 // the rendered title budget, and describe integration scope without promising
 // complete order sync or measured delivery accuracy. The December follow-up
 // describes local-delivery orchestration without exposing private configuration.
 // The in-page link exposes the follow-up directly while retaining the original studio.
 export const metadata: Metadata = {
-  title: 'Shopify CartonCloud Integration & Delivery App',
-  description: 'Explore a Shopify and CartonCloud API integration using Cloudflare Workers for fulfilment, tracking and delivery estimates, with validation limits.',
-  alternates: { canonical: '/cartoncloud-integration' },
+  title: 'Shopify Carrier System Integration & Delivery App',
+  description: 'Explore a Shopify carrier system integration using a Cloudflare Worker app, APIs, webhooks and a database for fulfilment and tracking updates.',
+  alternates: { canonical: '/carrier-system-integration' },
 };
 
 // 21 Nov 2026: separate app and API-integration work remains explicit in the
@@ -36,10 +36,17 @@ const engineering = [
 const checks = [
   { label: '21 October 2026', title: 'Shopify API requests observed', description: 'The supplied app log screenshot shows four successful GET requests for fulfilment-order resources. This confirms those requests were accepted, not that a full delivery update succeeded.' },
   { label: 'August 2026', title: 'Order-level integration testing', description: 'Previous tests exercised tracking and fulfilment paths, and a manual retry wrote a delivery-date metafield on a test order. This is not proof of complete automatic coverage.' },
-  { label: 'Open verification', title: 'End-to-end delivery-date reliability', description: 'A fresh audit of CartonCloud events, Shopify writes, error logs, failed retries and a representative order sample is needed before asserting every order is correctly synchronised.' },
+  { label: 'Open verification', title: 'End-to-end delivery-date reliability', description: 'A fresh audit of carrier system events, Shopify writes, error logs, failed retries and a representative order sample is needed before asserting every order is correctly synchronised.' },
 ];
 
-export default function CartonCloudIntegrationCaseStudy() {
+// Preview builds point to their own copy of the anonymised write-up.
+const documentationRef = process.env.VERCEL_ENV === 'preview'
+  ? process.env.VERCEL_GIT_COMMIT_SHA || 'main'
+  : 'main';
+const documentationHref = 'https://github.com/bonvallite/developer-portfolio/blob/' +
+  documentationRef + '/CARRIER_SYSTEM_INTEGRATION.md';
+
+export default function CarrierSystemIntegrationCaseStudy() {
   return (
     <main className="cc-page">
       <header className="header container">
@@ -48,18 +55,18 @@ export default function CartonCloudIntegrationCaseStudy() {
       </header>
       <section className="hero container" style={{paddingBottom:70}}>
         <Link href="/#work" className="inline-flex items-center gap-2 text-sm cc-back-link"><ArrowLeft size={16}/> Back to selected work</Link>
-        <div className="eyebrow mt-12"><span className="spark"/> CUSTOM APP / SHOPIFY + CARTONCLOUD</div>
+        <div className="eyebrow mt-12"><span className="spark"/> CUSTOM APP / SHOPIFY + CARRIER SYSTEM</div>
         <h1>I built the app.<br/><em>I built the integration.</em></h1>
         <div className="hero-bottom">
-          <p>I designed and developed both the custom Cloudflare Worker delivery app and the Shopify–CartonCloud API integration. Together, they coordinate Shopify fulfilment information, logistics consignments, tracking events and estimated delivery-date updates.</p>
-          <a href="https://github.com/bonvallite/developer-portfolio/blob/main/CARTONCLOUD_INTEGRATION.md" className="button secondary" target="_blank" rel="noopener noreferrer">Technical write-up <ArrowUpRight size={17}/></a>
+          <p>I designed and developed both the custom Cloudflare Worker delivery app and the Shopify-to-carrier API integration. The app coordinates Shopify and carrier system APIs, receives tracking webhooks and writes fulfilment and estimated delivery updates to Shopify. Workers KV stores authentication state for the integration.</p>
+          <a href={documentationHref} className="button secondary" target="_blank" rel="noopener noreferrer">Technical write-up <ArrowUpRight size={17}/></a>
         </div>
         <div className="hero-tags"><span>SHOPIFY APIS</span><span>CLOUDFLARE WORKERS</span><span>REST / WEBHOOKS</span><span>OAUTH SCOPES</span><span>ORDER METAFIELDS</span><span>CUSTOM APP DEVELOPMENT</span></div>
       </section>
 
       <section className="section container cc-challenges" style={{paddingTop:35}}>
         <div className="section-head"><div><span className="overline">01 / THE PROBLEM</span><h2>Two platforms. One customer expectation<span className="dot">.</span></h2></div></div>
-        <p className="text-[#acafb8] text-base leading-8 max-w-4xl">Shopify records the order and communicates with customers; CartonCloud manages the physical consignment lifecycle. Without a dependable bridge, shipment movement, tracking state and estimated delivery dates can become fragmented. Manual checking introduces delays and makes a consistent customer-facing delivery experience harder to maintain.</p>
+        <p className="text-[#acafb8] text-base leading-8 max-w-4xl">Shopify records the order and communicates with customers; the carrier system manages the physical consignment lifecycle. Without a dependable bridge, shipment movement, tracking state and estimated delivery dates can become fragmented. Manual checking introduces delays and makes a consistent customer-facing delivery experience harder to maintain.</p>
         <div className="grid md:grid-cols-3 gap-4 mt-10">
           <article className="border border-[#3d3931] bg-[#171a1f] p-7"><span className="overline">CHALLENGE 01</span><h3 className="text-xl mt-3">Disconnected records</h3><p className="text-[#aeb0b8] leading-7 text-sm mt-2">Fulfilment and consignment data sit in different systems, each with its own identifiers and event vocabulary.</p></article>
           <article className="border border-[#3d3931] bg-[#171a1f] p-7"><span className="overline">CHALLENGE 02</span><h3 className="text-xl mt-3">Changing ETAs</h3><p className="text-[#aeb0b8] leading-7 text-sm mt-2">Delivery estimates and tracking milestones need structured, recoverable updates at the order level.</p></article>
@@ -71,8 +78,8 @@ export default function CartonCloudIntegrationCaseStudy() {
         <div className="section container">
           <span className="overline">02 / WHAT I BUILT</span>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mt-5 mb-4">The app. The integration. The delivery data.</h2>
-          <p className="max-w-3xl text-[#aeb0b8] leading-8 mb-10">Two distinct development contributions working as one system. The app orchestrates the operations; the custom integration handles communication and data mapping between Shopify and CartonCloud.</p>
-          <StoryMotion surface="project" story="cartoncloud-contributions" replayLabel="Replay application and integration roles" simultaneous>
+          <p className="max-w-3xl text-[#aeb0b8] leading-8 mb-10">Two distinct development contributions working as one system. The app orchestrates the operations; the custom integration handles communication and data mapping between Shopify and the carrier system.</p>
+          <StoryMotion surface="project" story="carrier-system-contributions" replayLabel="Replay application and integration roles" simultaneous>
             <div className="cc-contributions" aria-label="The two development contributions">
               <article className="jrv-project-story-step"><ProjectStoryCue/>
                 <div className="cc-contribution-index"><span>01 / SERVERLESS APPLICATION</span><Cloud size={28} aria-hidden="true"/></div>
@@ -84,7 +91,7 @@ export default function CartonCloudIntegrationCaseStudy() {
               <article className="jrv-project-story-step"><ProjectStoryCue/>
                 <div className="cc-contribution-index"><span>02 / API INTEGRATION</span><Truck size={28} aria-hidden="true"/></div>
                 <h3>I built the integration paths.</h3>
-                <p>The Shopify–CartonCloud connection maps authorised fulfilment context to consignments and translates logistics updates into Shopify-facing data.</p>
+                <p>The Shopify-to-carrier connection maps authorised fulfilment context to consignments and translates logistics updates into Shopify-facing data.</p>
                 <div className="cc-contribution-terms"><span>REST + webhooks</span><span>Event mapping</span><span>Order metafields</span></div>
                 <p className="cc-contribution-boundary">Verified API reads are not proof of universal tracking or delivery-date synchronisation.</p>
               </article>
@@ -146,7 +153,7 @@ export default function CartonCloudIntegrationCaseStudy() {
           <span className="overline">06 / RESULT & LEARNINGS</span>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mt-5 mb-6">A maintainable integration pattern.</h2>
           <div className="grid md:grid-cols-2 gap-10">
-            <div><h3 className="text-2xl mb-4">What I delivered</h3><p className="text-[#afb1b9] leading-8">Both a custom serverless delivery app and the Shopify–CartonCloud integration it operates, including order/fulfilment lookups, tracking-state handling and delivery-date update paths. This reduced the need to treat the two platforms as isolated sources when investigating orders. No quantified time saving is claimed.</p></div>
+            <div><h3 className="text-2xl mb-4">What I delivered</h3><p className="text-[#afb1b9] leading-8">Both a custom serverless delivery app and the Shopify-to-carrier integration it operates, including order/fulfilment lookups, tracking-state handling and delivery-date update paths. This reduced the need to treat the two platforms as isolated sources when investigating orders. No quantified time saving is claimed.</p></div>
             <div><h3 className="text-2xl mb-4">What reliable operation still demands</h3><p className="text-[#afb1b9] leading-8">Permission validation, durable idempotency, bounded retries, observable write failures and sampling across dispatch, transit and delivered orders. The project is described as implemented and tested in part; current full-production synchronisation has not been freshly verified.</p></div>
           </div>
           {/* Two direct next steps after the systems story. Mailto opens the
@@ -162,7 +169,7 @@ export default function CartonCloudIntegrationCaseStudy() {
               <a className="cc-engage-primary" href="mailto:hello@jrvallite.com?subject=Shopify%20integration%20project%20%7C%20JRV">Discuss a Shopify integration <ArrowRight size={17} aria-hidden="true"/></a>
               <Link className="cc-engage-secondary" href="/experience">Hiring? Review experience <ArrowRight size={17} aria-hidden="true"/></Link>
               <div className="cc-engage-resources">
-                <a href="https://github.com/bonvallite/developer-portfolio/blob/main/CARTONCLOUD_INTEGRATION.md" target="_blank" rel="noopener noreferrer">Read technical documentation <ArrowUpRight size={15} aria-hidden="true"/></a>
+                <a href={documentationHref} target="_blank" rel="noopener noreferrer">Read technical documentation <ArrowUpRight size={15} aria-hidden="true"/></a>
                 <Link href="/#work">Explore other projects <ArrowRight size={15} aria-hidden="true"/></Link>
               </div>
             </div>
@@ -170,7 +177,7 @@ export default function CartonCloudIntegrationCaseStudy() {
           <p className="disclaimer">Portfolio documentation only. This page does not provide credentials, production Worker code, tracking URLs, raw customer records or employer-owned configuration.</p>
         </div>
       </section>
-    <CaseStudyContext summary="A custom Cloudflare Worker application and Shopify–CartonCloud integration connecting fulfilment events, tracking status and estimated delivery information." evidenceLimit="Described implementation and partial testing are not proof of full present-day production synchronisation, quantified savings or flawless event delivery." services={[{"title":"Custom Shopify apps and APIs","href":"/shopify-app-development","description":"OAuth, webhooks, serverless orchestration and fulfilment system integrations."},{"title":"Shopify developer","href":"/shopify-developer","description":"Storefront features that depend on reliable order and delivery integration data."}]} />
+    <CaseStudyContext summary="A custom Cloudflare Worker application and Shopify-to-carrier integration connecting fulfilment events, tracking status and estimated delivery information." evidenceLimit="Described implementation and partial testing are not proof of full present-day production synchronisation, quantified savings or flawless event delivery." services={[{"title":"Custom Shopify apps and APIs","href":"/shopify-app-development","description":"OAuth, webhooks, serverless orchestration and fulfilment system integrations."},{"title":"Shopify developer","href":"/shopify-developer","description":"Storefront features that depend on reliable order and delivery integration data."}]} />
     </main>
   );
 }

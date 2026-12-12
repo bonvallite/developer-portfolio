@@ -17,7 +17,14 @@ const axe = require('axe-core');
 const canonicalOrigin = 'https://www.jrvallite.com';
 const candidate = process.env.AUDIT_LOCAL_CANDIDATE === '1';
 const origin = candidate ? 'http://127.0.0.1:3100' : canonicalOrigin;
-const routes = ['/', '/cartoncloud-integration', '/analytics-lab',
+// Candidate builds use the new canonical route. The independent production
+// audit also runs before that candidate is merged and can see the old route.
+const carrierPath = '/carrier-system-integration';
+const oldCarrierPath = '/cartoncloud-integration';
+const carrierOnProduction = candidate ? null : await fetch(origin+carrierPath, {
+  method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(30000),
+});
+const routes = ['/', carrierOnProduction?.status === 404 ? oldCarrierPath : carrierPath, '/analytics-lab',
   '/b2b-modernisation', '/projects/spend-and-save',
   '/projects/commerce-integration-engineering', '/projects/black-friday-case-study'];
 const sizes = [{width:1366,height:768}, {width:390,height:844}, {width:320,height:568}];

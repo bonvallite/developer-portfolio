@@ -9,7 +9,7 @@ import './featured-systems-lab.css';
  * and all four studio modes remain in place for side-by-side review.
  *
  * Architecture is deliberately conceptual: the Cloudflare Worker hosts the
- * Shopify app backend, Workers KV stores OAuth state/token data, CartonCloud
+ * Shopify app backend, Workers KV stores OAuth state/token data, carrier system
  * supplies carrier events, and the Worker uses Shopify Admin API access to
  * write back tracking, fulfilment events and order metafields. Customer email
  * is Shopify-native and not guaranteed merely by a notification request.
@@ -37,8 +37,8 @@ export default function FeaturedSystemsLab() {
                 className="jrv2-flagship-primary" data-jrv-track="case" data-jrv-case="integration">
                 Explore the interactive case study <ArrowUpRight size={17} aria-hidden="true"/>
               </Link>
-              <Link href="/cartoncloud-integration" className="jrv2-flagship-secondary">
-                Earlier integration case study <ArrowRight size={16} aria-hidden="true"/>
+              <Link href="/carrier-system-integration" className="jrv2-flagship-secondary">
+                Earlier Carrier System case study <ArrowRight size={16} aria-hidden="true"/>
               </Link>
             </div>
             <p className="jrv2-flagship-note"><ShieldCheck size={15} aria-hidden="true"/>
@@ -49,7 +49,7 @@ export default function FeaturedSystemsLab() {
               Replay stays outside the labelled architecture image. */}
           <StoryMotion story="systems" replayLabel="Replay systems event flow">
             <div className="jrv2-flagship-visual" role="img"
-              aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to CartonCloud, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
+              aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to the carrier system, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
               <div className="jrv2-flagship-windowbar">
                 <span className="jrv2-flagship-dots" aria-hidden="true"><i/><i/><i/></span>
                 <strong>JRV / SYSTEMS ARCHITECTURE</strong><small>SIMULATED</small>
@@ -68,7 +68,7 @@ export default function FeaturedSystemsLab() {
                   </div>
                   <div className="jrv2-flagship-wire"><span>REST</span><i data-home-story-cue aria-hidden="true"/></div>
                   <div className="jrv2-flagship-node"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
-                    <Truck size={24} aria-hidden="true"/><strong>CartonCloud</strong>
+                    <Truck size={24} aria-hidden="true"/><strong>Carrier System</strong>
                     <small>Carrier + tracking updates</small>
                   </div>
                 </div>

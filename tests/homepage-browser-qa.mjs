@@ -184,9 +184,9 @@ try {
       size.name + ': Shopify / Worker / CartonCloud conceptual diagram');
     assert.equal(await systems.getByRole('link', { name: /Explore the interactive case study/ }).getAttribute('href'),
       '/projects/commerce-integration-engineering', 'Published lab CTA points to engineering route');
-    assert.equal(await systems.getByRole('link', { name: /Earlier integration case study/ }).getAttribute('href'),
-      '/cartoncloud-integration', 'Legacy case study remains directly accessible');
-    assert.equal(await page.locator('.jrv2-case a[href="/cartoncloud-integration"]').count(), 1,
+    assert.equal(await systems.getByRole('link', { name: /Earlier Carrier System case study/ }).getAttribute('href'),
+      '/carrier-system-integration', 'Legacy case study remains directly accessible');
+    assert.equal(await page.locator('.jrv2-case a[href="/carrier-system-integration"]').count(), 1,
       size.name + ': original CartonCloud Selected Work card retained');
     assert.equal(await page.locator('nav[aria-label="Primary navigation"] a[href="#systems-lab"]').count(), 1,
       size.name + ': desktop navigation reaches systems section');

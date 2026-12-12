@@ -1,12 +1,12 @@
-# Shopify and CartonCloud: custom delivery synchronisation app
+# Shopify and a carrier system: custom delivery synchronisation app
 
 **Project type:** Commerce and logistics API integration  
-**Stack:** Shopify REST Admin API, CartonCloud, Cloudflare Workers, webhooks, JavaScript, OAuth, order metafields  
+**Stack:** Shopify REST Admin API, carrier system, Cloudflare Workers, webhooks, JavaScript, OAuth, order metafields
 **Publication:** Public-safe engineering case study; not the employer-owned source code.
 
 ## Business problem
 
-Order and fulfilment information lived in Shopify, while shipment movement and delivery milestones lived in CartonCloud. Keeping tracking details, fulfilment events and estimated delivery dates aligned required bridging two different platforms. The aim was to reduce fragmented order visibility and support consistent customer-facing delivery updates.
+Order and fulfilment information lived in Shopify, while shipment movement and delivery milestones lived in the carrier system. Keeping tracking details, fulfilment events and estimated delivery dates aligned required bridging two different platforms. The aim was to reduce fragmented order visibility and support consistent customer-facing delivery updates.
 
 ## My contribution: I built both the app and the integration
 
@@ -16,11 +16,11 @@ I designed and developed two connected parts of the solution:
 
 I implemented the serverless application layer using a Cloudflare Worker. It coordinates Shopify Admin API calls and fulfilment-order lookups, authentication, event processing, tracking-state handling, delivery-date updates, error investigation and order metafield writes. The application owns the orchestration responsibilities, rather than being simply a configuration change inside an existing Shopify theme.
 
-### 2. The Shopify–CartonCloud integration I built
+### 2. The Shopify-to-carrier integration I built
 
-I also developed the integration workflows linking Shopify fulfilment information to CartonCloud consignments and returning shipment tracking, delivery events and estimated delivery-date information to Shopify. This involves mapping the data and behaviours of two different platforms into a consistent order workflow.
+I also developed the integration workflows linking Shopify fulfilment information to carrier consignments and returning shipment tracking, delivery events and estimated delivery-date information to Shopify. This involves mapping the data and behaviours of two different platforms into a consistent order workflow.
 
-**Scope clarification:** These are two parts of one custom technical solution, not a claim of two separately published commercial products or an independently authored CartonCloud platform. The app is not claimed to be a Shopify App Store listing or embedded administration interface.
+**Scope clarification:** These are two parts of one custom technical solution, not a claim of two separately published commercial products or an independently authored carrier system platform. The app is not claimed to be a Shopify App Store listing or embedded administration interface.
 
 ## Conceptual architecture
 
@@ -32,10 +32,10 @@ I also developed the integration workflows linking Shopify fulfilment informatio
       Authentication · Orchestration · ETA handling
                            ↕
              INTEGRATION I BUILT
-             Shopify–CartonCloud APIs
+             Shopify-to-carrier APIs
       Webhooks · Consignments · Tracking events
                            ↕
-                     CartonCloud
+                     CARRIER SYSTEM
             Consignments and delivery milestones
 
   RETURN PATH (through the same app and integration)
@@ -66,7 +66,7 @@ The screenshot itself is excluded because it shows production order identifiers 
 1. Confirm current Shopify app scopes and access to all intended fulfilment orders.
 2. Trace webhook receipt through consignment correlation and Shopify write confirmation.
 3. Verify deduplication, safe retries, non-regressing status transitions and actionable error logs.
-4. Compare Shopify order metafields, tracking information and CartonCloud shipment events across a representative order sample.
+4. Compare Shopify order metafields, tracking information and carrier system shipment events across a representative order sample.
 5. Check timezone, date formatting and customer-facing ETA wording.
 6. Document the currently deployed Worker version, integration ownership and rollback procedure in the private operational runbook.
 
@@ -78,7 +78,7 @@ The route-scoped visual presentation retains JRV obsidian, electric teal and emb
 
 ## Public showcase
 
-See [the CartonCloud case study](./app/cartoncloud-integration/page.tsx) in the Next.js portfolio, subject to deployment validation. All diagrams and terminology are independently reconstructed from the project description; no private implementation or live customer data is supplied.
+See [the carrier system case study](./app/carrier-system-integration/page.tsx) in the Next.js portfolio, subject to deployment validation. All diagrams and terminology are independently reconstructed from the project description; no private implementation or live customer data is supplied.
 
 ## December 2026: preserving order flexibility with local delivery orchestration
 

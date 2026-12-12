@@ -9,10 +9,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const page = read('app/cartoncloud-integration/page.tsx');
-const studio = read('app/cartoncloud-integration/IntegrationLab.tsx');
-const studioCss = read('app/cartoncloud-integration/integration-lab.css');
-const routeCss = read('app/cartoncloud-integration/cartoncloud-showcase.css');
+const page = read('app/carrier-system-integration/page.tsx');
+const studio = read('app/carrier-system-integration/IntegrationLab.tsx');
+const studioCss = read('app/carrier-system-integration/integration-lab.css');
+const routeCss = read('app/carrier-system-integration/carrier-system-showcase.css');
 
 test('CartonCloud case study separates application and integration evidence', () => {
   assert.match(page, /cc-contributions/);
@@ -21,11 +21,11 @@ test('CartonCloud case study separates application and integration evidence', ()
   assert.match(page, /Successful API reads do not establish successful consignment creation/);
   assert.match(page, /not proof of universal tracking or delivery-date synchronisation/);
   assert.match(page, /CaseStudyContext/);
-  assert.match(page, /cartoncloud-showcase\.css/);
+  assert.match(page, /carrier-system-showcase\.css/);
   assert.match(page, /<IntegrationLab\s*\/>/);
   assert.match(page, /id="event-studio"|href="#event-studio"/);
   assert.match(page, /\/#work/);
-  assert.match(page, /CARTONCLOUD_INTEGRATION\.md/);
+  assert.match(page, /CARRIER_SYSTEM_INTEGRATION\.md/);
 });
 
 test('CartonCloud story offers safe and relevant project and hiring follow-up', () => {
@@ -76,7 +76,7 @@ test('public illustrations do not connect to merchant systems or introduce media
 
 // 11 Dec: independently authored local-delivery architecture, no live requests.
 test('local delivery chapter preserves Shopify constraints, evidence and separate responsibilities', () => {
-  const architecture = read('app/cartoncloud-integration/LocalDeliveryArchitecture.tsx');
+  const architecture = read('app/carrier-system-integration/LocalDeliveryArchitecture.tsx');
   const chapter = page.split('id="local-delivery-engineering"')[1].split('<span className="overline">05 / EVIDENCE & QA')[0];
   assert.match(page, /href="#local-delivery-engineering"/);
   assert.match(chapter, /native Local Delivery cannot be edited/);
@@ -87,7 +87,7 @@ test('local delivery chapter preserves Shopify constraints, evidence and separat
   assert.match(chapter, /<LocalDeliveryArchitecture\/>/);
   assert.match(architecture, /Choose one path based on the current destination/);
   assert.match(architecture, /Exclude from carrier routing/);
-  assert.match(architecture, /CartonCloud consignment/);
+  assert.match(architecture, /Carrier system consignment/);
   assert.match(architecture, /Acceptance into the queue is not proof of a completed write/);
   assert.match(architecture, /At-least-once delivery is not exactly-once/);
   assert.match(architecture, /Customer notification receipt is a separate acceptance check/);
@@ -105,8 +105,8 @@ test('local delivery chapter preserves Shopify constraints, evidence and separat
 
 
 test('local delivery walkthrough uses scoped GSAP without hiding the underlying server diagram', () => {
-  const architecture = read('app/cartoncloud-integration/LocalDeliveryArchitecture.tsx');
-  const motion = read('app/cartoncloud-integration/LocalDeliveryMotion.tsx');
+  const architecture = read('app/carrier-system-integration/LocalDeliveryArchitecture.tsx');
+  const motion = read('app/carrier-system-integration/LocalDeliveryMotion.tsx');
   assert.match(architecture, /<LocalDeliveryMotion mode="routing">/);
   assert.match(architecture, /<LocalDeliveryMotion mode="milestones">/);
   assert.match(motion, /^'use client';/);

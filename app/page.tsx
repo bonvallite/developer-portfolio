@@ -93,11 +93,11 @@ const cases = [
     stack: ['Python', 'GA4', 'Data validation'],
   },
   {
-    id: '03', tag: 'Serverless integration', title: 'Shopify and CartonCloud integration',
+    id: '03', tag: 'Serverless integration', title: 'Shopify and Carrier System integration',
     intro: 'Order estimates, warehouse events and tracking updates.',
     challenge: 'Systems need to exchange updates reliably, without duplicate events or brittle manual steps.',
     response: 'A documented architecture for authentication, webhook processing and recoverable synchronisation.',
-    href: '/cartoncloud-integration', link: 'Explore the integration',
+    href: '/carrier-system-integration', link: 'Explore the integration',
     visual: 'integration', note: 'Architectural case study; no production secrets',
     stack: ['Cloudflare Workers', 'Webhooks', 'Shopify APIs'],
   },
@@ -315,7 +315,7 @@ export default function Home() {
 
       {/* Keep all eleven published homepage previews above the new engineering
           flagship. The published engineering project is a separate addition, not a
-          replacement for the earlier CartonCloud case study or selected work. */}
+          replacement for the earlier carrier system case study or selected work. */}
       <FeaturedSystemsLab />
 
       <section className="jrv2-section jrv2-services" id="services" aria-labelledby="jrv2-services-title">

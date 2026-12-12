@@ -29,7 +29,7 @@ const routing: readonly Scenario[] = [
     ['local-3', 'Keep genuine delivery milestones under staff control.'], shared] },
   { name: 'Carrier shipping', steps: [checkout, routeGate,
     ['carrier-0', 'Retain the existing shipping route.'],
-    ['carrier-1', 'Submit the eligible fulfilment to CartonCloud.'],
+    ['carrier-1', 'Submit the eligible fulfilment to the carrier system.'],
     ['carrier-2', 'Receive and map carrier events.'],
     ['carrier-3', 'Update Shopify-facing status and estimates.'], shared] },
   { name: 'Address cannot be verified', steps: [checkout, routeGate,
