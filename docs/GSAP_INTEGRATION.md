@@ -195,3 +195,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Spend & Save reward handoff preview
 
 `RewardHandoff` loads Flip on demand during an eligible simulated checkout with full motion enabled. Stable Flip IDs match each cart preview marker with its order row. The handoff runs for 600 ms, with 80 ms between gifts when both qualify. React mounts the confirmed rows at the existing commit gate. Replay measures the same markers at their current positions and animates the existing rows without changing the committed order, basket subtotal or email step. Reduced-motion changes or a reset remove active transforms.
+
+## 12 December 2026 — Carrier callback comparison preview
+
+`CallbackComparison` uses `StoryMotion` with 400 ms between reached stages. A valid fictional callback reaches the simulated Shopify write. The proposed duplicate guard stops at the event ID check, and the rejected callback stops at signature verification. Unreached stages never contribute a cue. Replay preserves the selected result, while reduced motion presents the same path without playback. The original manual callback walkthrough retains its evidence about repeat events.

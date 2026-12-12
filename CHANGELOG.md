@@ -1,3 +1,8 @@
+## 12 December 2026 — Carrier callback comparison preview
+
+- Compare a fictional valid callback, duplicate event and invalid signature. The duplicate example illustrates a proposed event-ID safeguard and preserves the reviewed callback behaviour in the manual walkthrough.
+- Animate only the checks reached by the selected callback. Retain replay, reduced motion and the complete static comparison.
+
 ## 12 December 2026 — Spend & Save reward handoff preview
 
 - Keep the eligible cart rewards in a compact preview beside the simulated order. Move each confirmed reward into its order row with GSAP Flip when the simulated edit is committed.

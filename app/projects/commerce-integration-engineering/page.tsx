@@ -17,6 +17,7 @@ import NotificationStudio from './NotificationStudio';
 import RecoveryLab from './RecoveryLab';
 import { LastMileLab, ShopifyWritebackLab } from './AdvancedLabs';
 import CustomerCommunicationLab from './CustomerCommunicationLab';
+import CallbackComparison from './CallbackComparison';
 import './engineering-lab.css';
 
 // 23 Nov 2026: Owner-approved PR #100 is published. Production is indexable;
@@ -234,6 +235,7 @@ export default function CommerceIntegrationEngineering() {
             <h2>Watch the update.<br /><em>Inspect the failure.</em></h2>
             <p>Follow carrier system status callbacks into Shopify. Compare a normal milestone with missing tracking data, a replay and a rejected signature, without touching any real customer record.</p>
           </div>
+          <CallbackComparison />
           <EventLab />
         </section>
         <section className="cie-section cie-section-banded" id="auth">

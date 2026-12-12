@@ -78,6 +78,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 **12 December 2026 Spend & Save preview.** Keep the eligible cart reward preview beside the simulated order so both are in view at the commit step. Use Teal for cart eligibility and Ember for confirmed order lines. The order contents remain readable during the handoff and replay. Reduced motion shows the same committed lines in their final position.
 
+**12 December 2026 carrier callback comparison preview.** Connect the reached stages with Teal cues and mark rejected or duplicate stop points with Ember and visible text. Leave unreached stages labelled in the diagram without connecting them. Keep the selected result readable during replay and under reduced motion.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
