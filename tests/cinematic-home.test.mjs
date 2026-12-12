@@ -90,11 +90,11 @@ test('project studio demonstrates four genuine, fictional client-side interactio
 test('storytelling and enquiry inputs work independently of optional analytics', () => {
   assert.match(journey, /useState\(0\)/);
   assert.match(journey, /aria-pressed=\{index === activeIndex\}/);
-  assert.match(leads, /useActionState\(submitProjectEnquiry.bind/);
+  assert.match(leads, /onSubmit=\{submit\}/);
   assert.match(leads, /mailto:/);
   assert.match(leads, /data-clarity-mask="true"/);
   assert.match(leads, /maxLength=\{1500\}/);
-  assert.doesNotMatch(leads, /fetch\(|localStorage|analytics\.track|gtag\(/);
+  assert.doesNotMatch(leads, /localStorage|analytics\.track|gtag\(/);
   assert.match(dock, /handledRoutes\.has\(pathname\)/);
   // The early return preserves the original strict reveal threshold.
   assert.match(dock, /if \(window\.scrollY <= Math\.max\(560, window\.innerHeight \* 0\.7\)\) \{\s*setVisible\(false\);\s*return;/);

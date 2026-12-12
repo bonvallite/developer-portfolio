@@ -1,3 +1,7 @@
+## 12 December 2026 — Web3Forms delivery correction
+
+- Send project enquiries directly from the browser using Web3Forms’ supported submission method. Keep the public form identifier in deployment configuration, retain the branded fallback email and confirm success only after provider acceptance.
+
 ## 12 December 2026 — Merchant enquiry and booking preview
 
 - Add a shared project enquiry form and a 15-minute booking control to the homepage and all four service pages. Keep direct email as a fallback and route hiring enquiries to Experience and Résumé.
