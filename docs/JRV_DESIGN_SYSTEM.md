@@ -331,3 +331,7 @@ Use a prominent Electric Teal accent and a canonical surface for the lead client
 ### 12 December 2026 — Homepage review motion candidate
 
 Draw Electric Teal accent rules from the featured quote through the supporting quotes to the performance feedback. Keep text, dates and decorative quote icon in place. Use the shared replay control near the heading, with a static finish for reduced motion and no JavaScript.
+
+### 12 December 2026 — Conversion Audit cart diagnosis candidate
+
+Show the same shopper action with two distinct evidence trails. Use labelled status text alongside the Teal path and Ember stopping point. Keep the fix and verification steps visible throughout, with a stacked trace on mobile and native controls for scenario selection and replay.

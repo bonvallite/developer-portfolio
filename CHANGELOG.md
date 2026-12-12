@@ -1,3 +1,8 @@
+## 12 December 2026 — Conversion Audit cart diagnosis preview
+
+- Compare a fictional broken Add to Cart and a missing GA4 event. Trace the shopper action, Shopify result and analytics evidence, then show the fix and how to verify it.
+- Animate the reached stages with GSAP. Replay preserves the selected case, and reduced motion shows the same evidence immediately.
+
 ## 12 December 2026 — Homepage review motion preview
 
 - Animate the lead quote accent, supporting review rules and performance feedback in reading order when the section enters the viewport. Add local replay and retain a complete static view with reduced motion or no JavaScript.

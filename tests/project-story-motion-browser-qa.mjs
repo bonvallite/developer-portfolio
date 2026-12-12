@@ -72,6 +72,49 @@ async function checkStory([route,key],width) {
   } finally { await page.close(); }
 }
 
+async function checkCartDiagnosis(width) {
+  const page = await browser.newPage({ viewport:{width,height:820}, hasTouch:width === 390 });
+  try {
+    await page.goto(base + '/conversion-audit#cart-diagnosis', { waitUntil:'domcontentloaded' });
+    const demo = page.getByRole('region', { name:'Did the cart fail or did tracking miss it?' });
+    const story = demo.locator('[data-project-story="cart-diagnosis"]');
+    const state = value => story.and(page.locator('[data-project-story-state="'+value+'"]'));
+    const broken = demo.getByRole('button', { name:'Broken Add to Cart' });
+    const missing = demo.getByRole('button', { name:'Missing GA4 event' });
+    const replay = demo.getByRole('button', { name:'Replay cart diagnosis' });
+
+    await state('settled').waitFor();
+    assert.equal(await broken.getAttribute('aria-pressed'),'true');
+    assert.equal(await story.locator('[data-project-story-cue]').count(),2);
+    assert.ok(await story.getByText('0 → 0 items', { exact:true }).isVisible());
+    assert.ok(await story.getByText(/correct the variant ID or request payload/).isVisible());
+    await demo.screenshot({ path:output+'/cart-diagnosis-broken-'+width+'.png' });
+
+    if (width === 390) await missing.tap();
+    else { await missing.focus(); await page.keyboard.press('Enter'); }
+    await state('playing').waitFor();
+    assert.equal(await missing.getAttribute('aria-pressed'),'true');
+    assert.equal(await story.locator('[data-project-story-cue]').count(),3);
+    assert.ok(await story.getByText('0 → 1 item', { exact:true }).isVisible());
+    assert.ok(await story.getByText(/exactly one event with the correct item and quantity/).isVisible());
+    await state('settled').waitFor();
+    await demo.screenshot({ path:output+'/cart-diagnosis-ga4-'+width+'.png' });
+
+    await replay.click();
+    await state('playing').waitFor();
+    assert.equal(await missing.getAttribute('aria-pressed'),'true');
+    await page.emulateMedia({ reducedMotion:'reduce' });
+    await replay.waitFor({ state:'hidden' });
+    assert.equal(await story.getAttribute('data-project-story-state'),null);
+    assert.ok(await story.locator('[data-project-story-cue]').evaluateAll(cues =>
+      cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
+    await broken.click();
+    assert.ok(await story.getByRole('heading', { name:'Storefront failure' }).isVisible());
+    assert.equal(await story.getAttribute('data-project-story-state'),null);
+    console.log(width+'px cart diagnosis: both outcomes, replay and reduced motion passed');
+  } finally { await page.close(); }
+}
+
 try {
   // Exercise both responsive layouts without running 22 browsers at once.
   for(const width of [390,1366]) {
@@ -79,6 +122,7 @@ try {
       await Promise.all(examples.slice(index,index+3).map(example=>checkStory(example,width)));
     }
   }
+  await Promise.all([390,1366].map(checkCartDiagnosis));
   const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:740}});
   try {
     const page=await staticContext.newPage();
@@ -90,6 +134,11 @@ try {
       assert.equal(await story.locator('.jrv-story-replay').isVisible(),false);
       assert.ok(await story.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     }
+    const cartDiagnosis = page.locator('#cart-diagnosis');
+    assert.ok(await cartDiagnosis.getByRole('heading',{name:'Storefront failure'}).isVisible());
+    assert.ok(await cartDiagnosis.getByRole('heading',{name:'Fix and verify'}).isVisible());
+    assert.ok(await cartDiagnosis.getByRole('button',{name:'Missing GA4 event'}).isDisabled());
+    assert.equal(await cartDiagnosis.locator('.jrv-story-replay').isVisible(),false);
   } finally { await staticContext.close(); }
   console.log('Project story motion browser QA PASSED');
 } finally { await browser.close(); }
