@@ -130,7 +130,7 @@ try {
     }
 
     await page.goto(base + '/?intent=hiring#contact', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL('**/experience#hiring-contact');
+    await page.waitForURL(url => url.pathname === '/experience' && url.hash === '#hiring-contact');
     assert.equal(await page.locator('#jrv-consent-panel').count(), 0,
       size.name + ': stored rejection must not reopen first-visit banner');
     assert.ok((await page.getByRole('link', { name: /Email about a hiring role/ }).getAttribute('href'))?.includes('mailto:'),

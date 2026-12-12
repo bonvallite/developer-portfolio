@@ -145,7 +145,7 @@ export default function Home() {
           <a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a>
           <Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link>
         </nav>
-        <a href="#contact" className="jrv2-header-cta">Start a conversation <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <BookCall href={booking} className="jrv2-header-cta jrv-booking" />
         <details className="jrv2-mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="#work">Projects</a><a href="#websites">Websites</a><a href="#systems-lab">Systems</a><a href="#services">Expertise</a><a href="#approach">Approach</a><Link href="/theme-engineering">Theme engineering</Link><Link href="/experience">Experience</Link><Link href="/resume">Résumé</Link><a href="#contact">Get in touch</a></nav></details>
       </div>
     </header>
@@ -165,7 +165,7 @@ export default function Home() {
               <span data-hero-phrase className="jrv2-hero-emphasis">And the systems behind them.</span>
             </h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, spanning Liquid storefronts, B2B, custom apps and fulfilment automation.</p>
-            <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><BookCall href={booking} className="jrv2-cta jrv2-cta-ghost" /><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
+            <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
             {/* Choose a visitor goal immediately, without competing lead forms.
                 Project enquiries use the existing consent-safe homepage contact;
                 hiring teams can inspect public experience and case evidence. */}

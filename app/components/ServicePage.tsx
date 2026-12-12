@@ -46,7 +46,7 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webPageSchema }} />
       <header className="container service-header"><span className="jrv-svc-wordmark">{'{JRV}'}</span>
         <Link href="/" className="service-back"><ArrowLeft size={17} /> Back to portfolio</Link>
-        <a href="#contact" className="button secondary">Discuss a project <ArrowUpRight size={16} /></a>
+        <BookCall href={booking} className="button secondary jrv-booking" />
       </header>
       <section className="container service-hero"><div className="jrv-svc-hero-grid" aria-hidden="true"/><div className="jrv-svc-hero-copy">
         <p className="jrv-svc-category">{content.label}</p>
@@ -55,7 +55,6 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
         <p className="service-audience">{content.audience}</p>
         <div className="actions">
           <a href="#contact" className="button primary">Discuss a Shopify project <ArrowUpRight size={17} /></a>
-          <BookCall href={booking} className="button secondary" />
           <a href="#examples" className="jrv-svc-evidence-link">Review relevant work <ArrowRight size={17} /></a>
         </div></div>
         <figure className="jrv-svc-hero-art">

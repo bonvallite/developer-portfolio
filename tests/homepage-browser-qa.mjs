@@ -568,7 +568,7 @@ try {
         assert.equal(await page.locator('.service-hero h1').count(), 1, route + ': H1');
         assert.equal(await page.locator('.jrv-quick-dock').count(), 0, route + ': no competing floating CTA');
         const serviceHref = await page.locator('.service-hero .button.primary').getAttribute('href');
-        assert.ok(serviceHref?.startsWith('mailto:hello@jrvallite.com?'), route + ': direct enquiry');
+        assert.equal(serviceHref, '#contact', route + ': local enquiry form');
         assert.ok(await page.locator('#examples .service-card-grid a').count() >= 1, route + ': project evidence');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 3), false, route + ': horizontal overflow');
         assert.deepEqual(trackingRequests, [], route + ': no requests after rejection');

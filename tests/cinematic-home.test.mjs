@@ -25,7 +25,7 @@ test('cinematic homepage includes one service-led hero and clear navigation targ
   for (const id of ['home','work','services','approach','hiring','about','contact']) {
     assert.ok(home.includes('id="' + id + '"'), 'Missing section #' + id);
   }
-  assert.match(home, /Start a conversation/);
+  assert.match(home, /<BookCall href=\{booking\}/);
   assert.match(home, /Explore my work/);
   // 29 Nov: project-first hero; résumé access remains in navigation and hiring section.
   assert.match(home, /className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project/);

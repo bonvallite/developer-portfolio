@@ -11,10 +11,13 @@
 .project-enquiry :is(input,textarea,button,a):focus-visible,.project-enquiry [role=status]:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
 .project-enquiry a{color:var(--jrv-teal-light);text-decoration:underline;text-underline-offset:3px}
 .project-enquiry-submit{justify-self:start;min-block-size:44px;padding:10px 16px;border:1px solid var(--jrv-ember);border-radius:5px;background:var(--jrv-ember);color:var(--jrv-bg);font:inherit;font-weight:750;cursor:pointer}
-.project-enquiry-submit:disabled,.jrv2-hero-actions button:disabled,.jrv-svc-hero-copy .actions button:disabled{border-color:var(--jrv-border);background:var(--jrv-bg);color:var(--jrv-muted);cursor:default}
+.project-enquiry-submit:disabled,.jrv-booking:disabled{border-color:var(--jrv-border);background:var(--jrv-bg);color:var(--jrv-muted);cursor:default}
 .project-enquiry-note,.project-enquiry-error,.project-enquiry-status{margin:8px 0 0;line-height:1.55}
 .project-enquiry-error{color:var(--jrv-ember-light)}
 .project-enquiry-status{color:var(--jrv-teal-light)}
 .project-enquiry [role=status]:empty{margin:0}
 .service-bottom-cta#contact,#hiring-contact{scroll-margin-block-start:96px}
 @media(max-width:560px){.project-enquiry-fields{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:1340px){.jrv2-header-cta.jrv-booking{display:inline-flex;margin-inline-start:auto}.jrv2-header .jrv2-mobile-menu{margin-inline-start:0}}
+@media(max-width:420px){.jrv2-header-cta.jrv-booking{gap:5px;padding-inline:7px;font-size:11px;letter-spacing:0}.jrv2-header-cta.jrv-booking svg{display:none}.jrv2-header-inner:has(.jrv-booking){gap:6px}}

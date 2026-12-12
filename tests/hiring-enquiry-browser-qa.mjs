@@ -35,7 +35,8 @@ try {
         }
       }
       await page.goto(base + '/?intent=hiring#contact', { waitUntil:'domcontentloaded' });
-      assert.ok(page.url().endsWith('/experience#hiring-contact'));
+      assert.equal(new URL(page.url()).pathname, '/experience');
+      assert.equal(new URL(page.url()).hash, '#hiring-contact');
       const hiring = page.getByRole('link', { name:'Email about a hiring role' });
       assert.match(await hiring.getAttribute('href'), /^mailto:hello@jrvallite\.com/);
       assert.equal(await page.locator('.project-enquiry').count(),0);
