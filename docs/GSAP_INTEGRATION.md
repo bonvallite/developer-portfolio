@@ -14,9 +14,17 @@
 
 ## Scope of the first working example
 
-`app/components/GsapHeroMotion.tsx` wraps the existing homepage hero copy. The Hallmark refinement published 5 December limits the entrance to the short lead: 6px over 0.32 seconds, with the H1, keyboard skip destination and CTAs stationary. The earlier published version used a 12px, 0.65-second stagger. The component deliberately avoids `opacity: 0` or hiding content: the complete copy and CTAs are server-rendered, readable before hydration, and accessible to keyboard users even if animations or JavaScript fail.
+`app/components/GsapHeroMotion.tsx` wraps the homepage hero copy. The 12 December preview moves the experience label and each of the two headline phrases up 8px over 500 ms, with 100 ms between starts. The existing 6px, 320 ms lead movement overlaps the sequence. The H1 container, skip destination and actions stay in place. The full-opacity copy and CTAs are server-rendered and readable before hydration.
+
+An IntersectionObserver starts playback once on viewport entry. The native **Replay hero introduction** button restarts the same paused timeline. GSAP clears the transforms when playback finishes. MatchMedia cleanup cancels playback, resets transforms and hides replay when reduced motion is enabled. If a visitor enables full motion again after playback has started, the replay button returns with no automatic restart.
 
 The component is client-only, uses the official `useGSAP()` hook to bind its work to a single React ref, registers the hook, and uses `gsap.matchMedia()` to respect `prefers-reduced-motion: no-preference`. GSAP context/media reverts transforms and listeners on unmount or a change to the motion preference. The homepage does **not** use `ScrollTrigger`, `ScrollSmoother`, additional global scroll listeners, external fonts, or marketing trackers. The separate shipping case study uses `ScrollTrigger` locally as explained below.
+
+## 12 December 2026 homepage order and pricing preview
+
+The systems story uses the shared scoped `StoryMotion` timeline. It traces the existing cue order from Shopify to the Worker and CartonCloud, follows the tracking callback and Shopify write-back, and ends at a native notification that may be requested. The same marker measures its waypoints in the responsive layout on playback. It uses GSAP core transforms and finishes in under three seconds. Viewport entry starts playback once and the existing replay button restarts it.
+
+`WorkbenchPricingMotion` loads Flip from the existing GSAP dependency when Wholesale opens with full motion enabled. It measures the alternate CSS layout and restores the selected layout synchronously before animating the indicator and summary cells for 450 ms. React keeps the selected pricing context, displayed amounts and control states authoritative. Replay changes only presentation, and reduced-motion cleanup finishes pending transforms and hides the replay control. The pricing demo starts in B2B with its existing fictional thresholds. Retail uses the same basket at the undiscounted subtotal. Both demos run locally in the browser. [GSAP Flip](https://gsap.com/docs/v3/Plugins/Flip/) and [Modern Web Guidance on motion](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md).
 
 ## Four existing diagrams that benefit from animation
 

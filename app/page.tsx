@@ -155,8 +155,11 @@ export default function Home() {
           {/* GSAP enhances this copy only after hydration; static HTML and
               keyboard-accessible links remain visible without JavaScript. */}
           <GsapHeroMotion>
-            <div id="jrv2-intro" tabIndex={-1} className="jrv2-eyebrow">9 years of Shopify and ecommerce experience</div>
-            <h1 id="jrv2-title">I build Shopify stores.<br/><span>And the systems behind them.</span></h1>
+            <div id="jrv2-intro" tabIndex={-1} className="jrv2-eyebrow"><span data-hero-phrase>9 years of Shopify and ecommerce experience</span></div>
+            <h1 id="jrv2-title">
+              <span data-hero-phrase>I build Shopify stores.</span>{' '}
+              <span data-hero-phrase className="jrv2-hero-emphasis">And the systems behind them.</span>
+            </h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, spanning Liquid storefronts, B2B, custom apps and fulfilment automation.</p>
             <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
             {/* Choose a visitor goal immediately, without competing lead forms.

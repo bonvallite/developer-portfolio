@@ -157,15 +157,30 @@
 .jrv2-lab-quantity button:hover{border-color:var(--jrv-ember);color:var(--jrv-ember-light)}
 .jrv2-lab-quantity button:disabled{opacity:.35;cursor:not-allowed}
 .jrv2-lab-quantity output{min-width:17px;text-align:center;font-size:13px;font-weight:780;color:var(--jrv-fg)}
+/* The switch and summary have complete layouts before Flip runs. Only the
+   decorative indicator and non-interactive summary cells are Flip targets. */
+.jrv2-pricing-controls{display:flex;gap:8px;margin-bottom:12px}
+.jrv2-pricing-switch{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;min-width:0;border:1px solid var(--jrv-border);border-radius:7px;background:var(--jrv-bg)}
+.jrv2-pricing-switch button,.jrv2-pricing-replay{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--jrv-fg);font:inherit;font-size:12px;font-weight:700;cursor:pointer;border:0;padding:0 5px}
+.jrv2-pricing-switch button{position:relative;border-radius:6px}
+.jrv2-pricing-switch button[aria-pressed=true]{color:var(--jrv-teal-light)}
+.jrv2-pricing-indicator{position:absolute;inset-block:2px;inset-inline-end:2px;width:calc(50% - 4px);border:1px solid var(--jrv-teal);border-radius:5px;background:var(--wb-active);pointer-events:none}
+[data-pricing-layout=retail] .jrv2-pricing-indicator{inset-inline-start:2px;inset-inline-end:auto}
+.jrv2-pricing-replay{min-width:44px;border:1px solid var(--jrv-muted);border-radius:6px}
+.jrv2-pricing-replay[hidden]{visibility:hidden}
+.jrv2-pricing-replay:hover{color:var(--jrv-teal-light);border-color:var(--jrv-teal)}
+.jrv2-pricing-switch button:focus-visible,.jrv2-pricing-replay:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:2px;z-index:1}
 .jrv2-lab-b2b-summary{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 14px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);gap:7px;margin:0 0 14px;
 }
+[data-pricing-layout=retail] .jrv2-lab-b2b-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.16fr)}
 .jrv2-lab-b2b-summary>span{
   min-width:0;display:grid;gap:7px;min-height:64px;padding:9px;
   border:1px solid var(--jrv-border);border-radius:6px;background:var(--jrv-surface);
   color:var(--wb-muted);font-size:11px;letter-spacing:0;font-weight:650;
 }
 .jrv2-lab-b2b-summary strong{color:var(--jrv-fg);font-size:14px;letter-spacing:-.4px;white-space:nowrap}
+[data-pricing-layout=b2b] .jrv2-lab-b2b-summary>span:nth-child(2){border-color:var(--jrv-teal);background:var(--wb-active)}
 .jrv2-lab-b2b-summary>span:last-child{border-color:var(--wb-warm-border);background:var(--wb-warm-surface)}
 .jrv2-lab-b2b-summary>span:last-child strong{color:var(--jrv-ember-light)}
 .jrv2-workbench-footer{

@@ -4,6 +4,17 @@
 - Sequence existing customer journeys, data handover and diagnosis diagrams. Related architecture roles draw together. B2B and customer communication cues reflect the selected demonstration state.
 - Validate mobile and desktop replay, static rendering, responsive figures and consent boundaries in the project-motion browser check. Preview for owner review.
 
+## 12 December 2026 — Homepage hero copy motion preview
+
+- Sequence the experience label and two headline phrases in the scoped GSAP entrance. Preserve the existing lead movement, hero copy, type scale and focus anchors.
+- Start once on viewport entry and provide a keyboard-accessible replay control. Reduced motion and no JavaScript show the complete hero in its static position.
+
+## 12 December 2026 — Homepage order trace and pricing comparison preview
+
+- Trace a fictional Shopify order through the existing Worker, CartonCloud and Shopify write-back diagram, ending at the conditional native notification. Play once on viewport entry and offer keyboard and touch replay.
+- Add Retail and B2B pricing contexts to the homepage workbench. Preserve the initial B2B basket and thresholds. GSAP Flip moves the selection indicator and rebalances the summary while prices update immediately. Replay keeps the current context and quantities.
+- Keep the architecture and pricing readable with reduced motion. Update the JRV Design System, GSAP guide and browser checks for both interactions.
+
 ## 12 December 2026 — Homepage story motion and icons
 
 - Add viewport playback and local replay to the storefront journey, conceptual theme roles, systems event flow and selected project approach activities. Keep the existing labelled diagrams and content visible in the server rendering. Replace the systems loop with a finite signal, and make runtime reduced motion restore static cues.

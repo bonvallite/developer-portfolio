@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Cloud, Database, ShieldCheck, ShoppingBag, Truck, Workflow } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, Cloud, Database, ShieldCheck, ShoppingBag, Truck, Workflow } from 'lucide-react';
 import StoryMotion from './StoryMotion';
 import './featured-systems-lab.css';
 
@@ -45,7 +45,8 @@ export default function FeaturedSystemsLab() {
               Fictional demonstration data. No customer records, secrets or live provider calls.
             </p>
           </div>
-          {/* Keep replay outside the labelled architecture image. */}
+          {/* The decorative packet follows the order event through write-back.
+              Replay stays outside the labelled architecture image. */}
           <StoryMotion story="systems" replayLabel="Replay systems event flow">
             <div className="jrv2-flagship-visual" role="img"
               aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to CartonCloud, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
@@ -76,9 +77,10 @@ export default function FeaturedSystemsLab() {
                   <span>Tracking callback → Worker → Shopify Admin API → tracking, events &amp; order metafields</span>
                 </div>
                 <div className="jrv2-flagship-notify"><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>
-                  <span className="jrv2-flagship-dot" aria-hidden="true"/>
+                  <Bell size={16} aria-hidden="true"/>
                   SHOPIFY NATIVE NOTIFICATION MAY BE REQUESTED
                 </div>
+                <span className="jrv2-flagship-packet" data-home-story-packet aria-hidden="true"/>
               </div>
               <div className="jrv2-flagship-windowfoot">
                 <span>AUTHENTICATED API WRITE-BACK</span><span>PUBLIC-SAFE DEMO</span>

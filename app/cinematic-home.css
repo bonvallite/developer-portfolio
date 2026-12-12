@@ -1,8 +1,8 @@
 /* JRV cinematic homepage, 20 Nov 2026.
    Route-scoped design system: no third-party image or video runtime.
    From 26 Nov, the homepage hero has an optional client-only GSAP v3 entrance
-   (GsapHeroMotion.tsx). 4 Dec: only the lead moves briefly; the H1 and skip
-   destination remain stationary. Its scoped transform never hides the HTML or replaces
+   (GsapHeroMotion.tsx). 12 Dec: the experience text, heading phrases and lead
+   settle into place. Their scoped transforms never hide the HTML or replace
    native navigation and is skipped by prefers-reduced-motion. Existing CSS
    decorative motion is disabled for reduced-motion visitors; content and CTAs
    remain useful without hydration. Brand: shared JRV obsidian / electric teal / ember orange. Retired gold decorative hues now use cool-brand shades. Keep contrast and reduced-motion behaviour.
@@ -61,14 +61,20 @@
 .jrv2-hero-inner{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(32px,4vw,76px);align-items:start;padding-block:clamp(36px,3.4vw,64px) clamp(32px,2.8vw,52px)}
 .jrv2-hero-copy{position:relative;z-index:2;min-width:0}
 /* 4 Dec: factual hero experience label is sentence case, without a status dot.
-   Retain the selector for the stationary skip-link destination. */
-.jrv2-eyebrow{font-size:13px;letter-spacing:0;font-weight:650}
+   Keep the skip destination stationary and reserve space for replay. */
+.jrv2-eyebrow{font-size:13px;letter-spacing:0;font-weight:650;margin-inline-end:52px}
+.jrv2-hero-copy [data-hero-phrase]{display:block}
+.jrv2-hero-replay{position:absolute;inset-block-start:-8px;inset-inline-end:0;display:grid;place-items:center;inline-size:44px;block-size:44px;border:1px solid var(--jrv-muted);border-radius:6px;background:var(--jrv-bg);color:var(--jrv-fg);cursor:pointer}
+.jrv2-hero-replay[hidden]{display:none}
+.jrv2-hero-replay:hover{border-color:var(--jrv-teal);color:var(--jrv-teal-light)}
+.jrv2-hero-replay:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+@media(forced-colors:active){.jrv2-hero-replay:focus-visible{outline-color:Highlight}}
 /* 4 Dec: the effective, previously workbench-overridden heading scale now
    lives here. Preserve its desktop three-line target and mobile values. */
 .jrv2-page .jrv2-hero h1{font-size:clamp(43px,3.85vw,61px);letter-spacing:-.054em;line-height:1.065;font-weight:710;margin-block:clamp(16px,1.6vw,26px) clamp(16px,1.5vw,24px);max-width:770px}
 /* Ember highlights the hero and remaining demonstration-specific emphasis;
    direct homepage section headings no longer rely on accent-coloured fragments. */
-.jrv2-hero h1 span,.jrv2-page h2 em,.jrv2-contact-heading h2 em{font-style:normal;color:var(--jrv-ember)}
+.jrv2-hero-emphasis,.jrv2-page h2 em,.jrv2-contact-heading h2 em{font-style:normal;color:var(--jrv-ember)}
 /* One concise supporting paragraph before the primary actions. */
 .jrv2-hero-lead{font-size:clamp(18px,1.65vw,24px);line-height:1.5;color:var(--jrv-fg);max-width:65ch;margin:0 0 22px;letter-spacing:-.3px;font-weight:440}
 .jrv2-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}

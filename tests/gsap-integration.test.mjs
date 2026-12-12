@@ -27,7 +27,11 @@ test('hero preserves rendered markup while motion is client-scoped and cleaned u
   assert.match(component, /\{ scope \}/);
   assert.match(component, /gsap\.matchMedia\(\)/);
   assert.match(component, /prefers-reduced-motion: no-preference/);
-  assert.match(component, /querySelectorAll<HTMLElement>\('\.jrv2-hero-lead'\)/);
+  assert.match(component, /querySelectorAll\('\[data-hero-phrase\]'\)/);
+  assert.equal((home.match(/<span data-hero-phrase/g) || []).length, 3);
+  assert.match(component, /new IntersectionObserver/);
+  assert.match(component, /timeline\.restart\(\)/);
+  assert.match(component, /removeEventListener\('click', play\)/);
   assert.match(component, /\{ y: 6 \}/);
   assert.match(component, /duration: 0\.32/);
   assert.match(component, /played\.current = true/);

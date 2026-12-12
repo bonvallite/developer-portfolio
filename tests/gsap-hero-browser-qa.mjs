@@ -20,13 +20,45 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript(() => {
+      // Record the entrance even when hydration completes before the assertions run.
+      new MutationObserver(records => {
+        for (const { target } of records) {
+          if (target.matches('[data-hero-phrase]') && target.style.transform) {
+            target.dataset.heroMoved = '';
+          }
+        }
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ['style'] });
+    });
     const response = await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
     assert.equal(response?.status(), 200, preset.name + ': homepage returns 200');
     const hero = page.locator('.jrv2-hero-copy');
     const heading = hero.locator('#jrv2-title');
     await heading.waitFor({ state: 'visible' });
     assert.equal(await heading.count(), 1, 'one visible H1');
-    assert.match(await heading.innerText(), /I build Shopify stores/);
+    assert.equal(await hero.getByRole('heading', {
+      name: 'I build Shopify stores. And the systems behind them.', exact: true,
+    }).count(), 1);
+    const heroReplay = hero.getByRole('button', { name: 'Replay hero introduction' });
+    if (preset.motion === 'no-preference') {
+      await hero.locator('[data-hero-phrase][data-hero-moved]').nth(2).waitFor();
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-hero-phrase]')]
+        .every(phrase => !phrase.style.transform));
+      const replayBounds = await heroReplay.boundingBox();
+      assert.ok(replayBounds?.width >= 44 && replayBounds?.height >= 44);
+      await heroReplay.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => !!document.querySelector('[data-hero-phrase]').style.transform);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await heroReplay.waitFor({ state: 'hidden' });
+      assert.ok(await hero.locator('[data-hero-phrase]').evaluateAll(phrases =>
+        phrases.every(phrase => !phrase.style.transform)));
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await heroReplay.waitFor({ state: 'visible' });
+    } else {
+      assert.equal(await heroReplay.isVisible(), false);
+      assert.equal(await hero.locator('[data-hero-moved]').count(), 0);
+    }
     // 29 Nov: the project-first CTA and ecommerce audience shortcut both
     // intentionally target the same contact section. Check each accessible
     // link in its own group rather than treating the second as a duplicate.
@@ -48,9 +80,8 @@ try {
     assert.equal(await page.locator('#contact').count(), 1, 'unique contact destination');
     assert.equal(await page.locator('#work').count(), 1, 'unique project destination');
 
-    // Allow React hydration and the brief lead-only transform to settle.
-    // The heading and keyboard skip target must remain stationary.
-    await page.waitForTimeout(1100);
+    // The heading and keyboard skip containers remain stationary throughout.
+    await page.waitForFunction(() => !document.querySelector('.jrv2-hero-lead').style.transform);
     const state = await page.evaluate(() => {
       const heading = document.querySelector('#jrv2-title');
       const scope = document.querySelector('.jrv2-hero-copy');
@@ -126,7 +157,7 @@ try {
     // Runtime preference changes must leave the hero readable and stationary.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() =>
-      [...document.querySelectorAll('.jrv2-hero-copy #jrv2-title, .jrv2-hero-copy #jrv2-intro, .jrv2-hero-copy .jrv2-hero-lead')]
+      [...document.querySelectorAll('[data-hero-phrase], #jrv2-title, #jrv2-intro, .jrv2-hero-lead')]
         .every(el => getComputedStyle(el).transform === 'none'));
     assert.ok(state.scrollWidth <= state.width + 2, preset.name + ': no horizontal overflow');
     assert.deepEqual(errors, [], preset.name + ': no browser exceptions');
@@ -373,6 +404,17 @@ try {
           const progress = Number(cue.style.getPropertyValue('--jrv-story-progress'));
           return progress > 0 && progress < 1;
         }, key);
+        if (key === 'systems') {
+          await page.waitForFunction(() => {
+            const packet = document.querySelector('[data-home-story-packet]');
+            const cue = document.querySelector('.jrv2-flagship-notify [data-home-story-cue]');
+            const marker = packet.getBoundingClientRect();
+            const target = cue.getBoundingClientRect();
+            return packet.style.getPropertyValue('--jrv-packet-colour') === 'var(--jrv-ember)' &&
+              Math.abs(marker.left + marker.width / 2 - target.left) < 2 &&
+              Math.abs(marker.top + marker.height / 2 - target.top - target.height / 2) < 2;
+          });
+        }
         await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
         await story.screenshot({ path: dir + '/homepage-story-' + key + '-' + width + '.png' });
       }
@@ -392,6 +434,44 @@ try {
       await page.getByRole('button', { name: /03 Engineer/ }).click();
       assert.ok(await approach.getByText('Responsive QA').isVisible());
       assert.equal(await approach.getAttribute('data-home-story-state'), null);
+
+      const studio = page.getByRole('region', { name: 'Interactive portfolio project studio' });
+      await studio.getByRole('button', { name: 'Wholesale' }).click();
+      const b2b = studio.getByRole('button', { name: 'B2B', exact: true });
+      const retail = studio.getByRole('button', { name: 'Retail', exact: true });
+      const pricingReplay = studio.getByRole('button', { name: 'Replay pricing transition' });
+      const indicator = studio.locator('.jrv2-pricing-indicator');
+      const isFlipping = () => page.waitForFunction(() =>
+        Boolean(document.querySelector('.jrv2-pricing-indicator').style.transform));
+      const waitForStatic = () => page.waitForFunction(() =>
+        [...document.querySelectorAll('[data-pricing-flip]')].every(el => !el.style.transform));
+      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.equal(await pricingReplay.isVisible(), false);
+      await retail.click();
+      assert.equal(await retail.getAttribute('aria-pressed'), 'true');
+      assert.ok(await studio.getByText('$172.00', { exact: true }).isVisible());
+      assert.equal(await indicator.evaluate(el => el.style.transform), '');
+      await studio.getByRole('button', { name: 'Add one Demo Cut A' }).click();
+      assert.ok(await studio.getByText('$200.00', { exact: true }).isVisible());
+
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await pricingReplay.waitFor();
+      assert.ok((await pricingReplay.boundingBox()).height >= 44);
+      await b2b.focus();
+      await page.keyboard.press('Space');
+      await isFlipping();
+      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.ok(await studio.getByText('$190.00', { exact: true }).isVisible());
+      await waitForStatic();
+      await pricingReplay.focus();
+      await page.keyboard.press('Enter');
+      await isFlipping();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await pricingReplay.waitFor({state: 'hidden'});
+      await waitForStatic();
+      assert.ok(await studio.getByText('$190.00', { exact: true }).isVisible());
+      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('[data-home-story-packet]').evaluate(el => el.style.transform), '');
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   }
@@ -400,11 +480,14 @@ try {
   try {
     const staticPage = await staticContext.newPage();
     assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
+    assert.equal(await staticPage.locator('[data-hero-phrase]:visible').count(), 3);
+    assert.equal(await staticPage.locator('.jrv2-hero-replay').isVisible(), false);
     assert.equal(await staticPage.locator('[data-home-story]').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-home-story-replay:visible').count(), 0);
     assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-theme-map li').count(), 3);
     assert.equal(await staticPage.getByRole('img', { name: /^Conceptual event flow/ }).count(), 1);
+    assert.equal(await staticPage.locator('[data-home-story-packet]').evaluate(el => getComputedStyle(el).opacity), '0');
     const campaign = staticPage.locator('#black-friday-case-study');
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.equal(await campaign.locator('[data-campaign-bar]').count(),22);
