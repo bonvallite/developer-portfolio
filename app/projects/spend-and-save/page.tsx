@@ -22,6 +22,7 @@ import { Sparkle, CreditCard } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import SpendSaveSystemMap from './SpendSaveSystemMap';
+import RewardHandoff from './RewardHandoff';
 import './spend-save-base.css';
 import './spend-save-visual.css';
 import { getRewardProgress, getEligibleGifts, validateThresholds } from '../../../lib/spend-save-rules.mjs';
@@ -35,6 +36,10 @@ const products: Product[] = [
   { id: 'box', name: 'Butcher Selection', price: 120, description: 'A curated collection of cuts' },
 ];
 const money = (n: number) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(n);
+const giftLabels: Record<string, string> = {
+  'DEMO-PATTIES': '2 × Wagyu Burger Patties',
+  'DEMO-RIB-FILLET': 'Angus Rib Fillet gift',
+};
 const flowStages = ['Order paid', 'Read active metaobject', 'Check thresholds and duplicates', 'Add free gift lines', 'Commit order edit', 'Send confirmation email'];
 // These descriptions explain a fictional, step-driven order-edit lifecycle.
 // The success email is gated behind the simulated commit; no network calls occur.
@@ -56,15 +61,19 @@ export default function SpendSaveCaseStudy() {
   const [orders, setOrders] = useState(100);
   const total = useMemo(() => basket.reduce((sum, id) => sum + (products.find(p => p.id === id)?.price ?? 0), 0), [basket]);
   const milestones = [
-    { value: thresholds.first, title: '2 × Wagyu Burger Patties', detail: 'Complimentary after checkout' },
+    { value: thresholds.first, title: giftLabels['DEMO-PATTIES'], detail: 'Complimentary after checkout' },
     { value: thresholds.shipping, title: 'Free shipping', detail: 'Applied at checkout if eligible' },
-    { value: thresholds.final, title: 'Angus Rib Fillet gift', detail: 'Complimentary after checkout' },
+    { value: thresholds.final, title: giftLabels['DEMO-RIB-FILLET'], detail: 'Complimentary after checkout' },
   ];
   // The shopper UI and post-checkout preview use the same tested eligibility model.
   const rewardProgress = getRewardProgress(total, thresholds);
   const next = rewardProgress.next;
   const eligible = rewardProgress.firstGiftUnlocked;
-  const eligibleGifts = getEligibleGifts(total, thresholds);
+  // Preview the same eligible gift names next to the order to keep the
+  // handoff visible after the checkout action scrolls past the full basket.
+  const eligibleGifts = stage >= 0
+    ? getEligibleGifts(total, thresholds).map(({ sku }) => ({ sku, label: giftLabels[sku] ?? sku }))
+    : [];
   // Gifts are visible only after commit; email only after notification.
   const flowDone = stage === flowStages.length - 1 && eligible;
   const orderEditCommitted = stage >= 4 && eligible;
@@ -125,7 +134,12 @@ export default function SpendSaveCaseStudy() {
       </section>
       <section id="fulfilment" className="ss-fulfilment"><div className="ss-section-title"><span>AFTER CHECKOUT</span><h2>The reward arrives through automation.</h2><p>The mini-cart creates anticipation. Shopify Flow performs the order edit after the customer pays.</p></div>
         <div className="ss-flow-grid"><div className="ss-flow-steps"><div className="ss-panel-kicker">SIMULATED WORKFLOW</div>{flowStages.map((s,i)=><div key={s} className={'ss-flow-step '+(stage>=i?'ss-active':'')}><span>{String(i+1).padStart(2,'0')}</span><strong>{s}</strong>{stage>=i&&<CheckCircle2 size={18}/>}</div>)}<button type="button" className="ss-primary ss-full" disabled={!eligible} onClick={()=>setStage(s=>Math.min(flowStages.length-1,Math.max(-1,s)+1))}>{stage<0?'Start Flow simulation':stage>=flowStages.length-1?'Flow complete':'Run next step'} <ArrowRight size={16}/></button>{!eligible&&<p className="ss-note">Add enough products to reach the first gift threshold, then simulate checkout.</p>}</div>
-        <div className="ss-order"><div className="ss-panel-kicker">DEMONSTRATION ORDER · NOT A REAL ORDER</div>{stage>=0&&<div className="ss-stage-explainer" aria-live="polite"><span>WORKFLOW STAGE {String(stage+1).padStart(2,'0')} / {flowStages.length}</span><strong>{flowStages[stage]}</strong><p>{flowDescriptions[stage]}</p></div>}<h3>Order #DEMO-001</h3><div className="ss-order-row"><span>Purchased products ({basket.length})</span><strong>{money(total)}</strong></div>{orderEditCommitted&&eligibleGifts.length>0&&<><div className="ss-order-row ss-gift"><span>2 × Wagyu Burger Patties</span><strong>FREE</strong></div>{rewardProgress.finalGiftUnlocked&&<div className="ss-order-row ss-gift"><span>Angus Rib Fillet gift</span><strong>FREE</strong></div>}</>}<div className="ss-order-row"><span>Shipping</span><strong>{rewardProgress.freeShippingUnlocked?'Free (illustrative)':'Calculated at checkout'}</strong></div><div className="ss-order-row ss-total"><span>Amount paid for products</span><strong>{money(total)}</strong></div><p className="ss-note">{flowDone?'Simulated order edit complete. Customer email preview is now available.':stage===-2?'No gift qualifies at this subtotal. The workflow ends without an order edit.':'Gift lines appear only after the simulated order edit is committed.'}</p>{flowDone&&<div className="ss-email"><Mail size={21}/><div><span>CUSTOMER EMAIL · PREVIEW ONLY</span><h4>Your complimentary gifts are confirmed</h4><p>Thank you for your order. Your complimentary {rewardProgress.finalGiftUnlocked?'Wagyu patties and Angus Rib Fillet':'Wagyu patties'} have been added to your order at no additional charge.</p><small>No email was actually sent.</small></div></div>}</div></div>
+        <div className="ss-order"><div className="ss-panel-kicker">DEMONSTRATION ORDER · NOT A REAL ORDER</div>{stage>=0&&<div className="ss-stage-explainer" aria-live="polite"><span>WORKFLOW STAGE {String(stage+1).padStart(2,'0')} / {flowStages.length}</span><strong>{flowStages[stage]}</strong><p>{flowDescriptions[stage]}</p></div>}
+          <RewardHandoff gifts={eligibleGifts} committed={orderEditCommitted}>
+            <h3>Order #DEMO-001</h3>
+            <div className="ss-order-row"><span>Purchased products ({basket.length})</span><strong>{money(total)}</strong></div>
+          </RewardHandoff>
+          <div className="ss-order-row"><span>Shipping</span><strong>{rewardProgress.freeShippingUnlocked?'Free (illustrative)':'Calculated at checkout'}</strong></div><div className="ss-order-row ss-total"><span>Amount paid for products</span><strong>{money(total)}</strong></div><p className="ss-note">{flowDone?'Simulated order edit complete. Customer email preview is now available.':stage===-2?'No gift qualifies at this subtotal. The workflow ends without an order edit.':'Gift lines appear only after the simulated order edit is committed.'}</p>{flowDone&&<div className="ss-email"><Mail size={21}/><div><span>CUSTOMER EMAIL · PREVIEW ONLY</span><h4>Your complimentary gifts are confirmed</h4><p>Thank you for your order. Your complimentary {rewardProgress.finalGiftUnlocked?'Wagyu patties and Angus Rib Fillet':'Wagyu patties'} have been added to your order at no additional charge.</p><small>No email was actually sent.</small></div></div>}</div></div>
       </section>
       <section id="architecture" className="ss-architecture">
         <div className="ss-section-title"><span>BEHIND THE EXPERIENCE / LIVE SYSTEM MAP</span><h2>Inspect the boundaries, not just the interface.</h2><p>Choose a layer to see its purpose, illustrative logic and live fictional state from the basket and Flow simulation above.</p></div>

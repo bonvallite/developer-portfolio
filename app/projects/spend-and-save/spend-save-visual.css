@@ -107,6 +107,19 @@
 .ss-cinematic .ss-flow-step.ss-active svg{color:#38c7bc}
 .ss-cinematic .ss-order-row{border-color:#335660}
 .ss-cinematic .ss-gift strong{color:#79d9c7}
+/* Keep the cart marker beside the order so the handoff remains in view
+   after checkout. In the committed state it still defines the replay origin. */
+.ss-handoff-preview{padding:12px;border:1px solid var(--jrv-border);border-radius:9px;background:var(--jrv-bg)}
+.ss-handoff-preview>strong{display:flex;align-items:center;gap:8px;color:var(--jrv-fg);font-size:13px}
+.ss-handoff-preview>strong svg{flex:none;color:var(--jrv-teal)}
+.ss-handoff-markers{position:relative;display:grid;gap:6px;margin-top:8px}
+.ss-handoff-chip,.ss-reward-handoff .ss-order-row.ss-gift{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:42px;padding:8px 10px;border:1px solid var(--jrv-border);border-radius:6px;background:var(--jrv-surface);font-size:13px}
+.ss-handoff-chip small{color:var(--jrv-teal-light);font-weight:650}
+.ss-handoff-chip[aria-hidden=true]{visibility:hidden}
+.ss-handoff-preview .ss-handoff-transferred{position:absolute;inset:0;display:flex;align-items:center;margin:0;color:var(--jrv-muted);font-size:13px}
+.ss-reward-handoff .ss-order-row.ss-gift{position:relative;z-index:1;margin-top:6px;border-color:var(--jrv-ember);color:var(--jrv-fg)}
+.ss-reward-handoff .ss-order-row.ss-gift strong{color:var(--jrv-ember)}
+.ss-reward-handoff .ss-handoff-replay{margin-top:10px}
 .ss-cinematic .ss-email{border-color:#499a90;background:#17383a;border-radius:10px}
 .ss-cinematic .ss-email svg,.ss-cinematic .ss-email span{color:#38c7bc}
 .ss-cinematic .ss-calc input{accent-color:#f28c52}

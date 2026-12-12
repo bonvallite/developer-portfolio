@@ -76,6 +76,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 **12 December 2026 Shipping Integration preview.** Use a native sample-cart selector and an ordered sequence of visited checks. Identify the deciding rule in text and Ember. Show original rate, discount and checkout rate separately when the sample qualifies for delivery. Keep the selected path and result readable with reduced motion and in the server-rendered example.
 
+**12 December 2026 Spend & Save preview.** Keep the eligible cart reward preview beside the simulated order so both are in view at the commit step. Use Teal for cart eligibility and Ember for confirmed order lines. The order contents remain readable during the handoff and replay. Reduced motion shows the same committed lines in their final position.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
