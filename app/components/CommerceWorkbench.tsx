@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import WorkbenchPricingMotion, { type PricingContext } from './WorkbenchPricingMotion';
 import {
   ArrowUpRight, BarChart3, Boxes, Check, Gift, Minus, Plus,
   RotateCcw, Workflow,
@@ -80,6 +81,7 @@ export default function CommerceWorkbench() {
   const [eventStep, setEventStep] = useState(0);
   const [cutA, setCutA] = useState(4);
   const [cutB, setCutB] = useState(2);
+  const [pricing, setPricing] = useState<PricingContext>('b2b');
 
   const active = projects.find(project => project.key === mode) ?? projects[0];
   const nextMilestone = milestones.find(item => basket < item.amount);
@@ -90,6 +92,7 @@ export default function CommerceWorkbench() {
   const discount = weight >= 20000 ? 15 : weight >= 10000 ? 10 : weight >= 5000 ? 5 : 0;
   const saving = Math.round(subtotal * discount / 100);
   const total = subtotal - saving;
+  const wholesale = pricing === 'b2b';
 
   return (
     <section className="jrv2-console jrv2-workbench" aria-label="Interactive portfolio project studio">
@@ -207,7 +210,7 @@ export default function CommerceWorkbench() {
           )}
 
           {mode === 'b2b' && (
-            <div className="jrv2-lab-b2b" aria-label="Fictional weight-based wholesale pricing simulator">
+            <WorkbenchPricingMotion pricing={pricing} onPricingChange={setPricing}>
               <div className="jrv2-lab-cuts">
                 {[
                   { name: 'Demo Cut A', weight: '0.75 kg', count: cutA, change: setCutA },
@@ -228,14 +231,15 @@ export default function CommerceWorkbench() {
                 ))}
               </div>
               <div className="jrv2-lab-b2b-summary">
-                <span>Combined weight <strong>{(weight / 1000).toFixed(2)} kg</strong></span>
-                <span>Fictional tier <strong>{discount === 0 ? 'Standard' : discount + '% off'}</strong></span>
-                <span>Estimated total <strong>{money(total)}</strong></span>
+                <span data-pricing-flip>Combined weight <strong>{(weight / 1000).toFixed(2)} kg</strong></span>
+                <span data-pricing-flip>{wholesale ? 'Fictional tier' : 'Pricing context'} <strong>{wholesale ? (discount === 0 ? 'Standard' : discount + '% off') : 'Retail'}</strong></span>
+                <span data-pricing-flip>Estimated total <strong>{money(wholesale ? total : subtotal)}</strong></span>
               </div>
               <output className="jrv2-lab-status" aria-live="polite">
-                {money(subtotal)} subtotal − {money(saving)} fictional saving.
+                {wholesale ? money(subtotal) + ' subtotal − ' + money(saving) + ' fictional saving.'
+                  : money(subtotal) + ' retail subtotal. Weight-based tiers apply in B2B.'}
               </output>
-            </div>
+            </WorkbenchPricingMotion>
           )}
         </div>
 

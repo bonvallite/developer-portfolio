@@ -18,6 +18,12 @@
 
 The component is client-only, uses the official `useGSAP()` hook to bind its work to a single React ref, registers the hook, and uses `gsap.matchMedia()` to respect `prefers-reduced-motion: no-preference`. GSAP context/media reverts transforms and listeners on unmount or a change to the motion preference. The homepage does **not** use `ScrollTrigger`, `ScrollSmoother`, additional global scroll listeners, external fonts, or marketing trackers. The separate shipping case study uses `ScrollTrigger` locally as explained below.
 
+## 12 December 2026 homepage order and pricing preview
+
+The systems story uses the existing scoped `HomeStoryMotion` timeline. It traces the existing cue order from Shopify to the Worker and CartonCloud, follows the tracking callback and Shopify write-back, and ends at a native notification that may be requested. The same marker measures its waypoints in the responsive layout on playback. It uses GSAP core transforms and finishes in under three seconds. Viewport entry starts playback once and the existing replay button restarts it.
+
+`WorkbenchPricingMotion` loads Flip from the existing GSAP dependency when Wholesale opens with full motion enabled. It measures the alternate CSS layout and restores the selected layout synchronously before animating the indicator and summary cells for 450 ms. React keeps the selected pricing context, displayed amounts and control states authoritative. Replay changes only presentation, and reduced-motion cleanup finishes pending transforms and hides the replay control. The pricing demo starts in B2B with its existing fictional thresholds. Retail uses the same basket at the undiscounted subtotal. Both demos run locally in the browser. [GSAP Flip](https://gsap.com/docs/v3/Plugins/Flip/) and [Modern Web Guidance on motion](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md).
+
 ## Four existing diagrams that benefit from animation
 
 The published v1.15 release extends the foundation with **four existing diagrams**, selected because motion reveals *causality* rather than adding decoration. All existing project headings, text, source/evidence boundaries, state controls and fictional demo rules remain visible and operable without JavaScript animation.
