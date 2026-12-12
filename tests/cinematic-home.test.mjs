@@ -122,7 +122,7 @@ test('common response headers reduce referrer, framing and device exposure', () 
 // The 4 Dec editorial candidate keeps the factual skip target, the established
 // H1 and native routes, but removes redundant status and section decoration.
 test('homepage uses direct section headings and a concise hero introduction', () => {
-  assert.match(home, /id="jrv2-intro" tabIndex=\{-1\} className="jrv2-eyebrow">9 years of Shopify and ecommerce experience/);
+  assert.match(home, /id="jrv2-intro" tabIndex=\{-1\} className="jrv2-eyebrow"><span data-hero-phrase>9 years of Shopify and ecommerce experience/);
   assert.equal((home.match(/className="jrv2-hero-lead"/g) ?? []).length, 1);
   assert.doesNotMatch(home, /jrv2-pulse|jrv2-hero-support|className="jrv2-overline"/);
   assert.doesNotMatch(css, /\.jrv2-pulse\b|\.jrv2-hero-support\b/);

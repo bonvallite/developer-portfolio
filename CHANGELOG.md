@@ -1,3 +1,8 @@
+## 12 December 2026 — Homepage hero copy motion preview
+
+- Sequence the experience label and two headline phrases in the scoped GSAP entrance. Preserve the existing lead movement, hero copy, type scale and focus anchors.
+- Start once on viewport entry and provide a keyboard-accessible replay control. Reduced motion and no JavaScript show the complete hero in its static position.
+
 ## 12 December 2026 — Homepage order trace and pricing comparison preview
 
 - Trace a fictional Shopify order through the existing Worker, CartonCloud and Shopify write-back diagram, ending at the conditional native notification. Play once on viewport entry and offer keyboard and touch replay.
