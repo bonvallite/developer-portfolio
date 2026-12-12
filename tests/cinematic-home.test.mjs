@@ -1,8 +1,7 @@
 // Regression guard for the cinematic Ember & Teal JRV portfolio and its four flagship labs.
 // Source checks complement (but do not replace) real rendered browser QA,
 // Lighthouse measurement, confidentiality review or accessibility testing.
-// Audience shortcuts must be clear, direct and consent-safe on the first
-// screen, without removing either the project studio or résumé route.
+// The homepage leads with client projects and routes hiring through Experience.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -22,21 +21,20 @@ const headers = read('next.config.ts');
 test('cinematic homepage includes one service-led hero and clear navigation targets', () => {
   assert.match(home, /<h1 id="jrv2-title">/);
   assert.equal((home.match(/<h1/g) ?? []).length, 1, 'Exactly one homepage H1');
-  for (const id of ['home','work','services','approach','hiring','about','contact']) {
+  for (const id of ['home','work','services','approach','about','contact']) {
     assert.ok(home.includes('id="' + id + '"'), 'Missing section #' + id);
   }
   assert.match(home, /<BookCall href=\{booking\}/);
   assert.match(home, /Explore my work/);
-  // 29 Nov: project-first hero; résumé access remains in navigation and hiring section.
   assert.match(home, /className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project/);
   assert.match(home, /className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work/);
-  assert.match(home, /<Link href="\/resume">Résumé<\/Link>/);
-  assert.match(home, /<Link href="\/resume">Explore résumé designs/);
+  assert.match(home, /<Link href="\/experience">Experience<\/Link>/);
+  assert.doesNotMatch(home, /href="\/resume"|Employers & recruiters|Hiring teams|Professional training/);
   assert.match(home, /<ProjectEnquiryForm source="homepage"/);
   assert.match(home, /<HomeJourney\s*\/>/);
 });
 
-test('all four hiring and client service pages remain linked and routable', () => {
+test('all four client service pages remain linked and routable', () => {
   for (const route of ['/shopify-developer','/ecommerce-management','/shopify-cro','/shopify-app-development']) {
     assert.ok(home.includes("href: '" + route + "'"), route + ' missing from service map');
     assert.ok(existsSync(new URL('../app' + route + '/page.tsx', import.meta.url)), route + ' page missing');
@@ -44,8 +42,8 @@ test('all four hiring and client service pages remain linked and routable', () =
 });
 
 test('selected evidence remains linked with honest fictional / verified distinctions', () => {
-  for (const route of ['/projects/spend-and-save', '/analytics-lab', '/carrier-system-integration', '/b2b-modernisation', '/experience', '/resume']) {
-    assert.ok(home.includes(route), 'Case-study/hiring route missing ' + route);
+  for (const route of ['/projects/spend-and-save', '/analytics-lab', '/carrier-system-integration', '/b2b-modernisation', '/experience']) {
+    assert.ok(home.includes(route), 'Case-study or experience route missing ' + route);
   }
   assert.match(home, /fictional dashboard data/);
   assert.ok(existsSync(new URL('../app/analytics-lab/page.tsx', import.meta.url)), 'Interactive Python lab missing');
@@ -130,7 +128,7 @@ test('homepage uses direct section headings and a concise hero introduction', ()
     ['work', 'Selected engineering projects'], ['lab', 'Shopify storefront engineering lab'],
     ['theme-feature', 'Reusable Shopify theme engineering'], ['services', 'Shopify and ecommerce expertise'],
     ['approach', 'How I approach a project'], ['principles', 'Engineering principles'],
-    ['audience', 'Work with me'], ['contact', 'Your next move'],
+    ['contact', 'Your next move'],
   ]) assert.ok(home.includes(`<h2 id="jrv2-${id}-title">${title}</h2>`), title);
 });
 
@@ -201,30 +199,18 @@ test('Hallmark responsive correction preserves native navigation and contrast', 
   assert.doesNotMatch(css, /\.jrv2-hero\{min-height:760px/);
 });
 
-test('first-screen visitor paths make Shopify project and hiring goals explicit', () => {
-  for (const fragment of [
-    'aria-label="Choose how to work together"',
-    'className="jrv2-hero-paths"',
-    '<a href="#contact" className="jrv2-hero-path">',
-    '<Link href="/experience" className="jrv2-hero-path">',
-    'Ecommerce teams', 'Hiring teams',
-    'Discuss a Shopify challenge', 'Review Shopify experience',
-    'Cloudflare Workers', 'Python analytics', 'Custom apps',
-  ]) {
-    assert.ok(home.includes(fragment), 'Homepage hero missing audience or capability: ' + fragment);
-  }
-  assert.ok(home.indexOf('jrv2-hero-paths') < home.indexOf('id="work"'),
-    'First-screen audience paths must precede selected work');
-  for (const forbidden of ['jrv2-hero-proof', '<form', 'fetch(', 'sendBeacon(']) {
-    assert.ok(!home.includes(forbidden), 'Unexpected hero decoration or data submission: ' + forbidden);
-  }
-  for (const fragment of [
-    '.jrv2-hero-paths{', '.jrv2-hero-path{',
-    'grid-template-columns:minmax(0,1fr)',
-    'min-height:75px', '.jrv2-hero-path:hover',
-  ]) {
-    assert.ok(css.includes(fragment), 'Missing responsive or interactive path CSS: ' + fragment);
-  }
+test('employment feedback and hiring links live on the career pages', () => {
+  const experience = read('app/experience/page.tsx');
+  const reviews = read('app/components/HomeClientReviews.tsx');
+  const feedback = read('app/experience/PerformanceReviewFeedback.tsx');
+  assert.match(experience, /<PerformanceReviewFeedback \/>/);
+  assert.match(experience, /id="hiring-contact"/);
+  assert.match(experience, /href="\/resume"/);
+  assert.match(feedback, /<h3>John<\/h3>/);
+  assert.match(feedback, /<h3>Leanne<\/h3>/);
+  assert.equal((feedback.match(/<li>/g) ?? []).length, 5);
+  assert.doesNotMatch(reviews, /Performance review feedback/);
+  assert.doesNotMatch(experience, /CERT Operations|undersea-cables-session/);
 });
 
 test('published storefronts are visible on the cinematic homepage and shared with experience', () => {
@@ -245,7 +231,9 @@ test('published storefronts are visible on the cinematic homepage and shared wit
   assert.ok(!list.includes("['Skull Seeker'"), 'Retired site must stay excluded');
   assert.ok(home.includes('id="websites"') && home.includes('<StorefrontShowcase stores={storefronts}/>'));
   assert.ok(home.includes('href="#websites"'));
-  assert.ok(home.includes('All 11 websites'));
+  assert.ok(home.includes('All {storefronts.length} websites'));
+  assert.ok(experience.includes('Explore {storefronts.length} storefront references'));
+  assert.ok(experience.includes('href="#custom-homepage">premium beef storefront case study'));
   assert.ok(home.includes('Homepage previews were captured on 19 November 2026'));
   assert.ok(home.includes('locally hosted captures only, with direct live-site links'));
   assert.doesNotMatch(home, /Previews are public snapshots from an independent service/);

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 // 21 Nov 2026: separate app and API-integration work remains explicit in the
 // two contribution panels. The new interactive diagram models a hypothetical
 // workflow and failure gates, not a real production network trace.
-// The closing links use a fixed email subject and internal hiring navigation;
+// The closing links use a fixed email subject and internal experience navigation;
 // there is no enquiry collection, extra API, or visitor message in the DOM.
 const engineering = [
   { title: 'API orchestration', description: 'Connect commerce fulfilments to a warehouse system using authenticated REST calls and a serverless integration layer.', icon: GitBranch },
@@ -167,7 +167,7 @@ export default function CarrierSystemIntegrationCaseStudy() {
             </div>
             <div className="cc-engage-actions">
               <a className="cc-engage-primary" href="mailto:hello@jrvallite.com?subject=Shopify%20integration%20project%20%7C%20JRV">Discuss a Shopify integration <ArrowRight size={17} aria-hidden="true"/></a>
-              <Link className="cc-engage-secondary" href="/experience">Hiring? Review experience <ArrowRight size={17} aria-hidden="true"/></Link>
+              <Link className="cc-engage-secondary" href="/experience">Explore Shopify experience <ArrowRight size={17} aria-hidden="true"/></Link>
               <div className="cc-engage-resources">
                 <a href={documentationHref} target="_blank" rel="noopener noreferrer">Read technical documentation <ArrowUpRight size={15} aria-hidden="true"/></a>
                 <Link href="/#work">Explore other projects <ArrowRight size={15} aria-hidden="true"/></Link>

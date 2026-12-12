@@ -219,7 +219,7 @@ try {
       viewport.name + ': fixed email destination without user-submitted form data');
     assert.ok(await contactAction.evaluate(el => el.getBoundingClientRect().height) >= 44,
       viewport.name + ': integration CTA is a usable touch target');
-    assert.equal(await contact.getByRole('link', { name: 'Hiring? Review experience' }).getAttribute('href'),
+    assert.equal(await contact.getByRole('link', { name: 'Explore Shopify experience' }).getAttribute('href'),
       '/experience', viewport.name + ': hiring destination remains internal');
     assert.equal(await contact.getByRole('link', { name: 'Read technical documentation' }).getAttribute('rel'),
       'noopener noreferrer', viewport.name + ': technical docs link stays safe');

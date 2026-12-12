@@ -32,7 +32,7 @@ test('CartonCloud story offers safe and relevant project and hiring follow-up', 
   assert.ok(page.includes('id="integration-contact"'));
   assert.ok(page.includes('aria-labelledby="cc-engage-title"'));
   assert.ok(page.includes('mailto:hello@jrvallite.com?subject=Shopify%20integration%20project%20%7C%20JRV'));
-  assert.ok(page.includes('Hiring? Review experience'));
+  assert.ok(page.includes('Explore Shopify experience'));
   assert.ok(page.includes('href="/experience"'));
   assert.ok(page.includes('Read technical documentation'));
   assert.ok(page.includes('Explore other projects'));

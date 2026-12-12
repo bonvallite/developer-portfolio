@@ -6,8 +6,7 @@
 // or making third-party screenshot requests.
 // The privacy preferences control must have a 44px touch target and report its
 // expanded state; reopening/rejecting must not enable analytics.
-// The goal-led hero routes are native links to existing contact and experience
-// pages. Validate both across the maintained viewport matrix and never submit user information.
+// Check the project-first hero across the maintained viewport matrix. Never submit user information.
 // 5 Dec: focused fresh-visit Hallmark geometry checks at 1024/1280/1920px;
 // the normal interaction matrix also checks field contrast and button labels.
 // 22 Nov latest-main showcase integration: keep the 11-site gallery and four
@@ -279,22 +278,17 @@ try {
     const caseColumns = await page.locator('.jrv2-case').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length);
     assert.equal(caseColumns, size.width <= 850 ? 1 : 2, size.name + ': case rows stack responsively');
     assert.ok(await page.locator('.jrv2-hero-actions a').count() >= 2, 'Prominent hero actions');
-    // Two purposeful visitor journeys begin before the selected project list:
-    // owners can reach direct contact, while hiring teams reach experience.
-    const goalPaths = page.getByRole('navigation', { name: 'Choose how to work together' });
-    assert.equal(await goalPaths.locator('a').count(), 2,
-      size.name + ': exactly two first-screen visitor paths');
-    const clientRoute = goalPaths.getByRole('link', { name: /Discuss a Shopify challenge/ });
-    const hiringRoute = goalPaths.getByRole('link', { name: /Review Shopify experience/ });
-    assert.equal(await clientRoute.getAttribute('href'), '#contact',
-      size.name + ': ecommerce team route leads to contact');
-    assert.equal(await hiringRoute.getAttribute('href'), '/experience',
-      size.name + ': hiring route leads to experience');
-    for (const link of [clientRoute, hiringRoute]) {
+    const heroActions = page.locator('.jrv2-hero-actions');
+    const clientRoute = heroActions.getByRole('link', { name:'Discuss a Shopify project' });
+    const projectRoute = heroActions.getByRole('link', { name:'Explore my work' });
+    assert.equal(await clientRoute.getAttribute('href'), '#contact');
+    assert.equal(await projectRoute.getAttribute('href'), '#work');
+    for (const link of [clientRoute, projectRoute]) {
       const target = await link.boundingBox();
-      assert.ok(target && target.height >= 44,
-        size.name + ': first-screen audience link must be touch accessible');
+      assert.ok(target && target.height >= 44, size.name + ': hero link must be touch accessible');
     }
+    assert.equal(await page.locator('.jrv2-hero-copy a[href="/experience"]').count(), 0);
+    assert.equal(await page.getByRole('heading', { name:'Performance review feedback' }).count(), 0);
     assert.equal(await page.locator('.jrv2-console').count(), 1, 'Visual commerce engine');
     // The decorative status dot is removed. The interactive console stays
     // stationary; the separate finite GSAP entrance remains intentional.
