@@ -1,7 +1,7 @@
 ## 12 December 2026 — Homepage client reviews preview
 
 - Add five dated client review excerpts as readable homepage text. Lead with Alan A’s Shopify recommendation.
-- Add separately attributed performance review summaries for John and Leanne, with each point in its own bullet.
+- Add JR’s reflection on his performance reviews and technical contributions, with separate sections for John and Leanne and one bullet per point.
 
 ## 12 December 2026 — Carrier callback comparison preview
 

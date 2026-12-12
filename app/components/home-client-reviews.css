@@ -92,6 +92,10 @@
   font-size: 1.125rem;
 }
 
+.jrv2-reviews .jrv2-reviews-manager-intro {
+  margin-block-start: 6px;
+}
+
 .jrv2-reviews-manager-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
