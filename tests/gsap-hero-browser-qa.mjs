@@ -373,6 +373,17 @@ try {
           const progress = Number(cue.style.getPropertyValue('--jrv-story-progress'));
           return progress > 0 && progress < 1;
         }, key);
+        if (key === 'systems') {
+          await page.waitForFunction(() => {
+            const packet = document.querySelector('[data-home-story-packet]');
+            const cue = document.querySelector('.jrv2-flagship-notify [data-home-story-cue]');
+            const marker = packet.getBoundingClientRect();
+            const target = cue.getBoundingClientRect();
+            return packet.style.getPropertyValue('--jrv-packet-colour') === 'var(--jrv-ember)' &&
+              Math.abs(marker.left + marker.width / 2 - target.left) < 2 &&
+              Math.abs(marker.top + marker.height / 2 - target.top - target.height / 2) < 2;
+          });
+        }
         await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
         await story.screenshot({ path: dir + '/homepage-story-' + key + '-' + width + '.png' });
       }
@@ -392,6 +403,44 @@ try {
       await page.getByRole('button', { name: /03 Engineer/ }).click();
       assert.ok(await approach.getByText('Responsive QA').isVisible());
       assert.equal(await approach.getAttribute('data-home-story-state'), null);
+
+      const studio = page.getByRole('region', { name: 'Interactive portfolio project studio' });
+      await studio.getByRole('button', { name: 'Wholesale' }).click();
+      const b2b = studio.getByRole('button', { name: 'B2B', exact: true });
+      const retail = studio.getByRole('button', { name: 'Retail', exact: true });
+      const pricingReplay = studio.getByRole('button', { name: 'Replay pricing transition' });
+      const indicator = studio.locator('.jrv2-pricing-indicator');
+      const isFlipping = () => page.waitForFunction(() =>
+        Boolean(document.querySelector('.jrv2-pricing-indicator').style.transform));
+      const waitForStatic = () => page.waitForFunction(() =>
+        [...document.querySelectorAll('[data-pricing-flip]')].every(el => !el.style.transform));
+      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.equal(await pricingReplay.isVisible(), false);
+      await retail.click();
+      assert.equal(await retail.getAttribute('aria-pressed'), 'true');
+      assert.ok(await studio.getByText('$172.00', { exact: true }).isVisible());
+      assert.equal(await indicator.evaluate(el => el.style.transform), '');
+      await studio.getByRole('button', { name: 'Add one Demo Cut A' }).click();
+      assert.ok(await studio.getByText('$200.00', { exact: true }).isVisible());
+
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await pricingReplay.waitFor();
+      assert.ok((await pricingReplay.boundingBox()).height >= 44);
+      await b2b.focus();
+      await page.keyboard.press('Space');
+      await isFlipping();
+      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.ok(await studio.getByText('$190.00', { exact: true }).isVisible());
+      await waitForStatic();
+      await pricingReplay.focus();
+      await page.keyboard.press('Enter');
+      await isFlipping();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await pricingReplay.waitFor({state: 'hidden'});
+      await waitForStatic();
+      assert.ok(await studio.getByText('$190.00', { exact: true }).isVisible());
+      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('[data-home-story-packet]').evaluate(el => el.style.transform), '');
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   }
@@ -405,6 +454,7 @@ try {
     assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-theme-map li').count(), 3);
     assert.equal(await staticPage.getByRole('img', { name: /^Conceptual event flow/ }).count(), 1);
+    assert.equal(await staticPage.locator('[data-home-story-packet]').evaluate(el => getComputedStyle(el).opacity), '0');
     const campaign = staticPage.locator('#black-friday-case-study');
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.equal(await campaign.locator('[data-campaign-bar]').count(),22);
