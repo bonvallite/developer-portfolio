@@ -1,3 +1,7 @@
+## 12 December 2026 — Portfolio portrait and availability preview
+
+- Show the owner’s studio portrait and Australian-hours availability on the homepage and Experience page. The portrait uses one shared responsive crop and is served from the portfolio.
+
 ## 12 December 2026 — Web3Forms delivery correction
 
 - Send project enquiries directly from the browser using Web3Forms’ supported submission method. Keep the public form identifier in deployment configuration, retain the branded fallback email and confirm success only after provider acceptance.
