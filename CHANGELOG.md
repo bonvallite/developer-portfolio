@@ -1,7 +1,7 @@
 ## 12 December 2026 — Merchant enquiry and booking preview
 
 - Add a shared project enquiry form and a 15-minute booking control to the homepage and all four service pages. Keep direct email as a fallback and route hiring enquiries to Experience and Résumé.
-- Validate enquiries on the server, forward only the fields needed for a reply, and return a confirmation only when the delivery provider accepts the submission. Preview submissions never send messages.
+- Validate enquiries on the server, forward the brief to Web3Forms, and return a confirmation only when the provider accepts the submission. Preview submissions never send messages.
 
 ## 12 December 2026 — Eve Curls market change preview
 

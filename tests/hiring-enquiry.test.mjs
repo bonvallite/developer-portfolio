@@ -35,9 +35,10 @@ test('project submission uses server validation and keeps preview traffic away f
   assert.match(form, /useActionState\(submitProjectEnquiry.bind/);
   assert.match(form, /data-clarity-mask="true"/);
   assert.doesNotMatch(form, /gtag\(|dataLayer|localStorage|sendBeacon\(/);
-  assert.ok(submit.indexOf('if (preview)') < submit.indexOf('await fetch(delivery'));
-  assert.match(submit, /response\.ok && \(await response\.json\(\)\)\.ok === true/);
-  assert.match(submit, /JSON\.stringify\(\{ name, email, store, message, source \}\)/);
+  const providerCall = submit.indexOf("await fetch('https://api.web3forms.com/submit'");
+  assert.ok(providerCall > submit.indexOf('if (preview)'));
+  assert.match(submit, /response\.ok && \(await response\.json\(\)\)\.success === true/);
+  assert.match(submit, /JSON\.stringify\(\{ access_key: delivery, subject:[^,]+, name, email, store, message, source \}\)/);
   const css = read('app/components/project-enquiry.css');
   assert.match(css, /min-block-size:44px/);
   assert.match(css, /var\(--jrv-surface\)/);

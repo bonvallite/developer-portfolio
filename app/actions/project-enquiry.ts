@@ -42,13 +42,13 @@ export async function submitProjectEnquiry(source: EnquirySource, _previous: Enq
   // Send only allowlisted fields to the configured provider. Keep form values,
   // the provider response and errors out of analytics, URLs and application logs.
   try {
-    const response = await fetch(delivery, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method:'POST',
       headers:{ Accept:'application/json', 'Content-Type':'application/json' },
-      body:JSON.stringify({ name, email, store, message, source }),
+      body:JSON.stringify({ access_key: delivery, subject:'Shopify project enquiry | JRV', name, email, store, message, source }),
       cache:'no-store', redirect:'error', signal:AbortSignal.timeout(8000),
     });
-    if (response.ok && (await response.json()).ok === true) {
+    if (response.ok && (await response.json()).success === true) {
       return { status:'sent', message:'Your enquiry was submitted. I’ll reply to the email address you provided.' };
     }
   } catch {
