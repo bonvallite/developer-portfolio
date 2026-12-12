@@ -1,3 +1,8 @@
+## 12 December 2026 — Spend & Save reward handoff preview
+
+- Keep the eligible cart rewards in a compact preview beside the simulated order. Move each confirmed reward into its order row with GSAP Flip when the simulated edit is committed.
+- Replay the movement without advancing the workflow. Keep the cart, order and email gates independent of motion, with a static transition for reduced-motion visitors.
+
 ## 12 December 2026 — Shipping sample-cart trace preview
 
 - Add six fictional carts to the Shipping Integration case study. Follow delivery-zone, cart-type and rate checks to a labelled deciding rule and an illustrative checkout rate or unavailable outcome.

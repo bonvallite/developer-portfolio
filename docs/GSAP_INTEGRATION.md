@@ -191,3 +191,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Shipping sample-cart trace preview
 
 `ShippingRateTrace` computes a local fictional rate or an unavailable outcome from the selected cart. The shared `StoryMotion` timeline plays the visited checks with 400 ms between cues. Unsupported zones end at the zone check. The final cue identifies the deciding rule, with no later checks animated. Selecting a cart updates the result immediately and plays its cues with full motion enabled. Replay retains the selection, and reduced motion leaves the selector and result usable. The default trace is server-rendered. The separate architecture illustration keeps its existing ScrollTrigger controller.
+
+## 12 December 2026 — Spend & Save reward handoff preview
+
+`RewardHandoff` loads Flip on demand during an eligible simulated checkout with full motion enabled. Stable Flip IDs match each cart preview marker with its order row. The handoff runs for 600 ms, with 80 ms between gifts when both qualify. React mounts the confirmed rows at the existing commit gate. Replay measures the same markers at their current positions and animates the existing rows without changing the committed order, basket subtotal or email step. Reduced-motion changes or a reset remove active transforms.
