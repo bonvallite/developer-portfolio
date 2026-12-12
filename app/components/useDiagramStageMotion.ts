@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-// Shared by the fictional Commerce Engineering, CartonCloud and Spend & Save
+// Shared by the fictional Commerce Engineering, carrier system and Spend & Save
 // diagrams. Registration changes no tracking, network or global scroll state.
 gsap.registerPlugin(useGSAP);
 

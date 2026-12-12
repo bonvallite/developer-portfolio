@@ -9,13 +9,13 @@ import type { MetadataRoute } from 'next';
 // Resume pages deliberately remain noindex and absent from this sitemap.
 // 22 Nov 2026: Stage the new engineering case study for future production
 // indexing only. Vercel preview builds exclude it, matching the route's
-// preview-specific noindex metadata. Existing CartonCloud stays published.
+// preview-specific noindex metadata. Existing carrier system stays published.
 const isVercelPreview = process.env.VERCEL_ENV === 'preview';
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/', '/shopify-developer', '/ecommerce-management', '/shopify-cro', '/shopify-app-development',
     '/experience', '/analytics-lab', '/projects/spend-and-save', '/b2b-modernisation',
-    '/cartoncloud-integration', '/conversion-audit',
+    '/carrier-system-integration', '/conversion-audit',
     '/shipping-integration', '/shopify-flow', '/b2b-demo', '/eve-curls',
     '/editorial-homepage-demo', '/chilled-delivery-demo', '/engineering-standards',
     // Public storefront case study is self-canonical and explicitly indexable.

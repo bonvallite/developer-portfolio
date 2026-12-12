@@ -2,7 +2,7 @@
 /**
  * Interactive, client-only architecture and calculations for the draft JRV
  * systems-engineering case study. Every entity, event and trace is fictional:
- * no network calls, actual Shopify orders, tokens or CartonCloud credentials.
+ * no network calls, actual Shopify orders, tokens or carrier system credentials.
  * Production is an operational handoff through Shopify fulfilment events; this
  * panel does not claim an unverified direct production webhook.
  */
@@ -33,11 +33,11 @@ const FLOWS = [
       {node:'shopify',label:'Shopify creates a fulfilment',detail:'The Shopify fulfilment event starts the shipping handoff, after the internal production workflow.',tech:'fulfillments/create · POST'},
       {node:'worker',label:'Worker validates shipping eligibility',detail:'Gift cards, non-shipping items and pickup-related fulfilments are filtered. Physical-item weights inform the carton calculation.',tech:'JavaScript · validation'},
       {node:'worker',label:'Worker builds a consignment',detail:'Physical shipment grams are totalled, converted to kilograms and divided by a 20 kg illustrative carton capacity.',tech:'Math.ceil(weightKg / 20)'},
-      {node:'carton',label:'CartonCloud REST accepts a consignment',detail:'An authenticated POST submits shipment information to CartonCloud. A carrier response is checked before the integration reports success.',tech:'OAuth client credentials · REST'}
+      {node:'carton',label:'Carrier system accepts a consignment via REST',detail:'An authenticated POST submits shipment information to the carrier system. A carrier response is checked before the integration reports success.',tech:'OAuth client credentials · REST'}
     ]},
   { id:'tracking', label:'03 · Carrier → Shopify', subtitle:'Carrier callback + GraphQL updates',
     steps:[
-      {node:'carton',label:'Carrier emits tracking milestone',detail:'CartonCloud provides a status and may include tracking number and URL. The URL is not guaranteed in every callback.',tech:'Carrier webhook · POST'},
+      {node:'carton',label:'Carrier emits tracking milestone',detail:'The carrier system provides a status and may include tracking number and URL. The URL is not guaranteed in every callback.',tech:'Carrier webhook · POST'},
       {node:'worker',label:'Worker validates callback',detail:'The receiving endpoint authenticates the callback, normalises its payload and matches a Shopify order reference.',tech:'Basic Authentication · mapping'},
       {node:'kv',label:'Worker obtains app token',detail:'Cloudflare Workers KV persists the offline token for the installed Shopify integration app.',tech:'Workers KV · get'},
       {node:'app',label:'Custom app authorises updates',detail:'The authenticated Worker uses the app permission scopes to reach the Shopify Admin API.',tech:'Shopify app · OAuth'},
@@ -49,7 +49,7 @@ const NODES = [
   { id:'shopify', title:'Shopify', subtitle:'Commerce & events', icon:ShoppingBag, detail:'Source of orders and fulfilments; destination for authorised tracking, event and metafield updates.' },
   { id:'production', title:'Production', subtitle:'Operational handoff', icon:Factory, detail:'The real-world preparation workflow precedes fulfilment. No separate direct production API is claimed here.' },
   { id:'worker', title:'Cloudflare Workers', subtitle:'JavaScript orchestration', icon:Cloud, detail:'Receives webhooks, validates requests, calculates dates and cartons, calls APIs and handles errors.' },
-  { id:'carton', title:'CartonCloud', subtitle:'REST & callbacks', icon:Truck, detail:'Receives consignment POSTs and sends tracking updates to the Worker callback endpoint.' },
+  { id:'carton', title:'Carrier System', subtitle:'REST & callbacks', icon:Truck, detail:'Receives consignment POSTs and sends tracking updates to the Worker callback endpoint.' },
   { id:'app', title:'Custom Shopify App', subtitle:'Identity & permissions', icon:KeyRound, detail:'Non-embedded app registration. Its OAuth authorisation lets the Worker write back via Shopify Admin API.' },
   { id:'kv', title:'Workers KV', subtitle:'Persistent OAuth state', icon:Database, detail:'Temporarily persists signed OAuth state; stores the offline Shopify token after successful app authorisation.' }
 ] as const;
@@ -197,7 +197,7 @@ export function CalculationLab() {
 }
 
 const TRACE_STAGES = [
-  {title:'Receive carrier callback',tech:'CartonCloud → Worker'},
+  {title:'Receive carrier callback',tech:'Carrier system → Worker'},
   {title:'Verify and parse webhook',tech:'HTTP authentication'},
   {title:'Find eligible Shopify fulfilment',tech:'Shopify REST lookup'},
   {title:'Map carrier status',tech:'Normalisation rules'},
@@ -230,7 +230,7 @@ export function EventLab() {
       <div className="cie-trace-choices" role="group" aria-label="Callback scenario">
         {TRACE_SCENARIOS.map(item=><button type="button" key={item.id} className={scenario===item.id?'is-active':''} onClick={()=>{setScenario(item.id);setStage(0);}} aria-pressed={scenario===item.id}>{item.label}</button>)}
       </div>
-      <label className="cie-input-label" htmlFor="cie-carrier-status">CartonCloud example status</label>
+      <label className="cie-input-label" htmlFor="cie-carrier-status">Carrier system example status</label>
       <select id="cie-carrier-status" className="cie-select" value={rawStatus} onChange={e=>{setRawStatus(e.target.value);setStage(0);}}>
         {['AWAITING_DROPOFF','COLLECTED','WITH_ON_FORWARDER','IN_TRANSIT_WAREHOUSE_DELIVERY','DELIVERED'].map(status=><option value={status} key={status}>{status.replaceAll('_',' ')}</option>)}
       </select>
@@ -247,7 +247,7 @@ export function EventLab() {
       <p className="cie-minor-title">STEP {String(stage+1).padStart(2,'0')} / {TRACE_STAGES.length}</p>
       <h3>{current.title}</h3>
       <p className="cie-trace-tech">{current.tech}</p>
-      <div className="cie-translation"><span>CARTONCLOUD</span><strong>{rawStatus}</strong><ArrowRight size={16}/><span>SHOPIFY EVENT</span><strong>{mapped.status}</strong></div>
+      <div className="cie-translation"><span>CARRIER SYSTEM</span><strong>{rawStatus}</strong><ArrowRight size={16}/><span>SHOPIFY EVENT</span><strong>{mapped.status}</strong></div>
       <div className={'cie-trace-alert '+(scenario==='normal'?'is-normal':'is-warning')}>
         {scenario==='normal'?<ShieldCheck size={21}/>:<ShieldAlert size={21}/>}<p>{warning}</p>
       </div>

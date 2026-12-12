@@ -10,8 +10,8 @@ const shippingPage = read('app/shipping-integration/page.tsx');
 const shippingCss = read('app/shipping-integration/shipping-case-study.css');
 const commerce = read('app/projects/commerce-integration-engineering/SystemsLab.tsx');
 const commerceCss = read('app/projects/commerce-integration-engineering/engineering-lab.css');
-const carton = read('app/cartoncloud-integration/IntegrationLab.tsx');
-const cartonCss = read('app/cartoncloud-integration/integration-lab.css');
+const carton = read('app/carrier-system-integration/IntegrationLab.tsx');
+const cartonCss = read('app/carrier-system-integration/integration-lab.css');
 const spend = read('app/projects/spend-and-save/SpendSaveSystemMap.tsx');
 const guide = read('docs/GSAP_INTEGRATION.md');
 

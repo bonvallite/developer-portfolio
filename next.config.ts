@@ -11,7 +11,11 @@ const nextConfig: NextConfig = {
   // Old bookmarks should reach the ATS/Classic chooser, not a legacy binary.
   // A redirect cannot erase previous public Git commits or deployed copies.
   async redirects() {
-    return [{ source: '/JRV-Resume.pdf', destination: '/resume', permanent: true }];
+    return [
+      { source: '/JRV-Resume.pdf', destination: '/resume', permanent: true },
+      // Move the indexed case study to the anonymised route and retain old bookmarks.
+      { source: '/cartoncloud-integration', destination: '/carrier-system-integration', permanent: true },
+    ];
   },
   async headers() {
     return [

@@ -11,7 +11,7 @@ const baseURL = process.env.JRV_LAB_BASE_URL || 'http://127.0.0.1:3100';
 const outputDir = 'artifacts/performance-lab';
 const routes = [
   { name: 'home', path: '/' },
-  { name: 'cartoncloud', path: '/cartoncloud-integration' },
+  { name: 'cartoncloud', path: '/carrier-system-integration' },
   { name: 'python', path: '/analytics-lab' },
   { name: 'b2b', path: '/b2b-modernisation' },
   { name: 'spend-save', path: '/projects/spend-and-save' },

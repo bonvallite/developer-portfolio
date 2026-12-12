@@ -44,7 +44,7 @@ test('all four hiring and client service pages remain linked and routable', () =
 });
 
 test('selected evidence remains linked with honest fictional / verified distinctions', () => {
-  for (const route of ['/projects/spend-and-save', '/analytics-lab', '/cartoncloud-integration', '/b2b-modernisation', '/experience', '/resume']) {
+  for (const route of ['/projects/spend-and-save', '/analytics-lab', '/carrier-system-integration', '/b2b-modernisation', '/experience', '/resume']) {
     assert.ok(home.includes(route), 'Case-study/hiring route missing ' + route);
   }
   assert.match(home, /fictional dashboard data/);
@@ -67,7 +67,7 @@ test('homepage is fast-first and animates without large external hero payloads',
 });
 
 test('project studio demonstrates four genuine, fictional client-side interactions', () => {
-  for (const route of ['/projects/spend-and-save', '/analytics-lab', '/cartoncloud-integration', '/b2b-modernisation']) {
+  for (const route of ['/projects/spend-and-save', '/analytics-lab', '/carrier-system-integration', '/b2b-modernisation']) {
     assert.ok(studio.includes(route), 'Studio deep link missing: ' + route);
   }
   assert.match(studio, /useState<Demo>\('rewards'\)/);
@@ -162,7 +162,7 @@ test('open project and service summaries preserve evidence and destinations', ()
   assert.match(home, /data-jrv-track="case" data-jrv-case=\{item.visual\}/);
   assert.doesNotMatch(home, /CaseVisual|jrv2-case-visual|jrv2-service-top/);
   assert.doesNotMatch(css + studioCss, /\.jrv2-case-visual\b|\.jrv2-service-top\b|\.jrv2-case:hover|\.jrv2-service:hover/);
-  for (const name of ['Spend & Save order rewards', 'Python ecommerce analytics', 'Shopify and CartonCloud integration', 'Shopify B2B buying experience']) {
+  for (const name of ['Spend & Save order rewards', 'Python ecommerce analytics', 'Shopify and Carrier System integration', 'Shopify B2B buying experience']) {
     assert.ok(home.includes(name), name);
   }
 });
@@ -253,7 +253,9 @@ test('published storefronts are visible on the cinematic homepage and shared wit
   assert.ok(home.includes('href="/experience#storefronts"'));
   assert.ok(experience.includes('id="storefronts"'));
   assert.ok(experience.includes('<StorefrontShowcase stores={secondaryStorefronts}/>'));
-  assert.ok(experience.includes('StorefrontPreview name="Peter Augustus"'));
+  assert.match(experience, /Australian premium beef company specialising in Wagyu and Angus/);
+  assert.doesNotMatch(experience, /Peter Augustus|peteraugustus/i);
+  assert.ok(experience.includes('href="/#websites"'));
   assert.ok(gallery.includes('StorefrontPreview name={name} url={url}'));
   assert.ok(image.includes('loading="lazy"') && image.includes('onError={recoverImage}') && image.includes('approvedStaticStorefrontShot'));
   assert.ok(image.includes('View live site'), 'Screenshot errors must preserve navigation');

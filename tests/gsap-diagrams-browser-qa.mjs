@@ -78,7 +78,7 @@ try {
 
     // A rejected webhook must STOP at signature verification. Auto-play must
     // not traverse the four disabled downstream nodes or claim a write.
-    await visit('/cartoncloud-integration');
+    await visit('/carrier-system-integration');
     const studio = page.locator('.jrv-integration-lab');
     await studio.getByRole('button', { name: 'Invalid webhook' }).click();
     const playTrace = studio.locator('button.is-play');

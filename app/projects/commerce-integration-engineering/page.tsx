@@ -22,7 +22,7 @@ import './engineering-lab.css';
 // 23 Nov 2026: Owner-approved PR #100 is published. Production is indexable;
 // Vercel previews remain noindex and are excluded from the preview sitemap.
 // This environment-aware metadata was verified in the production release.
-// Keep a distinct canonical and description from /cartoncloud-integration;
+// Keep a distinct canonical and description from /carrier-system-integration;
 // the older case study stays available and never redirects automatically.
 // All interactive demos use fictional data and no live provider API calls.
 // This published teaching case also shows typed order metafields and a fictional
@@ -69,7 +69,7 @@ export default function CommerceIntegrationEngineering() {
           <a href="#writeback">App write-back</a>
           <a href="#communications">Customer messages</a>
           <a href="#code">Code</a>
-          <Link href="/cartoncloud-integration" className="cie-back-small">Earlier case study <ArrowUpRight size={14} /></Link>
+          <Link href="/carrier-system-integration" className="cie-back-small">Earlier case study <ArrowUpRight size={14} /></Link>
         </nav>
       </header>
       <div id="cie-content">
@@ -182,7 +182,7 @@ export default function CommerceIntegrationEngineering() {
           <div className="cie-section-header">
             <p className="cie-kicker">01 / ARCHITECTURE</p>
             <h2>Not a straight line.<br /><em>A living integration.</em></h2>
-            <p>Explore the three verified Worker entry paths and see where the custom Shopify app, Cloudflare, Workers KV, production and CartonCloud fit. Production is an operational handoff, not a claimed direct production API.</p>
+            <p>Explore the three verified Worker entry paths and see where the custom Shopify app, Cloudflare, Workers KV, production and carrier system fit. Production is an operational handoff, not a claimed direct production API.</p>
           </div>
           <ArchitectureLab />
         </section>
@@ -209,7 +209,7 @@ export default function CommerceIntegrationEngineering() {
             <div className="cie-section-header">
               <p className="cie-kicker">03 / SHOPIFY APPLICATION WRITE-BACK</p>
               <h2>The app doesn't just connect.<br /><em>It updates the order.</em></h2>
-              <p>Follow a CartonCloud callback through the Cloudflare-hosted Shopify app backend, authorised Shopify Admin API operations, fulfilment tracking, order metafields, and the native customer notification decision. Compare missing links, callback replays and failures. The early delivery ETA is a separate order-created path, shown next.</p>
+              <p>Follow a carrier system callback through the Cloudflare-hosted Shopify app backend, authorised Shopify Admin API operations, fulfilment tracking, order metafields, and the native customer notification decision. Compare missing links, callback replays and failures. The early delivery ETA is a separate order-created path, shown next.</p>
             </div>
             <ShopifyWritebackLab />
           </div>
@@ -232,7 +232,7 @@ export default function CommerceIntegrationEngineering() {
           <div className="cie-section-header">
             <p className="cie-kicker">04 / EVENT INTELLIGENCE</p>
             <h2>Watch the update.<br /><em>Inspect the failure.</em></h2>
-            <p>Follow CartonCloud status callbacks into Shopify. Compare a normal milestone with missing tracking data, a replay and a rejected signature, without touching any real customer record.</p>
+            <p>Follow carrier system status callbacks into Shopify. Compare a normal milestone with missing tracking data, a replay and a rejected signature, without touching any real customer record.</p>
           </div>
           <EventLab />
         </section>
@@ -276,7 +276,7 @@ export default function CommerceIntegrationEngineering() {
       <footer className="cie-footer">
         <div className="cie-shell cie-footer-inner">
           <div><span className="cie-brand-mark">{'{JRV}'}</span><p>Commerce is more than a storefront.</p></div>
-          <div><Link href="/cartoncloud-integration">Earlier case study <ArrowUpRight size={14}/></Link><Link href="/">Portfolio home <ArrowRight size={14}/></Link></div>
+          <div><Link href="/carrier-system-integration">Earlier case study <ArrowUpRight size={14}/></Link><Link href="/">Portfolio home <ArrowRight size={14}/></Link></div>
         </div>
       </footer>
     </main>

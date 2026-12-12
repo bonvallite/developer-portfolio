@@ -84,7 +84,7 @@ export default function SpendSaveCaseStudy() {
       <section className="ss-hero">
         <div className="ss-kicker"><Sparkles size={15}/> INTERACTIVE CASE STUDY · SHOPIFY / CRO / FLOW</div>
         <h1>Turn the next reward into <em>a reason to explore.</em></h1>
-        <p>A premium Spend & Save journey, from the first cart milestone to automated post-checkout gifting and a customer confirmation email. Explore both the shopper experience and the engineering behind it.</p>
+        <p>A Spend & Save journey for a premium Wagyu and Angus beef company, from the first cart milestone to automated post-checkout gifting and a customer confirmation email. Explore both the shopper experience and the engineering behind it.</p>
         <div className="ss-actions"><a className="ss-primary" href="#demo">Try the experience <ArrowRight size={17}/></a><a className="ss-secondary" href="#architecture">Explore the architecture <Code2 size={17}/></a></div>
         <StoryMotion surface="project" story="reward-journey" replayLabel="Replay reward journey">
           <ol className="ss-hero-journey" aria-label="How the reward promotion works">
@@ -108,7 +108,7 @@ export default function SpendSaveCaseStudy() {
         </div>
         {tab==='shopper' && <div className="ss-shopper">
           <div className="ss-product-panel">
-            <div className="ss-panel-kicker">PETER AUGUSTUS / DEMONSTRATION</div><h3>Curate your basket.</h3><p>Choose products to discover your next reward. These are illustrative products and prices.</p>
+            <div className="ss-panel-kicker">PREMIUM BEEF COMPANY / DEMONSTRATION</div><h3>Curate your basket.</h3><p>Choose products to discover your next reward. These are illustrative products and prices.</p>
             <div className="ss-products">{products.map((p,i)=><article key={p.id} className="ss-product"><div className={'ss-product-art ss-art-'+i} aria-hidden="true"><span>{String(i+1).padStart(2,'0')}</span><ShoppingBag size={38} strokeWidth={1}/></div><div><h4>{p.name}</h4><p>{p.description}</p><div className="ss-product-buy"><strong>{money(p.price)}</strong><button type="button" onClick={()=>add(p.id)} aria-label={'Add '+p.name+' to demonstration basket'}>Add +</button></div></div></article>)}</div>
           </div>
           <aside className="ss-cart"><div className="ss-cart-top"><div><span>YOUR BASKET</span><h3>Spend & Save</h3></div><ShoppingBag size={25}/></div>

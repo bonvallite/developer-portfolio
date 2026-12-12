@@ -27,7 +27,7 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    const response = await page.goto(baseURL + '/cartoncloud-integration', {
+    const response = await page.goto(baseURL + '/carrier-system-integration', {
       waitUntil: 'domcontentloaded', timeout: 45000,
     });
     assert.equal(response?.status(), 200, viewport.name + ': case study must return HTTP 200');

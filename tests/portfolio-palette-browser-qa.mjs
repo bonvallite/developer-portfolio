@@ -29,7 +29,7 @@ const cases = [
   { path: '/eve-curls', slug: 'eve-curls' },
   { path: '/projects/spend-and-save', slug: 'spend-save' },
   { path: '/analytics-lab', slug: 'analytics-lab' },
-  { path: '/cartoncloud-integration', slug: 'cartoncloud' },
+  { path: '/carrier-system-integration', slug: 'cartoncloud' },
   { path: '/b2b-modernisation', slug: 'b2b' },
   // These six sitemap pages were not in the previous palette browser sweep.
   { path: '/experience', slug: 'experience' },

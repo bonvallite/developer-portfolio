@@ -1,3 +1,9 @@
+## 12 December 2026 — Anonymised project identities
+
+- Describe the premium beef projects as work for a Wagyu and Angus company. Keep the named storefront and its images in the homepage website gallery.
+- Use Carrier System in portfolio case studies, diagrams, sample data and linked technical documentation. Publish the earlier case study at `/carrier-system-integration` and redirect its former URL.
+- Preserve the two integration stories, fictional demo rules and existing animation controls.
+
 ## 12 December 2026 — Project case study motion preview
 
 - Extend the shared viewport and replay pattern to eleven project case studies. Add labelled Lucide accents where the diagram benefits, with a complete static view and runtime reduced-motion support.

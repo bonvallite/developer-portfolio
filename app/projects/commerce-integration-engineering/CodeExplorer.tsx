@@ -79,7 +79,7 @@ const SNIPPETS = [
     '}'
    ].join('\n')
  },
- { title:'CartonCloud REST', tag:'API ORCHESTRATION', icon:Truck,
+ { title:'Carrier system REST API', tag:'API ORCHESTRATION', icon:Truck,
    context:'The integration converts eligible Shopify fulfilments into an authenticated carrier consignment request and validates the response.',
    code:[
     '// This domain is invalid by design; no live API calls.',

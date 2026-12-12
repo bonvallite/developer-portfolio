@@ -56,7 +56,7 @@ export function LastMileLab() {
 
 type Scenario = 'normal'|'no-url'|'replay'|'rejected'|'api-error';
 const WRITEBACK_STEPS = [
-  { name:'CartonCloud callback',tech:'Authenticated carrier POST',desc:'The Worker receives a synthetic logistics update and verifies the incoming callback.' },
+  { name:'Carrier system callback',tech:'Authenticated carrier POST',desc:'The Worker receives a synthetic logistics update and verifies the incoming callback.' },
   { name:'Identify fulfilment',tech:'Shopify Admin REST lookup',desc:'The Worker uses the custom app offline access to find the matching eligible Shopify order and fulfilment.' },
   { name:'Update tracking',tech:'fulfillmentTrackingInfoUpdate',desc:'The Worker requests a tracking update. A native customer notification can be requested with notifyCustomer.' },
   { name:'Create fulfilment event',tech:'fulfillmentEventCreate',desc:'The Worker maps the carrier milestone to a Shopify fulfilment event where supported.' },
@@ -94,7 +94,7 @@ export function ShopifyWritebackLab() {
     {key:'shopify_fulfillment_event_status',value:mapped.status},
     {key:'delivery_status_updated_at',value:'2026-11-23T10:20:00Z'},
     ...(status==='DELIVERED'?[{key:'delivered_at',value:'2026-11-23T10:20:00Z'}]:[]),
-    {key:'cartoncloud_tracking_number',value:'DEMO-TRACK'},
+    {key:'carrier_tracking_number',value:'DEMO-TRACK'},
     ...(exampleLink?[{key:'pod_tracking_link',value:exampleLink}]:[])
   ]:[];
   const explain = invalid?'The fictional callback fails authentication. No Shopify API call occurs.'
@@ -109,7 +109,7 @@ export function ShopifyWritebackLab() {
     <div className="cie-writeback-controls">
       <span className="cie-mini-kicker"><KeyRound size={15}/> CUSTOM APP / WRITE-BACK WORKBENCH</span>
       <h3>From carrier event to Shopify record.</h3>
-      <label className="cie-input-label" htmlFor="cie-write-status">Fictional CartonCloud milestone</label>
+      <label className="cie-input-label" htmlFor="cie-write-status">Fictional carrier system milestone</label>
       <select className="cie-select" id="cie-write-status" value={status} onChange={event=>{setStatus(event.target.value);reset();}}>{STATUS_CHOICES.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}</select>
       <label className="cie-input-label" htmlFor="cie-write-scenario">Response scenario</label>
       <select className="cie-select" id="cie-write-scenario" value={scenario} onChange={event=>chooseScenario(event.target.value as Scenario)}>
@@ -125,7 +125,7 @@ export function ShopifyWritebackLab() {
     <div className="cie-writeback-monitor" aria-live="polite">
       <div className="cie-monitor-top"><span>APP-AUTHORISED ADMIN API</span><strong>FICTIONAL ORDER / DEMO-001</strong></div>
       <div className="cie-writeback-route">
-        <div><Truck size={20}/><span>CartonCloud</span></div><ArrowRight size={16}/><div><KeyRound size={20}/><span>Cloudflare + KV</span></div><ArrowRight size={16}/><div><ShoppingBag size={20}/><span>Shopify</span></div>
+        <div><Truck size={20}/><span>Carrier System</span></div><ArrowRight size={16}/><div><KeyRound size={20}/><span>Cloudflare + KV</span></div><ArrowRight size={16}/><div><ShoppingBag size={20}/><span>Shopify</span></div>
       </div>
       <div className="cie-writeback-explainer"><strong>{stage<0?'Ready to simulate':WRITEBACK_STEPS[stage].name}</strong><p>{stage<0?'Choose a milestone and run the write-back. No data has been submitted.':WRITEBACK_STEPS[stage].desc}</p><small>{stage<0?'Local demo only':WRITEBACK_STEPS[stage].tech}</small></div>
       {(invalid||error||replay||missingUrl) && <div className="cie-trace-alert is-warning"><CircleAlert size={20}/><p>{explain}</p></div>}

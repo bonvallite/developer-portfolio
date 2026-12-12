@@ -70,6 +70,8 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 
 22. **Black Friday evidence and motion (11 December 2026):** Present the complete historical story on the homepage and standalone project route. Use Electric Teal for measurements and system paths, Ember for the headline result, record milestones and launch boundaries, Light Teal for the pre-launch sales arc, and the shared muted grey at the start of each count. Use labelled comparisons with consistent scales. Only the three disjoint sales periods form a doughnut. Keep overlap and denominators explicit in the contribution and context figures. The calendar marks the approved milestones and provides Pause and Resume. The hero schematic branches from Brisbane-date evaluation and Liquid selection to desktop and mobile examples. The release schematic pairs the four timeframe stages with Markets, Catalogues, theme and the illustrative storefront index. Keep dates and values readable without colour or motion. Replay buttons use the shared 44px minimum target and focus token. Reduced-motion and server-only views show the completed figures.
 
+**12 December 2026 project naming.** Project descriptions use the anonymised business type for the premium beef work and Carrier System for the integration. Keep the named beef storefront and its branded captures in the homepage website gallery. The Carrier System case study retains its diagram and interaction patterns at the neutral canonical URL.
+
 ## Maintained file map
 
 | Area | Relevant source and review point |
@@ -78,7 +80,7 @@ The `:root` CSS custom properties in `app/globals.css` are the **runtime source 
 | Cinematic homepage and shared component accents | `app/page.tsx`, `app/cinematic-home.css`, `app/components/commerce-workbench.css`, `app/components/consent-manager.css`; verify first-screen client/hiring paths and the new `#websites` gallery |
 | Published custom app / systems flagship, notification journey and interactive route | `app/page.tsx`, `app/components/FeaturedSystemsLab.tsx`, `app/components/featured-systems-lab.css`, `app/projects/commerce-integration-engineering/*` (including `CustomerCommunicationLab.tsx`), `lib/commerce-integration-demo.mjs`; verify the 11-site gallery, four original cards, fictional email/SMS previews, no real customer data and all simulation safety boundaries |
 | Shopify service routes | `app/components/cinematic-service.css` |
-| Analytics, B2B, and CartonCloud case studies | `app/analytics-lab/*.css`, `app/b2b-modernisation/*.css`, `app/cartoncloud-integration/*.css` |
+| Analytics, B2B, and Carrier System case studies | `app/analytics-lab/*.css`, `app/b2b-modernisation/*.css`, `app/carrier-system-integration/*.css` |
 | Spend & Save and data pipeline | `app/projects/spend-and-save/page.tsx`, `app/projects/spend-and-save/*.css`, `app/data-extraction-automation/*`; inspect the project/hiring closing panel |
 | CSS Lab and editorial storefront | `app/css-lab/css-lab.module.css`, `app/editorial-homepage-demo/demo.module.css` |
 | Résumé gallery and exported documents | `app/resume/resume.css`, `app/resume/resume-export.ts` |

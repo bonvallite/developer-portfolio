@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Public, zero-network event studio for the Shopify–CartonCloud case study.
+ * Public, zero-network event studio for the Shopify-to-carrier case study.
  * This is a deliberately fictional architectural demonstration, not a live
  * webhook, warehouse transaction, order write, or measured production status.
  * The normal path explains intended boundaries. Invalid signature and write
@@ -28,7 +28,7 @@ const scenarios = [
 const systems = [
   { label: '01 / COMMERCE', name: 'Shopify', detail: 'Order and fulfilment context', icon: Database },
   { label: '02 / APPLICATION', name: 'Cloudflare Worker', detail: 'Authentication, routing, diagnostics', icon: Cloud },
-  { label: '03 / INTEGRATION', name: 'CartonCloud', detail: 'Consignments and tracking events', icon: Truck },
+  { label: '03 / INTEGRATION', name: 'Carrier System', detail: 'Consignments and tracking events', icon: Truck },
   { label: '04 / RETURN PATH', name: 'Shopify', detail: 'Authorised metafield or fulfilment write', icon: GitBranch },
 ] as const;
 
@@ -75,7 +75,7 @@ const stages = [
   },
   {
     title: 'Receive logistics state',
-    system: 'CartonCloud / event handling',
+    system: 'Carrier system / event handling',
     short: 'Track',
     detail: 'Consignment, tracking milestone, and estimated-date events are translated to a defined Shopify-facing state.',
     boundary: 'Out-of-order messages and duplicate deliveries require explicit, testable handling before a later state is overwritten.',

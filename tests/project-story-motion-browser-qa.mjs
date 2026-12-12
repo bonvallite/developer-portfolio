@@ -12,7 +12,7 @@ const examples = [
   ['/projects/commerce-integration-engineering', 'customer-communication'],
   ['/analytics-lab', 'analytics-decisions'],
   ['/b2b-modernisation', 'catalogue-entitlement'],
-  ['/cartoncloud-integration', 'cartoncloud-contributions'],
+  ['/carrier-system-integration', 'carrier-system-contributions'],
   ['/theme-engineering', 'theme-layers'],
   ['/shipping-integration', 'shipping-diagnosis'],
   ['/data-extraction-automation', 'data-pipeline'],

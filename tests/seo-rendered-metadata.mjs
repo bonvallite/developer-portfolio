@@ -86,8 +86,8 @@ assert.ok(integratedHome.includes('id="systems-lab"'),
   'New server-rendered systems engineering section must appear on homepage');
 assert.ok(integratedHome.includes('href="/projects/commerce-integration-engineering"'),
   'Homepage must link to engineering lab');
-assert.ok(integratedHome.includes('href="/cartoncloud-integration"'),
-  'Original CartonCloud case study must remain linked');
+assert.ok(integratedHome.includes('href="/carrier-system-integration"'),
+  'The carrier system case study must remain linked');
 assert.ok(integratedHome.includes('id="websites"'),
   'Approved eleven-website gallery must remain on homepage');
 assert.equal((integratedHome.match(/class="jrv2-case-heading"/g) || []).length, 4,
@@ -133,13 +133,18 @@ assert.equal(engineeringOpenGraph, engineeringCanonical,
   'App engineering OG URL must match canonical');
 assert.ok(xml.includes('<loc>' + engineeringCanonical + '</loc>'),
   'New engineering study must enter production sitemap on publication');
-const originalCaseHtml = await readPage('/cartoncloud-integration');
+const originalCaseHtml = await readPage('/carrier-system-integration');
 const originalCaseTitle = (originalCaseHtml.split('<title>')[1]?.split('</title>')[0] || '').replaceAll('&amp;', '&');
 const originalCaseCanonical = attr(findTag(originalCaseHtml, 'link', 'rel', 'canonical') || '', 'href');
 assert.notEqual(engineeringTitle, originalCaseTitle,
-  'App engineering and CartonCloud integration pages must have distinct titles');
-assert.equal(originalCaseCanonical, 'https://www.jrvallite.com/cartoncloud-integration',
-  'The original integration route must retain its canonical');
+  'App engineering and carrier system integration pages must have distinct titles');
+assert.equal(originalCaseCanonical, 'https://www.jrvallite.com/carrier-system-integration',
+  'The carrier system route must be self-canonical');
+const legacyCarrier = await fetch(base + '/cartoncloud-integration', {redirect:'manual'});
+assert.equal(legacyCarrier.status, 308, 'Old integration bookmarks must redirect permanently');
+assert.equal(new URL(legacyCarrier.headers.get('location'), base).pathname, '/carrier-system-integration');
+assert.doesNotMatch(xml, /<loc>[^<]*\/cartoncloud-integration<\/loc>/i);
+assert.doesNotMatch(originalCaseHtml, /cartoncloud|peter augustus|peteraugustus/i);
 assert.ok(xml.includes('<loc>' + originalCaseCanonical + '</loc>'),
   'Original integration story must remain indexed in production sitemap');
 
@@ -173,7 +178,7 @@ const auditedSnippets = [
   ['/projects/storefront-engineering', 'Custom Shopify Storefront Engineering', ['Shopify', 'Liquid', 'navigation']],
   ['/', 'Shopify Developer, Ecommerce Management & CRO', ['Shopify', 'CRO', 'B2B']],
   ['/b2b-modernisation', 'Shopify B2B Modernisation | Markets & Catalogues', ['Shopify', 'B2B', 'Catalogues']],
-  ['/cartoncloud-integration', 'Shopify CartonCloud Integration & Delivery App', ['Shopify', 'CartonCloud', 'fulfilment']],
+  ['/carrier-system-integration', 'Shopify Carrier System Integration & Delivery App', ['Shopify', 'carrier system', 'fulfilment']],
   ['/data-extraction-automation', 'Ecommerce Data Engineering | Python & APIs', ['ecommerce', 'Python', 'API']],
   ['/eve-curls', 'Shopify Markets | European Localisation Case Study', ['Shopify', 'European', 'fictional']],
   ['/python-automation', 'Python Automation for Ecommerce & Data Workflows', ['Python', 'CSV', 'ecommerce']],
@@ -226,7 +231,7 @@ for (const path of ['/resume', '/resume/ats', '/resume/classic']) {
 // must stay indexable at source. Vercel adds noindex on *preview* deployments;
 // this local Next.js build is the correct place to assess app-level headers.
 for (const path of ['/', '/privacy', '/analytics-lab', '/projects/spend-and-save',
-  '/b2b-modernisation', '/cartoncloud-integration',
+  '/b2b-modernisation', '/carrier-system-integration',
   '/projects/commerce-integration-engineering']) {
   const response = await fetch(base + path, { method: 'HEAD' });
   assert.equal(response.status, 200, path + ': indexable route HEAD status');

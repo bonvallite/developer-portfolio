@@ -32,7 +32,7 @@ const projects = [
     key: 'integration', number: '03', label: 'Webhooks', icon: Workflow,
     title: 'Follow a warehouse event.',
     deck: 'Advance a simulated event through the integration boundary. The real case study documents the design and its verified limits.',
-    href: '/cartoncloud-integration', cta: 'Explore the integration',
+    href: '/carrier-system-integration', cta: 'Explore the integration',
   },
   {
     key: 'b2b', number: '04', label: 'Wholesale', icon: Boxes,

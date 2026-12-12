@@ -37,12 +37,12 @@ assert.ok(analyticsCaseStudy.includes("canonical: '/data-extraction-automation'"
 assert.match(analyticsCaseStudy, /export const metadata/);
 
 // 22 Nov 2026: prepare distinct, production-only SEO for the new app
-// engineering case study while leaving older CartonCloud content untouched.
+// engineering case study while keeping the earlier carrier system story on its own canonical URL.
 // Preview protection is driven by VERCEL_ENV and must not rely only on
 // Vercel's platform-level preview X-Robots-Tag fallback.
 const engineeringPath = '/projects/commerce-integration-engineering';
 const engineeringSource = read('app' + engineeringPath + '/page.tsx');
-const originalIntegrationSource = read('app/cartoncloud-integration/page.tsx');
+const originalIntegrationSource = read('app/carrier-system-integration/page.tsx');
 assert.ok(sitemap.includes("'"+engineeringPath+"'"),
   'New engineering case study must have an explicit sitemap path');
 assert.ok(sitemap.includes("...(!isVercelPreview ?"),
@@ -55,8 +55,8 @@ assert.ok(engineeringSource.includes("canonical: '" + engineeringPath + "'"),
   'Engineering canonical is missing or incorrect');
 assert.ok(engineeringSource.includes("url: 'https://www.jrvallite.com"+engineeringPath+"'"),
   'Engineering OG URL must be self canonical');
-assert.ok(originalIntegrationSource.includes("canonical: '/cartoncloud-integration'"),
-  'Existing CartonCloud canonical must remain unchanged');
+assert.ok(originalIntegrationSource.includes("canonical: '/carrier-system-integration'"),
+  'The earlier case study must declare its anonymised canonical');
 
 // 11 Dec: dedicated commercial story shares the homepage content, but owns
 // a distinct URL and preview indexing rule.
