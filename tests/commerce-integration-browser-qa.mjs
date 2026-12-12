@@ -49,6 +49,50 @@ try {
     await page.getByRole('checkbox',{name:'Try non-shipping items only'}).check();
     await page.locator('.cie-weight-breakdown').getByText(/Digital\/non-shipping items/).waitFor();
 
+    const comparison = page.locator('#callback-comparison');
+    const trace = comparison.locator('#project-story-carrier-callback-comparison');
+    const replay = comparison.getByRole('button', { name: 'Replay callback comparison' });
+    const traceState = state => trace.and(page.locator('[data-project-story-state="' + state + '"]'));
+    await trace.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    if (viewport.name === 'mobile') {
+      assert.equal(await replay.isVisible(), false);
+      assert.equal(await trace.getAttribute('data-project-story-state'), null);
+    } else {
+      await traceState('settled').waitFor();
+      assert.ok((await replay.boundingBox()).height >= 44);
+    }
+    for (const [scenario, outcome, cues, stopped] of [
+      ['Valid callback', 'Shopify write simulated', 4, null],
+      ['Duplicate event', 'Duplicate stopped', 3, 'Check event ID'],
+      ['Invalid signature', 'Callback rejected', 2, 'Verify signature'],
+    ]) {
+      const choice = comparison.getByRole('button', { name: scenario, exact: true });
+      await choice.click();
+      assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+      assert.equal(await trace.locator('.cie-callback-outcome strong').innerText(), outcome);
+      assert.equal(await trace.locator('[data-project-story-cue]').count(), cues);
+      assert.equal(await trace.locator('[data-callback-step="unreached"]').count(), 4 - cues);
+      if (stopped) {
+        assert.equal(await trace.locator('[data-callback-step="stopped"] h4').innerText(), stopped);
+      }
+    }
+    if (viewport.name !== 'mobile') {
+      await traceState('settled').waitFor();
+      await replay.press('Enter');
+      await traceState('playing').waitFor();
+      await page.waitForFunction(() => {
+        const cue = document.querySelector('#project-story-carrier-callback-comparison [data-project-story-cue]');
+        const progress = Number(cue.style.getPropertyValue('--jrv-story-progress'));
+        return progress > 0 && progress < 1;
+      });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await replay.waitFor({ state: 'hidden' });
+      assert.equal(await trace.getAttribute('data-project-story-state'), null);
+      assert.ok(await trace.locator('[data-project-story-cue]').evaluateAll(cues =>
+        cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
+      assert.equal(await trace.locator('.cie-callback-outcome strong').innerText(), 'Callback rejected');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
     await page.locator('.cie-trace-choices button').last().click();
     await page.locator('.cie-trace-alert').getByText(/Invalid authentication should stop/).waitFor();
     assert.equal(await page.locator('.cie-event-stepper button:not(:disabled)').count(),2,

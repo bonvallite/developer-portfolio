@@ -1,0 +1,33 @@
+/* The selected path is readable in the static document. The shared GSAP
+   context animates the accent and connector on visited stages only. */
+.cie-callback-comparison{scroll-margin-block-start:6rem;margin-bottom:24px;padding:clamp(14px,3vw,28px);border:1px solid var(--jrv-border);border-radius:14px;background:var(--jrv-surface);color:var(--jrv-fg)}
+.cie-callback-comparison h3{margin:0;font-size:clamp(23px,3vw,32px);line-height:1.2}
+.cie-callback-comparison .cie-callback-intro{margin:7px 0 16px;color:var(--jrv-muted);font-size:14px;line-height:1.6}
+.cie-callback-choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.cie-callback-choices button{min-height:44px;padding:8px 12px;border:1px solid var(--jrv-muted);border-radius:7px;background:var(--jrv-bg);color:var(--jrv-fg);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cie-callback-choices button[aria-pressed=true]{border-color:var(--jrv-teal);color:var(--jrv-teal-light)}
+.cie-callback-choices button:focus-visible{outline:3px solid var(--jrv-focus);outline-offset:3px}
+.cie-callback-choices button:disabled{cursor:default}
+.cie-callback-stages{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.cie-callback-stages li{position:relative;min-width:0;padding:14px;border:1px solid var(--jrv-border);border-radius:8px;background:var(--jrv-bg)}
+.cie-callback-stages li[data-callback-step=stopped]{border-color:var(--jrv-ember)}
+.cie-callback-stages [data-project-story-cue]::before{content:"";position:absolute;inset:0 auto auto 10px;width:42%;max-width:72px;height:2px;background:var(--jrv-teal);transform:scaleX(var(--jrv-story-progress,1));transform-origin:left;pointer-events:none}
+.cie-callback-stages [data-callback-step=stopped]::before{background:var(--jrv-ember)}
+.cie-callback-stages [data-callback-continues]::after{content:"";position:absolute;left:100%;top:50%;width:16px;height:2px;background:var(--jrv-teal);transform:scaleX(var(--jrv-story-progress,1));transform-origin:left;pointer-events:none}
+.cie-callback-stage-label{display:flex;align-items:center;gap:7px;color:var(--jrv-teal-light);font-size:12px;font-weight:700}
+.cie-callback-stage-label svg{flex:none}
+[data-callback-step=stopped] .cie-callback-stage-label{color:var(--jrv-ember)}
+[data-callback-step=unreached] .cie-callback-stage-label{color:var(--jrv-muted)}
+.cie-callback-stages h4{margin:8px 0 0;font-size:16px;line-height:1.3}
+.cie-callback-stages p,.cie-callback-outcome p{margin:6px 0 0;color:var(--jrv-muted);font-size:13px;line-height:1.55}
+.cie-callback-outcome{margin-top:12px;border-inline-start:3px solid var(--jrv-ember);padding:8px 12px;background:var(--jrv-bg)}
+.cie-callback-outcome[data-callback-outcome=valid]{border-inline-start-color:var(--jrv-teal)}
+.cie-callback-outcome strong{display:block;color:var(--jrv-fg);font-size:15px}
+@media(max-width:750px){
+  .cie-callback-stages{grid-template-columns:1fr}
+  .cie-callback-stages [data-callback-continues]::after{top:100%;left:18px;width:2px;height:16px;transform:scaleY(var(--jrv-story-progress,1));transform-origin:top}
+}
+@media(forced-colors:active){
+  .cie-callback-choices button:focus-visible{outline-color:Highlight}
+  .cie-callback-stages [data-project-story-cue]::before,.cie-callback-stages [data-callback-continues]::after{background:Highlight;forced-color-adjust:none}
+}
