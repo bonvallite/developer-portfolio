@@ -15,7 +15,7 @@ const studioCss = read('app/components/commerce-workbench.css');
 const css = read('app/cinematic-home.css');
 const globalCss = read('app/globals.css');
 const journey = read('app/components/HomeJourney.tsx');
-const leads = read('app/components/LeadComposer.tsx');
+const leads = read('app/components/ProjectEnquiryForm.tsx');
 const dock = read('app/components/QuickContactDock.tsx');
 const headers = read('next.config.ts');
 
@@ -32,7 +32,7 @@ test('cinematic homepage includes one service-led hero and clear navigation targ
   assert.match(home, /className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work/);
   assert.match(home, /<Link href="\/resume">Résumé<\/Link>/);
   assert.match(home, /<Link href="\/resume">Explore résumé designs/);
-  assert.match(home, /<LeadComposer\s*\/>/);
+  assert.match(home, /<ProjectEnquiryForm source="homepage"/);
   assert.match(home, /<HomeJourney\s*\/>/);
 });
 
@@ -87,13 +87,13 @@ test('project studio demonstrates four genuine, fictional client-side interactio
   assert.doesNotMatch(studioCss, /--wb-(?:orange|teal|fg):/);
 });
 
-test('storytelling and lead capture are interactive without collecting visitor data', () => {
+test('storytelling and enquiry inputs work independently of optional analytics', () => {
   assert.match(journey, /useState\(0\)/);
   assert.match(journey, /aria-pressed=\{index === activeIndex\}/);
-  assert.match(leads, /useState<keyof typeof choices>/);
+  assert.match(leads, /useActionState\(submitProjectEnquiry.bind/);
   assert.match(leads, /mailto:/);
-  assert.match(leads, /navigator\.clipboard\.writeText/);
-  assert.match(leads, /maxLength=\{600\}/);
+  assert.match(leads, /data-clarity-mask="true"/);
+  assert.match(leads, /maxLength=\{1500\}/);
   assert.doesNotMatch(leads, /fetch\(|localStorage|analytics\.track|gtag\(/);
   assert.match(dock, /handledRoutes\.has\(pathname\)/);
   // The early return preserves the original strict reveal threshold.
@@ -194,7 +194,7 @@ test('homepage studio and approach preserve real interactions without fake windo
 
 test('Hallmark responsive correction preserves native navigation and contrast', () => {
   assert.match(css, /@media\(max-width:1340px\)\{/);
-  assert.match(css, /\.jrv2-lead-form textarea\{[^}]*border:1px solid var\(--jrv-muted\)/);
+  assert.match(read('app/components/project-enquiry.css'), /border:1px solid var\(--jrv-muted\)/);
   assert.doesNotMatch(home, /jrv2-scroll-note/);
   assert.match(home, /Explore storefront lab/);
   assert.match(home, /Explore theme lab/);

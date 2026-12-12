@@ -26,18 +26,16 @@ test('global click delegation uses explicit markers, not automatically captured 
 });
 
 test('all first-party contact and download paths use fixed event markers', () => {
-  const lead = read('app/components/LeadComposer.tsx');
-  const service = read('app/components/ServicePage.tsx');
+  const lead = read('app/components/ProjectEnquiryForm.tsx');
+  const experience = read('app/experience/page.tsx');
   const dock = read('app/components/QuickContactDock.tsx');
   const home = read('app/page.tsx');
   const resumes = read('app/resume/page.tsx');
   const preview = read('app/resume/[design]/page.tsx');
   assert.match(lead, /data-jrv-track="email"/);
-  assert.match(lead, /href=\{safeMailto\} onClick=\{openDraft\}/);
-  assert.match(lead, /window\.location\.assign\(mailto\)/);
-  assert.match(lead, /if \(event\.defaultPrevented \|\| !brief\.trim\(\)\) return/);
-  assert.match(lead, /data-jrv-source="homepage_form"/);
-  assert.match(service, /data-jrv-source="service_page"/);
+  assert.match(lead, /mailto:hello@jrvallite.com\?subject=/);
+  assert.match(lead, /'homepage_form' : 'service_page'/);
+  assert.match(experience, /data-jrv-intent="hiring" data-jrv-source="experience"/);
   assert.match(dock, /data-jrv-source="case_dock"/);
   assert.match(home, /data-jrv-source="footer"/);
   assert.match(home, /data-jrv-track="case" data-jrv-case=\{item\.visual\}/);

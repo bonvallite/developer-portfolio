@@ -108,20 +108,20 @@ try {
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Change analytics privacy choices');
     assert.deepEqual(optionalRequests, [], size.name + ': no optional analytics requested after rejection');
 
-    // The footer link must not block any hiring CTA; the contact remains
+    // The footer link must not block any enquiry control; the contact remains
     // usable and preferences do not reappear on navigation.
-    const hiring = page.locator('.service-bottom-cta .jrv-svc-contact-routes a[data-jrv-intent="hiring"]');
+    const hiring = page.locator('.service-bottom-cta .project-enquiry-submit');
     await hiring.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
     const spatial = await page.evaluate(() => {
-      const hiring = document.querySelector('.service-bottom-cta .jrv-svc-contact-routes a[data-jrv-intent="hiring"]');
+      const hiring = document.querySelector('.service-bottom-cta .project-enquiry-submit');
       const settings = document.querySelector('.jrv-consent-settings');
       const h = hiring.getBoundingClientRect();
       const s = settings.getBoundingClientRect();
       const overlap = h.left < s.right && h.right > s.left && h.top < s.bottom && h.bottom > s.top;
       return { overlap, visible: h.top >= 0 && h.bottom <= innerHeight, hitHeight: h.height };
     });
-    assert.equal(spatial.overlap, false, size.name + ': settings must not overlap hiring CTA');
-    assert.ok(spatial.visible && spatial.hitHeight >= 44, size.name + ': hiring CTA remains accessible');
+    assert.equal(spatial.overlap, false, size.name + ': settings must not overlap enquiry control');
+    assert.ok(spatial.visible && spatial.hitHeight >= 44, size.name + ': enquiry control remains accessible');
     if (size.width <= 800) {
       await page.locator('.service-bottom-cta').screenshot({
         path: artifactDir + '/' + size.name + '-contact-after-rejection.png',
@@ -130,10 +130,10 @@ try {
     }
 
     await page.goto(base + '/?intent=hiring#contact', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.querySelector('.jrv2-lead-choice[aria-pressed="true"]')?.textContent?.includes('I am hiring'));
+    await page.waitForURL('**/experience#hiring-contact');
     assert.equal(await page.locator('#jrv-consent-panel').count(), 0,
       size.name + ': stored rejection must not reopen first-visit banner');
-    assert.ok((await page.getByRole('link', { name: /Open email draft/ }).getAttribute('href'))?.includes('mailto:'),
+    assert.ok((await page.getByRole('link', { name: /Email about a hiring role/ }).getAttribute('href'))?.includes('mailto:'),
       size.name + ': hiring draft remains usable');
     assert.deepEqual(optionalRequests, [], size.name + ': no optional trackers across the hiring route');
     // The long-case-study project dock remains available while reading but

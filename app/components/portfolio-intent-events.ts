@@ -13,7 +13,7 @@
 export const PORTFOLIO_CONSENT_KEY = 'jrv-optional-analytics-consent-v1';
 
 type EmailIntent = 'project' | 'hiring' | 'general';
-type EmailSource = 'homepage_form' | 'service_page' | 'case_dock' | 'footer';
+type EmailSource = 'homepage_form' | 'service_page' | 'case_dock' | 'footer' | 'experience' | 'resume';
 type ResumeDesign = 'ats' | 'classic';
 type ResumeFormat = 'pdf' | 'word';
 type FeaturedCase = 'rewards' | 'analytics' | 'integration' | 'b2b';
@@ -30,7 +30,7 @@ function buildEvent(link: Element): PortfolioClickEvent | null {
     const source = link.getAttribute('data-jrv-source');
     if (intent !== 'project' && intent !== 'hiring' && intent !== 'general') return null;
     if (source !== 'homepage_form' && source !== 'service_page' &&
-      source !== 'case_dock' && source !== 'footer') return null;
+      source !== 'case_dock' && source !== 'footer' && source !== 'experience' && source !== 'resume') return null;
     return { event: 'jrv_email_draft_click', jrv_intent: intent, jrv_source: source };
   }
   if (kind === 'resume') {

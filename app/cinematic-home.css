@@ -227,26 +227,6 @@
 .jrv2-contact-heading{text-align:center;margin-bottom:49px}
 .jrv2-contact-heading h2{font-size:clamp(49px,6.9vw,103px);letter-spacing:-.078em;line-height:1.02;margin:23px 0 25px}
 .jrv2-contact-heading p{color:#b9b8b4;font-size:17px;line-height:1.75;max-width:590px;margin:0 auto}
-.jrv2-lead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid #2c7676;background:linear-gradient(150deg,#242522,#181c21);box-shadow:0 24px 70px #0004;border-radius:12px;overflow:hidden;max-width:1100px;margin:0 auto}
-.jrv2-lead-intro{padding:clamp(28px,4vw,55px);border-right:1px solid #23555c}
-.jrv2-lead-intro h3{font-size:clamp(32px,3.5vw,52px);line-height:1.1;letter-spacing:-1.6px;margin:20px 0}
-.jrv2-lead-intro p{color:#aeb1b9;line-height:1.8;font-size:14px}
-.jrv2-lead-promise{display:flex;gap:11px;align-items:center;margin-top:55px;font-size:12px;line-height:1.6;color:var(--jrv-teal-light)}
-.jrv2-lead-promise svg{flex-shrink:0;color:var(--jrv-teal)}
-.jrv2-lead-form{min-width:0;padding:clamp(20px,4vw,55px);background:#14181d}
-.jrv2-lead-choices{min-inline-size:0;border:0;padding:0;margin:0 0 27px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.jrv2-lead-choices legend{grid-column:1/-1;margin:0 0 12px;padding:0;color:var(--jrv-teal-light);font-size:12px;font-weight:750}
-.jrv2-lead-choice{min-height:50px;padding:10px 12px;border:1px solid var(--jrv-muted);background:var(--jrv-surface);color:var(--jrv-fg);cursor:pointer;text-align:center;font-size:12px;font-weight:700}
-.jrv2-lead-choice.is-selected,.jrv2-lead-choice:hover{border-color:var(--jrv-teal);background:#23555c;color:#d3f4ed}
-.jrv2-lead-form>label{display:block;color:var(--jrv-teal-light);font-size:12px;font-weight:750;margin:0 0 10px}
-.jrv2-lead-form textarea{display:block;width:100%;resize:vertical;min-height:112px;border:1px solid var(--jrv-muted);background:var(--jrv-bg);color:var(--jrv-fg);padding:14px;border-radius:3px;font:14px/1.6 ui-sans-serif,system-ui}
-.jrv2-lead-form textarea::placeholder{color:var(--jrv-muted)}
-.jrv2-lead-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-.jrv2-lead-actions .jrv2-cta{flex:1 1 210px;min-width:0;white-space:normal;text-align:center}
-.jrv2-copy{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border:1px solid #2c7676;background:transparent;color:var(--jrv-teal-light);padding:0 16px;font-size:12px;font-weight:750;cursor:pointer}
-.jrv2-copy:hover{border-color:var(--jrv-teal);background:#17313b}
-.jrv2-lead-email{overflow-wrap:anywhere;font-size:12px;color:#949aa3;margin:15px 0 0;line-height:1.5}
-.jrv2-lead-email strong{font-weight:750;color:var(--jrv-teal-light)}
 .jrv2-footer{background:#090b0e;border-top:1px solid #23555c}
 .jrv2-footer-top{padding:72px 0 60px;display:flex;align-items:start;justify-content:space-between;gap:60px}
 .jrv2-footer-top>div:first-child{max-width:320px;min-width:0;flex:0 1 280px}
@@ -269,9 +249,6 @@
 }
 /* Tablet contact and footer gain their full measure before links wrap. */
 @media(max-width:900px){
-.jrv2-lead{grid-template-columns:minmax(0,1fr)}
-.jrv2-lead-intro{border-right:0;border-bottom:1px solid var(--jrv-border)}
-.jrv2-lead-promise{margin-top:23px}
 .jrv2-footer-top{flex-direction:column;gap:28px}
 .jrv2-footer-top>div:first-child{flex:0 1 auto}
 .jrv2-footer-links{width:100%}
@@ -323,9 +300,6 @@
 .jrv2-tenets{grid-template-columns:1fr;gap:22px}
 .jrv2-tenets h3{margin:21px 0 11px}
 .jrv2-about-layout{gap:15px}
-.jrv2-lead{grid-template-columns:1fr}
-.jrv2-lead-intro{border-right:0;border-bottom:1px solid #23555c}
-.jrv2-lead-promise{margin-top:23px}
 .jrv2-contact-section{padding:80px 0}
 .jrv2-footer-top{flex-direction:column}
 .jrv2-footer-links{width:100%;gap:24px}
@@ -354,9 +328,6 @@
 .jrv2-journey-story h3{font-size:36px}
 .jrv2-evidence-ribbon{align-items:flex-start;flex-direction:column;gap:12px}
 .jrv2-contact-heading h2{font-size:clamp(46px,11vw,65px)}
-.jrv2-lead-choices{grid-template-columns:1fr}
-.jrv2-lead-actions{flex-direction:column;align-items:stretch}
-.jrv2-lead-actions .jrv2-cta,.jrv2-copy{width:100%;flex:0 0 auto}
 .jrv2-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){

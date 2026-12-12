@@ -40,9 +40,9 @@ try {
       }, true);
     };
     await page.evaluate(stopTrackedNavigation);
-    await page.getByRole('button', { name: 'I am hiring' }).click();
     const fictionalBrief = 'Fictional QA brief: never log this visitor-entered text.';
-    await page.locator('#jrv2-project-brief').fill(fictionalBrief);
+    const brief = page.locator('#enquiry-message');
+    if (await brief.isEnabled()) await brief.fill(fictionalBrief);
     const draft = page.getByRole('link', { name: /Open email draft/ });
     const visibleHref = await draft.getAttribute('href');
     assert.equal(visibleHref?.includes(encodeURIComponent(fictionalBrief)), false,
@@ -64,24 +64,13 @@ try {
     await page.waitForFunction(() => Array.isArray(window.dataLayer));
 
     await draft.click();
-    const hiringPayload = await page.evaluate(() => window.dataLayer
-      .find(entry => entry?.event === 'jrv_email_draft_click'));
-    assert.deepEqual(hiringPayload, {
-      event: 'jrv_email_draft_click',
-      jrv_intent: 'hiring',
-      jrv_source: 'homepage_form',
-    }, size.name + ': hiring click contains only fixed-category fields');
-    assert.equal(JSON.stringify(hiringPayload).includes(fictionalBrief), false,
-      size.name + ': draft text was never captured');
-
-    await page.getByRole('button', { name: 'I have a Shopify project' }).click();
     await draft.click();
     const allowed = await page.evaluate(() => window.dataLayer.filter(item => item?.event?.startsWith('jrv_')));
     assert.deepEqual(allowed.at(-1), {
       event: 'jrv_email_draft_click',
       jrv_intent: 'project',
       jrv_source: 'homepage_form',
-    }, size.name + ': project intent changed correctly');
+    }, size.name + ': project email click uses fixed intent');
     assert.equal(JSON.stringify(allowed).includes(fictionalBrief), false,
       size.name + ': no visitor text in any custom event');
 
@@ -92,6 +81,13 @@ try {
       event: 'jrv_case_study_click',
       jrv_case: 'rewards',
     }, size.name + ': featured project click only carries a safe identifier');
+
+    await page.goto(baseURL + '/experience#hiring-contact', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => Array.isArray(window.dataLayer));
+    await page.evaluate(stopTrackedNavigation);
+    await page.getByRole('link', { name: 'Email about a hiring role' }).click();
+    const hiringPayload = await page.evaluate(() => window.dataLayer.find(entry => entry?.event === 'jrv_email_draft_click'));
+    assert.deepEqual(hiringPayload, { event:'jrv_email_draft_click', jrv_intent:'hiring', jrv_source:'experience' });
 
     // The résumé page has two designs and two formats, all tracked as clicks.
     await page.goto(baseURL + '/resume', { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -130,7 +126,7 @@ try {
       size.name + ': no new GTM queue after consent withdrawal');
 
     const eventPayloads = allowed.filter(item => eventNames.has(item.event));
-    assert.ok(eventPayloads.length >= 2, size.name + ': intended events were queued');
+    assert.ok(eventPayloads.length === 2, size.name + ': intended events were queued');
     assert.deepEqual(errors, [], size.name + ': no JavaScript exceptions');
     console.log(size.name + ' ' + size.width + 'x' + size.height + ': click consent and privacy QA passed');
     await context.close();

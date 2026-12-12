@@ -10,7 +10,9 @@ import CommerceWorkbench from './components/CommerceWorkbench';
 import StorefrontShowcase from './experience/StorefrontShowcase';
 import FeaturedSystemsLab from './components/FeaturedSystemsLab';
 import { storefronts } from './data/storefronts';
-import LeadComposer from './components/LeadComposer';
+import ProjectEnquiryForm from './components/ProjectEnquiryForm';
+import BookCall from './components/BookCall';
+import { getProjectContact } from '../lib/project-contact';
 import GsapHeroMotion from './components/GsapHeroMotion';
 import CampaignCaseStudy from './components/CampaignCaseStudy';
 import HomeClientReviews from './components/HomeClientReviews';
@@ -131,6 +133,7 @@ const schema = JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 export default function Home() {
+  const { booking, delivery, preview } = getProjectContact();
   return <div className="jrv2-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
     <a href="#jrv2-intro" className="jrv2-skip">Skip to main content</a>
@@ -162,7 +165,7 @@ export default function Home() {
               <span data-hero-phrase className="jrv2-hero-emphasis">And the systems behind them.</span>
             </h1>
             <p className="jrv2-hero-lead">Shopify development and ecommerce management, spanning Liquid storefronts, B2B, custom apps and fulfilment automation.</p>
-            <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
+            <div className="jrv2-hero-actions"><a className="jrv2-cta jrv2-cta-primary" href="#contact">Discuss a Shopify project <ArrowUpRight size={17} aria-hidden="true"/></a><BookCall href={booking} className="jrv2-cta jrv2-cta-ghost" /><a className="jrv2-cta jrv2-cta-ghost" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true"/></a></div>
             {/* Choose a visitor goal immediately, without competing lead forms.
                 Project enquiries use the existing consent-safe homepage contact;
                 hiring teams can inspect public experience and case evidence. */}
@@ -360,7 +363,7 @@ export default function Home() {
 
       <section className="jrv2-contact-section" id="contact" aria-labelledby="jrv2-contact-title"><div className="jrv2-wrap">
         <div className="jrv2-contact-heading"><h2 id="jrv2-contact-title">Your next move</h2><p>From targeted Shopify improvements to bigger commerce systems, start with a practical conversation.</p></div>
-        <LeadComposer />
+        <ProjectEnquiryForm source="homepage" enabled={!!delivery} preview={preview} />
       </div></section>
     </main>
     <footer className="jrv2-footer"><div className="jrv2-wrap">
