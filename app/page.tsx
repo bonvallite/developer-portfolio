@@ -13,6 +13,7 @@ import { storefronts } from './data/storefronts';
 import LeadComposer from './components/LeadComposer';
 import GsapHeroMotion from './components/GsapHeroMotion';
 import CampaignCaseStudy from './components/CampaignCaseStudy';
+import HomeClientReviews from './components/HomeClientReviews';
 import './cinematic-home.css';
 import './components/commerce-workbench.css';
 
@@ -341,6 +342,8 @@ export default function Home() {
           <div className="jrv2-evidence-ribbon"><ShieldCheck size={24} aria-hidden="true"/><p>Source-safe case studies, fictional demonstration data, regression checks and honest limitations.</p><Link href="/engineering-standards">Review engineering standards <ArrowUpRight size={16} aria-hidden="true"/></Link></div>
         </div>
       </section>
+
+      <HomeClientReviews />
 
       <section className="jrv2-section jrv2-audience" id="hiring" aria-labelledby="jrv2-audience-title">
         <div className="jrv2-wrap"><div className="jrv2-audience-header"><h2 id="jrv2-audience-title">Work with me</h2></div>

@@ -323,3 +323,7 @@ Review the exact candidate 99f9909 using its Hallmark artefact 16501936249 and r
 ### 11 December 2026 — Approved campaign animation storyboard (implementation pending)
 
 See [CAMPAIGN_ANIMATION_SPEC.md](CAMPAIGN_ANIMATION_SPEC.md) for approved visual roles, calendar, schematic, progress bars and doughnut. No canonical token changes. This records design intent, not a published implementation.
+
+### 12 December 2026 — Homepage client reviews candidate
+
+Use a prominent Electric Teal accent and a canonical surface for the lead client quote. Keep supporting excerpts and their dates in a responsive grid that stacks in reading order on narrow screens. Use native blockquotes and captions for attribution. A separate muted caption identifies the anonymous manager excerpt. The text renders on the server and requires no animation or scripts.

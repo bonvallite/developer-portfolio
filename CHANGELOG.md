@@ -1,3 +1,7 @@
+## 12 December 2026 — Homepage client reviews preview
+
+- Add five dated client review excerpts as readable homepage text. Lead with Alan A’s Shopify recommendation and show an anonymous manager excerpt under its own label.
+
 ## 12 December 2026 — Carrier callback comparison preview
 
 - Compare a fictional valid callback, duplicate event and invalid signature. The duplicate example illustrates a proposed event-ID safeguard and preserves the reviewed callback behaviour in the manual walkthrough.
