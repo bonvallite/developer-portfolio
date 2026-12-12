@@ -35,7 +35,9 @@ try {
     assert.equal(await shipping.locator('.shipping-story-result').count(), 1);
     assert.match(await shipping.innerText(), /Conceptual responsibility map/);
     const replay = shipping.getByRole('button', { name: 'Replay the rate decision' });
-    assert.equal(await replay.isVisible(), sample.motion === 'no-preference');
+    await shipping.locator('.shipping-story-replay').waitFor({
+      state: sample.motion === 'no-preference' ? 'visible' : 'hidden',
+    });
     if (sample.motion === 'no-preference') {
       await replay.click();
       // This verifies actual transform activity, not just an installed npm package.

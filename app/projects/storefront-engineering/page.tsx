@@ -7,9 +7,12 @@
  * customer records, remote assets or third-party requests.
  * Patterns are educational; no proprietary file names or client claims are published.
  */
+import StoryMotion from '../../components/StoryMotion';
+import ProjectStoryCue from '../../components/ProjectStoryCue';
+import { Compass, Search, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Code2, Layers3, Menu, Package, Truck, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, Code2, Layers3, Menu, Package, Truck, X } from 'lucide-react';
 import './storefront-engineering.css';
 
 type Mode = 'homepage' | 'navigation' | 'product';
@@ -141,19 +144,27 @@ export default function StorefrontEngineering(){
       <section className="se-section" id="shopping-workflow" aria-labelledby="workflow-heading">
         <span className="se-eyebrow">02 / SHOPPING WORKFLOW</span>
         <h2 id="workflow-heading">The path from discovery to decision.</h2>
-        <div className="se-workflow" role="group" aria-label="Customer journey steps">
-          {[
-            ['Discover','Hero and category entry points'],
-            ['Learn','Guides, comparison and delivery information'],
-            ['Explore','Collections and product discovery'],
-            ['Decide','Variants, specifications and availability'],
-            ['Purchase','Cart and platform-managed checkout']
-          ].map(([title,description],index)=><button type="button" key={title} aria-pressed={journeyStage===index} className={journeyStage===index?'se-workflow-step se-workflow-active':'se-workflow-step'} onClick={()=>setJourneyStage(index)}>
-            <span>0{index+1}</span><strong>{title}</strong>{journeyStage===index&&<small>{description}</small>}
-          </button>)}
-        </div>
+        <StoryMotion surface="project" story="storefront-journey" replayLabel="Replay storefront customer journey">
+          <div className="se-workflow" role="group" aria-label="Customer journey steps">
+            {([
+              ['Discover', 'Hero and category entry points', Compass],
+              ['Learn', 'Guides, comparison and delivery information', BookOpen],
+              ['Explore', 'Collections and product discovery', Layers3],
+              ['Decide', 'Variants, specifications and availability', Search],
+              ['Purchase', 'Cart and platform-managed checkout', ShoppingBag],
+            ] as const).map(([title,description,Icon],index) => <button type="button"
+              key={title} aria-pressed={journeyStage===index}
+              className={'jrv-project-story-step se-workflow-step' + (journeyStage===index?' se-workflow-active':'')}
+              onClick={()=>setJourneyStage(index)} data-story-emphasis={journeyStage===index || undefined}>
+              <ProjectStoryCue/>
+              <span>0{index+1}</span><strong><Icon size={19} className="jrv-project-story-icon" aria-hidden="true"/>{title}</strong>
+              {journeyStage===index&&<small>{description}</small>}
+            </button>)}
+          </div>
+        </StoryMotion>
         <p className="se-skills-note">Illustrative journey only. No live cart, checkout, customer tracking or conversion measurements.</p>
       </section>
+
       <section className="se-section" id="code-explorer" aria-labelledby="code-heading">
         <span className="se-eyebrow">03 / BEHIND THE INTERFACE</span>
         <h2 id="code-heading">Explore how I build it.</h2>

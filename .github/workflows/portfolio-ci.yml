@@ -82,6 +82,8 @@ jobs:
       # CartonCloud signature-failure guard, and Spend & Save manual stages.
       - name: GSAP explanatory project diagram and reduced-motion browser QA
         run: node tests/gsap-diagrams-browser-qa.mjs
+      - name: Project story replay and reduced-motion browser QA
+        run: node tests/project-story-motion-browser-qa.mjs
       - name: Closed-loop architecture tour and lifecycle browser QA
         run: node tests/logistics-tour-browser-qa.mjs
       - name: Executable Worker function inspector browser QA
@@ -148,6 +150,7 @@ jobs:
             artifacts/case-study-browser-qa/
             artifacts/homepage-browser-qa/
             artifacts/gsap-hero-qa/
+            artifacts/project-story-motion/
             artifacts/gsap-diagram-qa/
             artifacts/logistics-tour-qa/
             artifacts/worker-function-qa/

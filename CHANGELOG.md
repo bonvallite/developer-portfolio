@@ -1,3 +1,9 @@
+## 12 December 2026 — Project case study motion preview
+
+- Extend the shared viewport and replay pattern to eleven project case studies. Add labelled Lucide accents where the diagram benefits, with a complete static view and runtime reduced-motion support.
+- Sequence existing customer journeys, data handover and diagnosis diagrams. Related architecture roles draw together. B2B and customer communication cues reflect the selected demonstration state.
+- Validate mobile and desktop replay, static rendering, responsive figures and consent boundaries in the project-motion browser check. Preview for owner review.
+
 ## 12 December 2026 — Homepage story motion and icons
 
 - Add viewport playback and local replay to the storefront journey, conceptual theme roles, systems event flow and selected project approach activities. Keep the existing labelled diagrams and content visible in the server rendering. Replace the systems loop with a finite signal, and make runtime reduced motion restore static cues.

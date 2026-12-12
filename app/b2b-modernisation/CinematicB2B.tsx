@@ -1,5 +1,8 @@
 'use client';
 
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
+import { IdCard, KeyRound, Tags } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -192,13 +195,15 @@ export default function CinematicB2B(){
             </button>)}
           </div>
           {/* Diagram uses the same selected market as the pricing lab. Lines are decorative; the steps remain text-accessible. */}
-          <div className="cb2b-live-path" aria-label="Selected catalogue pricing architecture">
-            <div className="cb2b-live-node"><span>01 / IDENTITY</span><strong>{marketIndex===0?'Retail shopper':eligible?'Eligible company buyer':'Unverified company buyer'}</strong></div>
-            <span className="cb2b-live-arrow" aria-hidden="true">→</span>
-            <div className="cb2b-live-node"><span>02 / ENTITLEMENT</span><strong>{qualifies?requested.name:'Retail fallback in demo'}</strong></div>
-            <span className="cb2b-live-arrow" aria-hidden="true">→</span>
-            <div className="cb2b-live-node is-result"><span>03 / PRICE SOURCE</span><strong>{applied.catalogue}</strong></div>
-          </div>
+          <StoryMotion surface="project" story="catalogue-entitlement" replayLabel="Replay selected catalogue path" selection={marketIndex + ":" + qualifies}>
+            <div className="cb2b-live-path" aria-label="Selected catalogue pricing architecture">
+              <div className="cb2b-live-node jrv-project-story-step"><ProjectStoryCue/><span><IdCard size={16} className="jrv-project-story-icon" aria-hidden="true"/>01 / IDENTITY</span><strong>{marketIndex===0?'Retail shopper':eligible?'Eligible company buyer':'Unverified company buyer'}</strong></div>
+              <span className="cb2b-live-arrow" aria-hidden="true">→</span>
+              <div className="cb2b-live-node jrv-project-story-step"><ProjectStoryCue/><span><KeyRound size={16} className="jrv-project-story-icon" aria-hidden="true"/>02 / ENTITLEMENT</span><strong>{qualifies?requested.name:'Retail fallback in demo'}</strong></div>
+              <span className="cb2b-live-arrow" aria-hidden="true">→</span>
+              <div className="cb2b-live-node is-result jrv-project-story-step" data-story-emphasis><ProjectStoryCue/><span><Tags size={16} className="jrv-project-story-icon" aria-hidden="true"/>03 / PRICE SOURCE</span><strong>{applied.catalogue}</strong></div>
+            </div>
+          </StoryMotion>
           <p className="cb2b-small-note">Interactive architecture: change the market above or the eligibility checkbox in the pricing laboratory below to inspect the same simulated buying context. Real entitlement is enforced by Shopify.</p>
           <div className="cb2b-arch-explainer" aria-live="polite"><div><strong>{requested.name} · {requested.catalogue}</strong><p>{requested.explanation}</p></div><span>Native price control</span></div>
         </div>

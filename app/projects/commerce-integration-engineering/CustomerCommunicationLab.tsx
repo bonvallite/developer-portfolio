@@ -11,6 +11,9 @@
  * message, and notifyCustomer does not guarantee receipt.
  * All examples are fictional and stay in this browser; no network calls.
  */
+import StoryMotion from '../../components/StoryMotion';
+import ProjectStoryCue from '../../components/ProjectStoryCue';
+import { Timer } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   ArrowRight, Check, Clock3, Database, Mail,
@@ -21,6 +24,12 @@ import {
 } from '../../../lib/commerce-integration-demo.mjs';
 import type { DemoCommunicationStage } from '../../../lib/commerce-integration-demo.mjs';
 
+const communicationIcons: Record<DemoCommunicationStage, typeof ShoppingBag> = {
+  order: ShoppingBag,
+  saved: Database,
+  'eta-notice': Timer,
+  fulfilled: Truck,
+};
 type NoticeType = 'eta'|'shipping';
 const ROUTES = [
   {id:'qld-wed',label:'Wednesday route · fictional zone'},
@@ -68,15 +77,25 @@ export default function CustomerCommunicationLab() {
         </div>
       </div>
     </div>
-    <div className="cie-communication-timeline" role="group" aria-label="Select order and notification stage">
-      {DEMO_COMMUNICATION_STAGES.map((item,index)=><button type="button" key={item.id}
-        className={'cie-communication-stage '+(stage===item.id?'is-active':'')}
-        aria-pressed={stage===item.id} onClick={()=>setStage(item.id)}>
-        <span className="cie-communication-stage-count">{index+1}</span>
-        <span className="cie-communication-stage-copy"><small>{item.offset}</small><strong>{item.label}</strong><span>{item.detail}</span></span>
-        {stage===item.id?<Check size={16} aria-hidden="true"/>:<ArrowRight size={16} aria-hidden="true"/>}
-      </button>)}
-    </div>
+    {/* Replay shows the selected marker. Notice eligibility and delivery
+        conditions remain in the local simulation model. */}
+    <StoryMotion surface="project" story="customer-communication" replayLabel="Replay selected communication stage" selection={stage}>
+      <div className="cie-communication-timeline" role="group" aria-label="Select order and notification stage">
+        {DEMO_COMMUNICATION_STAGES.map((item,index) => {
+          const Icon = communicationIcons[item.id];
+          return <button type="button" key={item.id}
+            className={'cie-communication-stage jrv-project-story-step '+(stage===item.id?'is-active':'')}
+            aria-pressed={stage===item.id} onClick={()=>setStage(item.id)}>
+            {stage===item.id && <ProjectStoryCue/>}
+            <span className="cie-communication-stage-count">{index+1}</span>
+            <span className="cie-communication-stage-copy">
+              <small>{item.offset}</small><strong><Icon size={16} className="jrv-project-story-icon" aria-hidden="true"/>{item.label}</strong><span>{item.detail}</span>
+            </span>
+            {stage===item.id?<Check size={16} aria-hidden="true"/>:<ArrowRight size={16} aria-hidden="true"/>}
+          </button>;
+        })}
+      </div>
+    </StoryMotion>
     <div className="cie-communications-grid">
       <section className="cie-communication-data" aria-labelledby="cie-communication-data-title">
         <div className="cie-communication-panel-head">

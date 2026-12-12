@@ -26,12 +26,14 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export default function ShippingFlowMotion({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
   const replay = useRef<(() => void) | null>(null);
+  const replayButton = useRef<HTMLButtonElement>(null);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const root = scope.current;
-      if (!root) return;
+      const button = replayButton.current;
+      if (!root || !button) return;
       const services = root.querySelectorAll<HTMLElement>('.shipping-story-system');
       const connectors = root.querySelectorAll<HTMLElement>('.shipping-story-flow-line span');
       const outcome = root.querySelector<HTMLElement>('.shipping-story-result');
@@ -69,7 +71,10 @@ export default function ShippingFlowMotion({ children }: { children: ReactNode }
         trigger.kill();
         sequence.restart();
       };
+      // The native control becomes reachable once the timeline can respond.
+      button.hidden = false;
       return () => {
+        button.hidden = true;
         replay.current = null;
         trigger.kill();
         sequence.kill();
@@ -83,7 +88,7 @@ export default function ShippingFlowMotion({ children }: { children: ReactNode }
       aria-label="Conceptual flow from Recharge, Zapiet and Shopify into a final checkout rate">
       {children}
       <div className="shipping-story-motion-controls">
-        <button type="button" className="shipping-story-replay"
+        <button ref={replayButton} type="button" className="shipping-story-replay" hidden
           onClick={() => replay.current?.()}>
           <RotateCcw size={15} aria-hidden="true"/> Replay the rate decision
         </button>

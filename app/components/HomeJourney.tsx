@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import HomeStoryMotion from './HomeStoryMotion';
+import StoryMotion from './StoryMotion';
 import {
   ArrowUpRight, CheckCircle2, ClipboardCheck, Code2, Database, Filter,
   LayoutTemplate, Map, MonitorSmartphone, Network, RefreshCw, Search, Workflow,
@@ -63,7 +63,7 @@ export default function HomeJourney() {
         <div className="jrv2-journey-result"><CheckCircle2 size={21} aria-hidden="true" /><span><strong>Deliverable</strong>{active.outcome}</span></div>
         <a href="/#contact" className="jrv2-text-link">Discuss your project <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
-      <HomeStoryMotion story="approach" replayLabel="Replay current project approach" selection={activeIndex}>
+      <StoryMotion story="approach" replayLabel="Replay current project approach" selection={activeIndex}>
         <figure className="jrv2-journey-visual">
           <figcaption>{active.code}</figcaption>
           <ul role="list" className="jrv2-mini-visual-items">
@@ -74,7 +74,7 @@ export default function HomeJourney() {
             </li>)}
           </ul>
         </figure>
-      </HomeStoryMotion>
+      </StoryMotion>
     </div>
   </div>;
 }

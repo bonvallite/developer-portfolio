@@ -9,6 +9,9 @@
  * The final enquiry panel uses fixed mailto links and internal navigation only:
  * no form submission, personal message capture or new tracking is introduced.
  */
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
+import { MousePointerClick, ShoppingCart, ClipboardCheck } from 'lucide-react';
 import {useState} from 'react';
 import Link from 'next/link';
 import {ArrowLeft,ArrowRight,BarChart3,FileDown,ShieldCheck,Code2,CheckCircle2} from 'lucide-react';
@@ -80,11 +83,13 @@ export default function AnalyticsLab(){
    <section className="al-section al-lessons">
      <span className="al-kicker">04 / WHAT THE ENGINEERING ENABLES</span>
      <h2>From extraction to commercial questions.</h2>
-     <div className="al-lessons-grid">
-       <article><span>01 / ACQUISITION</span><h3>Find what attracts useful traffic.</h3><p>Match source, medium, campaigns and landing pages to consistent reporting definitions before comparing marketing performance.</p></article>
-       <article><span>02 / CONVERSION</span><h3>Identify where to investigate friction.</h3><p>Compare device and purchase-event volumes, then validate instrumentation before making a CRO claim or testing a change.</p></article>
-       <article><span>03 / DATA CONFIDENCE</span><h3>Explain discrepancies instead of hiding them.</h3><p>Document time windows, definitions, consent, missing rows and unsuccessful API requests so analysis remains auditable.</p></article>
-     </div>
+     <StoryMotion surface="project" story="analytics-decisions" replayLabel="Replay analytics evidence" simultaneous>
+       <div className="al-lessons-grid">
+         <article className="jrv-project-story-step"><ProjectStoryCue/><span>01 / ACQUISITION</span><h3><MousePointerClick size={19} className="jrv-project-story-icon" aria-hidden="true"/>Find what attracts useful traffic.</h3><p>Match source, medium, campaigns and landing pages to consistent reporting definitions before comparing marketing performance.</p></article>
+         <article className="jrv-project-story-step"><ProjectStoryCue/><span>02 / CONVERSION</span><h3><ShoppingCart size={19} className="jrv-project-story-icon" aria-hidden="true"/>Identify where to investigate friction.</h3><p>Compare device and purchase-event volumes, then validate instrumentation before making a CRO claim or testing a change.</p></article>
+         <article className="jrv-project-story-step"><ProjectStoryCue/><span>03 / DATA CONFIDENCE</span><h3><ClipboardCheck size={19} className="jrv-project-story-icon" aria-hidden="true"/>Explain discrepancies instead of hiding them.</h3><p>Document time windows, definitions, consent, missing rows and unsuccessful API requests so analysis remains auditable.</p></article>
+       </div>
+     </StoryMotion>
      <div className="al-lessons-actions"><Link href="/data-extraction-automation#source-lab">Examine the detailed extraction case study <ArrowRight size={16} aria-hidden="true"/></Link><Link href="/python-automation">See other Python projects <ArrowRight size={16} aria-hidden="true"/></Link></div>
    </section>
    {/* The final step invites a conversation without creating a lead form.

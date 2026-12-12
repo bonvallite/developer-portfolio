@@ -1,3 +1,6 @@
+import StoryMotion from '../components/StoryMotion';
+import ProjectStoryCue from '../components/ProjectStoryCue';
+import { ClipboardCheck, Search, Settings2 } from 'lucide-react';
 import Link from 'next/link';
 import {
   ArrowLeft, ArrowUpRight, CreditCard, MapPin, Repeat2, ShieldCheck,
@@ -23,6 +26,7 @@ const systems = [
   { name: 'Shopify checkout', role: 'Shipping profiles, discounts and charged totals', Icon: ShoppingCart },
 ];
 
+const stepIcons = [Search, ShieldCheck, Settings2, ClipboardCheck];
 const steps = [
   ['Trace responsibilities', 'Map each system\'s role in rate selection and checkout before changing configurations.'],
   ['Reconcile eligibility', 'Compare below-threshold, qualifying, first-time subscription, recurring and mixed-cart conditions.'],
@@ -89,13 +93,18 @@ export default function ShippingIntegrationCaseStudy() {
           <h2 id="shipping-approach-title">Diagnose the rules <em>before the symptoms.</em></h2>
           <p>Rather than patching a displayed shipping price in isolation, the investigation traced how the connected apps influenced rate selection and the amount ultimately charged.</p>
         </div>
-        <ol className="shipping-story-steps">
-          {steps.map(([title, description], index) => <li key={title}>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <div><h3>{title}</h3><p>{description}</p></div>
-          </li>)}
-        </ol>
-      </section>
+        <StoryMotion surface="project" story="shipping-diagnosis" replayLabel="Replay shipping diagnosis">
+          <ol className="shipping-story-steps">
+            {steps.map(([title, description], index) => {
+              const Icon = stepIcons[index];
+              return <li key={title} className="jrv-project-story-step"><ProjectStoryCue/>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div><h3><Icon size={19} className="jrv-project-story-icon" aria-hidden="true"/>{title}</h3><p>{description}</p></div>
+            </li>;
+            })}
+          </ol>
+        </StoryMotion>
+        </section>
 
       <section className="shipping-story-section" aria-labelledby="shipping-validation-title">
         <div className="shipping-story-section-heading">

@@ -5,7 +5,7 @@ import {
   MoveUpRight, Search, ShieldCheck, ShoppingBag, Sparkles, Workflow,
 } from 'lucide-react';
 import HomeJourney from './components/HomeJourney';
-import HomeStoryMotion from './components/HomeStoryMotion';
+import StoryMotion from './components/StoryMotion';
 import CommerceWorkbench from './components/CommerceWorkbench';
 import StorefrontShowcase from './experience/StorefrontShowcase';
 import FeaturedSystemsLab from './components/FeaturedSystemsLab';
@@ -233,7 +233,7 @@ export default function Home() {
             <Link className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab">Explore storefront lab <ArrowUpRight size={18} aria-hidden="true"/></Link>
             <p className="jrv2-lab-disclaimer">Original fictional demonstration. No merchant data or live checkout.</p>
           </div>
-          <HomeStoryMotion story="storefront" replayLabel="Replay storefront customer journey">
+          <StoryMotion story="storefront" replayLabel="Replay storefront customer journey">
             <figure className="jrv2-lab-journey">
               <figcaption>Example customer journey</figcaption>
               <ol className="jrv2-lab-journey-steps">
@@ -243,7 +243,7 @@ export default function Home() {
                 <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong><ShoppingBag size={19} className="jrv2-home-story-icon" aria-hidden="true"/>Purchase</strong><p>The cart leads to Shopify-managed checkout in a real implementation.</p></li>
               </ol>
             </figure>
-          </HomeStoryMotion>
+          </StoryMotion>
         </div>
       </section>
 
@@ -265,7 +265,7 @@ export default function Home() {
               <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
             </div>
           </div>
-          <HomeStoryMotion story="theme" replayLabel="Replay theme architecture" simultaneous>
+          <StoryMotion story="theme" replayLabel="Replay theme architecture" simultaneous>
             <figure className="jrv2-theme-map">
               <figcaption>How merchant settings become storefront content (conceptual)</figcaption>
               <ul role="list" className="jrv2-theme-map-steps">
@@ -274,7 +274,7 @@ export default function Home() {
                 <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><Workflow size={27} aria-hidden="true"/><strong>Liquid sections and blocks</strong><p>Render content using those settings and Shopify data.</p></li>
               </ul>
             </figure>
-          </HomeStoryMotion>
+          </StoryMotion>
         </div>
       </section>
 

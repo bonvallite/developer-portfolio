@@ -16,6 +16,9 @@
  * merchant and Flow boundaries to two direct next steps (project or hiring).
  * No lead form, real integration, visitor-data capture or new tracking calls.
  */
+import StoryMotion from '../../components/StoryMotion';
+import ProjectStoryCue from '../../components/ProjectStoryCue';
+import { Sparkle, CreditCard } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import SpendSaveSystemMap from './SpendSaveSystemMap';
@@ -83,12 +86,14 @@ export default function SpendSaveCaseStudy() {
         <h1>Turn the next reward into <em>a reason to explore.</em></h1>
         <p>A premium Spend & Save journey, from the first cart milestone to automated post-checkout gifting and a customer confirmation email. Explore both the shopper experience and the engineering behind it.</p>
         <div className="ss-actions"><a className="ss-primary" href="#demo">Try the experience <ArrowRight size={17}/></a><a className="ss-secondary" href="#architecture">Explore the architecture <Code2 size={17}/></a></div>
-        <ol className="ss-hero-journey" aria-label="How the reward promotion works">
-          <li><span>01 / STOREFRONT</span><strong>Make rewards visible</strong><small>Liquid and JavaScript explain the next milestone.</small></li>
-          <li><span>02 / CHECKOUT</span><strong>Confirm the purchase</strong><small>Shipping eligibility is checked separately.</small></li>
-          <li><span>03 / SHOPIFY FLOW</span><strong>Fulfil eligible gifts</strong><small>The order edit happens only after payment.</small></li>
-          <li><span>04 / CUSTOMER</span><strong>Explain the result</strong><small>Confirmation follows a successful edit.</small></li>
-        </ol>
+        <StoryMotion surface="project" story="reward-journey" replayLabel="Replay reward journey">
+          <ol className="ss-hero-journey" aria-label="How the reward promotion works">
+            <li className="jrv-project-story-step"><ProjectStoryCue/><span>01 / STOREFRONT</span><strong><Sparkle size={19} className="jrv-project-story-icon" aria-hidden="true"/>Make rewards visible</strong><small>Liquid and JavaScript explain the next milestone.</small></li>
+            <li className="jrv-project-story-step"><ProjectStoryCue/><span>02 / CHECKOUT</span><strong><CreditCard size={19} className="jrv-project-story-icon" aria-hidden="true"/>Confirm the purchase</strong><small>Shipping eligibility is checked separately.</small></li>
+            <li className="jrv-project-story-step" data-story-emphasis><ProjectStoryCue/><span>03 / SHOPIFY FLOW</span><strong><Workflow size={19} className="jrv-project-story-icon" aria-hidden="true"/>Fulfil eligible gifts</strong><small>The order edit happens only after payment.</small></li>
+            <li className="jrv-project-story-step"><ProjectStoryCue/><span>04 / CUSTOMER</span><strong><Mail size={19} className="jrv-project-story-icon" aria-hidden="true"/>Explain the result</strong><small>Confirmation follows a successful edit.</small></li>
+          </ol>
+        </StoryMotion>
         <div className="ss-note">Independent, interactive educational reconstruction. Product prices, order details and workflow execution are simulated. No real orders, emails or Shopify changes occur.</div>
       </section>
       <section className="ss-chapters" aria-label="Case study journey">
