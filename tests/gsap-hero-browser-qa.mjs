@@ -20,13 +20,45 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript(() => {
+      // Record the entrance even when hydration completes before the assertions run.
+      new MutationObserver(records => {
+        for (const { target } of records) {
+          if (target.matches('[data-hero-phrase]') && target.style.transform) {
+            target.dataset.heroMoved = '';
+          }
+        }
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ['style'] });
+    });
     const response = await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
     assert.equal(response?.status(), 200, preset.name + ': homepage returns 200');
     const hero = page.locator('.jrv2-hero-copy');
     const heading = hero.locator('#jrv2-title');
     await heading.waitFor({ state: 'visible' });
     assert.equal(await heading.count(), 1, 'one visible H1');
-    assert.match(await heading.innerText(), /I build Shopify stores/);
+    assert.equal(await hero.getByRole('heading', {
+      name: 'I build Shopify stores. And the systems behind them.', exact: true,
+    }).count(), 1);
+    const heroReplay = hero.getByRole('button', { name: 'Replay hero introduction' });
+    if (preset.motion === 'no-preference') {
+      await hero.locator('[data-hero-phrase][data-hero-moved]').nth(2).waitFor();
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-hero-phrase]')]
+        .every(phrase => !phrase.style.transform));
+      const replayBounds = await heroReplay.boundingBox();
+      assert.ok(replayBounds?.width >= 44 && replayBounds?.height >= 44);
+      await heroReplay.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => !!document.querySelector('[data-hero-phrase]').style.transform);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await heroReplay.waitFor({ state: 'hidden' });
+      assert.ok(await hero.locator('[data-hero-phrase]').evaluateAll(phrases =>
+        phrases.every(phrase => !phrase.style.transform)));
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await heroReplay.waitFor({ state: 'visible' });
+    } else {
+      assert.equal(await heroReplay.isVisible(), false);
+      assert.equal(await hero.locator('[data-hero-moved]').count(), 0);
+    }
     // 29 Nov: the project-first CTA and ecommerce audience shortcut both
     // intentionally target the same contact section. Check each accessible
     // link in its own group rather than treating the second as a duplicate.
@@ -48,9 +80,8 @@ try {
     assert.equal(await page.locator('#contact').count(), 1, 'unique contact destination');
     assert.equal(await page.locator('#work').count(), 1, 'unique project destination');
 
-    // Allow React hydration and the brief lead-only transform to settle.
-    // The heading and keyboard skip target must remain stationary.
-    await page.waitForTimeout(1100);
+    // The heading and keyboard skip containers remain stationary throughout.
+    await page.waitForFunction(() => !document.querySelector('.jrv2-hero-lead').style.transform);
     const state = await page.evaluate(() => {
       const heading = document.querySelector('#jrv2-title');
       const scope = document.querySelector('.jrv2-hero-copy');
@@ -126,7 +157,7 @@ try {
     // Runtime preference changes must leave the hero readable and stationary.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() =>
-      [...document.querySelectorAll('.jrv2-hero-copy #jrv2-title, .jrv2-hero-copy #jrv2-intro, .jrv2-hero-copy .jrv2-hero-lead')]
+      [...document.querySelectorAll('[data-hero-phrase], #jrv2-title, #jrv2-intro, .jrv2-hero-lead')]
         .every(el => getComputedStyle(el).transform === 'none'));
     assert.ok(state.scrollWidth <= state.width + 2, preset.name + ': no horizontal overflow');
     assert.deepEqual(errors, [], preset.name + ': no browser exceptions');
@@ -400,6 +431,8 @@ try {
   try {
     const staticPage = await staticContext.newPage();
     assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
+    assert.equal(await staticPage.locator('[data-hero-phrase]:visible').count(), 3);
+    assert.equal(await staticPage.locator('.jrv2-hero-replay').isVisible(), false);
     assert.equal(await staticPage.locator('[data-home-story]').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-home-story-replay:visible').count(), 0);
     assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);

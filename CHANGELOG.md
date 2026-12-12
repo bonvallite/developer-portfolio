@@ -1,3 +1,8 @@
+## 12 December 2026 — Homepage hero copy motion preview
+
+- Sequence the experience label and two headline phrases in the scoped GSAP entrance. Preserve the existing lead movement, hero copy, type scale and focus anchors.
+- Start once on viewport entry and provide a keyboard-accessible replay control. Reduced motion and no JavaScript show the complete hero in its static position.
+
 ## 12 December 2026 — Homepage story motion and icons
 
 - Add viewport playback and local replay to the storefront journey, conceptual theme roles, systems event flow and selected project approach activities. Keep the existing labelled diagrams and content visible in the server rendering. Replace the systems loop with a finite signal, and make runtime reduced motion restore static cues.
