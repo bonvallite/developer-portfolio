@@ -3,6 +3,7 @@ import ProjectStoryCue from '../components/ProjectStoryCue';
 import { Compass, PackageSearch, CreditCard, ChartNoAxesCombined, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import CaseStudyContext from '../components/CaseStudyContext';
+import CartDiagnosis from './CartDiagnosis';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight, BarChart3, CheckCircle2, MousePointerClick, ShoppingCart, ShieldCheck } from 'lucide-react';
 
@@ -60,6 +61,8 @@ export default function ConversionAuditCaseStudy() {
         </ol>
       </StoryMotion>
     </section>
+
+    <div className="section container"><CartDiagnosis /></div>
 
     <section className="section container" aria-labelledby="evidence-title">
       <div className="section-head"><div><span className="overline">EVIDENCE AND DIAGNOSIS</span><h2 id="evidence-title">Different tools, clearer questions<span className="dot">.</span></h2></div></div>

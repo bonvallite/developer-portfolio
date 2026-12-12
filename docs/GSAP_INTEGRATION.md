@@ -203,3 +203,7 @@ The eleven routes and stable preview anchors are listed in the preview pull requ
 ## 12 December 2026 — Homepage review motion preview
 
 `HomeClientReviews` uses the shared `StoryMotion` viewport and replay controller. Six decorative rules scale across the featured quote, the four supporting reviews and the performance feedback. Each cue lasts 460 ms, with 160 ms between starts. The native replay button restarts the sequence. Reduced motion interrupts playback and restores the completed accents. The quote text, dates, bullets and headings remain server-rendered and stationary throughout. See [Chrome motion guidance](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md).
+
+## 12 December 2026 — Conversion Audit cart diagnosis preview
+
+`CartDiagnosis` uses the shared `StoryMotion` controller with 320 ms between reached stages. The broken-cart path stops at Shopify and the missing-event path reaches GA4. Selection updates the evidence and fix immediately. Replay only restarts the accent and connectors, which run vertically on mobile. Reduced motion restores the complete selected trace. The server-rendered broken-cart example remains readable without JavaScript. Both examples are fictional and use local state without cart writes or analytics events.
