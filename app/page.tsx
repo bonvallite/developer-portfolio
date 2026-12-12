@@ -5,6 +5,7 @@ import {
   Code2, Layers3, MoveUpRight, ShieldCheck, Sparkles, Workflow,
 } from 'lucide-react';
 import HomeJourney from './components/HomeJourney';
+import HomeStoryMotion from './components/HomeStoryMotion';
 import CommerceWorkbench from './components/CommerceWorkbench';
 import StorefrontShowcase from './experience/StorefrontShowcase';
 import FeaturedSystemsLab from './components/FeaturedSystemsLab';
@@ -232,15 +233,17 @@ export default function Home() {
             <Link className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab">Explore storefront lab <ArrowUpRight size={18} aria-hidden="true"/></Link>
             <p className="jrv2-lab-disclaimer">Original fictional demonstration. No merchant data or live checkout.</p>
           </div>
-          <figure className="jrv2-lab-journey">
-            <figcaption>Example customer journey</figcaption>
-            <ol className="jrv2-lab-journey-steps">
-              <li><strong>Discover</strong><p>Editorial homepages and campaigns introduce the range.</p></li>
-              <li><strong>Explore</strong><p>Collection navigation and delivery guidance help customers find suitable products.</p></li>
-              <li><strong>Evaluate</strong><p>Product education, variants and responsive controls support a decision.</p></li>
-              <li><strong>Purchase</strong><p>The cart leads to Shopify-managed checkout in a real implementation.</p></li>
-            </ol>
-          </figure>
+          <HomeStoryMotion story="storefront" replayLabel="Replay storefront customer journey">
+            <figure className="jrv2-lab-journey">
+              <figcaption>Example customer journey</figcaption>
+              <ol className="jrv2-lab-journey-steps">
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Discover</strong><p>Editorial homepages and campaigns introduce the range.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Explore</strong><p>Collection navigation and delivery guidance help customers find suitable products.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Evaluate</strong><p>Product education, variants and responsive controls support a decision.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><strong>Purchase</strong><p>The cart leads to Shopify-managed checkout in a real implementation.</p></li>
+              </ol>
+            </figure>
+          </HomeStoryMotion>
         </div>
       </section>
 
@@ -262,14 +265,16 @@ export default function Home() {
               <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
             </div>
           </div>
-          <figure className="jrv2-theme-map">
-            <figcaption>How merchant settings become storefront content (conceptual)</figcaption>
-            <ul role="list" className="jrv2-theme-map-steps">
-              <li><Code2 size={27} aria-hidden="true"/><strong>Section schema</strong><p>Defines editable settings and allowed blocks.</p></li>
-              <li><Layers3 size={27} aria-hidden="true"/><strong>JSON templates</strong><p>Compose sections and store their configured settings and blocks.</p></li>
-              <li><Workflow size={27} aria-hidden="true"/><strong>Liquid sections and blocks</strong><p>Render content using those settings and Shopify data.</p></li>
-            </ul>
-          </figure>
+          <HomeStoryMotion story="theme" replayLabel="Replay theme architecture" simultaneous>
+            <figure className="jrv2-theme-map">
+              <figcaption>How merchant settings become storefront content (conceptual)</figcaption>
+              <ul role="list" className="jrv2-theme-map-steps">
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><Code2 size={27} aria-hidden="true"/><strong>Section schema</strong><p>Defines editable settings and allowed blocks.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><Layers3 size={27} aria-hidden="true"/><strong>JSON templates</strong><p>Compose sections and store their configured settings and blocks.</p></li>
+                <li><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/><Workflow size={27} aria-hidden="true"/><strong>Liquid sections and blocks</strong><p>Render content using those settings and Shopify data.</p></li>
+              </ul>
+            </figure>
+          </HomeStoryMotion>
         </div>
       </section>
 

@@ -350,11 +350,58 @@ try {
       assert.deepEqual(errors, []);
     } finally { await page.close(); }
   }
+  // Homepage story cues replay independently and keep all copy visible.
+  for (const width of [390, 1366]) {
+    const context = await browser.newContext({ viewport: { width, height: 768 }, reducedMotion: 'no-preference' });
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      for (const key of ['storefront', 'theme', 'systems', 'approach']) {
+        const story = page.locator('[data-home-story="' + key + '"]');
+        const control = story.getByRole('button', { name: /^Replay/ });
+        await story.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
+        assert.ok((await control.boundingBox()).height >= 44);
+        await control.focus();
+        await page.keyboard.press('Enter');
+        await story.and(page.locator('[data-home-story-state="playing"]')).waitFor();
+        await page.waitForFunction(key => {
+          const cue = document.querySelector('[data-home-story="' + key + '"] [data-home-story-cue]');
+          const progress = Number(cue.style.getPropertyValue('--jrv-story-progress'));
+          return progress > 0 && progress < 1;
+        }, key);
+        await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
+        await story.screenshot({ path: dir + '/homepage-story-' + key + '-' + width + '.png' });
+      }
+      const approach = page.locator('[data-home-story="approach"]');
+      const design = page.getByRole('button', { name: /02 Design/ });
+      await design.click();
+      await approach.and(page.locator('[data-home-story-state="playing"]')).waitFor();
+      assert.equal(await design.getAttribute('aria-pressed'), 'true');
+      assert.ok(await approach.getByText('System map').isVisible());
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await approach.getByRole('button', { name: /^Replay/ }).waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('.jrv2-home-story-replay:visible').count(), 0);
+      assert.ok(await page.locator('[data-home-story-cue]').evaluateAll(cues =>
+        cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
+      await page.getByRole('button', { name: /03 Engineer/ }).click();
+      assert.ok(await approach.getByText('Responsive QA').isVisible());
+      assert.equal(await approach.getAttribute('data-home-story-state'), null);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
   // No JavaScript: figures and the final-state geometry are still present.
   const staticContext = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
   try {
     const staticPage = await staticContext.newPage();
     assert.equal((await staticPage.goto(base + '/', {waitUntil:'domcontentloaded'}))?.status(), 200);
+    assert.equal(await staticPage.locator('[data-home-story]').count(), 4);
+    assert.equal(await staticPage.locator('.jrv2-home-story-replay:visible').count(), 0);
+    assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);
+    assert.equal(await staticPage.locator('.jrv2-theme-map li').count(), 3);
+    assert.equal(await staticPage.getByRole('img', { name: /^Conceptual event flow/ }).count(), 1);
     const campaign = staticPage.locator('#black-friday-case-study');
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.equal(await campaign.locator('[data-campaign-bar]').count(),22);

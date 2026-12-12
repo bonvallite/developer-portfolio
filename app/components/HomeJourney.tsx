@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import HomeStoryMotion from './HomeStoryMotion';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 // Progressive enhancement for the homepage's four-part delivery story.
@@ -59,12 +60,14 @@ export default function HomeJourney() {
         <div className="jrv2-journey-result"><CheckCircle2 size={21} aria-hidden="true" /><span><strong>Deliverable</strong>{active.outcome}</span></div>
         <a href="/#contact" className="jrv2-text-link">Discuss your project <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
-      <figure className="jrv2-journey-visual">
-        <figcaption>{active.code}</figcaption>
-        <ul role="list" className="jrv2-mini-visual-items">
-          {active.labels.map(label => <li key={label}>{label}</li>)}
-        </ul>
-      </figure>
+      <HomeStoryMotion story="approach" replayLabel="Replay current project approach" selection={activeIndex}>
+        <figure className="jrv2-journey-visual">
+          <figcaption>{active.code}</figcaption>
+          <ul role="list" className="jrv2-mini-visual-items">
+            {active.labels.map(label => <li key={label}><span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true"/>{label}</li>)}
+          </ul>
+        </figure>
+      </HomeStoryMotion>
     </div>
   </div>;
 }
