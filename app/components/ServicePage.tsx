@@ -110,7 +110,7 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
       <section className="container service-bottom-cta" id="contact" aria-labelledby="jrv-svc-next-title">
         <h2 id="jrv-svc-next-title">Discuss your Shopify project</h2>
         <p>Tell me what you need help with and what success would look like.</p>
-        <ProjectEnquiryForm source={source} enabled={!!delivery} preview={preview} />
+        <ProjectEnquiryForm source={source} accessKey={delivery} preview={preview} />
       </section>
       <footer className="container service-footer"><Link href="/">Shopify Commerce Engineering <ArrowRight size={15} /></Link><Link href="/privacy">Privacy and analytics</Link></footer>
     </main>

@@ -363,7 +363,7 @@ export default function Home() {
 
       <section className="jrv2-contact-section" id="contact" aria-labelledby="jrv2-contact-title"><div className="jrv2-wrap">
         <div className="jrv2-contact-heading"><h2 id="jrv2-contact-title">Your next move</h2><p>From targeted Shopify improvements to bigger commerce systems, start with a practical conversation.</p></div>
-        <ProjectEnquiryForm source="homepage" enabled={!!delivery} preview={preview} />
+        <ProjectEnquiryForm source="homepage" accessKey={delivery} preview={preview} />
       </div></section>
     </main>
     <footer className="jrv2-footer"><div className="jrv2-wrap">
