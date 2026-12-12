@@ -48,6 +48,62 @@ try {
     }
     await shipping.screenshot({ path: output + '/' + sample.name + '-shipping.png', animations: 'disabled' });
 
+    const rateDemo = page.locator('#shipping-rate-demo');
+    const sampleCart = rateDemo.getByRole('combobox', { name: 'Sample cart' });
+    const trace = rateDemo.locator('#project-story-shipping-cart-trace');
+    const traceReplay = trace.getByRole('button', { name: 'Replay sample cart trace' });
+    const traceState = state => trace.and(page.locator('[data-project-story-state="' + state + '"]'));
+    const decisive = trace.locator('[data-story-emphasis] h4');
+    const rate = trace.locator('.shipping-rate-outcome');
+    await sampleCart.waitFor();
+    await sampleCart.scrollIntoViewIfNeeded();
+    if (sample.motion === 'no-preference') {
+      await traceState('settled').waitFor();
+      assert.ok((await traceReplay.boundingBox()).height >= 44);
+    } else {
+      assert.equal(await traceReplay.isVisible(), false);
+      assert.equal(await trace.getAttribute('data-project-story-state'), null);
+    }
+    for (const [label, expectedRule, expectedRate] of [
+      ['One-time cart below threshold', 'Below the free-delivery threshold', '$12.00'],
+      ['One-time cart at threshold', 'Free-delivery threshold met', '$0.00'],
+      ['First subscription order', 'First-cycle shipping discount', '$0.00'],
+      ['Recurring subscription order', 'Recurring subscription rate', '$8.00'],
+      ['Mixed cart', 'Free-delivery threshold met', '$0.00'],
+      ['Cart outside the delivery zone', 'Delivery zone blocks the rate', 'No rate available'],
+    ]) {
+      await sampleCart.selectOption({ label });
+      await decisive.filter({ hasText: expectedRule }).waitFor();
+      assert.equal(await decisive.innerText(), expectedRule);
+      assert.equal(await rate.locator('strong').innerText(), expectedRate);
+      if (expectedRate === '$0.00') {
+        assert.equal(await rate.getByText('−$12.00', { exact: true }).count(), 1);
+      }
+    }
+    assert.equal(await trace.getByRole('list', { name: 'Eligibility checks' }).getByRole('listitem').count(), 1);
+    assert.equal(await rate.getByText('Original rate', { exact: true }).count(), 0);
+    if (sample.motion === 'no-preference') {
+      await traceState('settled').waitFor();
+      await traceReplay.press('Enter');
+      await traceState('playing').waitFor();
+      await page.waitForFunction(() => {
+        const cue = document.querySelector('#project-story-shipping-cart-trace [data-project-story-cue]');
+        const progress = Number(cue?.style.getPropertyValue('--jrv-story-progress'));
+        return progress > 0 && progress < 1;
+      });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await traceReplay.waitFor({ state: 'hidden' });
+      assert.equal(await trace.getAttribute('data-project-story-state'), null);
+      assert.ok(await trace.locator('[data-project-story-cue]').evaluateAll(cues =>
+        cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
+      assert.equal(await rate.locator('strong').innerText(), 'No rate available');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
+    assert.equal(await sampleCart.inputValue(), '5');
+    await sampleCart.selectOption({ label: 'Mixed cart' });
+    await rate.getByText('−$12.00', { exact: true }).waitFor();
+    await rateDemo.screenshot({ path: output + '/' + sample.name + '-sample-cart.png', animations: 'disabled' });
+
     // The Shopify systems architecture highlights its selected event on Next
     // or on an explicitly started/pauseable fictional walkthrough.
     await visit('/projects/commerce-integration-engineering');
@@ -127,6 +183,17 @@ try {
     await context.close();
     console.log(sample.name + ': project diagram playback/keyboard QA passed');
   }
+  const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
+  try {
+    const page = await staticContext.newPage();
+    await page.goto(base + '/shipping-integration#shipping-rate-demo', { waitUntil: 'load' });
+    const demo = page.locator('#shipping-rate-demo');
+    assert.ok(await demo.getByRole('combobox', { name: 'Sample cart' }).isDisabled());
+    assert.ok(await demo.getByRole('heading', { name: 'Below the free-delivery threshold' }).isVisible());
+    assert.equal(await demo.locator('.shipping-rate-outcome strong').innerText(), '$12.00');
+    assert.equal(await demo.locator('.jrv-story-replay').isVisible(), false);
+    assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  } finally { await staticContext.close(); }
   console.log('GSAP PROJECT DIAGRAM BROWSER QA PASSED');
 } finally {
   await browser.close();

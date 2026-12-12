@@ -8,11 +8,13 @@ import {
 } from 'lucide-react';
 import CaseStudyContext from '../components/CaseStudyContext';
 import ShippingFlowMotion from './ShippingFlowMotion';
+import ShippingRateTrace from './ShippingRateTrace';
 import './shipping-case-study.css';
 
 // Public case study, 22 November 2026: the old unstyled route was difficult to
 // read on desktop and mobile. A scoped layout now explains each system and the
-// validation sequence without exposing client configuration or inventing rates.
+// validation sequence without exposing client configuration. The separately
+// labelled sample-cart trace uses illustrative rates.
 // Keep the original sample-only evidence boundary and SEO canonical intact.
 export const metadata = {
   title: 'Shopify Cold-Chain Shipping & Subscriptions',
@@ -112,6 +114,7 @@ export default function ShippingIntegrationCaseStudy() {
           <h2 id="shipping-validation-title">A practical <em>validation matrix.</em></h2>
           <p>These are scenario types to review, not asserted pass rates, undisclosed prices or claims that every historical order was tested.</p>
         </div>
+        <ShippingRateTrace />
         <div className="shipping-story-scenarios">
           {scenarios.map(([title, description]) => <article key={title}>
             <Workflow size={18} aria-hidden="true"/>
