@@ -326,4 +326,4 @@ See [CAMPAIGN_ANIMATION_SPEC.md](CAMPAIGN_ANIMATION_SPEC.md) for approved visual
 
 ### 12 December 2026 — Homepage client reviews candidate
 
-Use a prominent Electric Teal accent and a canonical surface for the lead client quote. Keep supporting excerpts and their dates in a responsive grid that stacks in reading order on narrow screens. Use native blockquotes and captions for attribution. A separate muted caption identifies the anonymous manager excerpt. The text renders on the server and requires no animation or scripts.
+Use a prominent Electric Teal accent and a canonical surface for the lead client quote. Keep supporting excerpts and their dates in a responsive grid that stacks in reading order on narrow screens. Use native blockquotes and captions for attribution. Place performance review summaries below the client quotes under a dedicated heading, with separate names and native bulleted lists for each contributor. The text renders on the server and requires no animation or scripts.

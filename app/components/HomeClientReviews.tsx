@@ -53,11 +53,25 @@ export default function HomeClientReviews() {
             ))}
           </div>
         </div>
-        {/* Keep internal performance feedback anonymous and distinct from client reviews. */}
-        <figure className="jrv2-reviews-manager">
-          <figcaption>Manager feedback</figcaption>
-          <blockquote><p>“… consistently meeting expectations.”</p></blockquote>
-        </figure>
+        {/* These summaries paraphrase performance review notes and sit below the client quotes. */}
+        <section className="jrv2-reviews-manager" aria-labelledby="jrv2-reviews-manager-title">
+          <h3 id="jrv2-reviews-manager-title">Performance review feedback</h3>
+          <div className="jrv2-reviews-manager-grid">
+            <div>
+              <h4>John</h4>
+              <ul>
+                <li>John is pleased with JR’s progress and believes JR is consistently meeting expectations.</li>
+                <li>John plans to meet with JR to discuss key performance indicators, clarify expectations and set development goals for the six- and nine-month milestones.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Leanne</h4>
+              <ul>
+                <li>Leanne encouraged John to provide regular coaching and feedback over the next three months so JR can work towards his performance targets with confidence.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   );
