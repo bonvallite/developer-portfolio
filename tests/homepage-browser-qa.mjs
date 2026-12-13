@@ -262,7 +262,11 @@ try {
     await choices.filter({ hasText: 'Peter Augustus' }).click();
     assert.deepEqual(screenshotServiceRequests, [], size.name + ': no third-party screenshot requests');
 
-    assert.equal(await page.locator('.jrv2-service').count(), 4, 'Four linked services');
+    const serviceGroups = await page.locator('.jrv2-service').all();
+    assert.equal(serviceGroups.length, 4, 'Four linked service groups');
+    assert.deepEqual(await Promise.all(serviceGroups.map(group => group.getByRole('listitem').count())), [4, 6, 3, 4]);
+    const serviceColumns = await page.locator('.jrv2-services-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length);
+    assert.equal(serviceColumns, size.width <= 720 ? 1 : 2, size.name + ': service lists stack responsively');
     // Editorial index replaces duplicate decorative visuals, not case evidence.
     assert.equal(await page.locator('.jrv2-case-visual,.jrv2-service-top').count(), 0);
     assert.equal(await page.locator('.jrv2-case-story dt').count(), 8);
@@ -298,6 +302,7 @@ try {
     assert.equal(await page.locator('.jrv2-hero-copy > p').count(), 1, size.name + ': concise hero introduction');
     assert.equal(await page.getByRole('heading', { name: 'Selected engineering projects', exact: true }).count(), 1);
     assert.equal(await page.getByRole('heading', { name: 'Pricing and enquiries', exact: true }).count(), 1);
+    assert.match(await page.locator('#contact').innerText(), /All rates and terms are negotiable based on the scope of work, the services you need/);
 
     const consent = page.locator('.jrv-consent');
     await consent.waitFor({ state: 'visible' });

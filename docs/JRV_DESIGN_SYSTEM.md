@@ -113,6 +113,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 13 December 2026 — Flexible pricing and availability preview. Use the existing homepage contact heading and intro to explain engagement options and negotiable terms before the merchant enquiry form. Put employment availability beside the existing hiring actions on Experience and Résumé.
 
+13 December 2026 — Homepage service catalogue preview. Use the four existing service headings and links. Keep each offering visible as a native list item with a bold name and short description. Use two columns at wider widths and stack the lists on small screens. Keep negotiable rates and terms in the enquiry section.
+
 12 December 2026 — Client-focused portfolio preview. Keep project actions in the homepage hero and client quotes in the reviews section. Use the shared StoryMotion accents on the two performance review cards on Experience. Derive the storefront total from the approved public list, counting the anonymised case study on Experience and keeping the named storefront in the full homepage gallery.
 
 12 December 2026 — Portfolio portrait and availability preview. Place the owner-supplied studio portrait, name and availability together after the primary actions on the homepage and Experience page. Use a fixed-size face crop with the canonical border and reserve its space in the layout. Keep the profile visible in the initial HTML.

@@ -2,6 +2,7 @@
 
 - Explain one-off gigs, scoped projects and ongoing part-time or full-time Shopify engagements beside the homepage enquiry form. Rates and terms are negotiable.
 - Add part-time and full-time hiring availability and negotiable compensation to the Experience and Résumé contact areas.
+- List 17 end-to-end Shopify services under four homepage categories, with links to the detailed service pages. Clarify that rates and terms depend on scope, services and support.
 
 ## 12 December 2026 — Client-focused portfolio preview
 

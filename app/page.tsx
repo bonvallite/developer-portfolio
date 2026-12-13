@@ -64,12 +64,45 @@ export const metadata: Metadata = {
   },
 };
 
-// Open service summaries link to the existing detailed service routes.
+// Keep the full merchant-facing scope under the four existing service routes.
 const services = [
-  { title: 'Shopify development', summary: 'Reusable Liquid sections, merchant-editable templates, responsive product and collection pages, and maintainable theme systems.', href: '/shopify-developer', link: 'Explore development' },
-  { title: 'Ecommerce management', summary: 'Product operations, B2B catalogues, merchandising, promotions, reporting and the daily details that keep a store moving.', href: '/ecommerce-management', link: 'Explore management' },
-  { title: 'Conversion optimisation', summary: 'Customer-journey diagnostics, analytics quality, discoverability, technical SEO and evidence-led prioritisation.', href: '/shopify-cro', link: 'Explore CRO' },
-  { title: 'Custom apps & integrations', summary: 'APIs, webhooks, serverless processing, Shopify Flow and operational systems designed for reliable handover.', href: '/shopify-app-development', link: 'Explore integrations' },
+  {
+    title: 'Shopify development', href: '/shopify-developer', link: 'Explore development',
+    offerings: [
+      ['Store planning and audits', 'Review the store, apps, data and workflows. Prioritise issues, define the scope and plan the launch.'],
+      ['Store builds and redesigns', 'Set up Shopify storefronts, implement Figma designs, customise premium themes and build responsive homepages, product pages, collections, landing pages, navigation and carts.'],
+      ['Custom theme development', 'Build reusable Liquid sections, blocks and templates. Use theme settings, metafields and metaobjects so your team can update content in Shopify.'],
+      ['Testing, launch and ongoing support', 'Test changes in unpublished themes, validate desktop and mobile journeys, checkout and tracking, then prepare release notes, rollback plans and handover guides.'],
+    ],
+  },
+  {
+    title: 'Ecommerce management', href: '/ecommerce-management', link: 'Explore management',
+    offerings: [
+      ['Catalogue and merchandising', 'Migrate catalogues, organise products and variants, improve product data and imagery, and set up collections, merchandising rules and bundles.'],
+      ['Day-to-day store operations', 'Maintain content, pricing, promotions, sales channels and apps. Coordinate campaigns, troubleshoot issues and prioritise improvements from store data.'],
+      ['Promotions and campaign launches', 'Build campaign landing pages, schedule homepage changes, coordinate catalogue pricing and set up early access, discounts, spend-and-save offers and gifts with purchase.'],
+      ['Shopify Markets and international selling', 'Configure market-specific catalogues, currencies, pricing and localised content. Verify the storefront and checkout in each market.'],
+      ['B2B and wholesale', 'Configure wholesale catalogues, buyer eligibility, tiered pricing, volume and weight thresholds, purchasing rules and Shopify Flow notifications.'],
+      ['Email and customer communications', 'Support Klaviyo campaigns, subscriber sign-up and early access, email performance reporting, and order or shipment notifications.'],
+    ],
+  },
+  {
+    title: 'Conversion optimisation', href: '/shopify-cro', link: 'Explore CRO',
+    offerings: [
+      ['Conversion and usability audits', 'Review the buying journey from product discovery to checkout using Shopify Analytics, GA4, Microsoft Clarity and Hotjar. Prioritise fixes and define how to measure their impact.'],
+      ['Analytics, tracking and reporting', 'Set up or troubleshoot GA4 events and Google Tag Manager. Reconcile Shopify and GA4 totals, check attribution and consent behaviour, and automate reporting exports with Python or JavaScript.'],
+      ['Technical SEO, accessibility and speed', 'Review metadata, indexing, navigation and internal links. Diagnose slow pages, script conflicts, layout shifts and mobile accessibility issues.'],
+    ],
+  },
+  {
+    title: 'Custom apps & integrations', href: '/shopify-app-development', link: 'Explore integrations',
+    offerings: [
+      ['Custom apps and API integrations', 'Build Shopify apps and integrations with REST, GraphQL, OAuth, webhooks and Cloudflare Workers. Connect ERP and inventory tools such as Zoho Books.'],
+      ['Shopify Flow and operations automation', 'Automate order and customer tagging, eligibility checks, post-checkout rewards, alerts, scheduled reporting and other back-office tasks.'],
+      ['Subscriptions, shipping and delivery', 'Support Recharge and Zapiet setups. Review delivery zones, checkout rates, recurring orders, mixed carts, delivery estimates and shipping eligibility.'],
+      ['Fulfilment and order tracking', 'Connect Shopify with warehouse, carrier and inventory systems. Automate order handoffs, tracking updates and shipment notifications, with handling for failed or duplicate events.'],
+    ],
+  },
 ];
 
 // Four flagship case studies: rewards, analytics, integrations and B2B.
@@ -323,10 +356,20 @@ export default function Home() {
 
       <section className="jrv2-section jrv2-services" id="services" aria-labelledby="jrv2-services-title">
         <div className="jrv2-wrap">
-          <div className="jrv2-section-head"><div><h2 id="jrv2-services-title">Shopify and ecommerce expertise</h2></div><p>Hire for a defined challenge or a broader commerce engineering role. Each area is backed by technical work you can examine.</p></div>
-          {/* Open summaries use headings and native links instead of numbered
-              service badges, repeated icons and fixed-height hover cards. */}
-          <div className="jrv2-services-grid">{services.map(s=><article key={s.href} className="jrv2-service"><h3>{s.title}</h3><p>{s.summary}</p><Link href={s.href}>{s.link} <ArrowUpRight size={17} aria-hidden="true" /></Link></article>)}</div>
+          <div className="jrv2-section-head"><div><h2 id="jrv2-services-title">Shopify and ecommerce expertise</h2></div><p>Plan, build, launch, run or improve your Shopify store. Choose the services your project needs.</p></div>
+          <div className="jrv2-services-grid">
+            {services.map(service => (
+              <article key={service.href} className="jrv2-service">
+                <h3>{service.title}</h3>
+                <ul>
+                  {service.offerings.map(([name, description]) => (
+                    <li key={name}><strong>{name}</strong><p>{description}</p></li>
+                  ))}
+                </ul>
+                <Link href={service.href}>{service.link} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              </article>
+            ))}
+          </div>
           <div className="jrv2-service-bridge"><span>Need help deciding where to start?</span><a href="#contact">Share your challenge <ArrowRight size={17} aria-hidden="true"/></a></div>
         </div>
       </section>
@@ -355,7 +398,7 @@ export default function Home() {
         {/* Keep engagement options beside the existing merchant enquiry form. */}
         <div className="jrv2-contact-heading">
           <h2 id="jrv2-contact-title">Pricing and enquiries</h2>
-          <p>I work with Shopify businesses on one-off gigs, scoped projects, and ongoing part-time or full-time engagements. Rates and terms are negotiable based on the work and support you need.</p>
+          <p>I work with Shopify businesses on one-off gigs, scoped projects, and ongoing part-time or full-time engagements. All rates and terms are negotiable based on the scope of work, the services you need and the level of support.</p>
         </div>
         <ProjectEnquiryForm source="homepage" accessKey={delivery} preview={preview} />
       </div></section>
