@@ -207,9 +207,7 @@ try {
       assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
       assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
       assert.equal(await campaign.locator('[data-campaign-connector]').count(),2);
-      const art=campaign.locator('.jrv2-campaign-art img');
-      await art.evaluate(img=>img.decode());
-      assert.equal(await art.evaluate(img=>img.naturalWidth),288);
+      assert.equal(await campaign.locator('header.jrv2-campaign-intro img').count(),0);
       const headerHeight=await campaign.locator('header.jrv2-campaign-intro').evaluate(el=>el.getBoundingClientRect().height);
       if(width===1366) assert.ok(headerHeight<650,'Compact standalone introductory header');
       assert.equal(await campaign.locator('[data-campaign-bar]').count(),22);

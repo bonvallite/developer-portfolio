@@ -1,3 +1,7 @@
+## 13 December 2026 — Black Friday case study image removal preview
+
+- Remove the generated food image from the homepage and standalone case study. Place the result beside the headline on desktop and above the actions on mobile.
+
 ## 13 December 2026 — Homepage direct contact preview
 
 - Add a compact row below the homepage portrait with LinkedIn, a WhatsApp project message draft, branded email and the confirmed public call number. Show JR Vallite beside the portrait on the homepage and Experience page.

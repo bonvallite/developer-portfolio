@@ -8,8 +8,8 @@ import { CampaignTemplatePreview, CampaignRolloutPreview } from './CampaignExamp
 // and the dedicated case study. Keep all historical evidence and diagrams
 // together; only heading levels and cross-route navigation vary by context.
 // The outer homepage section or standalone article owns the stable anchor.
-// The approved visual concept uses original illustrative artwork and device
-// drawings, never a merchant screenshot or actual product photograph.
+// The introduction leads with the reported result. Illustrative device
+// drawings remain in the chapters that explain the storefront implementation.
 // 11 Dec audit: prioritise the lead result in the intro and keep measured
 // results separate from historical implementation and acquisition hypotheses.
 // 11 Dec release review: keep the hero focused on the result and actions;
@@ -133,9 +133,7 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
 
   return (
     <CampaignMotion>
-          {/* Keep the reading and focus order headline, result, actions,
-              artwork, then scoreboard. Detailed role copy lives in strategy;
-              no hidden or motion-dependent primary evidence. */}
+          {/* Keep the reading order headline, result, actions and scoreboard. */}
           <header className="jrv2-lab-layout jrv2-campaign-intro">
             <div className="jrv2-lab-copy jrv2-campaign-heading">
               <span className="jrv2-campaign-kicker">November 2026 / Ecommerce strategy and engineering</span>
@@ -154,12 +152,6 @@ export default function CampaignCaseStudy({ standalone = false }: { standalone?:
                 {standalone ? <a className="jrv2-campaign-primary" href="#campaign-results">Explore the results</a> : <Link className="jrv2-campaign-primary" href="/projects/black-friday-case-study">View case study</Link>}
                 <Link className="jrv2-campaign-link" href="/ecommerce-management">Ecommerce management</Link>
               </div>
-            </div>
-            {/* Owner-approved generated concept crop, not merchant artwork.
-                Native dimensions reserve space; the homepage loads it lazily. */}
-            <div className="jrv2-campaign-art">
-              <img src="/portfolio/campaign-hero-concept.webp" width={288} height={139} alt="" loading={standalone ? 'eager' : 'lazy'} decoding="async" />
-              <span>Illustrative campaign artwork</span>
             </div>
           </header>
           <div className="jrv2-campaign-scoreboard" data-campaign-motion-group="scoreboard">
