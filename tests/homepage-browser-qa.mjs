@@ -297,7 +297,7 @@ try {
       'none', size.name + ': no continuous decorative console animation');
     assert.equal(await page.locator('.jrv2-hero-copy > p').count(), 1, size.name + ': concise hero introduction');
     assert.equal(await page.getByRole('heading', { name: 'Selected engineering projects', exact: true }).count(), 1);
-    assert.equal(await page.getByRole('heading', { name: 'Your next move', exact: true }).count(), 1);
+    assert.equal(await page.getByRole('heading', { name: 'Pricing and enquiries', exact: true }).count(), 1);
 
     const consent = page.locator('.jrv-consent');
     await consent.waitFor({ state: 'visible' });

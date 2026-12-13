@@ -352,7 +352,11 @@ export default function Home() {
       </section>
 
       <section className="jrv2-contact-section" id="contact" aria-labelledby="jrv2-contact-title"><div className="jrv2-wrap">
-        <div className="jrv2-contact-heading"><h2 id="jrv2-contact-title">Your next move</h2><p>From targeted Shopify improvements to bigger commerce systems, start with a practical conversation.</p></div>
+        {/* Keep engagement options beside the existing merchant enquiry form. */}
+        <div className="jrv2-contact-heading">
+          <h2 id="jrv2-contact-title">Pricing and enquiries</h2>
+          <p>I work with Shopify businesses on one-off gigs, scoped projects, and ongoing part-time or full-time engagements. Rates and terms are negotiable based on the work and support you need.</p>
+        </div>
         <ProjectEnquiryForm source="homepage" accessKey={delivery} preview={preview} />
       </div></section>
     </main>

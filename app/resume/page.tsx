@@ -49,6 +49,7 @@ export default function ResumeIndex() {
      </div>
    </article>)}
   </section>
+  <p className="resume-lead">I’m open to part-time and full-time Shopify roles. Compensation and terms are negotiable.</p>
   <a href={hiringEmail} className="resume-action resume-action-primary" data-jrv-track="email" data-jrv-intent="hiring" data-jrv-source="resume">Email about a hiring role <ArrowUpRight size={16} aria-hidden="true" /></a>
   <p className="resume-privacy-note">The online previews and files are public and contain contact details. Search engines are requested not to index these pages or downloads, but the links are not private.</p>
  </div></main>;

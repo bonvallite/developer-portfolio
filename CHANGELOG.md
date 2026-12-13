@@ -1,3 +1,8 @@
+## 13 December 2026 — Flexible pricing and availability preview
+
+- Explain one-off gigs, scoped projects and ongoing part-time or full-time Shopify engagements beside the homepage enquiry form. Rates and terms are negotiable.
+- Add part-time and full-time hiring availability and negotiable compensation to the Experience and Résumé contact areas.
+
 ## 12 December 2026 — Client-focused portfolio preview
 
 - Focus the homepage and case-study actions on Shopify projects. Move John and Leanne’s performance feedback to Experience, where visitors can follow the hiring and résumé links.
