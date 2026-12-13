@@ -2,17 +2,7 @@
   border-block-start: 1px solid var(--jrv-border);
 }
 
-.jrv2-reviews [data-home-story='reviews'] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 16px;
-}
 
-.jrv2-reviews .jrv2-home-story-replay {
-  grid-area: 1 / 2;
-  align-self: end;
-  margin: 0 0 42px auto;
-}
 
 .jrv2-reviews .jrv2-reviews-layout {
   grid-column: 1 / -1;
@@ -110,18 +100,12 @@
 }
 
 @media (max-width: 560px) {
-  .jrv2-reviews [data-home-story='reviews'] {
-    grid-template-columns: minmax(0, 1fr);
-  }
+
 
   .jrv2-reviews .jrv2-section-head {
     margin-block-end: 12px;
   }
 
-  .jrv2-reviews .jrv2-home-story-replay {
-    grid-area: 2 / 1;
-    margin-block-end: 12px;
-  }
 
   .jrv2-reviews-support {
     grid-template-columns: minmax(0, 1fr);

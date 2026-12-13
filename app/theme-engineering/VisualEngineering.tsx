@@ -24,19 +24,14 @@ export default function VisualEngineering(){
  const [compact,setCompact]=useState(false);
  const [mode,setMode]=useState<'merchant'|'developer'>('merchant');
  const [selected,setSelected]=useState(0);
- const {contextSafe}=useGSAP(()=>{
+ useGSAP(()=>{
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   gsap.from('[data-visual-stage]',{y:24,opacity:0,stagger:.15,duration:.65,scrollTrigger:{trigger:root.current,start:'top 80%',once:true}});
  },{scope:root});
- const replay=contextSafe(()=>{
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  gsap.fromTo('[data-branch-line]',{scaleY:0},{scaleY:1,transformOrigin:'top',duration:.6,overwrite:true});
-  gsap.fromTo('[data-instance]',{opacity:.35,y:14},{opacity:1,y:0,stagger:.14,duration:.5,overwrite:true});
- });
  return <section ref={root} id="visual-engineering"><h2>From design to a reusable storefront</h2><p>Original design study inspired by a Figma-to-Shopify workflow. No client assets or live store data.</p>
  <div className="te-visual-stages">{['Design specification','Component architecture','Merchant-ready storefront'].map((stage,i)=><article data-visual-stage key={stage}><small>0{i+1}</small><h3>{stage}</h3>{i===0?<div className="te-wireframe"><i/><i/><div><i/><i/><i/></div></div>:i===1?<div className="te-mini-files">{files.slice(1).map(f=><span key={f[0]}>{f[0]}</span>)}</div>:<div className="te-mini-products">{pages[0].items.map(name=><ProductArt key={name} name={name}/>)}</div>}</article>)}</div>
  <h3>Exploded component architecture</h3><div className="te-file-layout"><div>{files.map(([name],i)=><button className="te-file-button" key={name} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{name}</button>)}</div><article><strong>{files[selected][0]}</strong><p>{files[selected][1]}</p></article></div>
- <h3>One implementation, three independent instances</h3><button className="te-action" onClick={replay}>Replay component distribution</button><button className="te-action" aria-pressed={compact} onClick={()=>setCompact(v=>!v)}>{compact?'Show wide layouts':'Show compact layouts'}</button><div className="te-source-node">collection-showcase.liquid</div><div className="te-branch-line" data-branch-line/><div className="te-instance-list">{pages.map(page=><Instance key={page.name} page={page} compact={compact}/>)}</div>
+ <h3>One implementation, three independent instances</h3><button className="te-action" aria-pressed={compact} onClick={()=>setCompact(v=>!v)}>{compact?'Show wide layouts':'Show compact layouts'}</button><div className="te-source-node">collection-showcase.liquid</div><div className="te-branch-line" data-branch-line/><div className="te-instance-list">{pages.map(page=><Instance key={page.name} page={page} compact={compact}/>)}</div>
  <h3>Developer versus merchant</h3><div className="te-tabs"><button aria-pressed={mode==='developer'} onClick={()=>setMode('developer')}>Developer</button><button aria-pressed={mode==='merchant'} onClick={()=>setMode('merchant')}>Merchant</button></div><div className="te-feature" aria-live="polite">{mode==='developer'?<p>Implement Liquid, define schemas and presets, scope assets, test theme-editor lifecycle and document dependencies.</p>:<p>Choose collections, edit headings, reorder blocks, configure layouts and publish content through the native theme editor.</p>}</div>
  </section>;
 }

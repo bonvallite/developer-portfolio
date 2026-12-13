@@ -195,7 +195,7 @@ export default function CinematicB2B(){
             </button>)}
           </div>
           {/* Diagram uses the same selected market as the pricing lab. Lines are decorative; the steps remain text-accessible. */}
-          <StoryMotion surface="project" story="catalogue-entitlement" replayLabel="Replay selected catalogue path" selection={marketIndex + ":" + qualifies}>
+          <StoryMotion surface="project" story="catalogue-entitlement" selection={marketIndex + ":" + qualifies}>
             <div className="cb2b-live-path" aria-label="Selected catalogue pricing architecture">
               <div className="cb2b-live-node jrv-project-story-step"><ProjectStoryCue/><span><IdCard size={16} className="jrv-project-story-icon" aria-hidden="true"/>01 / IDENTITY</span><strong>{marketIndex===0?'Retail shopper':eligible?'Eligible company buyer':'Unverified company buyer'}</strong></div>
               <span className="cb2b-live-arrow" aria-hidden="true">→</span>

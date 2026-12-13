@@ -51,15 +51,12 @@ try {
 
     const comparison = page.locator('#callback-comparison');
     const trace = comparison.locator('#project-story-carrier-callback-comparison');
-    const replay = comparison.getByRole('button', { name: 'Replay callback comparison' });
     const traceState = state => trace.and(page.locator('[data-project-story-state="' + state + '"]'));
     await trace.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     if (viewport.name === 'mobile') {
-      assert.equal(await replay.isVisible(), false);
       assert.equal(await trace.getAttribute('data-project-story-state'), null);
     } else {
       await traceState('settled').waitFor();
-      assert.ok((await replay.boundingBox()).height >= 44);
     }
     for (const [scenario, outcome, cues, stopped] of [
       ['Valid callback', 'Shopify write simulated', 4, null],
@@ -77,8 +74,6 @@ try {
       }
     }
     if (viewport.name !== 'mobile') {
-      await traceState('settled').waitFor();
-      await replay.press('Enter');
       await traceState('playing').waitFor();
       await page.waitForFunction(() => {
         const cue = document.querySelector('#project-story-carrier-callback-comparison [data-project-story-cue]');
@@ -86,7 +81,7 @@ try {
         return progress > 0 && progress < 1;
       });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await replay.waitFor({ state: 'hidden' });
+      await trace.and(page.locator('[data-project-story-state]')).waitFor({state:'detached'});
       assert.equal(await trace.getAttribute('data-project-story-state'), null);
       assert.ok(await trace.locator('[data-project-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));

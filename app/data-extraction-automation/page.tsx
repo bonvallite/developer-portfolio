@@ -92,7 +92,7 @@ export default function DataExtractionAutomationPage() {
         <img src={'https://www.google.com/s2/favicons?domain='+source[1]+'&sz=64'} width="28" height="28" alt="" loading="lazy" referrerPolicy="no-referrer" />
         <div><strong>{source[0]}</strong><span>{source[2]}</span><span>{source[3]}</span></div>
       </div>)}</div>
-      <StoryMotion surface="project" story="data-pipeline" replayLabel="Replay data extraction pipeline">
+      <StoryMotion surface="project" story="data-pipeline">
         <div className="case-pipeline" aria-label="Data extraction process">{pipeline.map((node,index)=>{
           const Icon = pipelineIcons[index];
           return <div className="case-node jrv-project-story-step" key={node[0]}><ProjectStoryCue/><span>{node[0]}</span><strong><Icon size={19} className="jrv-project-story-icon" aria-hidden="true"/>{node[1]}</strong><p>{node[2]}</p></div>;

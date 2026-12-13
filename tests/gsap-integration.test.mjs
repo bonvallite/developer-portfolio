@@ -31,7 +31,8 @@ test('hero preserves rendered markup while motion is client-scoped and cleaned u
   assert.equal((home.match(/<span data-hero-phrase/g) || []).length, 3);
   assert.match(component, /new IntersectionObserver/);
   assert.match(component, /timeline\.restart\(\)/);
-  assert.match(component, /removeEventListener\('click', play\)/);
+  assert.match(component, /observer\?\.disconnect\(\)/);
+  assert.doesNotMatch(component, /<button\b/);
   assert.match(component, /\{ y: 6 \}/);
   assert.match(component, /duration: 0\.32/);
   assert.match(component, /played\.current = true/);
@@ -65,11 +66,10 @@ test('campaign figures have progressive, scoped and reversible GSAP motion', () 
   assert.match(motion, /immediateRender: false/);
   assert.match(motion, /clearProps: 'transform'/);
   assert.match(motion, /observer\?\.disconnect\(\)/);
-  assert.match(motion, /replay\.removeEventListener\('click', replayGroup\)/);
   assert.match(motion, /return \(\) => media\.revert\(\)/);
   assert.doesNotMatch(motion, /localStorage|fetch\(|sendBeacon|dataLayer|ScrollTrigger/);
   const visuals = read('app/components/CampaignVisuals.tsx');
-  assert.match(visuals, /hidden data-campaign-replay/);
+  assert.doesNotMatch(visuals, /data-campaign-replay/);
   assert.match(visuals, /<span className="sr-only">\{value\}<\/span>/);
   assert.match(visuals, /aria-hidden="true" data-campaign-number/);
   assert.match(motion, /restoreNumbers\(\)/);

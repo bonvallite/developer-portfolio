@@ -32,7 +32,7 @@ export default function ExtractionCoverage() {
         Simulate a missing Search Console chunk
       </label>
       <StoryMotion surface="project" story="extraction-coverage" selection={String(missing)}
-        stepDelay={0.25} replayLabel="Replay extraction coverage">
+        stepDelay={0.25}>
         <div className="extraction-coverage-lanes">
           <section aria-labelledby="extraction-ga4-title">
             <h3 id="extraction-ga4-title"><Database size={19} aria-hidden="true" /> GA4 row pagination</h3>

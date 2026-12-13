@@ -63,7 +63,7 @@ export default function CartDiagnosis() {
         ))}
       </div>
       <StoryMotion surface="project" story="cart-diagnosis" selection={scenario.id}
-        stepDelay={0.32} replayLabel="Replay cart diagnosis">
+        stepDelay={0.32}>
         <ol className="cart-diagnosis-trace" aria-label="Add to Cart evidence trail">
           {stages.map(({ title, Icon }, index) => {
             const { status, signal, evidence } = scenario.steps[index];

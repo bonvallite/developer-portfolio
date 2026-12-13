@@ -144,7 +144,7 @@ export default function StorefrontEngineering(){
       <section className="se-section" id="shopping-workflow" aria-labelledby="workflow-heading">
         <span className="se-eyebrow">02 / SHOPPING WORKFLOW</span>
         <h2 id="workflow-heading">The path from discovery to decision.</h2>
-        <StoryMotion surface="project" story="storefront-journey" replayLabel="Replay storefront customer journey">
+        <StoryMotion surface="project" story="storefront-journey">
           <div className="se-workflow" role="group" aria-label="Customer journey steps">
             {([
               ['Discover', 'Hero and category entry points', Compass],

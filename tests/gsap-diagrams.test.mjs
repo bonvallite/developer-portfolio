@@ -7,7 +7,6 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const hook = read('app/components/useDiagramStageMotion.ts');
 const shipping = read('app/shipping-integration/ShippingFlowMotion.tsx');
 const shippingPage = read('app/shipping-integration/page.tsx');
-const shippingCss = read('app/shipping-integration/shipping-case-study.css');
 const commerce = read('app/projects/commerce-integration-engineering/SystemsLab.tsx');
 const commerceCss = read('app/projects/commerce-integration-engineering/engineering-lab.css');
 const carton = read('app/carrier-system-integration/IntegrationLab.tsx');
@@ -25,7 +24,7 @@ test('GSAP focus follows selected React stage and reverts for reduced motion', (
   assert.match(hook, /return \(\) => media\.revert\(\)/);
   assert.doesNotMatch(hook, /opacity:\s*0|visibility:\s*'hidden'|fetch\(|sendBeacon|dataLayer|localStorage|filter:\s*'brightness/);
 });
-test('shipping responsibility map is readable without GSAP and replay is optional', () => {
+test('shipping responsibility map is readable without GSAP and animates on viewport entry', () => {
   assert.match(shipping, /gsap\.registerPlugin\(useGSAP, ScrollTrigger\)/);
   assert.match(shipping, /ScrollTrigger\.create\(/);
   assert.match(shipping, /once: true/);
@@ -36,7 +35,6 @@ test('shipping responsibility map is readable without GSAP and replay is optiona
   assert.match(shippingPage, /<ShippingFlowMotion>/);
   assert.match(shippingPage, /<\/ShippingFlowMotion>/);
   assert.match(shippingPage, /Conceptual responsibility map, not a live integration/);
-  assert.match(shippingCss, /\.shipping-story-replay\{display:none\}/);
   assert.doesNotMatch(shipping, /fetch\(|sendBeacon|dataLayer|localStorage|opacity:\s*0/);
 });
 test('engineering and CartonCloud timelines cannot play beyond their stage gates', () => {

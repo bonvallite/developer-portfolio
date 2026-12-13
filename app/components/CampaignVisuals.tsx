@@ -9,10 +9,6 @@ export function CampaignMetric({
   </span>;
 }
 
-export function CampaignReplay({ label }: { label: string }) {
-  return <button className="jrv2-campaign-replay" type="button" hidden data-campaign-replay aria-label={label}>Replay</button>;
-}
-
 const calendarMilestones = [
   { phase: 'early', dates: '9 and 10 November', label: 'Subscriber early access' },
   { phase: 'launch', dates: '16 November', label: 'Public launch' },
@@ -53,7 +49,7 @@ export function CampaignCalendar() {
         <p data-campaign-calendar-caption>30 November · Cyber Monday</p>
         <span className="jrv2-campaign-track"><span className="jrv2-campaign-fill" data-campaign-calendar-progress /></span>
       </div>
-      <button type="button" className="jrv2-campaign-replay" hidden data-campaign-pause>Pause calendar</button>
+      <button type="button" className="jrv2-campaign-pause" hidden data-campaign-pause>Pause calendar</button>
     </div>
     <ul className="jrv2-campaign-calendar-legend" role="list">
       {calendarMilestones.map(({phase, dates, label}) => <li key={phase} data-calendar-phase={phase}>

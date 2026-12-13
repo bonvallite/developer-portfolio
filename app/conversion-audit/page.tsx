@@ -50,7 +50,7 @@ export default function ConversionAuditCaseStudy() {
     </section>
     <section id="journey" className="section container" style={{paddingTop:30}} aria-labelledby="journey-title">
       <div className="section-head"><div><span className="overline">THE BUYING JOURNEY</span><h2 id="journey-title">From landing to purchase<span className="dot">.</span></h2></div></div>
-      <StoryMotion surface="project" story="conversion-audit" replayLabel="Replay conversion audit journey">
+      <StoryMotion surface="project" story="conversion-audit">
         <ol className="quality-grid" style={{listStyle:'none',padding:0}}>
           {journey.map(([title,detail,Icon],index) => <li key={title} className="jrv-project-story-step" style={{borderTop:'1px solid #73614c',padding:'22px 0'}}>
             <ProjectStoryCue/>

@@ -274,7 +274,7 @@ export default function Home() {
             <Link className="jrv2-lab-cta" href="/projects/storefront-engineering#technical-lab">Explore storefront lab <ArrowUpRight size={18} aria-hidden="true"/></Link>
             <p className="jrv2-lab-disclaimer">Original fictional demonstration. No merchant data or live checkout.</p>
           </div>
-          <StoryMotion story="storefront" replayLabel="Replay storefront customer journey">
+          <StoryMotion story="storefront">
             <figure className="jrv2-lab-journey">
               <figcaption>Example customer journey</figcaption>
               <ol className="jrv2-lab-journey-steps">
@@ -306,7 +306,7 @@ export default function Home() {
               <p className="jrv2-lab-disclaimer">Original reference implementation and interactive simulations, not a live merchant theme.</p>
             </div>
           </div>
-          <StoryMotion story="theme" replayLabel="Replay theme architecture" simultaneous>
+          <StoryMotion story="theme" simultaneous>
             <figure className="jrv2-theme-map">
               <figcaption>How merchant settings become storefront content (conceptual)</figcaption>
               <ul role="list" className="jrv2-theme-map-steps">

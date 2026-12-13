@@ -93,8 +93,7 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
 
       for (const group of root.querySelectorAll<HTMLElement>('[data-campaign-motion-group]')) {
         const key = group.dataset.campaignMotionGroup;
-        const replay = group.querySelector<HTMLButtonElement>('[data-campaign-replay]');
-        if (!key || !replay) continue;
+        if (!key) continue;
         const pause = group.querySelector<HTMLButtonElement>('[data-campaign-pause]');
         const find = (part: string) => [...group.querySelectorAll<HTMLElement | SVGElement>('[data-campaign-' + part + ']')];
 
@@ -190,7 +189,7 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
 
         if (price) {
           // A fictional index illustrates storefront states only. Manual
-          // selection uses the previous/next stage; replay traces the cycle.
+          // selection uses the previous and next stages; the initial view traces the cycle.
           const stages = find('price').map(step => Number(step.dataset.campaignPrice));
           const clock = { time: 0 };
           const transition = 1.4;
@@ -221,7 +220,6 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
             ? leadDuration - leadTimeline.time() : 0;
           timeline.delay(Math.max(0, delay)).restart(true);
         };
-        const replayGroup = () => { selection = undefined; play(); };
         const selectStage = (event: Event) => { selection = (event as CustomEvent<Selection>).detail; play(); };
         const togglePause = () => {
           const paused = timeline.paused();
@@ -235,8 +233,6 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
           }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 
         if (!played.current.has(key)) observer?.observe(group);
-        replay.hidden = false;
-        replay.addEventListener('click', replayGroup);
         group.addEventListener('campaign-selection', selectStage);
         if (pause) {
           pause.hidden = false;
@@ -245,9 +241,7 @@ export default function CampaignMotion({ children }: { children: ReactNode }) {
         }
         disposers.push(() => {
           observer?.disconnect();
-          replay.removeEventListener('click', replayGroup);
           group.removeEventListener('campaign-selection', selectStage);
-          replay.hidden = true;
           if (pause) {
             pause.removeEventListener('click', togglePause);
             pause.hidden = true;

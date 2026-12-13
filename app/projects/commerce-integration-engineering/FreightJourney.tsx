@@ -14,7 +14,7 @@ const stops=[100,245,375,505,645];
 const stages=['Production','Carrier depot','Transit','Last mile','Customer'];
 export default function FreightJourney(){
  const scope=useRef<HTMLDivElement>(null);
- const [profile,setProfile]=useState('fnq'),[weight,setWeight]=useState(42),[method,setMethod]=useState('shipping'),[fault,setFault]=useState('none'),[index,setIndex]=useState(0),[playing,setPlaying]=useState(false),[replay,setReplay]=useState(0);
+ const [profile,setProfile]=useState('fnq'),[weight,setWeight]=useState(42),[method,setMethod]=useState('shipping'),[fault,setFault]=useState('none'),[index,setIndex]=useState(0),[playing,setPlaying]=useState(false);
  const reset=()=>{setIndex(0);setPlaying(false);};
  const journey=buildFreightJourney({profile,weight,method,fault});
  const last=journey.steps.length-1,current=Math.min(index,last),step=journey.steps[current],previous=journey.steps[Math.max(0,current-1)];
@@ -30,7 +30,7 @@ export default function FreightJourney(){
    if(step.events.some((e:{title:string})=>e.title.startsWith('Carrier scan:')))gsap.fromTo('[data-freight-scan]',{scale:.65,opacity:.2},{scale:1,opacity:1,duration:.4,transformOrigin:'center',clearProps:'transform,opacity'});
   });
   return()=>mm.revert();
- },{scope,dependencies:[current,profile,weight,method,fault,replay],revertOnUpdate:true});
+ },{scope,dependencies:[current,profile,weight,method,fault],revertOnUpdate:true});
  return <div ref={scope} className="jrv-freight">
   <div className="jrv-life-top"><span>OPERATIONS / PHYSICAL LOGISTICS</span><span>SCHEMATIC · NO GPS OR SENSOR DATA</span></div>
   <p className="jrv-freight-note">Change a synthetic shipment and inspect its computed freight path. The 20 kg allocation is illustrative; actual carton packing, cold-chain compliance and vehicle routing are not established by this demonstration.</p>
@@ -61,7 +61,7 @@ export default function FreightJourney(){
     <text className="jrv-freight-legend" x="20" y="286">EMBER / PHYSICAL FREIGHT · TEAL / DIGITAL EVENT</text>
    </svg>
   </div>
-  <div className="jrv-freight-actions"><button type="button" onClick={reset}>Reset journey</button><button type="button" disabled={current===0} onClick={()=>{setPlaying(false);setIndex(current-1);}}>Previous freight step</button><button type="button" className="jrv-freight-play" onClick={()=>{if(playing){setPlaying(false);return;}if(current===last)setIndex(0);setPlaying(true);}}>{playing?'Pause journey':'Play journey'}</button><button type="button" disabled={current===last} onClick={()=>{setPlaying(false);setIndex(current+1);}}>Next freight step</button><button type="button" onClick={()=>{setPlaying(false);setReplay(n=>n+1);}}>Replay motion</button></div>
+  <div className="jrv-freight-actions"><button type="button" onClick={reset}>Reset journey</button><button type="button" disabled={current===0} onClick={()=>{setPlaying(false);setIndex(current-1);}}>Previous freight step</button><button type="button" className="jrv-freight-play" onClick={()=>{if(playing){setPlaying(false);return;}if(current===last)setIndex(0);setPlaying(true);}}>{playing?'Pause journey':'Play journey'}</button><button type="button" disabled={current===last} onClick={()=>{setPlaying(false);setIndex(current+1);}}>Next freight step</button></div>
   <div className="jrv-freight-metrics"><div><span>Allocated cartons</span><strong data-freight-count>{showCartons?journey.cartons.length:'Pending'}</strong></div><div><span>Example warehouse</span><strong>{showCartons?journey.warehouse:'Pending'}</strong></div><div><span>Consignment</span><strong>{showRef?journey.reference:'Not created'}</strong></div><div><span>Computed ETA</span><strong>{journey.eta?journey.eta.windowStart+(journey.eta.isWindow?' – '+journey.eta.windowEnd:''):'Unavailable'}</strong></div></div>
   <div className="jrv-freight-steps" aria-label="Freight journey stages">{journey.steps.map((s,i)=><button type="button" key={s.id} aria-pressed={current===i} onClick={()=>{setPlaying(false);setIndex(i);}}><small>{String(i+1).padStart(2,'0')} · {s.status}</small>{s.title}</button>)}</div>
   <div className="jrv-freight-inspector"><p className="jrv-freight-note" role="status">STEP {current+1} / {journey.steps.length} · {step.status.toUpperCase()}</p><h3>{step.title}</h3><p>{step.detail}</p>{showCartons&&<p>Illustrative carton weights: {journey.cartons.map(c=>c.kg+' kg').join(' + ')} = {weight} kg.</p>}<details open><summary>Associated digital events ({step.events.length})</summary><pre>{step.events.length?JSON.stringify(step.events.map((e:{operation:string;input:unknown;output:unknown;status:string})=>({operation:e.operation,input:e.input,output:e.output,status:e.status})),null,2):'No external carrier event.'}</pre></details></div>

@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { Boxes, RotateCcw, ShoppingBag } from 'lucide-react';
+import { Boxes, ShoppingBag } from 'lucide-react';
 
 gsap.registerPlugin(useGSAP);
 
@@ -18,14 +18,12 @@ type Props = {
 /** The React selection owns prices and pressed states. Flip owns presentation. */
 export default function WorkbenchPricingMotion({ pricing, onPricingChange, children }: Props) {
   const scope = useRef<HTMLDivElement>(null);
-  const replay = useRef<HTMLButtonElement>(null);
   const play = useRef<(() => void) | null>(null);
   const previousPricing = useRef(pricing);
 
   useGSAP(() => {
     const panel = scope.current;
-    const button = replay.current;
-    if (!panel || !button) return;
+    if (!panel) return;
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const targets = panel.querySelectorAll('[data-pricing-flip]');
@@ -41,8 +39,7 @@ export default function WorkbenchPricingMotion({ pricing, onPricingChange, child
         flip.killFlipsOf(targets);
         const selected = panel.dataset.pricingLayout === 'retail' ? 'retail' : 'b2b';
         // Measure the opposite CSS layout synchronously, then restore the
-        // selected layout before paint. Replay keeps the selected pricing,
-        // text, and focus intact and uses the current viewport geometry.
+        // selected layout before paint. Keep the selected pricing and focus intact.
         panel.dataset.pricingLayout = selected === 'retail' ? 'b2b' : 'retail';
         const from = flip.getState(targets);
         panel.dataset.pricingLayout = selected;
@@ -55,8 +52,6 @@ export default function WorkbenchPricingMotion({ pricing, onPricingChange, child
         if (disposed) return;
         gsap.registerPlugin(Flip);
         flip = Flip;
-        button.hidden = false;
-        button.addEventListener('click', animate);
         if (pending) animate();
       }).catch(() => {
         // The pricing switch remains usable if the optional chunk fails.
@@ -64,9 +59,7 @@ export default function WorkbenchPricingMotion({ pricing, onPricingChange, child
 
       return () => {
         disposed = true;
-        button.removeEventListener('click', animate);
         flip?.killFlipsOf(targets);
-        button.hidden = true;
         play.current = null;
       };
     });
@@ -92,10 +85,6 @@ export default function WorkbenchPricingMotion({ pricing, onPricingChange, child
             <Boxes size={15} aria-hidden="true"/> B2B
           </button>
         </div>
-        <button ref={replay} type="button" className="jrv2-pricing-replay" title="Replay pricing transition"
-          aria-label="Replay pricing transition" hidden>
-          <RotateCcw size={16} aria-hidden="true"/>
-        </button>
       </div>
       {children}
     </div>

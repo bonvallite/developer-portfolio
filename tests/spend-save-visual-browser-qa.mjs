@@ -76,13 +76,11 @@ try {
     await page.getByRole('button', { name: /Start Flow simulation/ }).click();
     await map.getByText('Simulated workflow step 1 is active. Gift lines are not committed yet.').waitFor();
     const handoff = page.locator('.ss-reward-handoff');
-    const replayHandoff = handoff.getByRole('button', { name: 'Replay reward handoff' });
     const cartMarker = handoff.locator('[data-reward-cart-marker]');
     await cartMarker.getByText('2 × Wagyu Burger Patties').waitFor();
     for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /Run next step/ }).click();
     assert.equal(await handoff.locator('[data-reward-order-line]').count(), 0,
       'Prepared gifts do not appear until the simulated edit is committed');
-    assert.equal(await replayHandoff.isVisible(), false);
     await page.getByRole('button', { name: /Run next step/ }).click();
     const waitForHandoff = () => page.waitForFunction(() =>
       Boolean(document.querySelector('[data-reward-order-line]')?.style.transform));
@@ -95,23 +93,13 @@ try {
     assert.equal(await page.locator('.ss-email').count(), 0,
       viewport.name + ': no success email before the last step');
     assert.equal(await cartMarker.isVisible(), false);
-    if (viewport.name === 'mobile') {
-      assert.equal(await replayHandoff.isVisible(), false);
-      await waitForRest();
-    } else {
-      await waitForRest();
-      assert.ok((await replayHandoff.boundingBox()).height >= 44);
-      await replayHandoff.press('Enter');
-      await waitForHandoff();
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await replayHandoff.waitFor({ state: 'hidden' });
-      await waitForRest();
-      assert.equal(await handoff.locator('[data-reward-order-line]').count(), 1);
-      assert.equal(await page.locator('.ss-email').count(), 0);
-      assert.match(await page.locator('.ss-cart-total strong').innerText(), /\$\s?170/);
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await replayHandoff.waitFor({ state: 'visible' });
-    }
+    assert.equal(await handoff.getByRole('button', {name:/^Replay/}).count(), 0);
+    if (viewport.name !== 'mobile') await page.emulateMedia({ reducedMotion: 'reduce' });
+    await waitForRest();
+    assert.equal(await handoff.locator('[data-reward-order-line]').count(), 1);
+    assert.equal(await page.locator('.ss-email').count(), 0);
+    assert.match(await page.locator('.ss-cart-total strong').innerText(), /\$\s?170/);
+    if (viewport.name !== 'mobile') await page.emulateMedia({ reducedMotion: 'no-preference' });
 
     await map.locator('.ss-system-node').nth(3).click();
     await map.getByRole('heading', { name: 'Notify only when the edit succeeds.' }).waitFor();
@@ -135,7 +123,6 @@ try {
     const firstThreshold = page.getByRole('spinbutton', { name: /First gift threshold/ });
     await firstThreshold.fill('160');
     assert.equal(await handoff.locator('[data-reward-order-line]').count(), 0);
-    assert.equal(await replayHandoff.isVisible(), false);
     await map.locator('.ss-system-node').first().click();
     await map.getByText('Example thresholds: A$160 gift, A$200 shipping, A$300 final gift.').waitFor();
 

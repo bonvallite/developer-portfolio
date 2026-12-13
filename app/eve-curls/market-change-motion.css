@@ -17,10 +17,6 @@
   font-size: 1rem;
 }
 
-.markets-changes-header .jrv-story-replay {
-  margin: 0;
-}
-
 .markets-changes-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
