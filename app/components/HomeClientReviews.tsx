@@ -34,7 +34,7 @@ export default function HomeClientReviews() {
   return (
     <section className="jrv2-section jrv2-reviews" id="testimonials" aria-labelledby="jrv2-reviews-title">
       <div className="jrv2-wrap">
-        <StoryMotion story="reviews" replayLabel="Replay review highlights" stepDelay={0.16}>
+        <StoryMotion story="reviews" stepDelay={0.16}>
           <div className="jrv2-section-head">
             <div><h2 id="jrv2-reviews-title">What clients say</h2></div>
           </div>

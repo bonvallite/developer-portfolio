@@ -79,7 +79,7 @@ export default function CarrierSystemIntegrationCaseStudy() {
           <span className="overline">02 / WHAT I BUILT</span>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mt-5 mb-4">The app. The integration. The delivery data.</h2>
           <p className="max-w-3xl text-[#aeb0b8] leading-8 mb-10">Two distinct development contributions working as one system. The app orchestrates the operations; the custom integration handles communication and data mapping between Shopify and the carrier system.</p>
-          <StoryMotion surface="project" story="carrier-system-contributions" replayLabel="Replay application and integration roles" simultaneous>
+          <StoryMotion surface="project" story="carrier-system-contributions" simultaneous>
             <div className="cc-contributions" aria-label="The two development contributions">
               <article className="jrv-project-story-step"><ProjectStoryCue/>
                 <div className="cc-contribution-index"><span>01 / SERVERLESS APPLICATION</span><Cloud size={28} aria-hidden="true"/></div>

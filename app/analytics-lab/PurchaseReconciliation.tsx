@@ -13,7 +13,7 @@ export default function PurchaseReconciliation() {
   const largestTotal = Math.max(shopify, ga4);
 
   return (
-    <StoryMotion surface="project" story="purchase-reconciliation" replayLabel="Replay purchase comparison" stepDelay={0.42}>
+    <StoryMotion surface="project" story="purchase-reconciliation" stepDelay={0.42}>
       <div className="al-reconcile">
         {/* One cue draws the two bars on the same scale. Amounts and the
             announced calculation always reflect the current input. */}

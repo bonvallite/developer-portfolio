@@ -46,8 +46,8 @@ export default function FeaturedSystemsLab() {
             </p>
           </div>
           {/* The decorative packet follows the order event through write-back.
-              Replay stays outside the labelled architecture image. */}
-          <StoryMotion story="systems" replayLabel="Replay systems event flow">
+              Keep the moving cue inside the labelled architecture image. */}
+          <StoryMotion story="systems">
             <div className="jrv2-flagship-visual" role="img"
               aria-label="Conceptual event flow: Shopify order webhook reaches Cloudflare Workers, which uses Workers KV and Shopify app authorisation. The Worker sends consignments to the carrier system, receives tracking callbacks, and updates Shopify fulfilment tracking, events and order metafields through the Admin API. Shopify may send a native customer notification.">
               <div className="jrv2-flagship-windowbar">

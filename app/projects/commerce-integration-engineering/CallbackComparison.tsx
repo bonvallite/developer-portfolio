@@ -61,7 +61,7 @@ export default function CallbackComparison() {
         ))}
       </div>
       <StoryMotion surface="project" story="carrier-callback-comparison" stepDelay={0.4}
-        selection={scenario.id} replayLabel="Replay callback comparison">
+        selection={scenario.id}>
         <ol className="cie-callback-stages" aria-label="Callback stages">
           {stages.map(({ title, Icon, passed }, index) => {
             const reached = index <= scenario.last;

@@ -16,7 +16,7 @@ try {
   await editor.getByRole('button',{name:'Remove',exact:true}).last().click();
   assert.equal(await editor.locator('[data-card]').count(),4);
   const code=page.locator('#code-explorer');
-  await code.getByRole('button',{name:'Replay data flow'}).click();
+  await code.getByRole('button',{name:'Trace data flow'}).click();
   await code.getByRole('button',{name:'JSON',exact:true}).click();
   assert.ok((await code.locator('pre').textContent()).includes('block_order'));
   const feature=page.locator('#feature-lab');
@@ -49,7 +49,7 @@ try {
   }
   await hero.getByLabel('End date',{exact:true}).fill('2026-11-30');
   assert.ok((await hero.locator('[data-scheduled-hero] small').textContent()).includes('Evergreen'));
-  await hero.getByRole('button',{name:'Replay hero rendering'}).click();
+  await hero.getByRole('button',{name:'Trace hero rendering'}).click();
   assert.equal(await hero.locator('.te-current strong').textContent(),'Storefront');
   // Both lab containers must inherit the canonical palette.
   const palettes=await page.locator('.te-lab').evaluateAll(els=>els.map(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color})));
@@ -71,7 +71,7 @@ try {
    assert.equal(await button.getAttribute('aria-pressed'),'true');
    assert.equal(await ref.locator('[data-reference-highlight]').count(),1);
   }
-  await ref.getByRole('button',{name:'Replay reference execution'}).click();
+  await ref.getByRole('button',{name:'Run reference trace'}).click();
   assert.equal(await ref.locator('.te-current strong').textContent(),'Storefront');
   assert.deepEqual(errors,[]);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
@@ -96,16 +96,15 @@ try {
  }
  const motion=await browser.newPage({reducedMotion:'no-preference'});
  await motion.goto((process.env.BASE_URL||'http://localhost:3000')+'/theme-engineering');
- await motion.getByRole('button',{name:'Replay data flow'}).click();
+ await motion.getByRole('button',{name:'Trace data flow'}).click();
  await motion.locator('#code-explorer').getByText('Storefront',{exact:true}).last().waitFor();
- await motion.getByRole('button',{name:'Replay component distribution'}).click();
- await motion.getByRole('button',{name:'Replay hero rendering'}).click();
+ await motion.getByRole('button',{name:'Trace hero rendering'}).click();
  await motion.locator('#hero-simulator .te-current').filter({hasText:'Storefront'}).waitFor();
  const reference=motion.locator('#reference-source');
- await reference.getByRole('button',{name:'Replay reference execution'}).click();
+ await reference.getByRole('button',{name:'Run reference trace'}).click();
  await reference.locator('.te-current').filter({hasText:'Storefront'}).waitFor({timeout:20000});
- await reference.getByRole('button',{name:'Replay reference execution'}).click();
- await reference.getByRole('button',{name:'Stop replay'}).click();
+ await reference.getByRole('button',{name:'Run reference trace'}).click();
+ await reference.getByRole('button',{name:'Stop trace'}).click();
  const stopped=await reference.locator('.te-current strong').textContent();
  await motion.waitForTimeout(1600);
  assert.equal(await reference.locator('.te-current strong').textContent(),stopped);

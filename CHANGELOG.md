@@ -1,3 +1,8 @@
+## 13 December 2026 — Portfolio animation controls preview
+
+- Remove buttons that repeat decorative animations across the homepage, Experience and project pages. Keep viewport playback, selection-driven transitions and reduced-motion fallback.
+- Keep calendar pause and resume, demo step and play controls, and the simulated administrative recovery action. Label the theme lab’s state-changing controls as trace actions.
+
 ## 13 December 2026 — Black Friday case study image removal preview
 
 - Remove the generated food image from the homepage and standalone case study. Place the result beside the headline on desktop and above the actions on mobile.

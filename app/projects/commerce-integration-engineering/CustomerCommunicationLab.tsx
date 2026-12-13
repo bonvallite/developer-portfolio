@@ -77,9 +77,9 @@ export default function CustomerCommunicationLab() {
         </div>
       </div>
     </div>
-    {/* Replay shows the selected marker. Notice eligibility and delivery
+    {/* Changing the selected stage moves the marker. Notice eligibility and delivery
         conditions remain in the local simulation model. */}
-    <StoryMotion surface="project" story="customer-communication" replayLabel="Replay selected communication stage" selection={stage}>
+    <StoryMotion surface="project" story="customer-communication" selection={stage}>
       <div className="cie-communication-timeline" role="group" aria-label="Select order and notification stage">
         {DEMO_COMMUNICATION_STAGES.map((item,index) => {
           const Icon = communicationIcons[item.id];

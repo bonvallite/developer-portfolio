@@ -45,7 +45,7 @@ export default function EngineeringLab(){
  <section data-architecture>
   <h2>How I build Shopify</h2>
   <p>Schema defines the controls. JSON saves their values. Liquid renders them.</p>
-  <StoryMotion surface="project" story="theme-layers" replayLabel="Replay Shopify theme layers" simultaneous>
+  <StoryMotion surface="project" story="theme-layers" simultaneous>
    <div className="te-grid">
     {layers.map(([name,desc,file,Icon],i) => <button type="button" key={name} className="jrv-project-story-step"
       aria-pressed={active===i} onClick={()=>setActive(i)}>

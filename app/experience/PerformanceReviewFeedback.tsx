@@ -6,7 +6,7 @@ export default function PerformanceReviewFeedback() {
   return (
     <section className="container section" id="performance-review" aria-labelledby="performance-review-title">
       <h2 className="experience-title" id="performance-review-title">Performance review feedback</h2>
-      <StoryMotion surface="project" story="performance-review" replayLabel="Replay performance review highlights">
+      <StoryMotion surface="project" story="performance-review">
         <p className="experience-intro">JR’s reflection on his performance reviews, with examples from his work.</p>
         <div className={`experience-grid ${styles.feedback}`}>
           <article className="jrv-project-story-step">

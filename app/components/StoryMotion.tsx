@@ -3,14 +3,12 @@
 import { useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { RotateCcw } from 'lucide-react';
 import './story-motion.css';
 
 gsap.registerPlugin(useGSAP);
 
 type Props = {
   story: string;
-  replayLabel: string;
   children: ReactNode;
   simultaneous?: boolean;
   stepDelay?: number;
@@ -19,9 +17,8 @@ type Props = {
 };
 
 /** Animate only the decorative cues in an otherwise complete story. */
-export default function StoryMotion({ story, replayLabel, children, simultaneous, stepDelay = 0.19, selection, surface = 'homepage' }: Props) {
+export default function StoryMotion({ story, children, simultaneous, stepDelay = 0.19, selection, surface = 'homepage' }: Props) {
   const scope = useRef<HTMLDivElement>(null);
-  const replay = useRef<HTMLButtonElement>(null);
   const played = useRef(false);
   const previousSelection = useRef(selection);
   const project = surface === 'project';
@@ -29,8 +26,7 @@ export default function StoryMotion({ story, replayLabel, children, simultaneous
 
   useGSAP(() => {
     const panel = scope.current;
-    const button = replay.current;
-    if (!panel || !button) return;
+    if (!panel) return;
     const selectionChanged = previousSelection.current !== selection;
     previousSelection.current = selection;
 
@@ -91,8 +87,6 @@ export default function StoryMotion({ story, replayLabel, children, simultaneous
         timeline.restart();
       };
 
-      button.hidden = false;
-      button.addEventListener('click', play);
       if (selectionChanged) {
         play();
       } else if (!played.current && typeof IntersectionObserver !== 'undefined') {
@@ -104,8 +98,6 @@ export default function StoryMotion({ story, replayLabel, children, simultaneous
 
       return () => {
         observer?.disconnect();
-        button.removeEventListener('click', play);
-        button.hidden = true;
         panel.removeAttribute(state);
       };
     });
@@ -119,8 +111,5 @@ export default function StoryMotion({ story, replayLabel, children, simultaneous
     data-home-story={project ? undefined : story}
     data-project-story={project ? story : undefined}>
     {children}
-    <button ref={replay} type="button" className={project ? 'jrv-story-replay' : 'jrv-story-replay jrv2-home-story-replay'} aria-label={replayLabel} hidden>
-      <RotateCcw size={16} aria-hidden="true"/> Replay
-    </button>
   </div>;
 }

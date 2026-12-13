@@ -3,7 +3,6 @@
 import { useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { RotateCcw } from 'lucide-react';
 
 // Official React hook. Register when this homepage-only client module loads;
 // it adds no third-party analytics script, new network call or optional plugin.
@@ -25,7 +24,6 @@ type Props = { children: ReactNode };
  */
 export default function GsapHeroMotion({ children }: Props) {
   const scope = useRef<HTMLDivElement>(null);
-  const replay = useRef<HTMLButtonElement>(null);
   // Switching motion back on never repeats an entrance that already started.
   const played = useRef(false);
 
@@ -34,8 +32,7 @@ export default function GsapHeroMotion({ children }: Props) {
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const container = scope.current;
-      const button = replay.current;
-      if (!container || !button) return;
+      if (!container) return;
 
       const phrases = container.querySelectorAll('[data-hero-phrase]');
       const lead = container.querySelector('.jrv2-hero-lead');
@@ -56,8 +53,6 @@ export default function GsapHeroMotion({ children }: Props) {
         timeline.restart();
       };
 
-      button.hidden = false;
-      button.addEventListener('click', play);
       if (!played.current && typeof IntersectionObserver !== 'undefined') {
         observer = new IntersectionObserver(entries => {
           if (!played.current && entries.some(entry => entry.isIntersecting)) play();
@@ -67,8 +62,6 @@ export default function GsapHeroMotion({ children }: Props) {
 
       return () => {
         observer?.disconnect();
-        button.removeEventListener('click', play);
-        button.hidden = true;
       };
     });
 
@@ -78,9 +71,5 @@ export default function GsapHeroMotion({ children }: Props) {
 
   return <div ref={scope} className="jrv2-hero-copy">
     {children}
-    <button ref={replay} type="button" className="jrv2-hero-replay"
-      aria-label="Replay hero introduction" title="Replay hero introduction" hidden>
-      <RotateCcw size={16} aria-hidden="true" />
-    </button>
   </div>;
 }

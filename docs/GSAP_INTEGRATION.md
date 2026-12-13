@@ -4,6 +4,10 @@
 **Status:** Published to JRV production: Hallmark Phase 6 motion refinements through PR #125 (merge `f33ac37`, production `dpl_3gLqUdXVvn58V5e74ujWBYJUWurz` READY). Initial GSAP publication through PR #106 on 26 November 2026 (`7ec6d0c`) remains in history.  
 **Design system:** v1.16 published; v1.15 and earlier releases remain in history. Local Delivery motion is a draft PR #127 candidate, not published.
 
+## 13 December 2026 — Remove decorative Replay buttons
+
+Hero, campaign and shared story cues play on viewport entry. Demos still animate when a visitor changes the relevant selection or confirms a reward. The calendar retains pause and resume. Theme traces and incident recovery retain controls that inspect or change the simulation state. Runtime reduced-motion changes revert scoped GSAP motion and keep the full evidence readable. [GSAP React integration](https://github.com/greensock/react) · [Modern Web Guidance on motion](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md)
+
 ## Official source and dependency versions
 
 - Source: https://github.com/greensock/GSAP

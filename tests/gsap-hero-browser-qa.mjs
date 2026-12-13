@@ -39,24 +39,13 @@ try {
     assert.equal(await hero.getByRole('heading', {
       name: 'I build Shopify stores. And the systems behind them.', exact: true,
     }).count(), 1);
-    const heroReplay = hero.getByRole('button', { name: 'Replay hero introduction' });
+    assert.equal(await hero.getByRole('button',{name:/^Replay/}).count(),0);
     if (preset.motion === 'no-preference') {
-      await hero.locator('[data-hero-phrase][data-hero-moved]').nth(2).waitFor();
-      await page.waitForFunction(() => [...document.querySelectorAll('[data-hero-phrase]')]
-        .every(phrase => !phrase.style.transform));
-      const replayBounds = await heroReplay.boundingBox();
-      assert.ok(replayBounds?.width >= 44 && replayBounds?.height >= 44);
-      await heroReplay.focus();
-      await page.keyboard.press('Enter');
-      await page.waitForFunction(() => !!document.querySelector('[data-hero-phrase]').style.transform);
+      await hero.locator('[data-hero-phrase][data-hero-moved]').first().waitFor();
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await heroReplay.waitFor({ state: 'hidden' });
-      assert.ok(await hero.locator('[data-hero-phrase]').evaluateAll(phrases =>
-        phrases.every(phrase => !phrase.style.transform)));
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-hero-phrase]')].every(el => !el.style.transform));
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await heroReplay.waitFor({ state: 'visible' });
     } else {
-      assert.equal(await heroReplay.isVisible(), false);
       assert.equal(await hero.locator('[data-hero-moved]').count(), 0);
     }
     const actions = hero.locator('.jrv2-hero-actions');
@@ -97,46 +86,19 @@ try {
       'GSAP clears temporary transform after animation or never adds it for reduced motion');
     assert.ok(!state.leadTransform || state.leadTransform === 'none', 'lead transform clears');
     assert.ok(!state.skipTransform || state.skipTransform === 'none', 'skip target remains stationary');
-    // Each chart and diagram animates only decorative marks; verify replay,
-    // settling, reduced-motion cancellation and complete static evidence.
     const campaign = page.locator('#black-friday-case-study');
     const sales = campaign.locator('[data-campaign-motion-group="sales"]');
-    const replay = sales.getByRole('button', {name:'Replay sales chart'});
     const phases = campaign.locator('[data-campaign-motion-group="phases"]');
-    const phaseReplay = phases.getByRole('button',{name:'Replay hero phases'});
     const access = campaign.locator('[data-campaign-motion-group="access"]');
     const rollout = campaign.locator('[data-campaign-motion-group="rollout"]');
-    const accessReplay = access.getByRole('button',{name:'Replay customer access paths'});
-    const rolloutReplay = rollout.getByRole('button',{name:'Replay pricing rollout'});
-    await sales.scrollIntoViewIfNeeded();
-    if (preset.motion === 'no-preference') {
-      await replay.waitFor({state:'visible'});
-      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state') === 'settled');
-      await replay.click();
-      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state') === 'playing');
-      await phases.scrollIntoViewIfNeeded();
-      await phaseReplay.waitFor({state:'visible'});
-      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'settled');
-      await phaseReplay.click();
-      await page.waitForFunction(() => document.querySelector('[data-campaign-motion-group="phases"]')?.getAttribute('data-campaign-motion-state') === 'playing');
-      for (const [panel,control,group] of [[access,accessReplay,'access'],[rollout,rolloutReplay,'rollout']]) {
-        await panel.scrollIntoViewIfNeeded();
-        await control.waitFor({state:'visible'});
-        await page.waitForFunction(key => document.querySelector('[data-campaign-motion-group="' + key + '"]')?.getAttribute('data-campaign-motion-state') === 'settled',group);
-        await control.click();
-        await page.waitForFunction(key => document.querySelector('[data-campaign-motion-group="' + key + '"]')?.getAttribute('data-campaign-motion-state') === 'playing',group);
+    assert.equal(await campaign.getByRole('button',{name:/^Replay/}).count(),0);
+    for (const panel of [sales, phases, access, rollout]) {
+      await panel.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      if (preset.motion === 'no-preference') {
+        await panel.and(page.locator('[data-campaign-motion-state="settled"]')).waitFor();
       }
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await accessReplay.waitFor({state:'hidden'});
-      await rolloutReplay.waitFor({state:'hidden'});
-      await replay.waitFor({state:'hidden'});
-      await phaseReplay.waitFor({state:'hidden'});
-    } else {
-      assert.equal(await sales.locator('[data-campaign-replay]').isVisible(), false);
-      assert.equal(await phases.locator('[data-campaign-replay]').isVisible(), false);
-      assert.equal(await access.locator('[data-campaign-replay]').isVisible(), false);
-      assert.equal(await rollout.locator('[data-campaign-replay]').isVisible(), false);
     }
+    await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => Array.from(document.querySelectorAll('#black-friday-case-study [data-campaign-bar], #black-friday-case-study [data-campaign-node]')).every(el => getComputedStyle(el).transform === 'none'));
     assert.ok((await campaign.textContent()).includes('+227.4%'));
     assert.ok((await campaign.textContent()).includes('327.4'));
@@ -226,38 +188,20 @@ try {
       assert.equal(new URL(page.url()).hash,'#campaign-results');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+': dedicated route fits viewport');
       const sales=campaign.locator('[data-campaign-motion-group="sales"]');
-      await sales.scrollIntoViewIfNeeded();
+      await sales.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
       if(width===1366){
-        const replay=sales.getByRole('button',{name:'Replay sales chart'});
-        await replay.waitFor({state:'visible'});
-        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='settled');
-        await replay.click();
-        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="sales"]')?.getAttribute('data-campaign-motion-state')==='playing');
-        await period.scrollIntoViewIfNeeded();
-        const periodReplay=period.getByRole('button',{name:'Replay campaign period chart'});
-        await periodReplay.waitFor({state:'visible'});
-        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="periods"]')?.getAttribute('data-campaign-motion-state')==='settled');
-        await periodReplay.click();
-        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="periods"]')?.getAttribute('data-campaign-motion-state')==='playing');
-        await page.emulateMedia({reducedMotion:'reduce'});
-        await periodReplay.waitFor({state:'hidden'});
-        await replay.waitFor({state:'hidden'});
+        await sales.and(page.locator('[data-campaign-motion-state="settled"]')).waitFor();
         const daily=campaign.locator('[data-campaign-motion-group="daily"]');
-        await page.emulateMedia({reducedMotion:'no-preference'});
-        const dailyReplay=daily.getByRole('button',{name:'Replay daily sales chart'});
-        await dailyReplay.waitFor({state:'visible'});
-        await dailyReplay.click();
-        await page.waitForFunction(()=>document.querySelector('[data-campaign-motion-group="daily"]')?.getAttribute('data-campaign-motion-state')==='playing');
-        await page.emulateMedia({reducedMotion:'reduce'});
-        await dailyReplay.waitFor({state:'hidden'});
-        await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-campaign-column]')).every(el=>getComputedStyle(el).transform==='none'));
-      }else assert.equal(await sales.locator('[data-campaign-replay]').isVisible(),false);
+        await daily.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        await daily.and(page.locator('[data-campaign-motion-state="settled"]')).waitFor();
+      }
+      assert.equal(await campaign.getByRole('button',{name:/^Replay/}).count(),0);
       assert.deepEqual(errors,[]);
       await campaign.screenshot({path:dir + '/standalone-' + width + '.png',animations:'disabled'});
     }finally{await context.close();}
   }
   // Exercise the new marks in motion on both placements, including real
-  // keyboard replay, exact settled geometry and mid-flight preference changes.
+  // viewport entry, exact settled geometry and motion preference changes.
   for (const [path, width] of [['/', 390], ['/projects/black-friday-case-study', 1366]]) {
     const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
     try {
@@ -271,14 +215,7 @@ try {
       const number = lead.locator('[data-campaign-number]');
       const final = '+227.4%';
       const expectedColour = 'rgb(242, 140, 82)';
-      const replay = lead.getByRole('button', { name: 'Replay headline sales growth' });
       await lead.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await awaitState('lead', 'settled');
-      await replay.focus();
-      await page.keyboard.press('Tab');
-      await page.keyboard.press('Shift+Tab');
-      assert.ok(await replay.evaluate(button => button.matches(':focus-visible')));
-      await page.keyboard.press('Enter');
       await page.waitForFunction(() => {
         const number = document.querySelector('[data-campaign-motion-group="lead"] [data-campaign-number]');
         const value = Number.parseFloat(number.textContent);
@@ -290,56 +227,44 @@ try {
       assert.equal(await number.evaluate(el => getComputedStyle(el).color), expectedColour);
       // Restoring the viewport does not repeat an already played group.
       await page.evaluate(() => window.scrollTo(0, 0));
-      await replay.scrollIntoViewIfNeeded();
+      await lead.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       assert.equal(await lead.getAttribute('data-campaign-motion-state'), 'settled');
 
       const calendar = group('journey');
       assert.equal(await calendar.locator('[data-campaign-calendar-mark]').count(), 30);
       assert.deepEqual(await calendar.locator('[data-campaign-calendar-mark="launch"] + span').allTextContents(), ['16']);
       assert.deepEqual(await calendar.locator('[data-campaign-calendar-mark="weekend"] + span').allTextContents(), ['27','28','29']);
-      for (const [key, mark] of [
-        ['journey', '[data-campaign-calendar-progress]'],
-        ['phases', '[data-campaign-signal]'],
-        ['rollout', '.jrv2-campaign-release [data-campaign-step]'],
-        ['form-rates', '[data-campaign-bar]'],
-        ['email', '[data-campaign-bar]'],
-        ['sales', '[data-campaign-bar]'],
-        ['shares', '[data-campaign-bar]'],
-        ['context', '[data-campaign-bar]'],
-        ['periods', '[data-campaign-arc]'],
+      for (const key of [
+        'journey',
+        'phases',
+        'rollout',
+        'form-rates',
+        'email',
+        'sales',
+        'shares',
+        'context',
+        'periods',
       ]) {
         const panel = group(key);
-        const control = panel.getByRole('button', { name: /^Replay/ });
-        // Centre the panel, since an already-visible button can sit inside
-        // the observer's excluded bottom margin and never trigger autoplay.
         await panel.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await awaitState(key, 'settled');
-        await control.click();
-        await awaitState(key, 'playing');
-        await page.waitForFunction(({key, mark}) => {
-          const element = document.querySelector('[data-campaign-motion-group="' + key + '"] ' + mark);
-          if (key === 'periods') return element.getAttribute('stroke-dasharray') !== '35.5 100';
-          if (key === 'phases') return Number(element.getAttribute('stroke-dashoffset')) > 0;
-          return element.style.transform || element.style.getPropertyValue('--jrv-campaign-cue');
-        }, { key, mark });
+        if (key === 'journey') {
+          await awaitState('journey', 'playing');
+          const pause = calendar.getByRole('button', { name: 'Pause calendar' });
+          await pause.click();
+          await awaitState('journey', 'paused');
+          const active = calendar.locator('[data-calendar-active]');
+          const pausedDay = await active.textContent();
+          await page.waitForTimeout(300);
+          assert.equal(await active.textContent(), pausedDay);
+          await calendar.getByRole('button', { name: 'Resume calendar' }).click();
+          await awaitState('journey', 'playing');
+        }
         await awaitState(key, 'settled');
         assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), key + ': fits viewport');
         if (['journey', 'phases', 'rollout', 'periods', 'email'].includes(key)) {
           await panel.screenshot({path: dir + '/campaign-' + width + '-' + key + '.png', animations: 'disabled'});
         }
       }
-      const calendarReplay = calendar.getByRole('button', { name: 'Replay campaign journey' });
-      await calendarReplay.click();
-      await awaitState('journey', 'playing');
-      const pause = calendar.getByRole('button', { name: 'Pause calendar' });
-      await pause.click();
-      await awaitState('journey', 'paused');
-      const active = calendar.locator('[data-calendar-active]');
-      const pausedDay = await active.textContent();
-      await page.waitForTimeout(300);
-      assert.equal(await active.textContent(), pausedDay);
-      await calendar.getByRole('button', { name: 'Resume calendar' }).click();
-      await awaitState('journey', 'playing');
       assert.deepEqual(await calendar.locator('[data-calendar-phase="early"] [data-campaign-calendar-mark] + span').allTextContents(), ['9','10']);
       assert.equal(await calendar.locator('[data-calendar-phase="final"] [data-campaign-calendar-mark] + span').textContent(), '30');
 
@@ -362,10 +287,7 @@ try {
       const lengths = await arcs.evaluateAll(elements => elements.map(el => el.getAttribute('stroke-dasharray')));
       assert.deepEqual(lengths, ['35.5 100', '41.8 100', '22.7 100']);
       assert.equal(await period.locator('.jrv2-campaign-doughnut-total [data-campaign-number]').textContent(), '100%');
-      await period.getByRole('button', { name: 'Replay campaign period chart' }).click();
-      await awaitState('periods', 'playing');
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await period.locator('[data-campaign-replay]').waitFor({ state: 'hidden' });
       assert.deepEqual(await arcs.evaluateAll(elements => elements.map(el => el.getAttribute('stroke-dasharray'))), lengths);
       assert.equal(await campaign.locator('[data-campaign-replay]:visible').count(), 0);
       assert.equal(await campaign.locator('[data-campaign-number]').evaluateAll(elements =>
@@ -373,7 +295,7 @@ try {
       assert.deepEqual(errors, []);
     } finally { await page.close(); }
   }
-  // Homepage story cues replay independently and keep all copy visible.
+  // Homepage story cues play independently and keep all copy visible.
   for (const width of [390, 1366]) {
     const context = await browser.newContext({ viewport: { width, height: 768 }, hasTouch: width === 390, reducedMotion: 'no-preference' });
     try {
@@ -383,17 +305,8 @@ try {
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
       for (const key of ['storefront', 'theme', 'systems', 'approach', 'reviews']) {
         const story = page.locator('[data-home-story="' + key + '"]');
-        const control = story.getByRole('button', { name: /^Replay/ });
+        assert.equal(await story.getByRole('button',{name:/^Replay/}).count(),0);
         await story.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await story.and(page.locator('[data-home-story-state="settled"]')).waitFor();
-        assert.ok((await control.boundingBox()).height >= 44);
-        assert.equal(await control.locator('svg[aria-hidden="true"]').count(), 1);
-        if (key === 'reviews' && width === 390) {
-          await control.tap();
-        } else {
-          await control.focus();
-          await page.keyboard.press('Enter');
-        }
         await story.and(page.locator('[data-home-story-state="playing"]')).waitFor();
         await page.waitForFunction(key => {
           const cue = document.querySelector('[data-home-story="' + key + '"] [data-home-story-cue]');
@@ -428,10 +341,7 @@ try {
       assert.equal(await design.getAttribute('aria-pressed'), 'true');
       assert.ok(await approach.getByText('System map').isVisible());
       const reviews = page.locator('[data-home-story="reviews"]');
-      await reviews.getByRole('button', { name: 'Replay review highlights' }).click();
-      await reviews.and(page.locator('[data-home-story-state="playing"]')).waitFor();
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await approach.getByRole('button', { name: /^Replay/ }).waitFor({ state: 'hidden' });
       assert.equal(await page.locator('.jrv2-home-story-replay:visible').count(), 0);
       assert.ok(await page.locator('[data-home-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
@@ -445,14 +355,12 @@ try {
       await studio.getByRole('button', { name: 'Wholesale' }).click();
       const b2b = studio.getByRole('button', { name: 'B2B', exact: true });
       const retail = studio.getByRole('button', { name: 'Retail', exact: true });
-      const pricingReplay = studio.getByRole('button', { name: 'Replay pricing transition' });
       const indicator = studio.locator('.jrv2-pricing-indicator');
       const isFlipping = () => page.waitForFunction(() =>
         Boolean(document.querySelector('.jrv2-pricing-indicator').style.transform));
       const waitForStatic = () => page.waitForFunction(() =>
         [...document.querySelectorAll('[data-pricing-flip]')].every(el => !el.style.transform));
       assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
-      assert.equal(await pricingReplay.isVisible(), false);
       await retail.click();
       assert.equal(await retail.getAttribute('aria-pressed'), 'true');
       assert.ok(await studio.getByText('$172.00', { exact: true }).isVisible());
@@ -461,22 +369,18 @@ try {
       assert.ok(await studio.getByText('$200.00', { exact: true }).isVisible());
 
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await pricingReplay.waitFor();
-      assert.ok((await pricingReplay.boundingBox()).height >= 44);
       await b2b.focus();
       await page.keyboard.press('Space');
       await isFlipping();
       assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
       assert.ok(await studio.getByText('$190.00', { exact: true }).isVisible());
       await waitForStatic();
-      await pricingReplay.focus();
-      await page.keyboard.press('Enter');
+      await retail.click();
       await isFlipping();
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await pricingReplay.waitFor({state: 'hidden'});
       await waitForStatic();
-      assert.ok(await studio.getByText('$190.00', { exact: true }).isVisible());
-      assert.equal(await b2b.getAttribute('aria-pressed'), 'true');
+      assert.ok(await studio.getByText('$200.00', { exact: true }).isVisible());
+      assert.equal(await retail.getAttribute('aria-pressed'), 'true');
       assert.equal(await page.locator('[data-home-story-packet]').evaluate(el => el.style.transform), '');
       assert.deepEqual(errors, []);
     } finally { await context.close(); }

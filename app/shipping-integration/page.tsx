@@ -70,7 +70,7 @@ export default function ShippingIntegrationCaseStudy() {
           <p>Each system had a different responsibility. Overlapping rules could cause duplicate charges, unexpected fees or unavailable delivery options for subscription and one-time combinations.</p>
         </div>
         {/* Server-rendered responsibilities remain readable without motion;
-            the client wrapper only animates flow highlights on view/replay. */}
+            the client wrapper only animates flow highlights on viewport entry. */}
         <ShippingFlowMotion>
           <div className="shipping-story-system-grid">
             {systems.map(({ name, role, Icon }, index) => <article className="shipping-story-system" key={name}>
@@ -95,7 +95,7 @@ export default function ShippingIntegrationCaseStudy() {
           <h2 id="shipping-approach-title">Diagnose the rules <em>before the symptoms.</em></h2>
           <p>Rather than patching a displayed shipping price in isolation, the investigation traced how the connected apps influenced rate selection and the amount ultimately charged.</p>
         </div>
-        <StoryMotion surface="project" story="shipping-diagnosis" replayLabel="Replay shipping diagnosis">
+        <StoryMotion surface="project" story="shipping-diagnosis">
           <ol className="shipping-story-steps">
             {steps.map(([title, description], index) => {
               const Icon = stepIcons[index];

@@ -85,7 +85,7 @@ export default function AnalyticsLab(){
    <section className="al-section al-lessons">
      <span className="al-kicker">04 / WHAT THE ENGINEERING ENABLES</span>
      <h2>From extraction to commercial questions.</h2>
-     <StoryMotion surface="project" story="analytics-decisions" replayLabel="Replay analytics evidence" simultaneous>
+     <StoryMotion surface="project" story="analytics-decisions" simultaneous>
        <div className="al-lessons-grid">
          <article className="jrv-project-story-step"><ProjectStoryCue/><span>01 / ACQUISITION</span><h3><MousePointerClick size={19} className="jrv-project-story-icon" aria-hidden="true"/>Find what attracts useful traffic.</h3><p>Match source, medium, campaigns and landing pages to consistent reporting definitions before comparing marketing performance.</p></article>
          <article className="jrv-project-story-step"><ProjectStoryCue/><span>02 / CONVERSION</span><h3><ShoppingCart size={19} className="jrv-project-story-icon" aria-hidden="true"/>Identify where to investigate friction.</h3><p>Compare device and purchase-event volumes, then validate instrumentation before making a CRO claim or testing a change.</p></article>

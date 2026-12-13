@@ -97,7 +97,7 @@ export default function ShippingRateTrace() {
           <div><dt>Chilled-delivery zone</dt><dd>{cart.eligibleZone ? 'Inside zone' : 'Outside zone'}</dd></div>
         </dl>
       </div>
-      <StoryMotion surface="project" story="shipping-cart-trace" replayLabel="Replay sample cart trace"
+      <StoryMotion surface="project" story="shipping-cart-trace"
         selection={selected} stepDelay={0.4}>
         <div className="shipping-rate-layout">
           <ol className="shipping-rate-steps" aria-label="Eligibility checks">

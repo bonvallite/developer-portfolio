@@ -1,9 +1,9 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { Gift, RotateCcw } from 'lucide-react';
+import { Gift } from 'lucide-react';
 
 gsap.registerPlugin(useGSAP);
 
@@ -17,7 +17,6 @@ export default function RewardHandoff({ gifts, committed, children }: Props) {
   const scope = useRef<HTMLDivElement>(null);
   const play = useRef<(() => void) | null>(null);
   const animation = useRef<gsap.core.Timeline | null>(null);
-  const [motionReady, setMotionReady] = useState(false);
   const active = gifts.length > 0;
 
   useGSAP(() => {
@@ -50,7 +49,6 @@ export default function RewardHandoff({ gifts, committed, children }: Props) {
         if (disposed) return;
         gsap.registerPlugin(Flip);
         flip = Flip;
-        setMotionReady(true);
         if (pending) animate();
       }, () => {
         // The confirmed order is usable if the optional animation fails to load.
@@ -61,7 +59,6 @@ export default function RewardHandoff({ gifts, committed, children }: Props) {
         play.current = null;
         animation.current?.progress(1).kill();
         animation.current = null;
-        setMotionReady(false);
       };
     });
     return () => media.revert();
@@ -97,12 +94,6 @@ export default function RewardHandoff({ gifts, committed, children }: Props) {
           <span>{label}</span><strong>FREE</strong>
         </div>
       ))}
-      {committed && (
-        <button type="button" className="jrv-story-replay ss-handoff-replay"
-          hidden={!motionReady} onClick={() => play.current?.()}>
-          <RotateCcw size={16} aria-hidden="true"/> Replay reward handoff
-        </button>
-      )}
     </div>
   );
 }

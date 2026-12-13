@@ -28,18 +28,15 @@ try {
       assert.equal(await page.locator('h1').count(), 1, 'One case-study H1');
     }
 
-    // Shipping is a static SSR diagram with a visible optional replay.
+    // Shipping is a static SSR diagram with a viewport-triggered highlight.
     await visit('/shipping-integration');
     const shipping = page.locator('.shipping-story-architecture');
     assert.equal(await shipping.locator('.shipping-story-system').count(), 3);
     assert.equal(await shipping.locator('.shipping-story-result').count(), 1);
     assert.match(await shipping.innerText(), /Conceptual responsibility map/);
-    const replay = shipping.getByRole('button', { name: 'Replay the rate decision' });
-    await shipping.locator('.shipping-story-replay').waitFor({
-      state: sample.motion === 'no-preference' ? 'visible' : 'hidden',
-    });
+    assert.equal(await shipping.getByRole('button',{name:/^Replay/}).count(),0);
+    await shipping.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     if (sample.motion === 'no-preference') {
-      await replay.click();
       // This verifies actual transform activity, not just an installed npm package.
       await page.waitForFunction(() => {
         const card = document.querySelector('.shipping-story-system');
@@ -51,7 +48,6 @@ try {
     const rateDemo = page.locator('#shipping-rate-demo');
     const sampleCart = rateDemo.getByRole('combobox', { name: 'Sample cart' });
     const trace = rateDemo.locator('#project-story-shipping-cart-trace');
-    const traceReplay = trace.getByRole('button', { name: 'Replay sample cart trace' });
     const traceState = state => trace.and(page.locator('[data-project-story-state="' + state + '"]'));
     const decisive = trace.locator('[data-story-emphasis] h4');
     const rate = trace.locator('.shipping-rate-outcome');
@@ -59,9 +55,7 @@ try {
     await sampleCart.scrollIntoViewIfNeeded();
     if (sample.motion === 'no-preference') {
       await traceState('settled').waitFor();
-      assert.ok((await traceReplay.boundingBox()).height >= 44);
     } else {
-      assert.equal(await traceReplay.isVisible(), false);
       assert.equal(await trace.getAttribute('data-project-story-state'), null);
     }
     for (const [label, expectedRule, expectedRate] of [
@@ -83,8 +77,6 @@ try {
     assert.equal(await trace.getByRole('list', { name: 'Eligibility checks' }).getByRole('listitem').count(), 1);
     assert.equal(await rate.getByText('Original rate', { exact: true }).count(), 0);
     if (sample.motion === 'no-preference') {
-      await traceState('settled').waitFor();
-      await traceReplay.press('Enter');
       await traceState('playing').waitFor();
       await page.waitForFunction(() => {
         const cue = document.querySelector('#project-story-shipping-cart-trace [data-project-story-cue]');
@@ -92,7 +84,6 @@ try {
         return progress > 0 && progress < 1;
       });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await traceReplay.waitFor({ state: 'hidden' });
       assert.equal(await trace.getAttribute('data-project-story-state'), null);
       assert.ok(await trace.locator('[data-project-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));

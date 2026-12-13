@@ -1,10 +1,8 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { RotateCcw } from 'lucide-react';
-import '../components/story-motion.css';
 import './market-change-motion.css';
 
 gsap.registerPlugin(useGSAP);
@@ -19,7 +17,6 @@ export default function MarketChangeMotion({ previousMarket, currentMarket, fiel
   const scope = useRef<HTMLDivElement>(null);
   const play = useRef<(() => void) | null>(null);
   const animation = useRef<gsap.core.Timeline | null>(null);
-  const [motionReady, setMotionReady] = useState(false);
 
   useGSAP(() => {
     const panel = scope.current;
@@ -41,7 +38,7 @@ export default function MarketChangeMotion({ previousMarket, currentMarket, fiel
         if (!markers.length) return;
 
         // Measure the marker in the previous-value column, then restore its
-        // destination before paint. Replay never changes the selected market.
+        // destination before paint.
         panel.dataset.marketFlipOrigin = '';
         const from = flip.getState(markers);
         delete panel.dataset.marketFlipOrigin;
@@ -55,7 +52,6 @@ export default function MarketChangeMotion({ previousMarket, currentMarket, fiel
         if (disposed) return;
         gsap.registerPlugin(Flip);
         flip = Flip;
-        setMotionReady(true);
         if (pending) animate();
       }, () => {
         // The comparison and market controls remain usable without Flip.
@@ -66,7 +62,6 @@ export default function MarketChangeMotion({ previousMarket, currentMarket, fiel
         play.current = null;
         animation.current?.progress(1).kill();
         animation.current = null;
-        setMotionReady(false);
       };
     });
     return () => media.revert();
@@ -80,10 +75,6 @@ export default function MarketChangeMotion({ previousMarket, currentMarket, fiel
     <div className="markets-changes" ref={scope}>
       <div className="markets-changes-header">
         <h4 aria-live="polite" aria-atomic="true">{previousMarket} → {currentMarket}</h4>
-        <button type="button" className="jrv-story-replay" hidden={!motionReady}
-          onClick={() => play.current?.()}>
-          <RotateCcw size={16} aria-hidden="true" /> Replay market changes
-        </button>
       </div>
       <dl className="markets-changes-grid">
         {fields.map(({ label, previous, current }) => (

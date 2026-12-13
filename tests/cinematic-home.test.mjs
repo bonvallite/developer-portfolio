@@ -397,7 +397,7 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(read('app/ecommerce-management/page.tsx'), /href: "\/#black-friday-case-study"/);
   assert.match(css, /\.jrv2-campaign-link\{[^}]*min-block-size:44px/);
   assert.match(css, /\.jrv2-campaign-link:focus-visible\{[^}]*var\(--jrv-focus\)/);
-  assert.match(css, /\.jrv2-campaign-replay\{[^}]*min-block-size:44px/);
+  assert.match(css, /\.jrv2-campaign-pause\{[^}]*min-block-size:44px/);
   assert.match(css, /\.jrv2-campaign-note\{max-width:60ch;margin:0\}/);
   assert.match(css, /\.jrv2-campaign-figure-head,\.jrv2-campaign-analysis h3\{[^}]*font-variant-numeric:tabular-nums/);
   assert.match(section, /The 16 to 30 November window converted at <CampaignMetric value="1\.47%"/);
