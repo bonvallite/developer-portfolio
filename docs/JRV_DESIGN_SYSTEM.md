@@ -111,7 +111,7 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
-13 December 2026 — Homepage direct contact preview. Use unboxed Teal icons and visible labels below the profile. Keep equal spacing and 44px targets, with labels beneath icons on narrow screens. The confirmed WhatsApp link opens a fixed project message draft in a new tab. Keep the pending phone slot as plain text in previews.
+13 December 2026 — Homepage direct contact preview. Use unboxed Teal icons and visible labels below the profile. Keep equal spacing and 44px targets, with labels beneath icons on narrow screens. The WhatsApp link opens a fixed project message draft in a new tab. Phone uses a native dial link and includes the readable number in its accessible name.
 
 13 December 2026 — Flexible pricing and availability preview. Use the existing homepage contact heading and intro to explain engagement options and negotiable terms before the merchant enquiry form. Put employment availability beside the existing hiring actions on Experience and Résumé.
 

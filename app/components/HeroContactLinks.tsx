@@ -1,8 +1,8 @@
 import { Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
 
-export default function HeroContactLinks({ preview }: { preview: boolean }) {
+export default function HeroContactLinks() {
   return (
-    <nav className="jrv2-hero-contacts" aria-label="Direct contact options" data-preview={preview || undefined}>
+    <nav className="jrv2-hero-contacts" aria-label="Direct contact options">
       <a href="https://www.linkedin.com/in/bonvallite/">
         <Linkedin size={17} aria-hidden="true" />
         LinkedIn
@@ -20,13 +20,10 @@ export default function HeroContactLinks({ preview }: { preview: boolean }) {
         <Mail size={17} aria-hidden="true" />
         Email
       </a>
-      {/* Keep the call position in previews until the public number is confirmed. */}
-      {preview && (
-        <span className="jrv2-hero-contact-placeholder">
-          <Phone size={17} aria-hidden="true" />
-          <span>Phone<span className="sr-only"> (number pending)</span></span>
-        </span>
-      )}
+      <a href="tel:+639075480000" aria-label="Phone +63 907 548 0000">
+        <Phone size={17} aria-hidden="true" />
+        Phone
+      </a>
     </nav>
   );
 }

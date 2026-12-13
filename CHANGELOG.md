@@ -1,6 +1,6 @@
 ## 13 December 2026 — Homepage direct contact preview
 
-- Add a compact row below the homepage portrait with LinkedIn, branded email and the owner’s WhatsApp link. WhatsApp opens the supplied message draft. Keep the phone slot in previews pending a complete public call number.
+- Add a compact row below the homepage portrait with LinkedIn, a WhatsApp project message draft, branded email and the confirmed public call number. Show JR Vallite beside the portrait on the homepage and Experience page.
 
 ## 13 December 2026 — Flexible pricing and availability preview
 
