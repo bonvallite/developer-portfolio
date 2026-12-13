@@ -1,6 +1,6 @@
 ## 13 December 2026 — Homepage direct contact preview
 
-- Add a compact row of contact icons and labels below the homepage portrait. Link to LinkedIn and the branded email, with WhatsApp and phone slots visible in previews pending confirmed public numbers.
+- Add a compact row below the homepage portrait with LinkedIn, branded email and the owner’s WhatsApp link. WhatsApp opens the supplied message draft. Keep the phone slot in previews pending a complete public call number.
 
 ## 13 December 2026 — Flexible pricing and availability preview
 
