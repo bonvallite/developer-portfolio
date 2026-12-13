@@ -1,3 +1,7 @@
+## 13 December 2026 — Homepage direct contact preview
+
+- Add a compact row of contact icons and labels below the homepage portrait. Link to LinkedIn and the branded email, with WhatsApp and phone slots visible in previews pending confirmed public numbers.
+
 ## 13 December 2026 — Flexible pricing and availability preview
 
 - Explain one-off gigs, scoped projects and ongoing part-time or full-time Shopify engagements beside the homepage enquiry form. Rates and terms are negotiable.

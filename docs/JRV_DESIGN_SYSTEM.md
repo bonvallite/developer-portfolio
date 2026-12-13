@@ -111,6 +111,8 @@ This map is not exhaustive. Always inspect the actual affected files and comment
 
 ## Design-system history (maintained)
 
+13 December 2026 — Homepage direct contact preview. Use unboxed Teal icons and visible labels below the profile. Keep equal spacing and 44px targets, with labels beneath icons on narrow screens. Use native links for confirmed contact details and show pending slots as plain text in previews.
+
 13 December 2026 — Flexible pricing and availability preview. Use the existing homepage contact heading and intro to explain engagement options and negotiable terms before the merchant enquiry form. Put employment availability beside the existing hiring actions on Experience and Résumé.
 
 13 December 2026 — Homepage service catalogue preview. Use the four existing service headings and links. Keep each offering visible as a native list item with a bold name and short description. Use two columns at wider widths and stack the lists on small screens. Keep negotiable rates and terms in the enquiry section.
