@@ -103,8 +103,8 @@ try {
     const lead=campaign.locator('.jrv2-campaign-result');
     assert.equal(await lead.count(),1);
     if(size.width<=390) {
-      const [resultBox,artBox]=await Promise.all([lead.boundingBox(),campaign.locator('.jrv2-campaign-art').boundingBox()]);
-      assert.ok(resultBox && artBox && resultBox.y+resultBox.height<=artBox.y,size.name + ': primary result precedes artwork on mobile');
+      const [resultBox,actionsBox]=await Promise.all([lead.boundingBox(),fullCase.boundingBox()]);
+      assert.ok(resultBox && actionsBox && resultBox.y+resultBox.height<=actionsBox.y,size.name + ': primary result precedes actions on mobile');
     }
     const ctaLines=await fullCase.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length;});
     assert.equal(ctaLines,1,size.name+': case study CTA fits one line');
@@ -117,11 +117,7 @@ try {
     assert.equal(await campaign.locator('header.jrv2-campaign-intro').count(),1);
     assert.equal(await campaign.locator('section.jrv2-campaign-chapter').count(),5);
     assert.equal(await campaign.locator('[data-campaign-connector]').count(),2);
-    const heroArt = campaign.locator('.jrv2-campaign-art img');
-    await heroArt.scrollIntoViewIfNeeded();
-    await heroArt.evaluate(img=>img.decode());
-    assert.equal(await heroArt.evaluate(img=>img.naturalWidth),288);
-    assert.ok(await heroArt.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.clientWidth+1));
+    assert.equal(await campaign.locator('header.jrv2-campaign-intro img').count(),0);
     assert.equal(await campaign.getByRole('heading', {name:'Black Friday: one range, a record month'}).count(), 1);
     assert.equal(await campaign.locator('[data-campaign-motion-group="journey"] ol > li').count(), 4, size.name + ': campaign stages');
     const phases = campaign.locator('[data-campaign-motion-group="phases"]');

@@ -3,6 +3,8 @@
 Approved 11 December 2026. Implementation and production validation pending. Applies to the shared homepage case study and /projects/black-friday-case-study. Preserve all existing content, metrics, simulations, chapters, portfolio projects and consent protections. No merchant code or confidential prices.
 
 ## Visual contract
+13 December 2026 update: the shared introduction omits the generated food image. The storyboard and illustrative technical diagrams apply as documented below.
+
 Use existing JRV tokens: Obsidian #0B1419, surface #122B34, muted #A9C1C3, teal #38C7BC, light teal #8CE3DA, Ember #F28C52, light Ember #FFB58B, border #365B63. Dark panels, readable labels, tabular numerals, rounded tracks, generous spacing. No new dependencies.
 
 ## Motion storyboard

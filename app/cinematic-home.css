@@ -493,9 +493,7 @@
 .jrv2-campaign-intro .jrv2-lab-copy h1,.jrv2-campaign-intro .jrv2-lab-copy h2{font-size:clamp(2rem,4.2vw,4.25rem);margin:12px 0 16px;line-height:1.08;letter-spacing:-.04em}
 .jrv2-campaign-kicker{display:block;color:var(--jrv-teal-light);font-weight:650;font-size:.8125rem;line-height:1.5}
 .jrv2-campaign-intro .jrv2-lab-copy p{margin:0;max-width:60ch;text-wrap:pretty}
-.jrv2-campaign-art{display:grid;gap:8px;min-width:0;justify-self:center;width:min(100%,360px)}
-.jrv2-campaign-art img{display:block;width:100%;height:auto;aspect-ratio:288/139;object-fit:cover;border-radius:8px;border:1px solid var(--jrv-border)}
-.jrv2-campaign-art span,.jrv2-campaign-device-art span{font-size:.8125rem;line-height:1.5;color:var(--jrv-muted)}
+.jrv2-campaign-device-art span{font-size:.8125rem;line-height:1.5;color:var(--jrv-muted)}
 .jrv2-campaign-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr);align-items:stretch;gap:24px;border-block:1px solid var(--jrv-border);padding-block:20px}
 .jrv2-campaign-scoreboard .jrv2-campaign-lead{border:0;padding:0}
 .jrv2-campaign-scoreboard .jrv2-campaign-result{font-size:clamp(2.75rem,4.1vw,4.75rem);color:var(--jrv-teal)}
@@ -544,7 +542,7 @@
 .jrv2-campaign-page-links{display:flex;flex-wrap:wrap;gap:8px 24px}
 .jrv2-campaign-page .jrv2-campaign{border-block-start:0;padding-block-start:24px}
 @media(max-width:1100px){.jrv2-campaign-scoreboard{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-template-overview{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-device-art{justify-items:start}}
-@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-art{justify-self:start}.jrv2-campaign-rollout-inputs li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-rollout-inputs li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.jrv2-campaign-intro{gap:16px;padding:16px}.jrv2-campaign-scoreboard{gap:16px}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{border-inline-start:0;border-block-start:1px solid var(--jrv-border);padding:12px 0}.jrv2-campaign-chapter-head{gap:12px}.jrv2-campaign-chapter-nav ul{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.jrv2-campaign-chapter-nav li+li{border-block-start:1px solid var(--jrv-border)}.jrv2-campaign-chapter-nav a{width:100%}.jrv2-campaign-chart,.jrv2-campaign-strategy{padding:12px}.jrv2-campaign-steps li:not(:last-child)::after{top:auto;bottom:-24px;left:31px;right:auto;width:1px;height:24px}.jrv2-campaign-rollout-inputs{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-rollout-inputs li,.jrv2-campaign-flow-lanes li{grid-template-columns:40px minmax(0,1fr)}.jrv2-campaign-connector-branch{display:none}.jrv2-campaign-page-links{gap:4px 16px}}
 @media(forced-colors:active){.jrv2-campaign-intro,.jrv2-campaign-chart,.jrv2-campaign-strategy,.jrv2-campaign-steps li,.jrv2-campaign-flow-lanes li,.jrv2-campaign-rollout-inputs li{border-color:CanvasText;background:Canvas}.jrv2-campaign-connector{color:CanvasText}.jrv2-campaign-node,.jrv2-device-shell,.jrv2-device-hero,.jrv2-device-card{stroke:CanvasText}.jrv2-campaign-steps li:not(:last-child)::after{background:CanvasText}}
 
@@ -553,7 +551,7 @@
    surface for readable contrast. Each acquisition explanation owns one
    diagram. Two new charts reuse the finite, static-first bar contract; only
    the three disjoint date windows form a whole. No new palette tokens. */
-.jrv2-campaign-intro{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"heading result" "summary artwork";align-items:center;background:var(--jrv-surface);gap:24px 40px}
+.jrv2-campaign-intro{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"heading result" "summary result";align-items:center;background:var(--jrv-surface);gap:16px 40px}
 .jrv2-campaign-heading{grid-area:heading;min-width:0}
 .jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{margin:8px 0 0}
 .jrv2-campaign-intro .jrv2-campaign-lead{grid-area:result;border:0;padding:0;margin:0;min-width:0}
@@ -561,7 +559,6 @@
 .jrv2-campaign-intro .jrv2-campaign-lead dd{display:grid;gap:4px;margin:4px 0 0;color:var(--jrv-muted);font-size:.9375rem;line-height:1.5}
 .jrv2-campaign-intro .jrv2-campaign-result{display:block;margin:0;color:var(--jrv-teal-light);font-size:clamp(2.75rem,5.3vw,5.75rem);line-height:1.02}
 .jrv2-campaign-summary{grid-area:summary;min-width:0}
-.jrv2-campaign-intro .jrv2-campaign-art{grid-area:artwork;justify-self:start;width:min(100%,360px)}
 .jrv2-campaign-scoreboard{grid-template-columns:minmax(0,1fr);padding-block:16px}
 .jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .jrv2-campaign-scoreboard .jrv2-campaign-kpis>div:first-child{border-inline-start:0;padding-inline-start:0}
@@ -592,7 +589,7 @@
 .jrv2-campaign-page .jrv2-campaign-layout{gap:clamp(32px,5vw,72px)}
 .jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:24px}
 @media(max-width:1100px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.jrv2-campaign-architecture-row{grid-template-columns:minmax(0,1fr);gap:16px}.jrv2-campaign-context-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{font-size:clamp(1.875rem,5vw,3rem)}.jrv2-campaign-intro .jrv2-campaign-lead{padding-block-start:12px;border-block-start:1px solid var(--jrv-border)}}
+@media(max-width:850px){.jrv2-campaign-intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "result" "summary";gap:16px}.jrv2-campaign-intro .jrv2-campaign-heading h1,.jrv2-campaign-intro .jrv2-campaign-heading h2{font-size:clamp(1.875rem,5vw,3rem)}.jrv2-campaign-intro .jrv2-campaign-lead{padding-block-start:12px;border-block-start:1px solid var(--jrv-border)}}
 @media(max-width:700px){.jrv2-campaign-scoreboard .jrv2-campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.jrv2-campaign-scoreboard .jrv2-campaign-kpis>div{padding-inline-start:0}.jrv2-campaign-acquisition{gap:32px}.jrv2-campaign-context-metrics{gap:16px}.jrv2-campaign-page .jrv2-campaign-chapter{padding-block-start:0}.jrv2-campaign-period-legend li>div{grid-template-columns:minmax(0,1fr);gap:4px}.jrv2-campaign-period-legend small{grid-column:1}}
 @media(forced-colors:active){.jrv2-campaign-intro{background:Canvas}.jrv2-campaign-brand:focus-visible{outline-color:Highlight}.jrv2-campaign-period-key{border:1px solid CanvasText}}
 
@@ -651,12 +648,9 @@
 @media(max-width:700px){.jrv2-campaign-demo-hero{grid-template-columns:minmax(0,1fr)}.jrv2-campaign-milestones{gap:8px}.jrv2-campaign-disclosure{padding-inline:12px}.jrv2-campaign-milestones dt{font-size:.8125rem}}
 @media(forced-colors:active){.jrv2-campaign-daily-column{forced-color-adjust:none;background:CanvasText!important}.jrv2-campaign-daily-slot.is-weekend .jrv2-campaign-daily-column{background:Highlight!important}.jrv2-campaign-demo-controls button[aria-pressed="true"]{border:2px solid Highlight;color:Highlight}.jrv2-campaign-disclosure summary:focus-visible,.jrv2-campaign-demo-controls button:focus-visible{outline-color:Highlight}}
 
-/* 11 Dec 2026: rendered release review. Keep the result and actions near the
-   heading, align the illustrative artwork alongside the complete desktop
-   intro, and preserve detailed methodology in native disclosures. The
+/* Keep the result and actions near the heading and preserve detailed
+   methodology in native disclosures. The
    attribution caveat is visible even when all disclosures are closed. */
-.jrv2-campaign-intro{grid-template-areas:"heading artwork" "result artwork" "summary artwork";align-items:center;gap:16px 40px}
-.jrv2-campaign-intro .jrv2-campaign-art{align-self:center;justify-self:center}
 .jrv2-campaign-intro .jrv2-campaign-summary .jrv2-campaign-actions{margin-block-start:0}
 .jrv2-campaign-strategy-context{display:grid;gap:8px;max-width:76ch}
 .jrv2-campaign-strategy-context p{margin:0;color:var(--jrv-muted);line-height:1.65;font-size:1rem;text-wrap:pretty}
@@ -669,7 +663,6 @@
 .jrv2-campaign-methodology-copy{display:grid;gap:20px;padding-block-start:8px}
 .jrv2-campaign-methodology-detail .jrv2-campaign-analysis{grid-template-columns:minmax(0,1fr);max-width:76ch}
 .jrv2-campaign-methodology-detail .jrv2-campaign-note{max-width:76ch}
-@media(max-width:850px){.jrv2-campaign-intro{grid-template-areas:"heading" "result" "summary" "artwork";gap:16px}.jrv2-campaign-intro .jrv2-campaign-art{justify-self:start}}
 @media(max-width:700px){.jrv2-campaign-evidence-index{grid-template-columns:minmax(0,1fr);gap:12px}.jrv2-campaign-page-nav{gap:4px;padding-block:8px}.jrv2-campaign-page-links{gap:0 16px}.jrv2-campaign-page-links .jrv2-campaign-link{font-size:.875rem}}
 
 /* Shared campaign motion. Static geometry and labels are available before

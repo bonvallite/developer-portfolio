@@ -304,7 +304,7 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(route, /className="jrv2-campaign-brand" href="\/"\s*>/);
   assert.doesNotMatch(route, /className="jrv2-campaign-brand"[^>]*aria-label/);
   assert.ok(section.indexOf('<StoryTitle id="jrv2-campaign-title">') < section.indexOf('<strong className="jrv2-campaign-result">'));
-  assert.ok(section.indexOf('<strong className="jrv2-campaign-result">') < section.indexOf('src="/portfolio/campaign-hero-concept.webp"'));
+  assert.ok(section.indexOf('<strong className="jrv2-campaign-result">') < section.indexOf('<div className="jrv2-campaign-actions">'));
   assert.match(section, /View case study<\/Link>/);
   assert.match(section, /value:35\.5, tone:'before'/);
   assert.match(section, /value:41\.8, tone:'main'/);
@@ -322,8 +322,8 @@ test('Black Friday case study has an indexed, qualified performance story', () =
   assert.match(section, /no promo code required/);
   assert.equal((section.match(/<section className="jrv2-campaign-chapter"/g) ?? []).length,5);
   assert.equal((section.match(/data-campaign-connector>/g) ?? []).length,2);
-  assert.match(section, /src="\/portfolio\/campaign-hero-concept\.webp" width=\{288\} height=\{139\} alt=""/);
-  assert.ok(existsSync(new URL('../public/portfolio/campaign-hero-concept.webp',import.meta.url)));
+  assert.doesNotMatch(intro, /<img\b|Illustrative campaign artwork/);
+  assert.equal(existsSync(new URL('../public/portfolio/campaign-hero-concept.webp',import.meta.url)), false);
   assert.match(section, /Illustrative responsive layouts/);
   assert.match(css, /\.jrv2-campaign-scoreboard\{/);
   assert.match(css, /\.jrv2-campaign-connector\{/);
