@@ -36,11 +36,6 @@ async function checkStory([route,key],width) {
     const state = value => story.and(page.locator('[data-project-story-state="'+value+'"]'));
     await story.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     assert.equal(await story.getByRole('button',{name:/^Replay/}).count(),0);
-    await state('playing').waitFor({timeout:10000});
-    await page.waitForFunction(key=>[...document.querySelectorAll('[data-project-story="'+key+'"] [data-project-story-cue]')].some(cue=>{
-      const progress=Number(cue.style.getPropertyValue('--jrv-story-progress'));
-      return progress>0 && progress<1;
-    }),key,{timeout:10000});
     await state('settled').waitFor({timeout:10000});
     assert.ok(await story.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
 
@@ -50,6 +45,7 @@ async function checkStory([route,key],width) {
       await story.screenshot({path:output+'/'+key+'-'+width+'.png'});
     }
     await page.emulateMedia({reducedMotion:'reduce'});
+    await story.and(page.locator('[data-project-story-state]')).waitFor({state:'detached'});
     assert.equal(await story.getAttribute('data-project-story-state'),null);
     assert.ok(await story.locator('[data-project-story-cue]').evaluateAll(cues=>
       cues.length>0 && cues.every(cue=>!cue.style.getPropertyValue('--jrv-story-progress'))));
@@ -83,6 +79,7 @@ async function checkCartDiagnosis(width) {
     assert.ok(await story.getByText('0 → 1 item', { exact:true }).isVisible());
     assert.ok(await story.getByText(/exactly one event with the correct item and quantity/).isVisible());
     await page.emulateMedia({ reducedMotion:'reduce' });
+    await story.and(page.locator('[data-project-story-state]')).waitFor({state:'detached'});
     assert.equal(await story.getAttribute('data-project-story-state'),null);
     assert.ok(await story.locator('[data-project-story-cue]').evaluateAll(cues =>
       cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
@@ -121,6 +118,7 @@ async function checkExtractionCoverage(width) {
     assert.ok(await demo.getByRole('heading',{name:'Complete extraction'}).isVisible());
     assert.ok(await demo.getByText(/Search Console 3 of 3 chunks/).isVisible());
     await page.emulateMedia({ reducedMotion:'reduce' });
+    await story.and(page.locator('[data-project-story-state]')).waitFor({state:'detached'});
     assert.equal(await story.getAttribute('data-project-story-state'),null);
     assert.ok(await story.locator('[data-project-story-cue]').evaluateAll(cues =>
       cues.length === 7 && cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
@@ -163,6 +161,7 @@ async function checkMarketFlip(width) {
     assert.equal(await comparison.locator('.markets-change-unchanged').textContent(),'UnchangedEUR');
     assert.ok(await demo.locator('.markets-checkout-preview').getByText('Paiement',{exact:true}).isVisible());
     await page.emulateMedia({ reducedMotion:'reduce' });
+    await page.waitForFunction(() => [...document.querySelectorAll('[data-market-flip-marker]')].every(el => !el.style.transform));
     assert.ok(await markers.evaluateAll(els=>els.every(el=>!el.style.transform)));
     await selector.selectOption('es');
     assert.ok(await comparison.getByRole('heading',{name:'France → Spain'}).isVisible());

@@ -288,6 +288,7 @@ try {
       assert.deepEqual(lengths, ['35.5 100', '41.8 100', '22.7 100']);
       assert.equal(await period.locator('.jrv2-campaign-doughnut-total [data-campaign-number]').textContent(), '100%');
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      await campaign.locator('[data-campaign-motion-state]').first().waitFor({state:'detached'});
       assert.deepEqual(await arcs.evaluateAll(elements => elements.map(el => el.getAttribute('stroke-dasharray'))), lengths);
       assert.equal(await campaign.locator('[data-campaign-replay]:visible').count(), 0);
       assert.equal(await campaign.locator('[data-campaign-number]').evaluateAll(elements =>
@@ -342,7 +343,8 @@ try {
       assert.ok(await approach.getByText('System map').isVisible());
       const reviews = page.locator('[data-home-story="reviews"]');
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      assert.equal(await page.locator('.jrv2-home-story-replay:visible').count(), 0);
+      await approach.and(page.locator('[data-home-story-state]')).waitFor({state:'detached'});
+      assert.equal(await page.getByRole('button',{name:/^Replay/}).count(), 0);
       assert.ok(await page.locator('[data-home-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
       assert.equal(await reviews.getAttribute('data-home-story-state'), null);

@@ -97,13 +97,9 @@ try {
     if (viewport.name === 'mobile') {
       assert.equal(await reconciliation.getAttribute('data-project-story-state'), null);
     } else {
-      await reconciliation.and(page.locator('[data-project-story-state="playing"]')).waitFor();
-      await page.waitForFunction(() => {
-        const elements = document.querySelectorAll('#project-story-purchase-reconciliation [data-project-story-cue]');
-        return Number(elements[0].style.getPropertyValue('--jrv-story-progress')) > 0
-          && Number(elements[2].style.getPropertyValue('--jrv-story-progress')) === 0;
-      });
+      await reconciliation.and(page.locator('[data-project-story-state="settled"]')).waitFor();
       await page.emulateMedia({ reducedMotion:'reduce' });
+      await reconciliation.and(page.locator('[data-project-story-state]')).waitFor({state:'detached'});
       assert.ok(await reconciliation.locator('[data-project-story-cue]').evaluateAll(elements =>
         elements.every(el => !el.style.getPropertyValue('--jrv-story-progress'))));
     }

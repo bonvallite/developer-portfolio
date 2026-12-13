@@ -84,6 +84,7 @@ try {
         return progress > 0 && progress < 1;
       });
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      await trace.and(page.locator('[data-project-story-state]')).waitFor({state:'detached'});
       assert.equal(await trace.getAttribute('data-project-story-state'), null);
       assert.ok(await trace.locator('[data-project-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
