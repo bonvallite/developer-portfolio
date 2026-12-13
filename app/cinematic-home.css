@@ -58,6 +58,11 @@
 .jrv2-hero-grid{position:absolute;inset:0;background-image:linear-gradient(#38c7bc09 1px,transparent 1px),linear-gradient(90deg,#38c7bc09 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,#000 48%,#000 100%);pointer-events:none;z-index:-1}
 .jrv2-hero-inner{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(32px,4vw,76px);align-items:start;padding-block:clamp(36px,3.4vw,64px) clamp(32px,2.8vw,52px)}
 .jrv2-hero-copy{position:relative;z-index:2;min-width:0}
+.jrv2-hero-contacts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);inline-size:min(100%,360px);margin-block-start:12px}
+.jrv2-hero-contacts>a{display:flex;align-items:center;justify-content:center;gap:5px;min-inline-size:0;min-block-size:44px;color:var(--jrv-muted);font-size:.75rem;font-weight:620;line-height:1.25}
+.jrv2-hero-contacts svg{color:var(--jrv-teal);flex:none}
+.jrv2-hero-contacts>a:hover{color:var(--jrv-fg)}
+@media(max-width:490px){.jrv2-hero-contacts>a{flex-direction:column;gap:4px;font-size:.6875rem}}
 /* 4 Dec: factual hero experience label is sentence case, without a status dot.
    Keep the skip destination stationary and reserve space for replay. */
 .jrv2-eyebrow{font-size:13px;letter-spacing:0;font-weight:650;margin-inline-end:52px}

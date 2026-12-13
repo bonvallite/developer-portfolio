@@ -16,7 +16,7 @@ export default function PortfolioIdentity() {
         />
       </span>
       <div>
-        <strong className={styles.name}>Jomar Vallite</strong>
+        <strong className={styles.name}>JR Vallite</strong>
         <span className={styles.availability}>Philippines-based, working Australian hours</span>
       </div>
     </div>
