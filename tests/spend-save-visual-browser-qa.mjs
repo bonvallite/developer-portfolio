@@ -146,12 +146,12 @@ try {
     assert.equal(await ending.locator('ol li').count(), 3,
       viewport.name + ': three separated implementation boundaries');
     const projectLink = ending.getByRole('link', { name: /Discuss a rewards workflow/ });
-    const hiringLink = ending.getByRole('link', { name: /Hiring\? Review experience/ });
+    const experienceLink = ending.getByRole('link', { name: 'Explore Shopify experience', exact: true });
     assert.equal(await projectLink.getAttribute('href'),
       'mailto:hello@jrvallite.com?subject=Shopify%20rewards%20and%20Flow%20project%20%7C%20JRV',
       viewport.name + ': project email is a fixed, direct mailto');
-    assert.equal(await hiringLink.getAttribute('href'), '/experience',
-      viewport.name + ': hiring path uses existing public experience');
+    assert.equal(await experienceLink.getAttribute('href'), '/experience',
+      viewport.name + ': secondary link leads to public Shopify experience');
     const targetBox = await projectLink.boundingBox();
     assert.ok(targetBox && targetBox.height >= 44,
       viewport.name + ': project enquiry has a usable touch target');

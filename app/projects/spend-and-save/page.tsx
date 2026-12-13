@@ -13,7 +13,7 @@
  * spend-save-visual.css overrides legacy warm-gold illustration colours with
  * the JRV teal/ember identity; tested eligibility and fulfilment stay intact.
  * 22 Nov: an end-of-story conversion panel connects the fictional shopper,
- * merchant and Flow boundaries to two direct next steps (project or hiring).
+ * merchant and Flow boundaries to direct project and experience links.
  * No lead form, real integration, visitor-data capture or new tracking calls.
  */
 import StoryMotion from '../../components/StoryMotion';
@@ -158,7 +158,7 @@ export default function SpendSaveCaseStudy() {
           <p>A progress bar explains the offer, but a dependable rewards programme also needs merchant-owned rules, checkout shipping logic, paid-order validation, safe gift order edits, and a confirmation only after a successful commit.</p>
           <div className="ss-engage-actions">
             <a className="ss-engage-primary" href="mailto:hello@jrvallite.com?subject=Shopify%20rewards%20and%20Flow%20project%20%7C%20JRV">Discuss a rewards workflow <ArrowRight size={17} aria-hidden="true"/></a>
-            <Link className="ss-engage-secondary" href="/experience">Hiring? Review experience <ArrowRight size={17} aria-hidden="true"/></Link>
+            <Link className="ss-engage-secondary" href="/experience">Explore Shopify experience <ArrowRight size={17} aria-hidden="true"/></Link>
           </div>
           <p className="ss-engage-note">Email opens in your own mail application. No enquiry is collected here. The amounts and workflow shown above are fictional, not proof of measured uplift.</p>
         </div>

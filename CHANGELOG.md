@@ -1,3 +1,9 @@
+## 12 December 2026 — Client-focused portfolio preview
+
+- Focus the homepage and case-study actions on Shopify projects. Move John and Leanne’s performance feedback to Experience, where visitors can follow the hiring and résumé links.
+- Remove the cybersecurity training summary and subsea-cable event announcement from Experience and remove the homepage training link.
+- Use the shared total of 11 storefront references on both pages. Experience includes the anonymised premium beef case study in that total and links to the complete named gallery on the homepage.
+
 ## 12 December 2026 — Homepage Black Friday result preview
 
 - Headline the homepage proof point with +227% sales in November. Identify the store-wide October comparison, summarise the single-range Black Friday launch and link to the case study with the precise +227.4% figure.

@@ -95,7 +95,7 @@ export default function AnalyticsLab(){
      <div className="al-lessons-actions"><Link href="/data-extraction-automation#source-lab">Examine the detailed extraction case study <ArrowRight size={16} aria-hidden="true"/></Link><Link href="/python-automation">See other Python projects <ArrowRight size={16} aria-hidden="true"/></Link></div>
    </section>
    {/* The final step invites a conversation without creating a lead form.
-       Enquiries open the visitor's email client; the hiring link is internal. */}
+       Enquiries open the visitor's email client; the experience link is internal. */}
    <section id="analytics-contact" className="al-contact" aria-labelledby="al-contact-title">
      <div className="al-contact-copy">
        <span className="al-kicker">05 / WORK TOGETHER</span>
@@ -103,7 +103,7 @@ export default function AnalyticsLab(){
        <p>Need dependable ecommerce reporting, analytics QA, or a clearer view of conversion friction? Discuss a practical workflow that connects data quality with decisions.</p>
        <div className="al-contact-actions">
          <a className="al-contact-primary" href="mailto:hello@jrvallite.com?subject=Ecommerce%20analytics%20and%20CRO%20project%20%7C%20JRV">Discuss an analytics project <ArrowRight size={17} aria-hidden="true"/></a>
-         <Link className="al-contact-secondary" href="/experience">Hiring? Review experience <ArrowRight size={17} aria-hidden="true"/></Link>
+         <Link className="al-contact-secondary" href="/experience">Explore Shopify experience <ArrowRight size={17} aria-hidden="true"/></Link>
        </div>
        <p className="al-contact-note">Email opens in your own mail application. This page does not collect or submit your enquiry.</p>
      </div>

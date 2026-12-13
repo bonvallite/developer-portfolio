@@ -144,7 +144,7 @@ try {
     assert.equal(enquiryHref,
       'mailto:hello@jrvallite.com?subject=Ecommerce%20analytics%20and%20CRO%20project%20%7C%20JRV',
       viewport.name + ': contact uses a fixed local email draft, not a submission endpoint');
-    assert.equal(await contact.getByRole('link', { name: 'Hiring? Review experience' }).getAttribute('href'),
+    assert.equal(await contact.getByRole('link', { name: 'Explore Shopify experience' }).getAttribute('href'),
       '/experience', viewport.name + ': hiring link stays internal');
     assert.ok(await enquiry.evaluate(link => link.getBoundingClientRect().height) >= 44,
       viewport.name + ': project enquiry target is at least 44px high');

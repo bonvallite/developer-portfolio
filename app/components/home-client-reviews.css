@@ -14,11 +14,11 @@
   margin: 0 0 42px auto;
 }
 
-.jrv2-reviews :is(.jrv2-reviews-layout, .jrv2-reviews-manager) {
+.jrv2-reviews .jrv2-reviews-layout {
   grid-column: 1 / -1;
 }
 
-.jrv2-reviews :is(figure, .jrv2-reviews-manager) {
+.jrv2-reviews figure {
   position: relative;
 }
 
@@ -103,47 +103,6 @@
   margin-block-start: auto;
 }
 
-.jrv2-reviews-manager {
-  margin-block-start: clamp(24px, 4vw, 44px);
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--jrv-border);
-  color: var(--jrv-muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.jrv2-reviews-manager :is(h3, h4) {
-  margin: 0;
-  color: var(--jrv-fg);
-  font-weight: 680;
-}
-
-.jrv2-reviews-manager h3 {
-  font-size: 1.125rem;
-}
-
-.jrv2-reviews .jrv2-reviews-manager-intro {
-  margin-block-start: 6px;
-}
-
-.jrv2-reviews-manager-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px clamp(20px, 3vw, 40px);
-  margin-block-start: 16px;
-}
-
-.jrv2-reviews-manager ul {
-  list-style: disc;
-  margin: 6px 0 0;
-  padding-inline-start: 1.25em;
-  max-inline-size: 64ch;
-}
-
-.jrv2-reviews-manager li + li {
-  margin-block-start: 8px;
-}
-
 @media (max-width: 900px) {
   .jrv2-reviews-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -164,8 +123,7 @@
     margin-block-end: 12px;
   }
 
-  .jrv2-reviews-support,
-  .jrv2-reviews-manager-grid {
+  .jrv2-reviews-support {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -35,7 +35,7 @@ test('closing analytics enquiry has distinct project and hiring destinations wit
   assert.ok(page.includes('id="analytics-contact"'));
   assert.ok(page.includes('aria-labelledby="al-contact-title"'));
   assert.ok(page.includes('mailto:hello@jrvallite.com?subject=Ecommerce%20analytics%20and%20CRO%20project%20%7C%20JRV'));
-  assert.ok(page.includes('Hiring? Review experience'));
+  assert.ok(page.includes('Explore Shopify experience'));
   assert.ok(page.includes('href="/experience"'));
   assert.ok(page.includes('does not collect or submit your enquiry'));
   assert.ok(css.includes('.al-contact-actions'));

@@ -1,0 +1,12 @@
+.feedback ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+  color: var(--jrv-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.feedback li + li {
+  margin-block-start: 8px;
+}

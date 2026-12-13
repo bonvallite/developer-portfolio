@@ -16,7 +16,7 @@ const content: ServiceContent = {
   "label": "ECOMMERCE MANAGER / SHOPIFY OPERATIONS",
   "heading": "Ecommerce Management for Shopify operations and growth",
   "lead": "Hands-on ecommerce operations with the technical depth to diagnose storefront problems, maintain product information, review performance, and coordinate improvements.",
-  "audience": "For retailers and hiring teams seeking an ecommerce manager who can connect commercial priorities with Shopify execution.",
+  "audience": "For retailers who need hands-on Shopify management that connects day-to-day work with commercial priorities.",
   // Operational deliverables are scoped with the merchant; reporting findings are
   // evidence-led and do not imply guaranteed revenue or conversion improvements.
   challenges: [

@@ -59,24 +59,18 @@ try {
       assert.equal(await heroReplay.isVisible(), false);
       assert.equal(await hero.locator('[data-hero-moved]').count(), 0);
     }
-    // 29 Nov: the project-first CTA and ecommerce audience shortcut both
-    // intentionally target the same contact section. Check each accessible
-    // link in its own group rather than treating the second as a duplicate.
     const actions = hero.locator('.jrv2-hero-actions');
-    const paths = hero.getByRole('navigation', { name: 'Choose how to work together' });
-    for (const { group, name, href } of [
-      { group: actions, name: 'Discuss a Shopify project', href: '#contact' },
-      { group: actions, name: 'Explore my work', href: '#work' },
-      { group: paths, name: /Discuss a Shopify challenge/, href: '#contact' },
-      { group: paths, name: /Review Shopify experience/, href: '/experience' },
+    for (const [name, href] of [
+      ['Discuss a Shopify project', '#contact'],
+      ['Explore my work', '#work'],
     ]) {
-      const link = group.getByRole('link', { name, exact: typeof name === 'string' });
+      const link = actions.getByRole('link', { name, exact: true });
       assert.equal(await link.count(), 1, preset.name + ': unique hero action ' + name);
       assert.equal(await link.getAttribute('href'), href, preset.name + ': correct destination ' + name);
       assert.ok(await link.isVisible(), preset.name + ': visible hero action ' + name);
     }
-    assert.equal(await hero.locator('a[href="#contact"]').count(), 2, 'both project contact paths retained');
-    assert.equal(await hero.locator('a[href="/experience"]').count(), 1, 'hiring link retained');
+    assert.equal(await hero.locator('a[href="#contact"]').count(), 1);
+    assert.equal(await hero.locator('a[href="/experience"]').count(), 0);
     assert.equal(await page.locator('#contact').count(), 1, 'unique contact destination');
     assert.equal(await page.locator('#work').count(), 1, 'unique project destination');
 
@@ -409,9 +403,9 @@ try {
           return progress > 0 && progress < 1;
         }, key);
         if (key === 'reviews') {
-          assert.equal(await story.locator('[data-home-story-cue]').count(), 6);
+          assert.equal(await story.locator('[data-home-story-cue]').count(), 5);
           assert.equal(await story.locator('blockquote:visible').count(), 5);
-          assert.equal(await story.locator('.jrv2-reviews-manager li:visible').count(), 5);
+          assert.equal(await story.getByRole('heading', {name:'Performance review feedback'}).count(), 0);
         }
         if (key === 'systems') {
           await page.waitForFunction(() => {
@@ -499,7 +493,7 @@ try {
     assert.equal(await staticPage.locator('[data-home-story]').count(), 5);
     assert.equal(await staticPage.locator('.jrv2-home-story-replay:visible').count(), 0);
     assert.equal(await staticPage.locator('#testimonials blockquote:visible').count(), 5);
-    assert.equal(await staticPage.locator('#testimonials .jrv2-reviews-manager li:visible').count(), 5);
+    assert.equal(await staticPage.getByRole('heading', {name:'Performance review feedback'}).count(), 0);
     assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-theme-map li').count(), 3);
     assert.equal(await staticPage.getByRole('img', { name: /^Conceptual event flow/ }).count(), 1);

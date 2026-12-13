@@ -6,8 +6,6 @@
    native navigation and is skipped by prefers-reduced-motion. Existing CSS
    decorative motion is disabled for reduced-motion visitors; content and CTAs
    remain useful without hydration. Brand: shared JRV obsidian / electric teal / ember orange. Retired gold decorative hues now use cool-brand shades. Keep contrast and reduced-motion behaviour.
-   22 Nov: hero audience choices reuse existing routes, CSS-only, and replace
-   non-interactive proof badges; no additional downloads or tracking.
    22 Nov: the gallery uses lazy same-origin WebPs with direct live-site
    fallbacks and JRV Obsidian/Teal/Ember framing. */
 /* 3–4 Dec 2026: inherit canonical root tokens; keep the homepage-only border
@@ -84,29 +82,6 @@
 .jrv2-cta-primary:hover{background:var(--jrv-home-ember-hover)}
 .jrv2-cta-ghost{border:1px solid var(--jrv-teal);color:var(--jrv-fg);background:#ffffff03}
 .jrv2-cta-ghost:hover{border-color:var(--jrv-home-ghost-hover);background:#ffffff0a}
-/* Goal-led shortcuts sit under the primary project and secondary work actions. Their
- * targets are already maintained public routes; no new form or click tracker. */
-.jrv2-hero-paths{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;margin-top:28px;padding-top:20px;
-  border-top:1px solid #ffffff23;
-}
-.jrv2-hero-path{
-  min-width:0;min-height:96px;display:flex;gap:12px;align-items:center;
-  padding:15px 14px;border:1px solid #365c64;border-radius:11px;
-  background:linear-gradient(145deg,#17323a,#10242c);
-  color:var(--jrv-paper);text-decoration:none;
-}
-.jrv2-hero-path:hover{border-color:var(--jrv-teal);background:#1b3b44}
-.jrv2-hero-path>svg:first-child{flex:0 0 auto;color:var(--jrv-teal)}
-.jrv2-hero-path>svg:last-child{flex:0 0 auto;margin-left:auto;color:var(--jrv-ember)}
-.jrv2-hero-path-text{display:flex;flex-direction:column;gap:5px;min-width:0}
-.jrv2-hero-path-text small{
-  color:var(--jrv-teal);font-size:12px;font-weight:650;
-  letter-spacing:0;line-height:1.4;
-}
-.jrv2-hero-path-text strong{font-size:13px;line-height:1.4;color:var(--jrv-paper)}
-.jrv2-hero-path-text span{color:#b6cdd0;font-size:11px;line-height:1.5}
 .jrv2-hero-showcase{min-width:0;position:relative;perspective:1200px}
 /* Keep the console perspective static so interactive controls do not drift. */
 .jrv2-console{position:relative;z-index:2;border:1px solid #38c7bc66;background:linear-gradient(145deg,#1a353c,#10232b 50%,var(--jrv-bg));border-radius:17px;box-shadow:0 38px 110px #0009,0 0 90px #36a6a015;overflow:hidden;transform:rotateY(-3deg) rotateX(1deg)}
@@ -143,7 +118,7 @@
 @media(max-width:720px){.jrv2-campaign-proof-inner{grid-template-columns:minmax(0,1fr)}}
 .jrv2-section{padding-block:clamp(72px,8vw,118px);scroll-margin-top:96px}
 .jrv2-section-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:42px}
-.jrv2-section-head h2,.jrv2-audience-header h2,.jrv2-about h2{font-size:clamp(42px,5.5vw,85px);text-wrap:balance;letter-spacing:-.063em;line-height:1.05;font-weight:680;max-width:790px;margin:15px 0 0}
+.jrv2-section-head h2,.jrv2-about h2{font-size:clamp(42px,5.5vw,85px);text-wrap:balance;letter-spacing:-.063em;line-height:1.05;font-weight:680;max-width:790px;margin:15px 0 0}
 .jrv2-section-head>p{color:#9da2ac;max-width:390px;font-size:15px;line-height:1.85;margin:0 0 5px}
 .jrv2-work{background:linear-gradient(160deg,#0b0e13,var(--jrv-bg) 65%)}
 /* 4 Dec: editorial case index. Keep native article/link hooks for SEO,
@@ -214,16 +189,8 @@
 .jrv2-evidence-ribbon>svg{color:var(--jrv-teal);flex-shrink:0}
 .jrv2-evidence-ribbon p{color:#d1c9bc;font-size:13px;line-height:1.7;margin:0}
 .jrv2-evidence-ribbon a{display:flex;align-items:center;gap:8px;color:var(--jrv-teal-light);font-size:12px;font-weight:800;white-space:nowrap;margin-left:auto}
-.jrv2-audience{background:radial-gradient(ellipse at 50% 0,#23555c26,transparent 65%),#162b32;border-top:1px solid #ffffff13}
-.jrv2-audience-header{text-align:center;margin-bottom:49px}
-.jrv2-audience-header h2{margin:20px auto 0;max-width:1050px}
 .jrv2-audience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.jrv2-audience-grid article{background:linear-gradient(140deg,#25231f,#1b1e25);border:1px solid #23555c;padding:clamp(26px,4vw,57px);border-radius:9px;min-width:0;display:flex;flex-direction:column}
 .jrv2-audience-label{display:flex;align-items:center;gap:11px;color:var(--jrv-teal);font-size:13px;font-weight:650;letter-spacing:0}
-.jrv2-audience-grid h3{font-size:clamp(29px,3vw,43px);letter-spacing:-1.5px;margin:44px 0 16px}
-.jrv2-audience-grid p{font-size:14px;color:#b6b8bd;line-height:1.8;margin:0 0 30px;max-width:520px}
-.jrv2-audience-grid a{display:inline-flex;align-items:center;gap:10px;color:var(--jrv-teal-light);font-size:13px;font-weight:800;margin-top:auto}
-.jrv2-audience-grid .jrv2-audience-secondary{font-size:11px;color:#b9bbc2;margin-top:17px}
 .jrv2-about{background:#0b0e12}
 .jrv2-about-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,105px);align-items:start}
 .jrv2-about h2{margin:18px 0}
@@ -292,7 +259,6 @@
 
 .jrv2-hero-actions{align-items:stretch}
 .jrv2-hero-actions .jrv2-cta{flex:1}
-.jrv2-hero-paths{gap:10px;margin-top:23px}
 .jrv2-console-body{padding:28px 20px}
 .jrv2-console h2{font-size:48px}
 .jrv2-console-nodes>div{padding:14px 4px;min-height:83px}
@@ -300,8 +266,8 @@
 .jrv2-capability-strip .jrv2-wrap{justify-content:flex-start;padding:21px 0;gap:12px 16px;min-height:0}
 .jrv2-capability-strip span{font-size:12px}
 .jrv2-section{padding-block:clamp(56px,10vw,78px)}
-.jrv2-section-head h2,.jrv2-audience-header h2,.jrv2-about h2{font-size:clamp(41px,9vw,63px)}
-.jrv2-audience-grid,.jrv2-about-layout{grid-template-columns:1fr}
+.jrv2-section-head h2,.jrv2-about h2{font-size:clamp(41px,9vw,63px)}
+.jrv2-about-layout{grid-template-columns:1fr}
 .jrv2-journey-display{grid-template-columns:1fr}
 .jrv2-journey-tabs{grid-template-columns:repeat(2,1fr)}
 .jrv2-journey-tab{border-bottom:1px solid #23555c}
@@ -319,8 +285,6 @@
 
 .jrv2-eyebrow{font-size:12px;letter-spacing:0}
 .jrv2-hero-actions .jrv2-cta{flex-basis:100%;width:100%;justify-content:space-between}
-.jrv2-hero-paths{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:21px}
-.jrv2-hero-path{min-height:75px;padding:12px 14px}
 
 .jrv2-console h2{font-size:39px}
 .jrv2-console-nodes{grid-template-columns:1fr 12px 1fr 12px 1fr;gap:3px}

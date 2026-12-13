@@ -56,7 +56,7 @@ test('the final reward case study links the engineering narrative to project and
     assert.ok(page.includes(boundary), 'Missing implementation boundary: ' + boundary);
   }
   assert.ok(page.includes('mailto:hello@jrvallite.com?subject=Shopify%20rewards%20and%20Flow%20project%20%7C%20JRV'));
-  assert.ok(page.includes('href="/experience">Hiring? Review experience'));
+  assert.ok(page.includes('href="/experience">Explore Shopify experience'));
   assert.ok(page.includes('No enquiry is collected here'));
   assert.ok(page.includes('not proof of measured uplift'));
   for (const forbidden of ['<form', 'fetch(', 'sendBeacon(']) {

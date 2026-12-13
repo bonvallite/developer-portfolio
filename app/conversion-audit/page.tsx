@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowUpRight, BarChart3, CheckCircle2, MousePointerClick, Sh
 // Unique case-study metadata keeps the CRO evidence page separate from the service page.
 export const metadata: Metadata = { title: "Shopify Conversion Funnel Audit & CRO Case Study", description: "Shopify conversion optimisation case study examining product discovery, cart and checkout friction, CTA QA, GA4 event coverage and measured-evidence boundaries.", alternates: { canonical: '/conversion-audit' } };
 
-// The related-service panel connects validated technical evidence to hiring-intent pages.
+// The related-service panel connects validated technical evidence to relevant Shopify services.
 // Public narrative only: summarise the owner's audit and later reported QA without
 // client metrics or private source. GA4 hypotheses and revenue uplift remain open.
 // The static PDF is a redacted public edition, not the original internal audit.

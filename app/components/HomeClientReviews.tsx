@@ -58,29 +58,6 @@ export default function HomeClientReviews() {
               ))}
             </div>
           </div>
-          {/* Credit the portfolio author's reflection in the UI, alongside the separate client quotes above. */}
-          <section className="jrv2-reviews-manager" aria-labelledby="jrv2-reviews-manager-title">
-            <span className="jrv2-home-story-cue" data-home-story-cue aria-hidden="true" />
-            <h3 id="jrv2-reviews-manager-title">Performance review feedback</h3>
-            <p className="jrv2-reviews-manager-intro">JR’s reflection on his performance reviews, with examples from his work.</p>
-            <div className="jrv2-reviews-manager-grid">
-              <div>
-                <h4>John</h4>
-                <ul>
-                  <li>JR consistently met performance expectations and went beyond them when tackling complex technical challenges.</li>
-                  <li>He demonstrated strong problem-solving skills by designing API and webhook integrations that connected Shopify fulfilment, carrier systems and shipment tracking.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Leanne</h4>
-                <ul>
-                  <li>JR works independently, takes ownership of his responsibilities and delivers with minimal supervision.</li>
-                  <li>He turns complex requirements into polished, scalable systems that adapt as business needs change.</li>
-                  <li>He is dependable, brings a high standard of professionalism to his work and follows through on his commitments.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
         </StoryMotion>
       </div>
     </section>
