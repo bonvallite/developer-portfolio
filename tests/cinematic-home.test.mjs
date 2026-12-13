@@ -128,7 +128,7 @@ test('homepage uses direct section headings and a concise hero introduction', ()
     ['work', 'Selected engineering projects'], ['lab', 'Shopify storefront engineering lab'],
     ['theme-feature', 'Reusable Shopify theme engineering'], ['services', 'Shopify and ecommerce expertise'],
     ['approach', 'How I approach a project'], ['principles', 'Engineering principles'],
-    ['contact', 'Your next move'],
+    ['contact', 'Pricing and enquiries'],
   ]) assert.ok(home.includes(`<h2 id="jrv2-${id}-title">${title}</h2>`), title);
 });
 
