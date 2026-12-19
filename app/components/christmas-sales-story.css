@@ -1,0 +1,193 @@
+/* Homepage-only Christmas evidence. Use canonical JRV colours; the prior
+   and current indices share a zero-based scale, with values always visible. */
+.jrv2-christmas {
+  border-block-start: 1px solid var(--jrv-border);
+}
+.jrv2-christmas-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  align-items: end;
+  gap: clamp(20px, 5vw, 64px);
+  margin-block-end: clamp(24px, 4vw, 44px);
+}
+.jrv2-christmas-period {
+  font-weight: 650;
+  color: var(--jrv-teal-light);
+  font-size: .875rem;
+  margin: 0 0 12px;
+}
+.jrv2-christmas-header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.1vw, 4rem);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.jrv2-christmas-header > p,
+.jrv2-christmas-context p {
+  color: var(--jrv-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.jrv2-christmas-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3vw, 40px);
+  margin: 0 0 clamp(24px, 4vw, 48px);
+}
+.jrv2-christmas-metrics > div {
+  border-block-start: 1px solid var(--jrv-border);
+  padding-block: 18px;
+}
+.jrv2-christmas-metrics dt {
+  color: var(--jrv-muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.jrv2-christmas-metrics dd {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.jrv2-christmas-metrics strong {
+  color: var(--jrv-teal-light);
+  font-size: clamp(1.65rem, 3.2vw, 3.15rem);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+}
+.jrv2-christmas-metrics > div:first-child strong { color: var(--jrv-ember); }
+.jrv2-christmas-metrics dd span {
+  color: var(--jrv-muted);
+  font-size: .875rem;
+}
+.jrv2-christmas-chart {
+  margin: 0;
+  background: var(--jrv-surface);
+  border: 1px solid var(--jrv-border);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 40px);
+  min-inline-size: 0;
+}
+.jrv2-christmas-chart h3 {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  margin: 0 0 8px;
+}
+.jrv2-christmas-chart figcaption p {
+  margin: 0 0 16px;
+  color: var(--jrv-muted);
+}
+.jrv2-christmas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  color: var(--jrv-muted);
+  font-size: .875rem;
+  margin-block-end: 14px;
+}
+.jrv2-christmas-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.jrv2-christmas-legend i {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 2px;
+  background: var(--jrv-muted);
+}
+.jrv2-christmas-legend span:nth-child(2) i { background: var(--jrv-teal); }
+.jrv2-christmas-daily {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.jrv2-christmas-daily li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(200px, .65fr);
+  gap: 12px clamp(12px, 2vw, 24px);
+  align-items: center;
+  border-block-start: 1px solid var(--jrv-border);
+  padding-block: 12px;
+}
+.jrv2-christmas-day {
+  display: grid;
+  gap: 2px;
+  font-size: .875rem;
+}
+.jrv2-christmas-day > span { color: var(--jrv-muted); }
+.jrv2-christmas-bars { display: grid; gap: 6px; min-inline-size: 0; }
+.jrv2-christmas-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--jrv-muted);
+  font-size: .875rem;
+}
+.jrv2-christmas-track {
+  display: block;
+  block-size: 9px;
+  background: var(--jrv-bg);
+  border-radius: 3px;
+}
+.jrv2-christmas-track > span {
+  display: block;
+  block-size: 100%;
+  background: var(--jrv-muted);
+  border-radius: inherit;
+}
+.jrv2-christmas-bar.is-current { color: var(--jrv-fg); font-weight: 700; }
+.jrv2-christmas-bar.is-current .jrv2-christmas-track > span { background: var(--jrv-teal); }
+.jrv2-christmas-index { text-align: end; }
+.jrv2-christmas-changes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.jrv2-christmas-changes > span { display: grid; gap: 2px; }
+.jrv2-christmas-changes strong {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: .9rem;
+  color: var(--jrv-fg);
+  font-variant-numeric: tabular-nums;
+}
+.jrv2-christmas-changes > span:first-child strong { color: var(--jrv-teal-light); }
+.jrv2-christmas-changes small { font-size: .75rem; line-height: 1.4; color: var(--jrv-muted); }
+.jrv2-christmas-context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(16px, 4vw, 48px);
+  margin-block: 24px;
+}
+.jrv2-christmas-context > div { border-block-start: 1px solid var(--jrv-border); padding-block-start: 12px; }
+.jrv2-christmas-context strong { display: block; margin-block-end: 6px; }
+.jrv2-christmas-method {
+  color: var(--jrv-muted);
+  font-size: .875rem;
+  line-height: 1.6;
+  max-inline-size: 72ch;
+  margin: 0;
+}
+.jrv2-christmas-link {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--jrv-teal-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+  margin-block-start: 8px;
+}
+.jrv2-christmas-link svg { flex: none; }
+.jrv2-christmas-link:focus-visible { outline: 3px solid var(--jrv-focus); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .jrv2-christmas-header, .jrv2-christmas-context { grid-template-columns: minmax(0, 1fr); }
+  .jrv2-christmas-daily li { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .jrv2-christmas-changes { grid-column: 2; }
+}
+@media (max-width: 480px) {
+  .jrv2-christmas-metrics { grid-template-columns: minmax(0, 1fr); }
+}

@@ -127,3 +127,43 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* The approved Christmas team message is separate from the five historical
+   individual reviews; do not add it to their animation sequence. */
+.jrv2-reviews-christmas {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  border-inline-start: 3px solid var(--jrv-teal);
+  background: var(--jrv-surface);
+  padding: clamp(18px, 3vw, 36px);
+  scroll-margin-block-start: 100px;
+}
+.jrv2-reviews figure.jrv2-reviews-christmas { margin-block-end: 32px; }
+.jrv2-reviews-christmas svg { color: var(--jrv-teal-light); }
+.jrv2-reviews-christmas blockquote {
+  max-inline-size: 62ch;
+  color: var(--jrv-fg);
+  font-size: clamp(1.125rem, 2vw, 1.65rem);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.jrv2-reviews-christmas figcaption {
+  color: var(--jrv-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.jrv2-reviews-christmas figcaption strong { color: var(--jrv-fg); }
+.jrv2-reviews-christmas figcaption span { display: block; }
+.jrv2-reviews-christmas a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--jrv-teal-light);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jrv2-reviews-christmas a:focus-visible { outline: 3px solid var(--jrv-focus); outline-offset: 4px; }

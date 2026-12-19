@@ -16,6 +16,7 @@ import { getProjectContact } from '../lib/project-contact';
 import GsapHeroMotion from './components/GsapHeroMotion';
 import CampaignCaseStudy, { novemberSalesGrowth } from './components/CampaignCaseStudy';
 import HomeClientReviews from './components/HomeClientReviews';
+import ChristmasSalesStory from './components/ChristmasSalesStory';
 import PortfolioIdentity from './components/PortfolioIdentity';
 import HeroContactLinks from './components/HeroContactLinks';
 import './cinematic-home.css';
@@ -224,6 +225,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 19 Dec 2026: separate, publication-approved Christmas snapshot.
+          Keep the Online Store comparisons distinct from November and other channels,
+          with relative values only and the team quote linked in Testimonials. */}
+      <ChristmasSalesStory />
 
       <section className="jrv2-section jrv2-work" id="work" aria-labelledby="jrv2-work-title">
         <div className="jrv2-wrap">

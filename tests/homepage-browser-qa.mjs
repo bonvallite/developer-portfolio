@@ -170,6 +170,27 @@ try {
     assert.equal(campaignLinkLines, 1, size.name + ': campaign link remains on one line');
     assert.ok(await campaign.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': campaign fits viewport');
 
+    // Seasonal evidence is static, independently labelled and safe at every
+    // existing viewport; the original five reviews remain alongside one team excerpt.
+    const christmas = page.locator('#christmas-sales');
+    assert.equal(await christmas.count(), 1, size.name + ': Christmas section present once');
+    assert.equal(await christmas.locator('.jrv2-christmas-daily li').count(), 7);
+    assert.equal(await christmas.locator('.jrv2-christmas-bar').count(), 14);
+    assert.ok((await christmas.textContent()).includes('+105.77%'));
+    assert.ok((await christmas.textContent()).includes('+100.81%'));
+    assert.ok(await christmas.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': Christmas section fits viewport');
+    assert.ok(await christmas.locator('figure').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    const christmasLink = christmas.getByRole('link', { name: "Read the client team's feedback" });
+    assert.equal(await christmasLink.getAttribute('href'), '#christmas-client-feedback');
+    assert.ok((await christmasLink.boundingBox())?.height >= 44);
+    const teamQuote = page.locator('#christmas-client-feedback');
+    assert.equal(await teamQuote.count(), 1);
+    assert.ok((await teamQuote.textContent()).includes('Shared with the team'));
+    assert.equal(await teamQuote.getByRole('link').getAttribute('href'), '#christmas-sales');
+    assert.equal(await page.locator('#testimonials .jrv2-reviews-layout figure').count(), 5);
+    assert.ok(await teamQuote.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+
+
     // Separate flagship: don't replace the original CartonCloud case study
     // or the newer published storefront gallery to add the app-development lab.
     const systems = page.locator('#systems-lab');

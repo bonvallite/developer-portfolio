@@ -1,3 +1,11 @@
+## 19 December 2026 — Christmas ecommerce performance and client-team testimonial
+
+- Target: JRV public developer portfolio, feature branch based on main `830d316`; production unchanged until release checks pass.
+- Affected: `app/page.tsx`, `app/components/ChristmasSalesStory.tsx`, `app/components/christmas-sales-story.css`, `app/components/HomeClientReviews.tsx`, `app/components/home-client-reviews.css`, `tests/christmas-sales-story.test.mjs`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Add relative-only Christmas lead-up evidence, matched weekday and day-on-day Online Store comparisons, channel distinction and a reciprocal link to one anonymised, explicitly authorised client-team excerpt in the existing testimonials section. Preserve historical reviews, Black Friday, all routes and consent. No absolute figures, private message metadata or raw reports, exclusive attribution, new dependencies or palette changes.
+- Evidence: Shopify Analytics, two complete weeks (12–18 vs 5–11 December, Australia/Brisbane). Verified aggregate metrics and daily channel series; daily index uses the previous week's daily mean = 100 and is rounded before display; differences use underlying values. Owner confirmed client permission for relative metrics and a team-attributed quote.
+- Validation: metric calculation and source review performed; focused local Node checks passed 2/2, and modified browser QA passed Node syntax check. Dedicated browser regression added. Exact-commit CI, rendered desktop/mobile review and production verification required before release. Candidate recovery: prior main commit `830d316`.
+
 ## 13 December 2026 — Black Friday case study image removal preview
 
 - Remove the generated food image from the homepage and standalone case study. Place the result beside the headline on desktop and above the actions on mobile.
