@@ -402,7 +402,11 @@ try {
         }, key);
         if (key === 'reviews') {
           assert.equal(await story.locator('[data-home-story-cue]').count(), 5);
-          assert.equal(await story.locator('blockquote:visible').count(), 5);
+          // Five historic reviews own the five animated rules. The Christmas
+          // team quote is a sixth, independently readable static testimonial.
+          assert.equal(await story.locator('.jrv2-reviews-layout blockquote:visible').count(), 5);
+          assert.equal(await story.locator('#christmas-client-feedback blockquote:visible').count(), 1);
+          assert.equal(await story.locator('#christmas-client-feedback [data-home-story-cue]').count(), 0);
           assert.equal(await story.getByRole('heading', {name:'Performance review feedback'}).count(), 0);
         }
         if (key === 'systems') {
@@ -436,7 +440,8 @@ try {
       assert.ok(await page.locator('[data-home-story-cue]').evaluateAll(cues =>
         cues.every(cue => !cue.style.getPropertyValue('--jrv-story-progress'))));
       assert.equal(await reviews.getAttribute('data-home-story-state'), null);
-      assert.equal(await reviews.locator('blockquote:visible').count(), 5);
+      assert.equal(await reviews.locator('.jrv2-reviews-layout blockquote:visible').count(), 5);
+      assert.equal(await reviews.locator('#christmas-client-feedback blockquote:visible').count(), 1);
       await page.getByRole('button', { name: /03 Engineer/ }).click();
       assert.ok(await approach.getByText('Responsive QA').isVisible());
       assert.equal(await approach.getAttribute('data-home-story-state'), null);
@@ -490,7 +495,9 @@ try {
     assert.equal(await staticPage.locator('.jrv2-hero-replay').isVisible(), false);
     assert.equal(await staticPage.locator('[data-home-story]').count(), 5);
     assert.equal(await staticPage.locator('.jrv2-home-story-replay:visible').count(), 0);
-    assert.equal(await staticPage.locator('#testimonials blockquote:visible').count(), 5);
+    assert.equal(await staticPage.locator('#testimonials .jrv2-reviews-layout blockquote:visible').count(), 5);
+    assert.equal(await staticPage.locator('#christmas-client-feedback blockquote:visible').count(), 1);
+    assert.equal(await staticPage.locator('#testimonials blockquote:visible').count(), 6);
     assert.equal(await staticPage.getByRole('heading', {name:'Performance review feedback'}).count(), 0);
     assert.equal(await staticPage.locator('.jrv2-lab-journey li').count(), 4);
     assert.equal(await staticPage.locator('.jrv2-theme-map li').count(), 3);
