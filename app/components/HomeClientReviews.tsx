@@ -38,6 +38,14 @@ export default function HomeClientReviews() {
           <div className="jrv2-section-head">
             <div><h2 id="jrv2-reviews-title">What clients say</h2></div>
           </div>
+          {/* Owner-confirmed client permission, 19 Dec 2026. This exact excerpt
+              praises the team; retain its context and anonymise the sender. */}
+          <figure className="jrv2-reviews-christmas" id="christmas-client-feedback">
+            <Quote size={28} aria-hidden="true" />
+            <blockquote><p>“I think you’re doing an absolutely sensational job, and though this has gotten bigger than we anticipated (good problem right??) you’re crushing it”</p></blockquote>
+            <figcaption><strong>Client team feedback</strong> · <time dateTime="2026-12">December 2026</time><span>Shared with the team during the Christmas campaign.</span></figcaption>
+            <a href="#christmas-sales">See the Christmas sales results</a>
+          </figure>
           {/* Animate the accent rules in reading order. Quotes, dates and reviewer notes stay readable. */}
           <div className="jrv2-reviews-layout">
             <figure className="jrv2-reviews-feature">
