@@ -376,3 +376,7 @@ Retain the existing Christmas section, palette, layout, static-first chart and t
 ### 19 December 2026 — Same-period year-on-year comparison
 
 Immediately after the week-on-week metrics, add the separately labelled 12–18 December 2025 vs 2026 comparison with the same combined Online Store and Draft Orders scope. Show the three Shopify-reported changes, including the lower average order value in neutral foreground with its minus sign and explanation. The two-year sales index uses 2025 = 100 and 2026 = 286, with a shared zero-origin maximum of 300; keep its scale distinct from the daily index. Show all-channel year-on-year context separately and explicitly distinguish matching calendar dates from days of the week. Preserve native labelling, dynamic viewport layout, palette and privacy limits. No animation or external tracking.
+
+### 19 December 2026 — Simplify Christmas sales to overall performance
+
+Supersede the earlier split-scope presentation with one overall sales result for each period, as requested by the owner. No channel-specific labels, splits, contribution figures or separate channel callouts in the live section. Use the same existing layout, palette and accessible chart treatment, with overall Shopify Analytics total sales, orders and reported AOV for both time comparisons; daily index baseline is the prior week mean, max 550, and annual baseline 2025 = 100, 2026 = 287, max 300. Highlight daily growth and the peak date, not sales channels. Retain the team testimonial and relative-only privacy protection.

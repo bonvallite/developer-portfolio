@@ -180,8 +180,9 @@ try {
     assert.equal(await christmas.locator('.jrv2-christmas-year-bars .jrv2-christmas-bar').count(), 2);
     assert.ok(await christmas.locator('.jrv2-christmas-yoy').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     const christmasText = await christmas.textContent();
-    for (const metric of ['+145.71%', '+88.81%', '+27.42%', '+105.77%', '16.54%', '+155.76%', '+186.14%', '+251.39%', '−16.91%', '+186.86%']) assert.ok(christmasText.includes(metric));
-    assert.ok(christmasText.includes('14 December was the strongest combined sales day'));
+    for (const metric of ['+155.76%', '+96.32%', '+27.92%', '+186.86%', '+237.97%', '−13.22%']) assert.ok(christmasText.includes(metric));
+    assert.ok(christmasText.includes('14 December was the strongest sales day'));
+    assert.doesNotMatch(christmasText, /telesales|telephone|draft orders|online store|combined sales|all shopify channels/i);
     const barWidths = await christmas.locator('.jrv2-christmas-track > span').evaluateAll(bars => bars.map(bar => parseFloat(bar.style.inlineSize)));
     assert.ok(barWidths.every(width => width >= 0 && width <= 100), size.name + ': chart bars share bounded scale');
     assert.ok(await christmas.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': Christmas section fits viewport');

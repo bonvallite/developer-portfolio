@@ -1,3 +1,10 @@
+## 19 December 2026 — Simplify Christmas evidence to overall sales
+
+- Target: JRV public developer portfolio, based on production merged PR #155 (`858e136`). Owner requested one overall sales story, no channel labels or segmentation.
+- Affected: `app/components/ChristmasSalesStory.tsx`, `tests/christmas-sales-story.test.mjs`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Re-query overall Shopify Analytics metrics without channel filtering, recalculate weekly and calendar-date annual comparisons and all daily index values. Overall sales growth +155.76% week on week and +186.86% year on year; annual sales index 287 and daily scale maximum 550. Remove prior split-specific figures and wording, retain peak and comparable-day evidence, unchanged testimonial, design palette and relative-only privacy boundary.
+- Validation: aggregate and seven daily rows reconcile for sales and orders in both Brisbane reporting weeks; Shopify reported year-on-year metrics verified. Focused local tests passed 2/2 and browser assertion syntax passed; updated browser tests prohibit channel split labels and check the correct values; release requires successful build and full browser checks.
+
 ## 19 December 2026 — Include completed telephone orders in Christmas performance
 
 - Target: JRV public developer portfolio, based on merged PR #154 production `1549213`. Scope correction requested by owner; no Shopify changes.
