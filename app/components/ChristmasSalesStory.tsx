@@ -13,6 +13,15 @@ const metrics = [
   { value: '+27.42%', label: 'Combined average order value', note: 'Higher order volume and average value' },
 ] as const;
 
+// Same calendar dates, not matched weekdays. Both years use the exact same
+// two-channel filter; the source AOV is Shopify-reported, not total sales/orders.
+const yearMetrics = [
+  { value: '+186.14%', label: 'Combined sales', note: '2.86 times the same period in 2025' },
+  { value: '+251.39%', label: 'Combined orders', note: 'More than triple the prior-year volume' },
+  { value: '−16.91%', label: 'Combined average order value', note: 'Lower than last year; volume drove growth' },
+] as const;
+const yearIndices = { prior: 100, current: 286, max: 300 } as const;
+
 const daily = [
   { day: 'Sat', date: '12 Dec', prior: 39, current: 130, dod: 4.5, wow: 229.8 },
   { day: 'Sun', date: '13 Dec', prior: 48, current: 215, dod: 65.7, wow: 350.4 },
@@ -31,12 +40,12 @@ function signed(value: number) {
 
 // Static-first labelled bars remain understandable without colour, scripting
 // or animation. Both series share the same zero-based scale.
-function IndexBar({ value, current }: { value: number; current?: boolean }) {
+function IndexBar({ value, current, scale = chartMax, indexLabel }: { value: number; current?: boolean; scale?: number; indexLabel?: string }) {
   return <div className={'jrv2-christmas-bar' + (current ? ' is-current' : '')}>
     <span className="jrv2-christmas-track" aria-hidden="true">
-      <span style={{ inlineSize: (value / chartMax * 100) + '%' }} />
+      <span style={{ inlineSize: (value / scale * 100) + '%' }} />
     </span>
-    <span className="jrv2-christmas-index"><span className="sr-only">{current ? 'Current week index: ' : 'Previous week index: '}</span>{value}</span>
+    <span className="jrv2-christmas-index"><span className="sr-only">{indexLabel ?? (current ? 'Current week index: ' : 'Previous week index: ')}</span>{value}</span>
   </div>;
 }
 
@@ -57,6 +66,21 @@ export default function ChristmasSalesStory() {
             <dd><strong>{value}</strong><span>{note}</span></dd>
           </div>)}
         </dl>
+        <section className="jrv2-christmas-yoy jrv2-christmas-chart" aria-labelledby="christmas-yoy-title">
+          <h3 id="christmas-yoy-title">Same dates, one year earlier</h3>
+          <p>12–18 December 2025 vs 2026 · Online Store and telesales</p>
+          <dl className="jrv2-christmas-metrics" aria-label="Combined year-on-year results">
+            {yearMetrics.map(({value, label, note}) => <div key={label}>
+              <dt>{label}</dt>
+              <dd><strong className={value.startsWith('−') ? 'is-decrease' : undefined}>{value}</strong><span>{note}</span></dd>
+            </div>)}
+          </dl>
+          <div className="jrv2-christmas-year-bars" aria-label="Year-on-year sales index, 2025 equals 100">
+            <span>2025</span><IndexBar value={yearIndices.prior} scale={yearIndices.max} indexLabel="2025 sales index: " />
+            <span>2026</span><IndexBar value={yearIndices.current} scale={yearIndices.max} current indexLabel="2026 sales index: " />
+          </div>
+          <p className="jrv2-christmas-year-note">Sales index: 2025 = 100. All Shopify channels grew +186.86% year on year. Compared by calendar date, not matched weekday.</p>
+        </section>
         <figure className="jrv2-christmas-chart" aria-labelledby="christmas-trend-title">
           <figcaption>
             <h3 id="christmas-trend-title">Daily sales momentum</h3>
@@ -87,7 +111,7 @@ export default function ChristmasSalesStory() {
           <div><strong>+155.76% across all Shopify channels</strong><p>Includes the combined result above and additional Shopify sales channels.</p></div>
           <div><strong>7 out of 7 comparable days grew</strong><p>14 December was the strongest combined sales day in this two-week window.</p></div>
         </div>
-        <p className="jrv2-christmas-method">Source: Shopify Analytics, Online Store and Draft Orders sales channels, 12 to 18 December 2026 vs 5 to 11 December 2026 (Australia/Brisbane). Telesales are orders recorded as sales through Draft Orders; unconverted drafts are excluded. Relative figures only; no absolute revenue or order counts. Interim results represent a team effort and are not incremental campaign attribution or sole individual impact.</p>
+        <p className="jrv2-christmas-method">Source: Shopify Analytics, Online Store and Draft Orders sales channels, 12 to 18 December 2026 vs 5 to 11 December 2026 (Australia/Brisbane); year-on-year comparison uses 12 to 18 December 2025. Telesales are orders recorded as sales through Draft Orders; unconverted drafts are excluded. Relative figures only; no absolute revenue or order counts. Interim results represent a team effort and are not incremental campaign attribution or sole individual impact.</p>
         <a className="jrv2-christmas-link" href="#christmas-client-feedback">Read the client team's feedback <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
     </section>

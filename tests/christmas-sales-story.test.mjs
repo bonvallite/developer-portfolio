@@ -21,6 +21,12 @@ test('Christmas section is additive and relative-only, linked to the team testim
   assert.match(story, /prior: 130, current: 499, dod: 132\.2, wow: 283\.3/);
   assert.match(story, /const chartMax = 500/);
   assert.match(story, /\+155\.76% across all Shopify channels/);
+  assert.match(story, /\+186\.14%/);
+  assert.match(story, /\+251\.39%/);
+  assert.match(story, /−16\.91%/);
+  assert.match(story, /\+186\.86% year on year/);
+  assert.match(story, /prior: 100, current: 286, max: 300/);
+  assert.match(story, /calendar date, not matched weekday/);
   assert.match(story, /not incremental campaign attribution or sole individual impact/);
   assert.equal((story.match(/day: '(?:Sat|Sun|Mon|Tue|Wed|Thu|Fri)'/g) || []).length, 7);
   assert.match(story, /previous week daily average = 100/);

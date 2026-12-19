@@ -191,3 +191,19 @@
 @media (max-width: 480px) {
   .jrv2-christmas-metrics { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Year-on-year comparison uses the same chart tokens as the daily evidence,
+   with an independent index baseline of 2025 = 100. Preserve signed declines. */
+.jrv2-christmas-yoy { margin-block-end: clamp(24px, 4vw, 48px); }
+.jrv2-christmas-yoy > p { color: var(--jrv-muted); margin: 0 0 14px; line-height: 1.6; }
+.jrv2-christmas-yoy .jrv2-christmas-metrics { margin-block-end: 16px; }
+.jrv2-christmas-yoy .jrv2-christmas-metrics .is-decrease { color: var(--jrv-fg); }
+.jrv2-christmas-year-bars {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 16px;
+  font-size: .875rem;
+  color: var(--jrv-muted);
+}
+.jrv2-christmas-yoy .jrv2-christmas-year-note { margin: 14px 0 0; font-size: .875rem; }
