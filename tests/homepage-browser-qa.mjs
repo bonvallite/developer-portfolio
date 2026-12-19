@@ -175,9 +175,15 @@ try {
     const christmas = page.locator('#christmas-sales');
     assert.equal(await christmas.count(), 1, size.name + ': Christmas section present once');
     assert.equal(await christmas.locator('.jrv2-christmas-daily li').count(), 7);
-    assert.equal(await christmas.locator('.jrv2-christmas-bar').count(), 14);
-    assert.ok((await christmas.textContent()).includes('+105.77%'));
-    assert.ok((await christmas.textContent()).includes('+100.81%'));
+    assert.equal(await christmas.locator('figure .jrv2-christmas-bar').count(), 14);
+    assert.equal(await christmas.locator('#christmas-yoy-title').count(), 1);
+    assert.equal(await christmas.locator('.jrv2-christmas-year-bars .jrv2-christmas-bar').count(), 2);
+    assert.ok(await christmas.locator('.jrv2-christmas-yoy').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    const christmasText = await christmas.textContent();
+    for (const metric of ['+145.71%', '+88.81%', '+27.42%', '+105.77%', '16.54%', '+155.76%', '+186.14%', '+251.39%', '−16.91%', '+186.86%']) assert.ok(christmasText.includes(metric));
+    assert.ok(christmasText.includes('14 December was the strongest combined sales day'));
+    const barWidths = await christmas.locator('.jrv2-christmas-track > span').evaluateAll(bars => bars.map(bar => parseFloat(bar.style.inlineSize)));
+    assert.ok(barWidths.every(width => width >= 0 && width <= 100), size.name + ': chart bars share bounded scale');
     assert.ok(await christmas.evaluate(el => el.scrollWidth <= el.clientWidth + 1), size.name + ': Christmas section fits viewport');
     assert.ok(await christmas.locator('figure').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     const christmasLink = christmas.getByRole('link', { name: "Read the client team's feedback" });
