@@ -1,3 +1,10 @@
+## 19 December 2026 — Include completed telephone orders in Christmas performance
+
+- Target: JRV public developer portfolio, based on merged PR #154 production `1549213`. Scope correction requested by owner; no Shopify changes.
+- Affected: `app/components/ChristmasSalesStory.tsx`, `tests/christmas-sales-story.test.mjs`, `tests/homepage-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Shopify Analytics reports Online Store and Draft Orders combined for the same two complete Brisbane weeks. Owner confirmed the Draft Orders sales are telesales; unconverted drafts are excluded. Replace the headline sales, order and average-order-value growth plus day-on-day and matched weekday comparisons; recalibrate both index series to the previous combined mean and a shared maximum of 500. Retain the separate Online Store and all-channel figures, add telesales contribution share, and identify 14 December as the combined peak. Keep authorised testimonial, design, existing animations and privacy boundaries unchanged.
+- Validation: ShopifyQL combined channel aggregate and daily totals reconcile for both weeks (sales and orders); relative indices and changes recalculated from source. Focused local source tests passed 2/2, browser QA syntax check passed; desktop/mobile browser assertions updated; exact-head build, safety scan and browser QA required before publishing.
+
 ## 19 December 2026 — Christmas ecommerce performance and client-team testimonial
 
 - Target: JRV public developer portfolio, feature branch based on main `830d316`; production unchanged until release checks pass.
