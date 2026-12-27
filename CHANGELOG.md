@@ -1,3 +1,10 @@
+## 27 December 2026 — Unlisted personal reading menu candidate
+
+- Target: JRV public developer portfolio, feature candidate based on main `8c4ae93`; production unchanged until separate release approval.
+- Affected: `app/reading/page.tsx`, `app/reading/CopyNumber.tsx`, `app/reading/reading.module.css`, `app/components/QuickContactDock.tsx`, `app/sitemap.ts`, `next.config.ts`, `.env.example`, `tests/reading-menu.test.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Add the owner's five PHP reading packages, free-live reminder, payment and PDF delivery instructions in Filipino, package-specific WhatsApp HTTPS click-to-chat messages and one-tap GCash copy with manual fallback. Use the canonical colour roles and native 48px controls. Keep the route unlinked and noindex; this is discoverability control, not confidentiality. Read the contact number from a server-only environment variable, reject malformed configuration and omit active payment/contact details if absent. No public Git phone value, automatic payment, personal detail collection or new tracking. Suppress the unrelated portfolio project dock on this route; preserve consent.
+- Validation: source review and targeted Node reading-menu checks passed 2/2 locally; exact-head CI, preview build and desktop/mobile browser verification required before production. Recovery: prior main commit `8c4ae93`.
+
 ## 19 December 2026 — Simplify Christmas evidence to overall sales
 
 - Target: JRV public developer portfolio, based on production merged PR #155 (`858e136`). Owner requested one overall sales story, no channel labels or segmentation.

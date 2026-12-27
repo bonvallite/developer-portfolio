@@ -380,3 +380,8 @@ Immediately after the week-on-week metrics, add the separately labelled 12–18 
 ### 19 December 2026 — Simplify Christmas sales to overall performance
 
 Supersede the earlier split-scope presentation with one overall sales result for each period, as requested by the owner. No channel-specific labels, splits, contribution figures or separate channel callouts in the live section. Use the same existing layout, palette and accessible chart treatment, with overall Shopify Analytics total sales, orders and reported AOV for both time comparisons; daily index baseline is the prior week mean, max 550, and annual baseline 2025 = 100, 2026 = 287, max 300. Highlight daily growth and the peak date, not sales channels. Retain the team testimonial and relative-only privacy protection.
+
+
+### 27 December 2026 — Unlisted reading menu candidate
+
+Add a standalone, link-only personal BaZi and Feng Shui reading menu at `/reading`. Use canonical Obsidian, surface, Electric Teal and Ember role tokens, two-column responsive package cards and single-column mobile reading order, native focus indicators and 48px minimum actions. Omit the unrelated Shopify project dock for this route while preserving existing consent. Keep the route out of navigation and sitemap with explicit noindex metadata and response header; this is not access control. No phone number in public source, new palette tokens, third-party scripts, or separate payment processing. Contact is read from server-only deployment configuration and displayed only on the requested page; expose no payment action if it is invalid. Production remains unchanged until release approval.
