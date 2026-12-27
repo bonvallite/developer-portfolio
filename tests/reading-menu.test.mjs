@@ -31,7 +31,7 @@ test('configuration-backed contact and accessible icon-only copy', () => {
   assert.match(copy, /field\.select\(\)/);
   assert.match(copy, /role="status"/);
   assert.doesNotMatch(copy, /\{status === 'copied' \? 'Copied' : 'Copy'\}/);
-  assert.match(read('app/FengShui/reading.module.css'), /width: 48px; min-height: 48px/);
+  assert.match(read('app/FengShui/reading.module.css'), /width: 52px;\s*min-height: 52px/);
 });
 
 test('FengShui exposes one WhatsApp text link and no package actions or optional analytics UI', () => {
@@ -48,18 +48,36 @@ test('FengShui exposes one WhatsApp text link and no package actions or optional
   assert.match(consent, /choice === 'accepted' && <Analytics \/>/);
 });
 
-test('FengShui uses scoped light editorial system typography without external font or motion assets', () => {
+test('FengShui uses the approved warm editorial palette and route-local licensed fonts', () => {
+  const page = read('app/FengShui/page.tsx');
   const css = read('app/FengShui/reading.module.css');
-  assert.match(css, /font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif/);
-  assert.match(css, /--reading-paper: #edf6f4/);
-  assert.match(css, /--reading-ink: #102b35/);
+  assert.match(page, /import localFont from 'next\/font\/local'/);
+  assert.match(page, /displayFont\.variable.*bodyFont\.variable/);
+  assert.match(page, /CormorantGaramond\.woff2/);
+  assert.match(page, /DMSans\.woff2/);
+  assert.doesNotMatch(page, /next\/font\/google/);
+  for (const font of ['CormorantGaramond', 'DMSans']) {
+    const binary = readFileSync(new URL('../app/FengShui/fonts/' + font + '.woff2', import.meta.url));
+    assert.equal(binary.subarray(0, 4).toString(), 'wOF2');
+    assert.ok(binary.length > 10000 && binary.length < 160000);
+    assert.match(read('app/FengShui/fonts/' + font + '-OFL.txt'), /SIL OPEN FONT LICENSE/);
+  }
+  for (const [token, value] of Object.entries({
+    paper: '#faf6ee', surface: '#fffdf8', ink: '#1f2a24', secondary: '#66665a',
+    gold: '#b08d57', 'gold-text': '#8a6a35', line: '#e8dfcc',
+    whatsapp: '#1f7a4c', accent: '#9e3b2c',
+  })) assert.ok(css.includes('--reading-' + token + ': ' + value));
   assert.match(css, /color-scheme: light/);
   assert.match(css, /text-wrap: balance/);
   assert.match(css, /text-wrap: pretty/);
-  assert.match(css, /@media \(max-width: 360px\)\s*{\s*\.hero h1 { font-size: 2rem; }/);
-  assert.match(css, /max-width: min\(16ch, 100%\)/);
+  assert.match(css, /@media \(max-width: 360px\)\s*{\s*\.hero h1 { font-size: 2\.25rem; }/);
+  assert.match(css, /max-width: min\(17ch, 100%\)/);
+  assert.match(css, /list-style: decimal/);
   assert.match(css, /@media \(forced-colors: active\)/);
   assert.doesNotMatch(css, /@font-face|@import|url\(|@keyframes/);
+  const linkRule = css.match(/\.whatsappLink\s*{[^}]+}/)?.[0] ?? '';
+  assert.match(linkRule, /text-decoration: underline/);
+  assert.doesNotMatch(linkRule, /background:|border-radius:/);
 });
 
 

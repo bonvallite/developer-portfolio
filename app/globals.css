@@ -3,8 +3,9 @@
    values together with the table and dated history in
    docs/JRV_DESIGN_SYSTEM.md for every future brand-colour update.
    Do not apply JRV colours to private Peter Augustus Shopify themes. */
-/* 2026-11-20: no render-blocking third-party font requests. All routes use
-   native system UI font stacks to reduce external calls and improve loading. */
+/* No render-blocking third-party font requests. The shared portfolio uses
+   native system UI fonts. Owner-approved /FengShui uses route-local, self-hosted
+   OFL Cormorant Garamond and DM Sans; the root stack and palette stay unchanged. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

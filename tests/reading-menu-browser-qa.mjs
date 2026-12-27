@@ -29,7 +29,7 @@ try {
   }
   assert.ok(ready, 'FengShui QA server ready: ' + log);
   browser = await chromium.launch({ channel: 'chrome', headless: true });
-  for (const width of [320, 390, 1366]) {
+  for (const width of [320, 390, 768, 1366]) {
     const mobile = width < 600;
     const context = await browser.newContext({
       viewport: { width, height: mobile ? 844 : 900 },
@@ -58,10 +58,13 @@ try {
     try {
       const page = await context.newPage();
       const errors = [];
+      const fontRequests = [];
+      page.on('request', request => { if (request.resourceType() === 'font') fontRequests.push(request.url()); });
       page.on('pageerror', err => errors.push(err.message));
       const response = await page.goto(origin + '/FengShui', { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200);
       assert.match(response.headers()['x-robots-tag'], /noindex/i);
+      await page.evaluate(async () => { await document.fonts.ready; });
       assert.equal(await page.locator('#jrv-consent-panel, .jrv-consent-settings, .jrv-consent-bootstrap').count(), 0);
       const contact = page.getByRole('region', { name: 'Contact at payment' });
       const menu = page.getByRole('region', { name: 'Piliin ang reading mo' });
@@ -86,11 +89,29 @@ try {
         const feature = card.querySelector('li');
         const number = document.querySelector('input[aria-label="GCash number"]');
         const numberStyle = getComputedStyle(number);
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        ctx.font = numberStyle.fontWeight + ' ' + numberStyle.fontSize + ' ' + numberStyle.fontFamily;
+        // Measure actual laid-out text with the same variable font, tabular
+        // number and letter-spacing settings as the field, not canvas defaults.
+        const sample = document.createElement('span');
+        Object.assign(sample.style, {
+          position: 'absolute', visibility: 'hidden', whiteSpace: 'pre',
+          fontFamily: numberStyle.fontFamily, fontSize: numberStyle.fontSize,
+          fontWeight: numberStyle.fontWeight, fontVariantNumeric: numberStyle.fontVariantNumeric,
+          fontOpticalSizing: numberStyle.fontOpticalSizing, letterSpacing: numberStyle.letterSpacing,
+        });
+        sample.style.left = '0'; sample.style.top = '0';
+        document.body.append(sample);
         const usable = number.clientWidth - parseFloat(numberStyle.paddingLeft) - parseFloat(numberStyle.paddingRight);
-        const textWidth = ctx.measureText(number.value).width;
+        const textWidth = Math.max(...[number.value, '88888888888', '01234567890'].map(value => {
+          sample.textContent = value; return sample.getBoundingClientRect().width;
+        }));
+        sample.remove();
+        const firstFamily = value => value.split(',')[0].replace(/["']/g, '').trim();
+        const titleFamily = firstFamily(getComputedStyle(title).fontFamily);
+        const bodyFamily = firstFamily(getComputedStyle(feature).fontFamily);
+        const loadedFamily = family => Array.from(document.fonts).some(face => face.status === 'loaded' && firstFamily(face.family) === family);
+        const mainStyle = getComputedStyle(main);
+        const linkStyle = getComputedStyle(main.querySelector('a'));
+        const priceStyle = getComputedStyle(card.querySelector('p'));
         const lum = value => {
           const rgb = value.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => v / 255);
           return rgb.reduce((sum, v, i) => sum + (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][i], 0);
@@ -102,7 +123,18 @@ try {
         const cardStyle = getComputedStyle(card);
         return {
           scheme: getComputedStyle(main).colorScheme,
-          font: getComputedStyle(title).fontFamily,
+          font: titleFamily,
+          bodyFont: bodyFamily,
+          displayLoaded: loadedFamily(titleFamily) && titleFamily === firstFamily(mainStyle.getPropertyValue('--font-display')),
+          bodyLoaded: loadedFamily(bodyFamily) && bodyFamily === firstFamily(mainStyle.getPropertyValue('--font-body')),
+          paper: mainStyle.backgroundColor,
+          surface: cardStyle.backgroundColor,
+          linkUnderline: linkStyle.textDecorationLine.includes('underline'),
+          linkTransparent: linkStyle.backgroundColor === 'rgba(0, 0, 0, 0)',
+          numberSize: parseFloat(numberStyle.fontSize),
+          priceFamily: firstFamily(priceStyle.fontFamily),
+          priceContrast: contrast(priceStyle.color, cardStyle.backgroundColor),
+          linkContrast: contrast(linkStyle.color, cardStyle.backgroundColor),
           titleSize: parseFloat(getComputedStyle(title).fontSize),
           featureSize: parseFloat(getComputedStyle(feature).fontSize),
           featureContrast: contrast(getComputedStyle(feature).color, cardStyle.backgroundColor),
@@ -112,10 +144,17 @@ try {
         };
       });
       assert.equal(visual.scheme, 'light');
-      assert.match(visual.font, /-apple-system/);
-      assert.ok(visual.titleSize >= (width <= 360 ? 32 : 36) && visual.featureSize >= 16, 'readable responsive typography');
+      assert.ok(visual.displayLoaded && visual.bodyLoaded && visual.font !== visual.bodyFont, 'both distinct self-hosted font faces actually loaded');
+      assert.equal(visual.priceFamily, visual.font, 'prices use the display font');
+      assert.equal(visual.paper, 'rgb(250, 246, 238)');
+      assert.equal(visual.surface, 'rgb(255, 253, 248)');
+      assert.ok(visual.linkUnderline && visual.linkTransparent, 'WhatsApp stays an unfilled underlined text link');
+      assert.ok(visual.linkContrast >= 4.5 && visual.priceContrast >= 4.5, 'link and standard price contrast');
+      assert.ok(visual.numberSize >= 18, 'readable phone digits');
+      assert.ok(fontRequests.length >= 2 && fontRequests.every(url => new URL(url).origin === origin && /\.woff2(?:\?|$)/.test(url)), 'only first-party WOFF2 font requests');
+      assert.ok(visual.titleSize >= (width <= 360 ? 36 : 42) && visual.featureSize >= 16, 'readable responsive typography');
       assert.ok(visual.featureContrast >= 4.5 && visual.introductionContrast >= 4.5, 'body text contrast');
-      assert.ok(visual.fullNumberFits, 'all 11 GCash digits fit without clipping');
+      assert.ok(visual.fullNumberFits, `all 11 GCash digits fit without clipping at ${width}px`);
       assert.equal(await page.locator('main article').count(), 5);
       assert.equal(visual.packageColumns, width >= 840 ? 2 : 1, 'long package layout reflows');
       const cards = await page.locator('main article').all();

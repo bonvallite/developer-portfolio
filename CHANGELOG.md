@@ -1,3 +1,10 @@
+## 27 December 2026 — FengShui warm cream and gold editorial identity
+
+- Target: public JRV portfolio `/FengShui`; prior production/rollback PR #160 merge `c1696b2c91ebd6d359fed70f2cde5fc67845700f`.
+- Affected: `app/FengShui/page.tsx`, `app/FengShui/reading.module.css`, `app/FengShui/fonts/{CormorantGaramond,DMSans}.woff2`, separate OFL notices and font README, `app/globals.css` (comment only), `tests/reading-menu.test.mjs`, `tests/reading-menu-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Apply owner-approved cream/gold palette, Cormorant Garamond and DM Sans typography, understated ruled cards and VIP cinnabar. Fonts are official Google Fonts-derived Latin WOFF2 subsets with OFL licences and verified source blob hashes; Cormorant covers ₱, both cover digits; route-scoped `next/font/local` avoids third-party font requests. Retain expanded full-width packages, ordered inclusions, contact-first layout and existing copy feedback. Do not add the proposed WhatsApp pill or package actions. Adjust 320px title/digits and retain 52px controls, 16px package text and visible focus. No root colour or font change, contact or privacy changes, new motion, or changes to content.
+- Validation: verify source and font licence/data, targeted source tests, browser script syntax, exact-head full CI and screenshot geometry/readability at 320/390/768/1366px, actual local font load, contrast, number width, clipboard and one link/button. Preview and production verification pending at candidate creation; owner explicitly approved release after verification.
+
 ## 27 December 2026 — FengShui expanded package content and order guide
 
 - Target: public JRV portfolio `/FengShui`; base/rollback production PR #159 merge `3c7c510d3ad0502943ebd0ca5989630e6a288dc9`.
