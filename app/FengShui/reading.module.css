@@ -309,8 +309,12 @@
 /* Dark gold focus against the paper; retain focus even on the read-only
    number for manual selection. Never remove the outline. */
 .page :where(a, button, input):focus-visible { outline: 3px solid var(--reading-gold-text); outline-offset: 3px; }
-@media (max-width: 760px) {
+/* Keep the contact cards stacked through tablet widths so tabular 24px
+   digits have room beside the icon. Match the package-column breakpoint. */
+@media (max-width: 839px) {
   .contactGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 760px) {
   .grid { gap: 16px; }
   .wordmark { padding-right: 12px; }
 }

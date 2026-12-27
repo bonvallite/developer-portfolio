@@ -29,7 +29,7 @@ try {
   }
   assert.ok(ready, 'FengShui QA server ready: ' + log);
   browser = await chromium.launch({ channel: 'chrome', headless: true });
-  for (const width of [320, 390, 768, 1366]) {
+  for (const width of [320, 390, 768, 840, 1366]) {
     const mobile = width < 600;
     const context = await browser.newContext({
       viewport: { width, height: mobile ? 844 : 900 },
@@ -145,6 +145,7 @@ try {
           numberTextWidth: textWidth,
           numberUsableWidth: usable,
           packageColumns: getComputedStyle(card.querySelector('[class*="packageBody"]')).gridTemplateColumns.split(' ').length,
+          contactColumns: getComputedStyle(main.querySelector('[class*="contactGrid"]')).gridTemplateColumns.split(' ').length,
         };
       });
       assert.equal(visual.scheme, 'light');
@@ -161,6 +162,7 @@ try {
       assert.ok(visual.fullNumberFits, `all 11 GCash digits fit without clipping at ${width}px (text ${visual.numberTextWidth}px, usable ${visual.numberUsableWidth}px)`);
       assert.equal(await page.locator('main article').count(), 5);
       assert.equal(visual.packageColumns, width >= 840 ? 2 : 1, 'long package layout reflows');
+      assert.equal(visual.contactColumns, width >= 840 ? 2 : 1, 'contact cards reflow to keep all digits visible');
       const cards = await page.locator('main article').all();
       for (const [index, card] of cards.entries()) {
         assert.equal(await card.getByRole('heading', { name: 'Why choose this?', exact: true }).count(), 1);
