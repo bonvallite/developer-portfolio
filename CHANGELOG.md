@@ -1,3 +1,10 @@
+## 27 December 2026 — FengShui information-only page correction
+
+- Target: JRV public developer portfolio, based on released PR #157 merge `cfd4c9c`; rollback reference is that deployment.
+- Affected: `app/FengShui/page.tsx`, `app/FengShui/reading.module.css`, `app/components/ConsentManager.tsx`, `app/layout.tsx`, `tests/reading-menu.test.mjs`, `tests/reading-menu-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- At owner's request, remove all five package action links and replace the filled WhatsApp action with a single underlined phone-number link. Preserve the code-copy icon, 48px tap targets, package details, payment safety/verification instructions, noindex and read-only GCash fallback. On this route only, do not mount optional analytics or privacy-choice controls; do not change the stored consent or consent logic elsewhere. A client transition from a document with vendor scripts reloads into the no-tracking route. No changes to production phone configuration or root tokens.
+- Validation: targeted source and browser tests assert an exact document-wide count of one link and one button, no package actions, correct clipboard, WhatsApp destination, no overflow, zero optional analytics requests with fresh and previously opted-in browser state, and no changes to stored consent. Focused local source suite passed 3/3 and browser QA script syntax passed. Exact-head CI and preview/live checks pending; no actual message or payment submitted.
+
 ## 27 December 2026 — Approved /FengShui contact-first design and copy icon
 
 - Target: JRV public developer portfolio PR #157, owner-approved revised design and production release after successful validation; prior main recovery `8c4ae93`.

@@ -32,7 +32,9 @@ export const metadata: Metadata = {
 // and any intentionally reopened preferences, never a floating overlay.
 // The manager now includes pre-hydration notice markup and a local-only
 // visibility check for stored preferences; analytics still requires explicit
-// opt-in. No new cookie, external script or tracking behaviour is introduced.
+// opt-in. The unlisted /FengShui route is excluded from optional analytics
+// and the consent UI entirely; all other routes retain their consent flow.
+// No new cookie, external script or tracking behaviour is introduced.
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-AU">
