@@ -106,8 +106,9 @@ try {
           titleSize: parseFloat(getComputedStyle(title).fontSize),
           featureSize: parseFloat(getComputedStyle(feature).fontSize),
           featureContrast: contrast(getComputedStyle(feature).color, cardStyle.backgroundColor),
-          introductionContrast: contrast(getComputedStyle(card.querySelector('p:nth-of-type(2)')).color, cardStyle.backgroundColor),
+          introductionContrast: contrast(getComputedStyle(card.querySelector('p[class*="introduction"]')).color, cardStyle.backgroundColor),
           fullNumberFits: textWidth <= usable + 1,
+          packageColumns: getComputedStyle(card.querySelector('[class*="packageBody"]')).gridTemplateColumns.split(' ').length,
         };
       });
       assert.equal(visual.scheme, 'light');
@@ -116,6 +117,15 @@ try {
       assert.ok(visual.featureContrast >= 4.5 && visual.introductionContrast >= 4.5, 'body text contrast');
       assert.ok(visual.fullNumberFits, 'all 11 GCash digits fit without clipping');
       assert.equal(await page.locator('main article').count(), 5);
+      assert.equal(visual.packageColumns, width >= 840 ? 2 : 1, 'long package layout reflows');
+      const cards = await page.locator('main article').all();
+      for (const [index, card] of cards.entries()) {
+        assert.equal(await card.getByRole('heading', { name: 'Why choose this?', exact: true }).count(), 1);
+        assert.equal(await card.getByRole('heading', { name: 'Features and Benefits', exact: true }).count(), 1);
+        assert.equal(await card.getByRole('heading', { name: "What's Included", exact: true }).count(), 1);
+        assert.equal(await card.locator('ol li').count(), [5, 8, 8, 8, 6][index]);
+      }
+      assert.equal(await page.getByRole('region', { name: 'Paano umorder?' }).locator('ol li').count(), 4);
       assert.equal(await page.locator('.jrv-quick-dock').count(), 0);
       assert.ok(await contact.getByText('J***R RY V******', { exact: true }).isVisible());
       // Test real clipboard after a trusted touch/click at each viewport.

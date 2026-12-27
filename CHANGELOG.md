@@ -1,3 +1,10 @@
+## 27 December 2026 — FengShui expanded package content and order guide
+
+- Target: public JRV portfolio `/FengShui`; base/rollback production PR #159 merge `3c7c510d3ad0502943ebd0ca5989630e6a288dc9`.
+- Affected: `app/FengShui/page.tsx`, `app/FengShui/reading.module.css`, `tests/reading-menu.test.mjs`, `tests/reading-menu-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Replace abbreviated menu with owner-approved expanded copy and 35 numbered inclusions; four ordering steps and final optional/free reminder. Keep protective payment/private-chat copy and traditional-reading disclaimer. Owner explicitly confirmed no package buttons and approved live deployment after verification. Use wider editorial cards with inner desktop columns and sequential mobile layout. Do not change contact configuration, masked name, design tokens, noindex, consent boundary, paid prices or unrelated routes.
+- Validation: focused source tests and browser script syntax, exact-head full CI and screenshot QA, preview and production checks. Results of the full pipeline are pending at candidate creation.
+
 ## 27 December 2026 — FengShui premium light editorial typography
 
 - Target: JRV public developer portfolio `/FengShui`; based on owner-approved production PR #158 merge `303bba94` (rollback reference).
