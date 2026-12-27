@@ -61,3 +61,16 @@ test('FengShui uses scoped light editorial system typography without external fo
   assert.match(css, /@media \(forced-colors: active\)/);
   assert.doesNotMatch(css, /@font-face|@import|url\(|@keyframes/);
 });
+
+
+test('expanded menu renders all five explanatory sections and numbered inclusions without additional actions', () => {
+  const page = read('app/FengShui/page.tsx');
+  const data = page.match(/const packages = (\[[\s\S]*?\]) as const;/);
+  assert.ok(data);
+  const offers = JSON.parse(data[1]);
+  assert.deepEqual(offers.map(offer => offer.features.length), [5, 8, 8, 8, 6]);
+  assert.ok(offers.every(offer => offer.why && offer.description));
+  for (const text of ['Why choose this?', 'Features and Benefits', "What's Included", 'Paano umorder?', 'Paalala:', 'exact time of birth', 'OTP, PIN, o password']) assert.ok(page.includes(text));
+  assert.match(page, /<ol className=\{styles\.features\}>/);
+  assert.doesNotMatch(page, /Button label|Piliin ang ₱/);
+});
