@@ -1,3 +1,10 @@
+## 27 December 2026 — FengShui premium light editorial typography
+
+- Target: JRV public developer portfolio `/FengShui`; based on owner-approved production PR #158 merge `303bba94` (rollback reference).
+- Affected: `app/FengShui/reading.module.css`, `tests/reading-menu.test.mjs`, `tests/reading-menu-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Refine the page into a clean light editorial surface with Apple/system-native fonts, responsive display headings, clear text contrast and generous spacing. Use existing cool paper/dark teal and scoped supporting colours rather than modifying the root palette. Preserve all reading content, exact link and copy control, 48px targets, masked name, code-style number/selection fallback, noindex, optional-analytics exclusion and all other portfolio routes.
+- Validate exact-head responsive typography, actual computed text contrast, full 11-digit GCash fit, mobile and desktop screenshot/layout, clipboard and single-link/single-button invariants, zero optional analytics, full CI and production. Focused local source tests passed 4/4 and browser QA script syntax passed. Initial exact-head CI passed; manual 320px screenshot review identified Chromium viewport expansion to 329px due to the long Filipino heading. Refine the heading below 361px and test document scroll and layout width against the requested viewport, not the expanded inner width. Corrected exact-head CI, screenshots, preview and live verification pending.
+
 ## 27 December 2026 — FengShui information-only page correction
 
 - Target: JRV public developer portfolio, based on released PR #157 merge `cfd4c9c`; rollback reference is that deployment.
