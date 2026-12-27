@@ -74,6 +74,44 @@ try {
       assert.ok(bounds.width >= 48 && bounds.height >= 48, '48px mobile hit target');
       assert.ok((await contact.boundingBox()).y < (await menu.boundingBox()).y, 'contact before menu');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
+      // Premium editorial layout must remain readable rather than merely
+      // shrink to fit. Inspect actual computed type, colour and number width.
+      const visual = await page.evaluate(() => {
+        const main = document.querySelector('main');
+        const title = document.querySelector('main h1');
+        const card = document.querySelector('main article');
+        const feature = card.querySelector('li');
+        const number = document.querySelector('input[aria-label="GCash number"]');
+        const numberStyle = getComputedStyle(number);
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.font = numberStyle.fontWeight + ' ' + numberStyle.fontSize + ' ' + numberStyle.fontFamily;
+        const usable = number.clientWidth - parseFloat(numberStyle.paddingLeft) - parseFloat(numberStyle.paddingRight);
+        const textWidth = ctx.measureText(number.value).width;
+        const lum = value => {
+          const rgb = value.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => v / 255);
+          return rgb.reduce((sum, v, i) => sum + (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][i], 0);
+        };
+        const contrast = (fg, bg) => {
+          const a = lum(fg), z = lum(bg);
+          return (Math.max(a, z) + .05) / (Math.min(a, z) + .05);
+        };
+        const cardStyle = getComputedStyle(card);
+        return {
+          scheme: getComputedStyle(main).colorScheme,
+          font: getComputedStyle(title).fontFamily,
+          titleSize: parseFloat(getComputedStyle(title).fontSize),
+          featureSize: parseFloat(getComputedStyle(feature).fontSize),
+          featureContrast: contrast(getComputedStyle(feature).color, cardStyle.backgroundColor),
+          introductionContrast: contrast(getComputedStyle(card.querySelector('p:nth-of-type(2)')).color, cardStyle.backgroundColor),
+          fullNumberFits: textWidth <= usable + 1,
+        };
+      });
+      assert.equal(visual.scheme, 'light');
+      assert.match(visual.font, /-apple-system/);
+      assert.ok(visual.titleSize >= 36 && visual.featureSize >= 16, 'readable responsive typography');
+      assert.ok(visual.featureContrast >= 4.5 && visual.introductionContrast >= 4.5, 'body text contrast');
+      assert.ok(visual.fullNumberFits, 'all 11 GCash digits fit without clipping');
       assert.equal(await page.locator('main article').count(), 5);
       assert.equal(await page.locator('.jrv-quick-dock').count(), 0);
       assert.ok(await contact.getByText('J***R RY V******', { exact: true }).isVisible());

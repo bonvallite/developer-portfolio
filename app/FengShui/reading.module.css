@@ -1,66 +1,260 @@
-/* Standalone owner-approved FengShui information menu. Canonical JRV
-   Obsidian, teal and Ember; provider-specific green/blue accents are confined
-   to the single WhatsApp text link and the GCash copy affordance.
-   Package cards are static information, not selectable actions. */
+/* Owner-approved /FengShui light editorial refinement. Use the existing
+   JRV light-paper family, native Apple/system typography, crisp vector
+   icons and restrained surfaces. Scoped only: root palette and the rest
+   of the portfolio are not changed. No external fonts, images or motion.
+   The single WhatsApp text link and GCash copy icon remain the only actions. */
 .page {
+  --reading-paper: #edf6f4;
+  --reading-surface: #ffffff;
+  --reading-ink: #102b35;
+  --reading-secondary: #45616a;
+  --reading-line: #c9dbd9;
+  --reading-field: #f5f9f8;
+  --reading-whatsapp: #12633b;
+  --reading-gcash: #0757a8;
+  --reading-accent: #8a4325;
   min-height: 100vh;
   overflow: visible;
-  background: var(--jrv-bg);
-  color: var(--jrv-fg);
+  color-scheme: light;
+  background: var(--reading-paper);
+  color: var(--reading-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-.shell { max-width: 900px; padding: 0 clamp(16px, 4vw, 42px) 40px; margin-inline: auto; }
-.header { display: flex; align-items: center; gap: 13px; padding: 16px 0; border-bottom: 1px solid var(--jrv-border); color: var(--jrv-muted); font-size: 13px; line-height: 1.35; }
-.wordmark { color: var(--jrv-teal); font-size: 25px; font-weight: 800; letter-spacing: -.06em; }
-.hero { padding-block: clamp(24px, 5vw, 42px) 20px; }
-.hero h1 { margin: 0; font-size: clamp(32px, 5.8vw, 46px); line-height: 1.12; letter-spacing: -.04em; font-weight: 750; }
-.lead { margin: 9px 0 0; font-size: 15px; color: var(--jrv-muted); }
-.contactGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-.contactCard { min-width: 0; padding: clamp(16px, 3vw, 22px); border: 1px solid var(--jrv-border); border-radius: 14px; background: var(--jrv-surface); display: flex; flex-direction: column; align-items: stretch; }
-.provider { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 16px; line-height: 1.3; font-weight: 750; }
-.provider svg { flex-shrink: 0; }
-.waIcon { color: #4ade80; }
-.gcashIcon { color: #57a9ff; }
-.whatsappLink { align-self: flex-start; display: inline-flex; min-height: 48px; align-items: center; color: #4ade80; text-decoration: underline; text-underline-offset: 4px; font-size: clamp(21px, 4vw, 26px); font-weight: 750; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
-.whatsappLink:hover { color: var(--jrv-fg); }
-.contactDetail { font-size: 13px; margin: 1px 0 0; color: var(--jrv-muted); }
-.account { color: var(--jrv-muted); font-size: 12px; margin: 8px 0 0; }
-.account strong { color: var(--jrv-fg); font-weight: 750; font-size: 14px; display: block; margin-top: 3px; overflow-wrap: anywhere; }
-/* Code-copy affordance: full local digits, single row, 48px icon hit
-   target without text; fallback selection remains usable at 320px. */
-.copyRow { display: grid; grid-template-columns: minmax(0,1fr) 48px; align-items: stretch; width: 100%; min-height: 48px; border: 1px solid var(--jrv-border); border-radius: 9px; background: var(--jrv-bg); }
-.copyRow input { width: 100%; min-width: 0; min-height: 48px; border: 0; border-radius: 9px 0 0 9px; padding: 9px 12px; background: transparent; color: var(--jrv-fg); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(18px, 4vw, 22px); font-weight: 700; font-variant-numeric: tabular-nums; }
-.copyRow button { display: grid; place-items: center; width: 48px; min-height: 48px; border: 0; border-left: 1px solid var(--jrv-border); border-radius: 0 8px 8px 0; background: transparent; color: #57a9ff; cursor: pointer; }
-.copyRow button:hover { background: var(--jrv-surface); }
-.copyRow button[data-copied="true"] { color: var(--jrv-teal-light); }
-.copyStatus { min-height: 18px; color: var(--jrv-teal-light); font-size: 12px; margin: 6px 0 0; }
-.pdf { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border: 1px solid var(--jrv-border); border-radius: 12px; margin: 13px 0 25px; }
-.pdf svg { flex-shrink: 0; margin-top: 2px; color: var(--jrv-teal-light); }
-.pdf p { margin: 0; font-size: 13px; color: var(--jrv-muted); }
-.pdf strong { color: var(--jrv-teal-light); }
-.menu h2, .instructions h2 { color: var(--jrv-fg); font-size: clamp(24px, 3.8vw, 30px); line-height: 1.2; letter-spacing: -.025em; margin: 0 0 8px; font-weight: 750; }
-.free { color: var(--jrv-teal-light); font-size: 14px; margin: 0 0 17px; }
-.grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0,1fr)); }
-.card { min-width: 0; display: flex; flex-direction: column; padding: clamp(17px, 3.5vw, 24px); border: 1px solid var(--jrv-border); border-radius: 14px; background: var(--jrv-surface); }
-.card:last-child { grid-column: 1 / -1; border-color: var(--jrv-ember); }
-.price { margin: 0 0 10px; color: var(--jrv-ember-light); font-size: clamp(30px, 4.8vw, 37px); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-.card h3 { margin: 0 0 9px; color: var(--jrv-fg); font-size: 19px; font-weight: 750; line-height: 1.3; letter-spacing: -.016em; }
-.introduction { color: var(--jrv-muted); font-size: 14px; margin: 0 0 13px; }
-.features { color: var(--jrv-fg); list-style: disc; margin: 0; padding: 0 0 0 19px; font-size: 14px; }
-.features li { margin: 0 0 6px; padding-left: 2px; }
-.features li::marker { color: var(--jrv-teal); }
-.instructions { padding: 29px 0 20px; }
-.steps { list-style: decimal; margin: 14px 0 0; padding-left: 25px; }
-.steps li { margin: 0 0 15px; padding-left: 4px; }
-.steps li::marker { color: var(--jrv-teal-light); font-weight: 700; }
+.page :where(h1, h2, h3) { font-family: inherit; }
+.page :where(h1, h2, h3) { text-wrap: balance; }
+.page :where(.lead, .introduction, .features li, .steps span, .pdf p, .free) { text-wrap: pretty; }
+.shell {
+  max-width: 1040px;
+  padding: 0 clamp(16px, 4.5vw, 48px) clamp(40px, 7vw, 72px);
+  margin-inline: auto;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--reading-line);
+  color: var(--reading-secondary);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.wordmark {
+  color: var(--reading-ink);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+.hero { padding-block: clamp(26px, 5.2vw, 58px) clamp(21px, 3vw, 34px); }
+.hero h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 1.9rem + 2.8vw, 4rem);
+  line-height: 1.065;
+  letter-spacing: -.045em;
+  font-weight: 750;
+  color: var(--reading-ink);
+}
+.lead {
+  max-width: 36ch;
+  margin: 12px 0 0;
+  font-size: clamp(1.0625rem, 1rem + .5vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--reading-secondary);
+}
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.contactCard {
+  min-width: 0;
+  padding: clamp(18px, 3.2vw, 28px);
+  border: 1px solid var(--reading-line);
+  border-radius: 22px;
+  background: var(--reading-surface);
+  box-shadow: 0 5px 22px rgba(16, 43, 53, .055);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: var(--reading-ink);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.provider svg { flex-shrink: 0; stroke-width: 1.9; }
+.waIcon { color: var(--reading-whatsapp); }
+.gcashIcon { color: var(--reading-gcash); }
+.whatsappLink {
+  align-self: flex-start;
+  display: inline-flex;
+  min-height: 48px;
+  max-width: 100%;
+  align-items: center;
+  color: var(--reading-whatsapp);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  font-size: clamp(1.3125rem, 1.15rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.whatsappLink:hover { color: var(--reading-ink); }
+.contactDetail { font-size: .9375rem; margin: 3px 0 0; color: var(--reading-secondary); }
+.account { color: var(--reading-secondary); font-size: .8125rem; margin: 10px 0 0; }
+.account strong {
+  color: var(--reading-ink);
+  font-weight: 650;
+  font-size: 1rem;
+  letter-spacing: .015em;
+  display: block;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+/* Code-copy affordance: complete local digits, selectable fallback, 48px
+   target at 320px. The field is not a payment form or a second button. */
+.copyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: stretch;
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--reading-line);
+  border-radius: 12px;
+  background: var(--reading-field);
+}
+.copyRow input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--reading-ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: clamp(1.125rem, 1.02rem + .55vw, 1.4375rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.copyRow button {
+  display: grid;
+  place-items: center;
+  width: 48px; min-height: 48px;
+  border: 0;
+  border-left: 1px solid var(--reading-line);
+  border-radius: 0 11px 11px 0;
+  background: transparent;
+  color: var(--reading-gcash);
+  cursor: pointer;
+}
+.copyRow button:hover { background: var(--reading-paper); }
+.copyRow button[data-copied="true"] { color: var(--reading-whatsapp); }
+.copyStatus { min-height: 1.25rem; color: var(--reading-secondary); font-size: .8125rem; margin: 6px 0 0; }
+.copy:has(button[data-copied="true"]) .copyStatus { color: var(--reading-whatsapp); }
+/* A compact note with no clickable affordance or badge. */
+.pdf {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 17px 18px;
+  background: var(--reading-field);
+  border: 1px solid var(--reading-line);
+  border-radius: 16px;
+  margin: 14px 0 clamp(32px, 5vw, 58px);
+}
+.pdf svg { flex-shrink: 0; margin-top: 2px; color: var(--reading-gcash); stroke-width: 1.8; }
+.pdf p { margin: 0; font-size: .9375rem; color: var(--reading-secondary); line-height: 1.6; }
+.pdf strong { color: var(--reading-ink); font-weight: 700; }
+.menu h2, .instructions h2 {
+  color: var(--reading-ink);
+  font-size: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  margin: 0 0 12px;
+  font-weight: 750;
+}
+.free {
+  max-width: 66ch;
+  color: var(--reading-secondary);
+  font-size: 1rem;
+  margin: 0 0 22px;
+}
+.free strong { color: var(--reading-whatsapp); font-weight: 700; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(21px, 3.5vw, 32px);
+  border: 1px solid var(--reading-line);
+  border-radius: 22px;
+  background: var(--reading-surface);
+  box-shadow: 0 5px 22px rgba(16, 43, 53, .045);
+}
+.card:last-child { grid-column: 1 / -1; border-color: var(--reading-accent); }
+.price {
+  margin: 0 0 10px;
+  color: var(--reading-ink);
+  font-size: clamp(2rem, 1.72rem + 1.35vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.card:last-child .price { color: var(--reading-accent); }
+.card h3 {
+  margin: 0 0 10px;
+  color: var(--reading-ink);
+  font-size: clamp(1.25rem, 1.17rem + .42vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.introduction { color: var(--reading-secondary); font-size: 1rem; line-height: 1.6; margin: 0 0 15px; }
+.features { color: var(--reading-ink); list-style: disc; margin: 0; padding: 0 0 0 20px; font-size: 1rem; line-height: 1.58; }
+.features li { margin: 0 0 8px; padding-left: 3px; }
+.features li:last-child { margin-bottom: 0; }
+.features li::marker { color: var(--reading-whatsapp); }
+.instructions { padding: clamp(36px, 5vw, 60px) 0 28px; }
+.steps { list-style: decimal; margin: 18px 0 0; padding-left: 26px; }
+.steps li { margin: 0 0 18px; padding-left: 5px; }
+.steps li::marker { color: var(--reading-ink); font-weight: 700; }
 .steps strong, .steps span { display: block; }
-.steps span { color: var(--jrv-muted); font-size: 14px; margin-top: 2px; }
-.notice { padding: 14px; border: 1px solid var(--jrv-ember); color: var(--jrv-ember-light); border-radius: 9px; }
-.page :where(a,button,input):focus-visible { outline: 3px solid var(--jrv-focus); outline-offset: 3px; }
-.footer { border-top: 1px solid var(--jrv-border); color: var(--jrv-muted); font-size: 12px; padding-top: 19px; }
-.footer p { margin: 0 0 12px; max-width: 680px; }
-.footer p:last-child { font-weight: 650; color: var(--jrv-fg); }
-@media (max-width: 580px) {
-  .contactGrid, .grid { grid-template-columns: minmax(0,1fr); }
+.steps strong { font-weight: 650; }
+.steps span { color: var(--reading-secondary); font-size: 1rem; margin-top: 3px; max-width: 64ch; }
+.notice { padding: 17px; border: 1px solid var(--reading-accent); color: var(--reading-accent); border-radius: 14px; }
+/* A dark-teal focus outline has strong contrast on the white/paper
+   surfaces. Never hide native focus or rely on shadows alone. */
+.page :where(a, button, input):focus-visible { outline: 3px solid var(--reading-gcash); outline-offset: 3px; }
+.footer { border-top: 1px solid var(--reading-line); color: var(--reading-secondary); font-size: .875rem; padding-top: 23px; line-height: 1.6; }
+.footer p { margin: 0 0 12px; max-width: 66ch; }
+.footer p:last-child { font-weight: 700; color: var(--reading-ink); }
+@media (max-width: 640px) {
+  .contactGrid, .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .card:last-child { grid-column: auto; }
+  .header { padding-block: 15px; }
+  .contactCard, .card { border-radius: 19px; }
+  .hero h1 { max-width: 16ch; }
+}
+@media (forced-colors: active) {
+  .page :where(a, button, input):focus-visible { outline-color: Highlight; }
+  .contactCard, .card, .copyRow { border-color: CanvasText; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page a { transition: none; }
 }

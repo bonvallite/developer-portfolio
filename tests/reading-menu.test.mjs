@@ -47,3 +47,15 @@ test('FengShui exposes one WhatsApp text link and no package actions or optional
   assert.match(consent, /return informationOnly \? null : <PortfolioConsentManager \/>/);
   assert.match(consent, /choice === 'accepted' && <Analytics \/>/);
 });
+
+test('FengShui uses scoped light editorial system typography without external font or motion assets', () => {
+  const css = read('app/FengShui/reading.module.css');
+  assert.match(css, /font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif/);
+  assert.match(css, /--reading-paper: #edf6f4/);
+  assert.match(css, /--reading-ink: #102b35/);
+  assert.match(css, /color-scheme: light/);
+  assert.match(css, /text-wrap: balance/);
+  assert.match(css, /text-wrap: pretty/);
+  assert.match(css, /@media \(forced-colors: active\)/);
+  assert.doesNotMatch(css, /@font-face|@import|url\(|@keyframes/);
+});
