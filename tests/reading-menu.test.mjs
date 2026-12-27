@@ -33,3 +33,17 @@ test('configuration-backed contact and accessible icon-only copy', () => {
   assert.doesNotMatch(copy, /\{status === 'copied' \? 'Copied' : 'Copy'\}/);
   assert.match(read('app/FengShui/reading.module.css'), /width: 48px; min-height: 48px/);
 });
+
+test('FengShui exposes one WhatsApp text link and no package actions or optional analytics UI', () => {
+  const page = read('app/FengShui/page.tsx');
+  assert.equal((page.match(/<a\s/g) ?? []).length, 1);
+  assert.match(page, /className=\{styles\.whatsappLink\}/);
+  assert.match(page, /\{contact\.whatsappDisplay\}/);
+  assert.doesNotMatch(page, /packageAction|Piliin ito|<button\b/);
+  const css = read('app/FengShui/reading.module.css');
+  assert.doesNotMatch(css, /\.packageAction|\.whatsappAction/);
+  const consent = read('app/components/ConsentManager.tsx');
+  assert.match(consent, /pathname === '\/FengShui'/);
+  assert.match(consent, /return informationOnly \? null : <PortfolioConsentManager \/>/);
+  assert.match(consent, /choice === 'accepted' && <Analytics \/>/);
+});

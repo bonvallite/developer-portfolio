@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, FileText, MessageCircle, Wallet } from 'lucide-react';
+import { FileText, MessageCircle, Wallet } from 'lucide-react';
 import CopyNumber from './CopyNumber';
 import styles from './reading.module.css';
 
-// Owner-approved /FengShui link-only page. Unlisted does not mean private:
-// anyone with the URL can view it.
+// Owner-approved /FengShui information-only menu. Unlisted does not mean private:
+// anyone with the URL can view it. The phone link and copy icon are the only actions.
 // Keep the contact number in deployment configuration, never public Git history.
 export const dynamic = 'force-dynamic';
 
@@ -112,13 +112,12 @@ export default function FengShuiPage() {
             <div className={styles.contactGrid}>
               <div className={styles.contactCard}>
                 <h2 className={styles.provider}><MessageCircle size={22} aria-hidden="true" className={styles.waIcon} /> WhatsApp</h2>
-                <p className={styles.contactNumber}>{contact.whatsappDisplay}</p>
-                <p className={styles.contactDetail}>Private reading at PDF delivery</p>
-                <a className={styles.whatsappAction}
+                <a className={styles.whatsappLink}
                   href={contact.whatsappUrl('Hi JR! Gusto ko sanang mag-inquire tungkol sa private reading.')}
                   target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
-                  Message me <ArrowUpRight aria-hidden="true" size={18} />
+                  {contact.whatsappDisplay}
                 </a>
+                <p className={styles.contactDetail}>I-tap ang number para mag-message. Private reading at PDF delivery.</p>
               </div>
               <div className={styles.contactCard}>
                 <h2 className={styles.provider}><Wallet size={22} aria-hidden="true" className={styles.gcashIcon} /> GCash</h2>
@@ -147,13 +146,7 @@ export default function FengShuiPage() {
                 <ul className={styles.features}>
                   {item.features.map(feature => <li key={feature}>{feature}</li>)}
                 </ul>
-                {contact && (
-                  <a className={styles.packageAction}
-                    href={contact.whatsappUrl('Hi JR! Gusto ko sanang mag-inquire tungkol sa ' + item.price + ' ' + item.name + '.')}
-                    target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
-                    Piliin ito <ArrowUpRight aria-hidden="true" size={18} />
-                  </a>
-                )}
+                {/* Informational package only; visitors use the single WhatsApp number above. */}
               </article>
             ))}
           </div>

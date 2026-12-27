@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/next';
 import './consent-manager.css';
 import { reportPortfolioClick } from './portfolio-intent-events';
@@ -61,7 +62,22 @@ function enableExternalAnalytics() {
   }
 }
 
+// The unlisted reading page has no optional analytics or consent controls.
+// Do not mount the tracker or read/write a stored choice there, even when
+// a visitor opted in elsewhere. A fresh document is required if a client
+// transition enters this route with vendor scripts already loaded.
 export default function ConsentManager() {
+  const pathname = usePathname();
+  const informationOnly = pathname === '/FengShui';
+  useEffect(() => {
+    if (informationOnly && document.querySelector('script[data-jrv-analytics], script[src*="/_vercel/insights/script"]')) {
+      window.location.reload();
+    }
+  }, [informationOnly]);
+  return informationOnly ? null : <PortfolioConsentManager />;
+}
+
+function PortfolioConsentManager() {
   const [choice, setChoice] = useState<Choice>('loading');
   const [open, setOpen] = useState(true);
   const [manual, setManual] = useState(false);

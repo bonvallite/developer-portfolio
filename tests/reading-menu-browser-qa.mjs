@@ -45,7 +45,16 @@ try {
       outbound.push(route.request().url());
       return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Intercepted click-to-chat test</p>' });
     });
-    await context.route(/googletagmanager\.com|clarity\.ms|vercel-insights\.com|\/_vercel\/insights/, route => route.abort());
+    const analytics = [];
+    await context.route(/googletagmanager\.com|clarity\.ms|vercel-insights\.com|\/_vercel\/insights/, route => {
+      analytics.push(route.request().url());
+      return route.abort();
+    });
+    // At one mobile viewport and desktop, simulate an opt-in made on the
+    // portfolio previously; it must not enable tracking on this page.
+    if (width !== 320) await context.addInitScript(() => {
+      localStorage.setItem('jrv-optional-analytics-consent-v1', 'accepted');
+    });
     try {
       const page = await context.newPage();
       const errors = [];
@@ -53,7 +62,7 @@ try {
       const response = await page.goto(origin + '/FengShui', { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200);
       assert.match(response.headers()['x-robots-tag'], /noindex/i);
-      await page.getByRole('button', { name: 'Reject optional' }).click();
+      assert.equal(await page.locator('#jrv-consent-panel, .jrv-consent-settings, .jrv-consent-bootstrap').count(), 0);
       const contact = page.getByRole('region', { name: 'Contact at payment' });
       const menu = page.getByRole('region', { name: 'Piliin ang reading mo' });
       const input = contact.getByRole('textbox', { name: 'GCash number' });
@@ -72,8 +81,12 @@ try {
       if (mobile) await copy.tap(); else await copy.click();
       await page.getByRole('status').filter({ hasText: 'Nakopya na ang GCash number.' }).waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), fixture, 'copied exact local digits');
+      // Count document-wide actions, including any unexpected shared chrome.
+      assert.equal(await page.locator('a[href], [role="link"]').count(), 1);
+      assert.equal(await page.locator('button, [role="button"]').count(), 1);
+      assert.equal(await menu.locator('a, button, [role="link"], [role="button"]').count(), 0);
       const links = page.locator('main a[href^="https://api.whatsapp.com/send"]');
-      assert.equal(await links.count(), 6);
+      assert.equal(await links.count(), 1);
       for (const link of await links.all()) {
         const url = new URL(await link.getAttribute('href'));
         assert.equal(url.protocol, 'https:');
@@ -84,7 +97,8 @@ try {
         assert.equal(await link.getAttribute('target'), '_blank');
         assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
       }
-      const topLink = contact.getByRole('link', { name: 'Message me' });
+      const topLink = contact.getByRole('link', { name: '+63 ' + fixture.slice(1, 4) + ' ' + fixture.slice(4, 7) + ' ' + fixture.slice(7), exact: true });
+      assert.ok((await topLink.boundingBox()).height >= 48, '48px WhatsApp text-link target');
       // Popup opens the official click-to-chat destination, intercepted by
       // context routing before it can transmit externally.
       const [popup] = await Promise.all([
@@ -97,7 +111,10 @@ try {
       await popup.close();
       await page.screenshot({ path: output + '/' + width + '-full.png', fullPage: true, animations: 'disabled' });
       assert.deepEqual(errors, [], width + ': no page errors');
-      console.log('FengShui ' + width + 'px: contact-first layout, code-copy exact digits, WhatsApp URL/activation, no overflow passed.');
+      assert.deepEqual(analytics, [], width + ': no optional analytics requests');
+      assert.equal(await page.locator('script[data-jrv-analytics], script[src*="/_vercel/insights/script"]').count(), 0);
+      assert.equal(await page.evaluate(() => localStorage.getItem('jrv-optional-analytics-consent-v1')), width === 320 ? null : 'accepted', 'existing preference is not changed');
+      console.log('FengShui ' + width + 'px: exactly one WhatsApp link and one copy icon, exact clipboard digits, no optional analytics, no overflow passed.');
     } finally { await context.close(); }
   }
 
@@ -111,7 +128,7 @@ try {
     });
     const page = await fallback.newPage();
     await page.goto(origin + '/FengShui');
-    await page.getByRole('button', { name: 'Reject optional' }).click();
+    assert.equal(await page.locator('#jrv-consent-panel, .jrv-consent-settings').count(), 0);
     await page.getByRole('button', { name: 'Copy GCash number' }).tap();
     await page.getByRole('status').filter({ hasText: 'Pindutin nang matagal ang number at piliin ang Copy.' }).waitFor();
     assert.equal(await page.getByRole('textbox', { name: 'GCash number' }).evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd)), fixture);
