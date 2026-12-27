@@ -112,3 +112,7 @@ try {
 } finally {
   await browser.close();
 }
+
+// Run the owner-approved contact-first menu verification in the same browser
+// CI job, with a separate synthetic-number server and no provider traffic.
+await import('./reading-menu-browser-qa.mjs');

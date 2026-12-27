@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
         source: '/resume/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
+      // Unlisted personal reading menu is deliberately not a portfolio search
+      // landing page. This directive cannot prevent access or sharing.
+      {
+        source: '/FengShui/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
       // Legacy URL remains discouraged from indexing during the redirect;
       // the original static PDF is no longer part of this release candidate.
       {

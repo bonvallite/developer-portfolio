@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 
 // Only long case studies need a secondary floating enquiry prompt. The homepage,
-// four service pages, privacy and résumé routes already have purpose-built CTAs.
+// four service pages, privacy, résumé and unlisted reading routes already have purpose-built CTAs.
 // The dock stays hidden until the visitor scrolls beyond the first screen so it
 // never obscures hero copy or primary actions, especially on small devices.
 // Hide it while the in-flow privacy footer is in view so preferences remain
@@ -15,7 +15,7 @@ import { ArrowUpRight } from 'lucide-react';
 // declares only fixed, consent-gated click-intent metadata (not a sent lead).
 const handledRoutes = new Set([
   '/', '/shopify-developer', '/ecommerce-management', '/shopify-cro',
-  '/shopify-app-development', '/privacy',
+  '/shopify-app-development', '/privacy', '/FengShui',
 ]);
 
 export default function QuickContactDock() {
