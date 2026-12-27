@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import { FileText, MessageCircle, Wallet } from 'lucide-react';
 import CopyNumber from './CopyNumber';
 import styles from './reading.module.css';
+
+// First-party, OFL-licensed Latin WOFF2 subsets are colocated with this route.
+// The font variables attach to main only; no runtime Google request or root
+// font change. The display subset contains the actual Philippine peso glyph.
+const displayFont = localFont({ src: './fonts/CormorantGaramond.woff2', weight: '300 700', style: 'normal', display: 'swap', variable: '--font-display', adjustFontFallback: 'Times New Roman', fallback: ['Georgia', 'serif'] });
+const bodyFont = localFont({ src: './fonts/DMSans.woff2', weight: '100 1000', style: 'normal', display: 'swap', variable: '--font-body', adjustFontFallback: 'Arial', fallback: ['system-ui', 'sans-serif'] });
 
 // Owner-approved /FengShui information-only menu. Unlisted does not mean private:
 // anyone with the URL can view it. The phone link and copy icon are the only actions.
@@ -123,7 +130,7 @@ export default function FengShuiPage() {
   const contact = getContact();
 
   return (
-    <main className={styles.page} lang="fil">
+    <main className={`${styles.page} ${displayFont.variable} ${bodyFont.variable}`} lang="fil">
       <div className={styles.shell}>
         <header className={styles.header}>
           <span className={styles.wordmark}>JRV</span>
