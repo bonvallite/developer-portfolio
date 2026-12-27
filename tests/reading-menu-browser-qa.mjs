@@ -1,0 +1,123 @@
+// Test the exact owner-approved route in real Chromium at mobile/desktop
+// sizes; synthetic digits only, external WhatsApp requests intercepted.
+// Clipboard is read back, not inferred from the success state.
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+
+const fixture = '09' + '0'.repeat(9);
+const origin = 'http://127.0.0.1:3102';
+const output = 'artifacts/case-study-browser-qa/fengshui';
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '3102'], {
+  env: { ...process.env, READING_CONTACT_NUMBER: fixture },
+  stdio: ['ignore', 'pipe', 'pipe'],
+});
+let log = '';
+server.stdout.on('data', chunk => { log += chunk; });
+server.stderr.on('data', chunk => { log += chunk; });
+let browser;
+try {
+  await mkdir(output, { recursive: true });
+  let ready = false;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    try {
+      if ((await fetch(origin + '/FengShui')).ok) { ready = true; break; }
+    } catch {}
+    if (server.exitCode !== null) break;
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  assert.ok(ready, 'FengShui QA server ready: ' + log);
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  for (const width of [320, 390, 1366]) {
+    const mobile = width < 600;
+    const context = await browser.newContext({
+      viewport: { width, height: mobile ? 844 : 900 },
+      isMobile: mobile,
+      hasTouch: mobile,
+      permissions: ['clipboard-read', 'clipboard-write'],
+      reducedMotion: 'reduce',
+    });
+    // Do not send messages, visit analytics vendors, or transmit any number
+    // to WhatsApp. Intercept the click-to-chat navigation locally.
+    const outbound = [];
+    await context.route('https://api.whatsapp.com/**', route => {
+      outbound.push(route.request().url());
+      return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Intercepted click-to-chat test</p>' });
+    });
+    await context.route(/googletagmanager\.com|clarity\.ms|vercel-insights\.com|\/_vercel\/insights/, route => route.abort());
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', err => errors.push(err.message));
+      const response = await page.goto(origin + '/FengShui', { waitUntil: 'domcontentloaded' });
+      assert.equal(response.status(), 200);
+      assert.match(response.headers()['x-robots-tag'], /noindex/i);
+      await page.getByRole('button', { name: 'Reject optional' }).click();
+      const contact = page.getByRole('region', { name: 'Contact at payment' });
+      const menu = page.getByRole('region', { name: 'Piliin ang reading mo' });
+      const input = contact.getByRole('textbox', { name: 'GCash number' });
+      const copy = contact.getByRole('button', { name: 'Copy GCash number' });
+      assert.equal(await input.inputValue(), fixture);
+      assert.equal(await input.getAttribute('readonly'), '');
+      assert.equal(await copy.innerText(), '', 'icon only, no text');
+      const bounds = await copy.boundingBox();
+      assert.ok(bounds.width >= 48 && bounds.height >= 48, '48px mobile hit target');
+      assert.ok((await contact.boundingBox()).y < (await menu.boundingBox()).y, 'contact before menu');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
+      assert.equal(await page.locator('main article').count(), 5);
+      assert.equal(await page.locator('.jrv-quick-dock').count(), 0);
+      assert.ok(await contact.getByText('J***R RY V******', { exact: true }).isVisible());
+      // Test real clipboard after a trusted touch/click at each viewport.
+      if (mobile) await copy.tap(); else await copy.click();
+      await page.getByRole('status').filter({ hasText: 'Nakopya na ang GCash number.' }).waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), fixture, 'copied exact local digits');
+      const links = page.locator('main a[href^="https://api.whatsapp.com/send"]');
+      assert.equal(await links.count(), 6);
+      for (const link of await links.all()) {
+        const url = new URL(await link.getAttribute('href'));
+        assert.equal(url.protocol, 'https:');
+        assert.equal(url.hostname, 'api.whatsapp.com');
+        assert.equal(url.pathname, '/send');
+        assert.equal(url.searchParams.get('phone'), '63' + fixture.slice(1));
+        assert.ok(url.searchParams.get('text').includes('Hi JR!'));
+        assert.equal(await link.getAttribute('target'), '_blank');
+        assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
+      }
+      const topLink = contact.getByRole('link', { name: 'Message me' });
+      // Popup opens the official click-to-chat destination, intercepted by
+      // context routing before it can transmit externally.
+      const [popup] = await Promise.all([
+        context.waitForEvent('page'),
+        mobile ? topLink.tap() : topLink.click(),
+      ]);
+      await popup.waitForLoadState('domcontentloaded');
+      assert.equal(outbound.length, 1);
+      assert.equal(new URL(outbound[0]).searchParams.get('phone'), '63' + fixture.slice(1));
+      await popup.close();
+      await page.screenshot({ path: output + '/' + width + '-full.png', fullPage: true, animations: 'disabled' });
+      assert.deepEqual(errors, [], width + ': no page errors');
+      console.log('FengShui ' + width + 'px: contact-first layout, code-copy exact digits, WhatsApp URL/activation, no overflow passed.');
+    } finally { await context.close(); }
+  }
+
+  // A constrained in-app browser may not expose the modern clipboard API
+  // and may also reject the legacy copy command. Prove manual selection.
+  const fallback = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    await fallback.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+      Object.defineProperty(document, 'execCommand', { value: () => false, configurable: true });
+    });
+    const page = await fallback.newPage();
+    await page.goto(origin + '/FengShui');
+    await page.getByRole('button', { name: 'Reject optional' }).click();
+    await page.getByRole('button', { name: 'Copy GCash number' }).tap();
+    await page.getByRole('status').filter({ hasText: 'Pindutin nang matagal ang number at piliin ang Copy.' }).waitFor();
+    assert.equal(await page.getByRole('textbox', { name: 'GCash number' }).evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd)), fixture);
+    console.log('FengShui mobile blocked-clipboard manual selection passed.');
+  } finally { await fallback.close(); }
+} finally {
+  await browser?.close();
+  server.kill();
+}

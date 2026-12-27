@@ -6,7 +6,7 @@ import type { MetadataRoute } from 'next';
 // Service routes, the analytics engineering case study, and the privacy notice
 // declare self-referencing canonicals. Keep flagship client-only lab routes in
 // sync with the adjacent server layouts that own their route metadata.
-// Resume pages and the unlisted personal reading menu deliberately remain noindex and absent from this sitemap.
+// Resume pages and the unlisted /FengShui personal reading menu deliberately remain noindex and absent from this sitemap.
 // 22 Nov 2026: Stage the new engineering case study for future production
 // indexing only. Vercel preview builds exclude it, matching the route's
 // preview-specific noindex metadata. Existing carrier system stays published.

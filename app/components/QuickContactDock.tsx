@@ -15,7 +15,7 @@ import { ArrowUpRight } from 'lucide-react';
 // declares only fixed, consent-gated click-intent metadata (not a sent lead).
 const handledRoutes = new Set([
   '/', '/shopify-developer', '/ecommerce-management', '/shopify-cro',
-  '/shopify-app-development', '/privacy', '/reading',
+  '/shopify-app-development', '/privacy', '/FengShui',
 ]);
 
 export default function QuickContactDock() {

@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
       // Unlisted personal reading menu is deliberately not a portfolio search
       // landing page. This directive cannot prevent access or sharing.
       {
-        source: '/reading/:path*',
+        source: '/FengShui/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
       // Legacy URL remains discouraged from indexing during the redirect;

@@ -1,3 +1,10 @@
+## 27 December 2026 — Approved /FengShui contact-first design and copy icon
+
+- Target: JRV public developer portfolio PR #157, owner-approved revised design and production release after successful validation; prior main recovery `8c4ae93`.
+- Affected: move `app/reading/{page.tsx,CopyNumber.tsx,reading.module.css}` to `app/FengShui/`; `app/components/QuickContactDock.tsx`, `app/sitemap.ts`, `next.config.ts`, `.env.example`, `tests/reading-menu.test.mjs`, `tests/reading-menu-browser-qa.mjs`, `tests/case-study-browser-qa.mjs`, `docs/JRV_DESIGN_SYSTEM.md`, this changelog.
+- Follow the approved mock-up: compact heading, WhatsApp and GCash cards first, masked recipient name, PDF explanation, choices and free live-reading reminder. Replace the copy-text button with a 48px icon-only code-copy affordance; copy exact 11 local digits, report real success, and select the number on clipboard failure. Use scoped provider colours and preserve root tokens, noindex, no nav/sitemap link, consent and no unrelated dock. Keep the real number in server-only deployment configuration.
+- Validation: prior candidate passed full validate job, preview returned HTTP 200 and desktop reading layout was reviewed, but old clipboard readback and mobile layout were not verified. New targeted source tests passed 2/2 locally and both browser QA scripts passed Node syntax checks. Candidate adds a real Chromium test at 320, 390 and 1366px, actual clipboard readback, intercepted WhatsApp activation (no external message), manual-copy fallback, noindex, geometry and screenshot evidence. Exact-head CI and preview must pass before merge; verify production route and configured destination after deploy. No real payment or message sent.
+
 ## 27 December 2026 — Unlisted personal reading menu candidate
 
 - Target: JRV public developer portfolio, feature candidate based on main `8c4ae93`; production unchanged until separate release approval.

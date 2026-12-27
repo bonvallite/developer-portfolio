@@ -1,29 +1,35 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('reading menu is unlisted and contains all five prices', () => {
-  const page = read('app/reading/page.tsx');
+test('FengShui is unlisted, contact-first and contains all five prices', () => {
+  const page = read('app/FengShui/page.tsx');
   for (const price of ['₱300', '₱500', '₱1,000', '₱1,500', '₱2,000']) assert.ok(page.includes(price));
   assert.match(page, /index: false, follow: false/);
-  assert.match(read('next.config.ts'), /source: '\/reading\/:path\*'/);
-  assert.doesNotMatch(read('app/sitemap.ts'), /['"]\/reading['"]/);
-  assert.match(read('app/components/QuickContactDock.tsx'), /'\/reading'/);
+  assert.match(read('next.config.ts'), /source: '\/FengShui\/:path\*'/);
+  assert.doesNotMatch(read('app/sitemap.ts'), /['"]\/FengShui['"]/);
+  assert.match(read('app/components/QuickContactDock.tsx'), /'\/FengShui'/);
+  assert.ok(!existsSync(new URL('../app/reading/page.tsx', import.meta.url)), 'superseded preview route removed');
+  assert.ok(page.indexOf('aria-label="Contact at payment"') < page.indexOf('aria-labelledby="packages-title"'));
+  assert.match(page, /J\*{3}R RY V\*{6}/);
 });
 
-test('contact is configuration-backed and safe to copy or open', () => {
-  const page = read('app/reading/page.tsx');
+test('configuration-backed contact and accessible icon-only copy', () => {
+  const page = read('app/FengShui/page.tsx');
   assert.match(page, /process\.env\.READING_CONTACT_NUMBER/);
   assert.doesNotMatch(page, /\b09\d{9}\b/);
   assert.match(page, /https:\/\/api\.whatsapp\.com\/send/);
   assert.match(page, /rel="noopener noreferrer"/);
   assert.match(page, /referrerPolicy="no-referrer"/);
   assert.match(page, /if \(!\/\^09/);
-  const copy = read('app/reading/CopyNumber.tsx');
+  const copy = read('app/FengShui/CopyNumber.tsx');
   assert.match(copy, /navigator\.clipboard\.writeText\(number\)/);
-  assert.match(copy, /readOnly/);
-  assert.match(copy, /current\?\.select\(\)/);
+  assert.match(copy, /document\.execCommand\('copy'\)/);
+  assert.match(copy, /readOnly value=\{number\}/);
+  assert.match(copy, /aria-label="Copy GCash number"/);
+  assert.match(copy, /field\.select\(\)/);
   assert.match(copy, /role="status"/);
-  assert.match(read('app/reading/reading.module.css'), /min-height: 48px/);
+  assert.doesNotMatch(copy, /\{status === 'copied' \? 'Copied' : 'Copy'\}/);
+  assert.match(read('app/FengShui/reading.module.css'), /width: 48px; min-height: 48px/);
 });
