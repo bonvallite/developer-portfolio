@@ -73,7 +73,10 @@ try {
       const bounds = await copy.boundingBox();
       assert.ok(bounds.width >= 48 && bounds.height >= 48, '48px mobile hit target');
       assert.ok((await contact.boundingBox()).y < (await menu.boundingBox()).y, 'contact before menu');
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
+      // Compare the layout to the requested viewport, not innerWidth alone:
+      // mobile Chromium can silently expand innerWidth for overflowing text.
+      const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, inner: innerWidth }));
+      assert.ok(dimensions.scroll <= width + 1 && dimensions.inner <= width + 1, `${width}px: no viewport expansion or horizontal overflow: ${JSON.stringify(dimensions)}`);
       // Premium editorial layout must remain readable rather than merely
       // shrink to fit. Inspect actual computed type, colour and number width.
       const visual = await page.evaluate(() => {
@@ -109,7 +112,7 @@ try {
       });
       assert.equal(visual.scheme, 'light');
       assert.match(visual.font, /-apple-system/);
-      assert.ok(visual.titleSize >= 36 && visual.featureSize >= 16, 'readable responsive typography');
+      assert.ok(visual.titleSize >= (width <= 360 ? 32 : 36) && visual.featureSize >= 16, 'readable responsive typography');
       assert.ok(visual.featureContrast >= 4.5 && visual.introductionContrast >= 4.5, 'body text contrast');
       assert.ok(visual.fullNumberFits, 'all 11 GCash digits fit without clipping');
       assert.equal(await page.locator('main article').count(), 5);

@@ -51,7 +51,8 @@
 .hero { padding-block: clamp(26px, 5.2vw, 58px) clamp(21px, 3vw, 34px); }
 .hero h1 {
   margin: 0;
-  max-width: 16ch;
+  max-width: min(16ch, 100%);
+  overflow-wrap: anywhere;
   font-size: clamp(2.25rem, 1.9rem + 2.8vw, 4rem);
   line-height: 1.065;
   letter-spacing: -.045em;
@@ -249,7 +250,11 @@
   .card:last-child { grid-column: auto; }
   .header { padding-block: 15px; }
   .contactCard, .card { border-radius: 19px; }
-  .hero h1 { max-width: 16ch; }
+}
+/* Preserve the long Filipino heading within a 320px phone viewport.
+   Keep normal display typography at larger sizes and wrap safely at zoom. */
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2rem; }
 }
 @media (forced-colors: active) {
   .page :where(a, button, input):focus-visible { outline-color: Highlight; }

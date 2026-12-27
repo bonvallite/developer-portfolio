@@ -56,6 +56,8 @@ test('FengShui uses scoped light editorial system typography without external fo
   assert.match(css, /color-scheme: light/);
   assert.match(css, /text-wrap: balance/);
   assert.match(css, /text-wrap: pretty/);
+  assert.match(css, /@media \(max-width: 360px\)\s*{\s*\.hero h1 { font-size: 2rem; }/);
+  assert.match(css, /max-width: min\(16ch, 100%\)/);
   assert.match(css, /@media \(forced-colors: active\)/);
   assert.doesNotMatch(css, /@font-face|@import|url\(|@keyframes/);
 });
