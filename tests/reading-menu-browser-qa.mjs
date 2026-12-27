@@ -94,6 +94,8 @@ try {
         const sample = document.createElement('span');
         Object.assign(sample.style, {
           position: 'absolute', visibility: 'hidden', whiteSpace: 'pre',
+          display: 'inline-block', width: 'max-content', maxWidth: 'none',
+          margin: '0', padding: '0', border: '0',
           fontFamily: numberStyle.fontFamily, fontSize: numberStyle.fontSize,
           fontWeight: numberStyle.fontWeight, fontVariantNumeric: numberStyle.fontVariantNumeric,
           fontOpticalSizing: numberStyle.fontOpticalSizing, letterSpacing: numberStyle.letterSpacing,
@@ -140,6 +142,8 @@ try {
           featureContrast: contrast(getComputedStyle(feature).color, cardStyle.backgroundColor),
           introductionContrast: contrast(getComputedStyle(card.querySelector('p[class*="introduction"]')).color, cardStyle.backgroundColor),
           fullNumberFits: textWidth <= usable + 1,
+          numberTextWidth: textWidth,
+          numberUsableWidth: usable,
           packageColumns: getComputedStyle(card.querySelector('[class*="packageBody"]')).gridTemplateColumns.split(' ').length,
         };
       });
@@ -154,7 +158,7 @@ try {
       assert.ok(fontRequests.length >= 2 && fontRequests.every(url => new URL(url).origin === origin && /\.woff2(?:\?|$)/.test(url)), 'only first-party WOFF2 font requests');
       assert.ok(visual.titleSize >= (width <= 360 ? 36 : 42) && visual.featureSize >= 16, 'readable responsive typography');
       assert.ok(visual.featureContrast >= 4.5 && visual.introductionContrast >= 4.5, 'body text contrast');
-      assert.ok(visual.fullNumberFits, `all 11 GCash digits fit without clipping at ${width}px`);
+      assert.ok(visual.fullNumberFits, `all 11 GCash digits fit without clipping at ${width}px (text ${visual.numberTextWidth}px, usable ${visual.numberUsableWidth}px)`);
       assert.equal(await page.locator('main article').count(), 5);
       assert.equal(visual.packageColumns, width >= 840 ? 2 : 1, 'long package layout reflows');
       const cards = await page.locator('main article').all();

@@ -71,6 +71,7 @@ test('FengShui uses the approved warm editorial palette and route-local licensed
   assert.match(css, /text-wrap: balance/);
   assert.match(css, /text-wrap: pretty/);
   assert.match(css, /@media \(max-width: 360px\)\s*{\s*\.hero h1 { font-size: 2\.25rem; }/);
+  assert.match(css, /\.copyRow button { width: 48px; min-height: 52px; }/);
   assert.match(css, /max-width: min\(17ch, 100%\)/);
   assert.match(css, /list-style: decimal/);
   assert.match(css, /@media \(forced-colors: active\)/);
