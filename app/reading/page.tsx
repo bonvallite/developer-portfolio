@@ -8,16 +8,16 @@ import styles from './reading.module.css';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Private Reading | JR Vallite' },
+  title: { absolute: 'Private Reading | JRV' },
   description: 'Piliin ang personal reading na angkop sa iyo. Optional lang ang private reading.',
   keywords: [],
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
   openGraph: {
-    title: 'Private Reading | JR Vallite',
+    title: 'Private Reading | JRV',
     description: 'Piliin ang personal reading na angkop sa iyo.',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Private Reading | JR Vallite', description: 'Piliin ang personal reading na angkop sa iyo.' },
+  twitter: { card: 'summary', title: 'Private Reading | JRV', description: 'Piliin ang personal reading na angkop sa iyo.' },
 };
 
 const packages = [
@@ -172,7 +172,7 @@ export default function ReadingPage() {
         </section>
         <footer className={styles.footer}>
           <p>Ang BaZi at Feng Shui readings ay tradisyonal na gabay para sa personal na pagninilay, hindi garantiya ng mangyayari o kapalit ng propesyonal na payo.</p>
-          <p>JR Vallite</p>
+          <p>JRV</p>
         </footer>
       </div>
     </main>
